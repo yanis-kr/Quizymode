@@ -26,13 +26,15 @@ Adding or removing a scope:
 1. Change one entry in `promoted-scopes.json` and the same line of the `PROMOTED` list in `spa-rewrite.js` (`scripts/tests/spa-rewrite.test.mjs` fails when they differ).
 2. Deploy the web app, and republish the Function only after `deploy-ui` has succeeded. Published before the pages exist, the new addresses fall back to the app shell through the 403 response.
 
-Republish the Function. Save the live code first; each command that needs `--if-match` takes the `ETag` printed by the command before it.
+Republish the Function (Git Bash, from the repository root). Save the live code and configuration first, so the comment, runtime and any key value store associations are kept; each command that needs `--if-match` takes the `ETag` printed by the command before it.
 
 ```bash
 aws cloudfront get-function --name quizymode-spa-rewrite --stage LIVE spa-rewrite.previous.js
+config="$(aws cloudfront describe-function --name quizymode-spa-rewrite --stage LIVE \
+  --query FunctionSummary.FunctionConfig --output json)"
 aws cloudfront describe-function --name quizymode-spa-rewrite
 aws cloudfront update-function --name quizymode-spa-rewrite --if-match <ETag> \
-  --function-config Comment="SPA rewrite",Runtime=cloudfront-js-2.0 \
+  --function-config "$config" \
   --function-code fileb://scripts/infra/cloudfront/spa-rewrite.js
 aws cloudfront publish-function --name quizymode-spa-rewrite --if-match <ETag>
 ```

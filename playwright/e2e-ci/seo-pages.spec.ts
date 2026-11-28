@@ -30,6 +30,9 @@ const HEAD_TAGS: [string, string | null][] = [
   ['head meta[name="twitter:url"]', "content"],
 ];
 
+/** The static page's BreadcrumbList block. */
+const BREADCRUMB = "head script[data-static-ld]";
+
 /** The count the static page shows, so the stubbed API reports the same one. */
 function staticCount(scope: string): number {
   const html = fs.readFileSync(path.join(distDir, "categories", scope, "index.html"), "utf8");
@@ -134,6 +137,7 @@ for (const { scope, h1 } of scopes) {
       await expect(page.getByText("Sample questions")).toHaveCount(0);
       await expect(page.locator("h1")).toHaveText([h1]);
       await expect.poll(() => readHead(page)).toEqual(staticHead);
+      await expect(page.locator(BREADCRUMB)).toHaveCount(1);
 
       const loaded = await page.evaluate(async () => {
         await document.fonts.ready;
@@ -165,9 +169,11 @@ test("AC 5.2.36 AC5 #723 a route without its own head tags gets the app defaults
   await expect.poll(async () => (await readHead(page))[0]).toHaveLength(1);
   const promotedHead = await readHead(page);
   expect(promotedHead.map((values) => values.length)).toEqual(HEAD_TAGS.map(() => 1));
+  await expect(page.locator(BREADCRUMB)).toHaveCount(1);
 
   await page.locator("nav").getByRole("link", { name: "Games", exact: true }).first().click();
   await expect(page).toHaveURL(/\/games$/);
+  await expect(page.locator(BREADCRUMB)).toHaveCount(0);
   await expect(page.locator("head title")).toHaveCount(1);
   await expect(page).toHaveTitle(appTitle);
   await expect(page.locator('head meta[name="description"]')).toHaveCount(1);

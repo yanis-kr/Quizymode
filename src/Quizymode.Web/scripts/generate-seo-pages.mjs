@@ -95,7 +95,10 @@ function breadcrumb(scope) {
       item: `${SITE_URL}${path}`,
     })),
   };
-  return `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;
+  const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+  // data-static-ld names the page it describes; the app removes the block on leaving that page. Not data-rh, which
+  // would drop it as soon as the app starts.
+  return `<script type="application/ld+json" data-static-ld="/categories/${scope}">${json}</script>`;
 }
 
 function renderSource(source, number) {

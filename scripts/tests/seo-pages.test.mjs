@@ -81,7 +81,8 @@ for (const [shape, templateHtml] of [["source", sourceHtml], ["vite-built", dist
       assert.ok(block.includes(`>${count} questions</p>`));
       assert.ok(block.includes('Last updated <time datetime="2026-03-04">March 4, 2026</time>'));
 
-      const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      assert.deepEqual(tags(html, /data-static-ld="[^"]*"/g), [`data-static-ld="/categories/${scope.scope}"`]);
+      const jsonLd = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
         .map((match) => JSON.parse(match[1]))
         .filter((data) => data["@type"] === "BreadcrumbList");
       assert.equal(jsonLd.length, 1);
@@ -94,7 +95,7 @@ for (const [shape, templateHtml] of [["source", sourceHtml], ["vite-built", dist
       // The block sits inside #root, so React replaces it.
       assert.match(html, /<div id="root"[^>]*><div data-static-landing/);
       assert.deepEqual(blockedInlineScripts(html, csp), []);
-      const scripts = (page) => tags(page, /<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g);
+      const scripts = (page) => tags(page, /<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi);
       assert.deepEqual(scripts(html), scripts(templateHtml));
     }
     assert.equal(titles.size, scopes.length);

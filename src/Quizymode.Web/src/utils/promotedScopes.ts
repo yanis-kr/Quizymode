@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import promotedScopePages from "../../seo/promoted-scopes.json";
 
 /** Copy shared with the static page of a promoted scope (#723). */
@@ -46,6 +48,21 @@ export function takeStaticHeadDefaults(head: HTMLHeadElement): StaticHeadDefault
     }
   }
   return defaults;
+}
+
+/**
+ * Removes the breadcrumb data of a static promoted page (marked data-static-ld with that page's address) on the first
+ * route change away from it, so it does not describe other pages. Renders nothing.
+ */
+export function StaticBreadcrumbCleanup(): null {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const current = pathname.replace(/\/$/, "");
+    document.head.querySelectorAll("script[data-static-ld]").forEach((node) => {
+      if (node.getAttribute("data-static-ld") !== current) node.remove();
+    });
+  }, [pathname]);
+  return null;
 }
 
 /**

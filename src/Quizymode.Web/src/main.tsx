@@ -13,7 +13,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { installClientErrorReporting } from "./features/errorReporting/clientErrorReporter";
 import { captureAttribution } from "./utils/attributionCapture";
-import { takeStaticHeadDefaults } from "./utils/promotedScopes";
+import { StaticBreadcrumbCleanup, takeStaticHeadDefaults } from "./utils/promotedScopes";
 import "./index.css";
 import App from "./App.tsx";
 
@@ -56,6 +56,7 @@ createRoot(rootElement).render(
       <ErrorBoundary>
         <QueryClientProvider client={queryClient}>
           <BrowserRouter>
+            <StaticBreadcrumbCleanup />
             <AuthProvider>
               <App />
             </AuthProvider>
