@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-26T11:49:43.181969+00:00",
-  "totalItems": 14264,
+  "generatedAt": "2026-11-28T20:10:44.585967+00:00",
+  "totalItems": 14414,
   "files": [
     {
       "path": "data/seed-source/items/business/business.accounting.audit.json",
@@ -1083,12 +1083,20 @@
       "modifiedAt": "2026-04-05T10:34:42-05:00"
     },
     {
-      "path": "data/seed-source/items/exams/exams.anthropic.ccar-f.json",
+      "path": "data/seed-source/items/exams/exams.anthropic.ccar-f.001.json",
       "category": "exams",
       "nav1": "anthropic",
       "nav2": "ccar-f",
-      "itemCount": 50,
-      "modifiedAt": "2026-11-26T11:49:43.181969+00:00"
+      "itemCount": 100,
+      "modifiedAt": "2026-11-28T14:10:38-06:00"
+    },
+    {
+      "path": "data/seed-source/items/exams/exams.anthropic.ccar-f.002.json",
+      "category": "exams",
+      "nav1": "anthropic",
+      "nav2": "ccar-f",
+      "itemCount": 20,
+      "modifiedAt": "2026-11-28T14:10:38-06:00"
     },
     {
       "path": "data/seed-source/items/exams/exams.ap.biology.json",
@@ -1155,12 +1163,20 @@
       "modifiedAt": "2026-04-05T10:34:42-05:00"
     },
     {
-      "path": "data/seed-source/items/exams/exams.aws.aif-c01.json",
+      "path": "data/seed-source/items/exams/exams.aws.aif-c01.001.json",
       "category": "exams",
       "nav1": "aws",
       "nav2": "aif-c01",
-      "itemCount": 50,
-      "modifiedAt": "2026-04-05T10:34:42-05:00"
+      "itemCount": 100,
+      "modifiedAt": "2026-11-28T13:20:26-06:00"
+    },
+    {
+      "path": "data/seed-source/items/exams/exams.aws.aif-c01.002.json",
+      "category": "exams",
+      "nav1": "aws",
+      "nav2": "aif-c01",
+      "itemCount": 30,
+      "modifiedAt": "2026-11-28T13:20:26-06:00"
     },
     {
       "path": "data/seed-source/items/exams/exams.aws.ccp.json",

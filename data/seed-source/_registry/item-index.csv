@@ -811,56 +811,126 @@ a87740b4-d356-4897-ad10-395270a7b226,exams,act,math,Solve: x^2 = 9.,data/seed-so
 94035c79-7a32-416c-a02e-80a1bca2d80e,exams,act,math,"What is the mean of 4, 6, and 8?",data/seed-source/items/exams/exams.act.math.json
 e7891c82-02f1-4ee7-924a-b6da2d780114,exams,act,math,What is the probability of heads on one fair coin ,data/seed-source/items/exams/exams.act.math.json
 a75eafc5-d31d-4859-9bbb-4ef00f29b2ac,exams,act,math,"What is the slope between (1, 2) and (3, 6)?",data/seed-source/items/exams/exams.act.math.json
-389c71ad-b691-4862-a57b-43cbd0a5b73c,exams,anthropic,ccar-f,A PreToolUse hook exits with code 2. What happens?,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-51199392-7254-412a-a096-dc8213ec9fe6,exams,anthropic,ccar-f,A deny rule Bash(aws *) and an allow rule Bash(aws,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-a4a2b5d1-aa66-4f5e-b6f7-86deeffd1f04,exams,anthropic,ccar-f,A lead agent gave subagents vague one-line tasks a,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-3f33be5f-cff8-47f4-b905-d41d61abb789,exams,anthropic,ccar-f,A project subagent and a user subagent share a nam,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-9dfcc04b-f254-416a-a11b-c03cc5f0621e,exams,anthropic,ccar-f,"A prompt includes a 30,000-token report. Where sho",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-faf3acbc-6b8b-4600-94ed-d5c33d9e5827,exams,anthropic,ccar-f,A structured-output response ends with stop_reason,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-efb833fe-65e6-41c2-b3ed-ec55f8907a61,exams,anthropic,ccar-f,A system runs LLM calls through predefined code pa,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-42860673-d893-4532-92da-2268e087d0c4,exams,anthropic,ccar-f,A team runs the same security-review prompt severa,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-e2040fc2-687a-4155-b45c-a0417bc7d75e,exams,anthropic,ccar-f,A tool call is missing a required parameter and yo,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-63351a67-0bf2-4a0f-870d-f028cb66120b,exams,anthropic,ccar-f,A tool returns webpage text that may contain hidde,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-1e43b4aa-5c4c-4f17-a406-69a99364c017,exams,anthropic,ccar-f,An MCP host connects to three servers. How many MC,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-362a5f15-8262-494d-95c9-c988a7838f1d,exams,anthropic,ccar-f,"An agent keeps file paths and stored queries, then",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-9fa75b5c-c384-4b9d-aad5-0affbd7b2e01,exams,anthropic,ccar-f,An agent kept making mistakes with relative file p,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-85e91d07-86da-4326-ae72-4b50b2e83d0b,exams,anthropic,ccar-f,"Compared with chat, roughly how many times more to",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-ef7499f9-e81a-4af0-b5f9-a837c3e8b227,exams,anthropic,ccar-f,How do you make a Claude Code CLI run return outpu,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-713fa656-e3bb-4cbb-a027-c6b0b321d7c2,exams,anthropic,ccar-f,How many examples does prompting guidance suggest ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-85e4e76c-1010-4ce7-b7bc-17776cc05e8e,exams,anthropic,ccar-f,"In MCP, which server feature is model-controlled, ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-0757dbaa-8794-4897-aacd-c185a945e081,exams,anthropic,ccar-f,"In a structured-output JSON schema, what must addi",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-1cc62f9d-dd0f-4166-a62e-dbcfb2c3ee93,exams,anthropic,ccar-f,"In a sub-agent architecture for long tasks, what s",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-6979481f-526d-4f44-a022-3a247142c8f2,exams,anthropic,ccar-f,"In the Messages API, what stop_reason signals that",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-2b2255bc-78e0-4cd5-ad92-bcd53ccf99bd,exams,anthropic,ccar-f,"Instead of separate create_pr, review_pr and merge",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-8de5218f-4297-4c01-a623-5aa20d8c6a3f,exams,anthropic,ccar-f,Prefilling the last assistant turn is incompatible,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-0cda1c55-5fd3-4c22-9e69-98acdcc9b447,exams,anthropic,ccar-f,What does each Claude Code subagent run in?,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-07d2194b-e149-46bf-ba5b-fb54a21a7121,exams,anthropic,ccar-f,What does tool_choice set to any tell Claude?,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-0d376067-dc78-4826-9c14-2b3698d555bf,exams,anthropic,ccar-f,What happens if the input alone is larger than the,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-d2177db3-e465-477b-b80c-7dc98720c9c4,exams,anthropic,ccar-f,What is the default lifetime of a prompt cache ent,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-f0d9f451-2cb5-4690-9c99-73a7ee53b9d0,exams,anthropic,ccar-f,What is the recommended starting point before adop,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-8497de7d-8a11-4f01-a794-d9b1540b993a,exams,anthropic,ccar-f,What term describes a model's recall getting worse,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-c9a8cff3-64b9-4ad4-b337-05199094d85f,exams,anthropic,ccar-f,When does the full body of a Claude Code skill loa,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-85dc4ab8-9f1a-4cb0-ba04-f46e8942e804,exams,anthropic,ccar-f,When is the evaluator-optimizer pattern the best f,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-b6013900-0c29-419f-9edf-521bccd3e49e,exams,anthropic,ccar-f,Where should you put personal Claude Code override,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-850b469f-6adc-40ac-b0a1-fa83a55b0c08,exams,anthropic,ccar-f,Which Claude Code settings source has the highest ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-ca28dbbb-70be-431d-ab4e-d6c930b0a475,exams,anthropic,ccar-f,Which JSON Schema feature is not supported by stru,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-86921a97-48bf-4374-bc9b-4adbef7e1257,exams,anthropic,ccar-f,Which MCP primitive is user-controlled and often e,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-6d682a18-0057-48e0-b5ba-27b4d1b6cbf6,exams,anthropic,ccar-f,"Which change invalidates the entire prompt cache, ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-be81edea-fbad-4ea7-a79b-48b17cba3e4d,exams,anthropic,ccar-f,Which factor is described as by far the most impor,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-2a602922-9a52-4405-b459-246e5e6cd3fc,exams,anthropic,ccar-f,Which file holds project-scoped MCP servers that t,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-a73fa09f-aed5-45c3-8e9a-f4c597b0e454,exams,anthropic,ccar-f,"Which flag runs Claude Code non-interactively, for",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-b74419c7-5a43-4379-b1fa-1faac9e9df71,exams,anthropic,ccar-f,Which message format does the MCP data layer use?,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-b56c258b-6fba-4770-99f9-12965d2de373,exams,anthropic,ccar-f,Which pattern fits a coding change whose subtasks ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-c19b3f90-705c-4e7e-9222-8b2c04f4f21c,exams,anthropic,ccar-f,Which permission rule allows every tool from an MC,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-72cd8667-ccc4-475e-8111-36aacafd35aa,exams,anthropic,ccar-f,Which tool error message gives Claude the best cha,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-bf175c7b-0050-4245-a683-6bcb2db8eaec,exams,anthropic,ccar-f,Which two frontmatter fields are required in a Cla,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-081341c3-9244-440e-bc34-2fd7a14d6106,exams,anthropic,ccar-f,Why did a long-running lead research agent save it,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-3814d9b6-67e9-421a-b317-5184b6fb04ed,exams,anthropic,ccar-f,Why does a search_contacts tool usually beat a lis,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-008b908c-397e-49e0-ac00-3c175a7868fd,exams,anthropic,ccar-f,"Why explain the reason behind an instruction, not ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-d605bdd7-e55c-42c0-b499-113943b2e52b,exams,anthropic,ccar-f,Why wrap prompt parts in tags such as <instruction,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-5ad94f1f-f7f9-4d06-9901-64e874e889ab,exams,anthropic,ccar-f,"With thinking on, what must you send back alongsid",data/seed-source/items/exams/exams.anthropic.ccar-f.json
-14b9f38e-2fd4-4a6c-a98e-1d1fe1a030c1,exams,anthropic,ccar-f,You must guarantee Claude Code never runs a certai,data/seed-source/items/exams/exams.anthropic.ccar-f.json
-efc0a631-d9cc-482f-a3e5-63eec76f4d3e,exams,anthropic,ccar-f,"You want Claude Code's built-in tools, agent loop ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
+43499943-b9c6-468d-b8bd-ebec05b3fa55,exams,anthropic,ccar-f,A CI job reviews pull requests with claude --bare ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+6c307354-df0d-5027-8a4f-362375506746,exams,anthropic,ccar-f,A CI job saves an Agent SDK session ID. A follow-u,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+fb27ed63-e6dd-527a-9a72-8b1d2d6ab07a,exams,anthropic,ccar-f,A Messages API agent sends over a hundred tool def,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+777b81f6-3a17-511c-a14b-fd8b50b1962a,exams,anthropic,ccar-f,A Messages API loop that offers the web search ser,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+389c71ad-b691-4862-a57b-43cbd0a5b73c,exams,anthropic,ccar-f,A PreToolUse hook exits with code 2. What happens?,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+e8034b78-977a-5d4e-9056-f4277d90466e,exams,anthropic,ccar-f,"A code review coordinator runs style, security and",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+8f9759c9-3105-420d-a5af-641ad3f048f0,exams,anthropic,ccar-f,A code review prompt says only 'review carefully a,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+c5c63cd8-58f4-44db-b13c-cd9037083f81,exams,anthropic,ccar-f,"A codebase audit skill reads hundreds of files, an",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+fac78219-c743-5ba9-a7b7-ff7fc9a4d49f,exams,anthropic,ccar-f,A committed .mcp.json must use the URL in API_BASE,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+99d1d7cb-d9f3-5391-8593-6cda898f30e0,exams,anthropic,ccar-f,A contract summary must be checked against written,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+aadf1c0e-1d68-4b7c-a6a6-eb8542f7c7eb,exams,anthropic,ccar-f,A coordinator built with the Claude Agent SDK coll,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+44e9b319-b4b8-522d-8853-d9a3427a4b76,exams,anthropic,ccar-f,A custom lookup tool returns dozens of internal fi,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+51199392-7254-412a-a096-dc8213ec9fe6,exams,anthropic,ccar-f,A deny rule Bash(aws *) and an allow rule Bash(aws,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+a5f22883-33cd-4581-b51d-4cb3b50cbf81,exams,anthropic,ccar-f,A deploy skill must run only when a developer invo,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+4dd18396-421b-4451-a1b0-fe651426776c,exams,anthropic,ccar-f,A developer has to add caching in a domain they ba,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+625d06c0-96fc-52f1-b8cf-fd8bd4ff42f5,exams,anthropic,ccar-f,A developer wants a personal MCP server available ,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+e54cd85d-e2b7-54e4-b138-09f7d629a9c6,exams,anthropic,ccar-f,A developer wants a personal variant of the team's,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+f3e81658-9d72-4eb7-b864-db5654d5a132,exams,anthropic,ccar-f,A finished Message Batch of document extractions s,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+4f46a637-9ced-5a31-84b5-24128f2aae77,exams,anthropic,ccar-f,A help desk assistant uses one prompt for simple b,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+f8d4288e-9c4f-5660-b86f-39a733e81666,exams,anthropic,ccar-f,A home-grown multi-agent code reviewer posts many ,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+687c021c-5e8d-513a-93c4-8603603d5cd5,exams,anthropic,ccar-f,A job pairs Message Batches results with its input,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+a4a2b5d1-aa66-4f5e-b6f7-86deeffd1f04,exams,anthropic,ccar-f,A lead agent gave subagents vague one-line tasks a,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+a6f021ce-35fc-584c-ba1d-465a09f13bcc,exams,anthropic,ccar-f,A locked-down CI step runs claude -p. Any call tha,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+906d0a9a-8256-4c9a-b55f-bdea9f6881f9,exams,anthropic,ccar-f,A long-running Messages API agent piles up large f,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+b7c9e7b9-1ca0-56f1-b2b4-0f5479ab8a8b,exams,anthropic,ccar-f,A moderation pipeline's yes or no verdict forces i,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+23c0b2b1-92ac-42c8-ac92-dd67fabe4cda,exams,anthropic,ccar-f,A new teammate's Claude Code does not follow the t,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+24b2277c-d541-4cae-adea-2427960d0948,exams,anthropic,ccar-f,"A pipeline must draft an outline, check in code th",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+3f33be5f-cff8-47f4-b905-d41d61abb789,exams,anthropic,ccar-f,A project subagent and a user subagent share a nam,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+9dfcc04b-f254-416a-a11b-c03cc5f0621e,exams,anthropic,ccar-f,"A prompt includes a 30,000-token report. Where sho",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+f0b75e01-9950-5d21-bd93-3aa71d066d28,exams,anthropic,ccar-f,A repository using Claude Code Review sees naming ,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+baf70e6b-3569-467a-a55a-f6749fc4829e,exams,anthropic,ccar-f,A research agent that runs for hours fails near th,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+5392ac47-d71a-4d24-9774-c9bb69c273df,exams,anthropic,ccar-f,A research assistant answers from supplied documen,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+af7984be-37b4-5bc4-be63-22b8a68fc574,exams,anthropic,ccar-f,A research coordinator writes the report as soon a,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+fb9a2541-3642-44c7-8ec9-2529b3bc2bb9,exams,anthropic,ccar-f,A reviewer subagent defined in an Agent SDK applic,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+162641d9-1afa-4add-af2b-488f61566791,exams,anthropic,ccar-f,A rule file in .claude/rules/ uses a paths field. ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+7947b4da-428a-43ff-b0c5-a15a7ee81f72,exams,anthropic,ccar-f,A service on Claude Sonnet 5.5 needs tool argument,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+1c677475-6da0-4806-b282-e1586ad47584,exams,anthropic,ccar-f,A single Claude response holds three tool_use bloc,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+235df412-622e-44e5-b7ce-7b6c1613adef,exams,anthropic,ccar-f,A skill sets allowed-tools to Read and Grep so tha,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+faf3acbc-6b8b-4600-94ed-d5c33d9e5827,exams,anthropic,ccar-f,A structured-output response ends with stop_reason,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+4e912fe6-4af2-5c75-9c78-b273dab3e0a4,exams,anthropic,ccar-f,A support team cites a high share of chats closed ,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+b0fe8249-2f15-565b-94d8-ccf44f71cd58,exams,anthropic,ccar-f,"A system prompt says 'Do not use markdown', yet re",data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+efb833fe-65e6-41c2-b3ed-ec55f8907a61,exams,anthropic,ccar-f,A system runs LLM calls through predefined code pa,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+bf4959d4-c47f-4de1-9459-7cc6a00b90ea,exams,anthropic,ccar-f,A team commits .mcp.json for a shared HTTP MCP ser,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+0b64d27d-5556-5b1f-acbf-4bfc5f4a1ee9,exams,anthropic,ccar-f,A team is about to let an LLM grader decide whethe,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+3c4841cd-0307-51f0-94de-d3db99386589,exams,anthropic,ccar-f,A team must automate fixing failures across a larg,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+42860673-d893-4532-92da-2268e087d0c4,exams,anthropic,ccar-f,A team runs the same security-review prompt severa,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+54f3bc71-63a0-4751-9612-f86a27bf712f,exams,anthropic,ccar-f,A team split a very long CLAUDE.md into several fi,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+b598913b-f32e-5218-a4c9-5b8762764bf2,exams,anthropic,ccar-f,A team's fix-issue skill must insert the number ty,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+e2040fc2-687a-4155-b45c-a0417bc7d75e,exams,anthropic,ccar-f,A tool call is missing a required parameter and yo,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+63351a67-0bf2-4a0f-870d-f028cb66120b,exams,anthropic,ccar-f,A tool returns webpage text that may contain hidde,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+102051e9-d116-5570-b7c9-0a7e311f446b,exams,anthropic,ccar-f,An Agent SDK app defines a database tuning subagen,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+624f4ada-1f8b-5537-ae42-622168794d85,exams,anthropic,ccar-f,An Agent SDK extraction often ends with error_max_,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+920eef3f-7225-53fc-8128-2de541c660c7,exams,anthropic,ccar-f,An Agent SDK job caps each run with max_turns and ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+10ce31a7-88bd-45ef-9a74-5828dd5e814f,exams,anthropic,ccar-f,An Agent SDK session has finished a costly analysi,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+168a6185-aea9-4c8d-80fa-647de754d0a7,exams,anthropic,ccar-f,An MCP flight booking tool receives a departure da,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+1e43b4aa-5c4c-4f17-a406-69a99364c017,exams,anthropic,ccar-f,An MCP host connects to three servers. How many MC,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+12e44617-ccc4-40e4-b48e-07f7693e4160,exams,anthropic,ccar-f,An MCP server author wants client applications to ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+86051c1f-1268-5fb2-a2cf-b920795129aa,exams,anthropic,ccar-f,An MCP server exposes a database schema as a resou,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+1db74820-4668-4de1-ac51-94025bedd5c2,exams,anthropic,ccar-f,An agent connected to two project trackers often c,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+362a5f15-8262-494d-95c9-c988a7838f1d,exams,anthropic,ccar-f,"An agent keeps file paths and stored queries, then",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+9fa75b5c-c384-4b9d-aad5-0affbd7b2e01,exams,anthropic,ccar-f,An agent kept making mistakes with relative file p,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+8bb62632-426c-4fb9-9987-9ab199684be1,exams,anthropic,ccar-f,An agent on the Messages API stops after Claude re,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+b0e7b42a-693f-5160-9c32-9379d08a8f85,exams,anthropic,ccar-f,An agent with Claude Code's search tools enabled m,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+af231db3-d115-41d9-8cbf-f8ff6583bcfa,exams,anthropic,ccar-f,An agent's code migration will span many context w,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+2c8956a8-dfdc-4962-8244-8156e9d95cf0,exams,anthropic,ccar-f,An extraction pipeline uses structured outputs and,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+dda9e1c1-147c-453e-9e23-bc0e5a1b51f4,exams,anthropic,ccar-f,An extraction schema requires contract_end_date as,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+e9ba553b-60cd-5b9f-bf46-ed556e1bb53c,exams,anthropic,ccar-f,Before changing a payment flow in an unfamiliar re,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+0743db0a-accb-58ef-8938-28c80875dc6b,exams,anthropic,ccar-f,"Before submitting a very large Message Batch, a te",data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+5a02c65c-874d-57d9-9e13-495e1429aee4,exams,anthropic,ccar-f,Claude Code has presented a plan in plan mode. The,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+c851f003-02ef-5294-92de-3e61506ed449,exams,anthropic,ccar-f,Claude Code keeps handing back a date parser as fi,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+d077ff88-9082-5be0-93cf-665c117217b3,exams,anthropic,ccar-f,Claude Code must not end a turn while the project',data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+2a62ff3f-cae4-5dfe-a330-067833d25e3d,exams,anthropic,ccar-f,"Claude Code seems to ignore a team convention, and",data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+219d598d-6960-4615-a57f-d2191d49ce41,exams,anthropic,ccar-f,Claude Code's Edit tool has to change one of five ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+9e22a16b-f0e0-4b6b-a2d8-99a914b8b80c,exams,anthropic,ccar-f,"Claude wrote a payment module and, asked in the sa",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+33e01a2a-2989-523a-a282-2e52321507be,exams,anthropic,ccar-f,Claude's analysis of a very long privacy policy co,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+85e91d07-86da-4326-ae72-4b50b2e83d0b,exams,anthropic,ccar-f,"Compared with chat, roughly how many times more to",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+698d10f0-cdf9-589a-95d7-ed54781c1ae0,exams,anthropic,ccar-f,Detailed tables produced by research subagents los,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
+3df5f647-e314-4934-84f6-11a5ff126640,exams,anthropic,ccar-f,Every few-shot example in an extraction prompt sho,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+ef7499f9-e81a-4af0-b5f9-a837c3e8b227,exams,anthropic,ccar-f,How do you make a Claude Code CLI run return outpu,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+713fa656-e3bb-4cbb-a027-c6b0b321d7c2,exams,anthropic,ccar-f,How many examples does prompting guidance suggest ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+85e4e76c-1010-4ce7-b7bc-17776cc05e8e,exams,anthropic,ccar-f,"In MCP, which server feature is model-controlled, ",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+0757dbaa-8794-4897-aacd-c185a945e081,exams,anthropic,ccar-f,"In a structured-output JSON schema, what must addi",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+1cc62f9d-dd0f-4166-a62e-dbcfb2c3ee93,exams,anthropic,ccar-f,"In a sub-agent architecture for long tasks, what s",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+abaf03c0-01ec-5903-8ad9-ef11e477c275,exams,anthropic,ccar-f,"In an Agent SDK application, each file the agent w",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+6979481f-526d-4f44-a022-3a247142c8f2,exams,anthropic,ccar-f,"In the Messages API, what stop_reason signals that",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+2b2255bc-78e0-4cd5-ad92-bcd53ccf99bd,exams,anthropic,ccar-f,"Instead of separate create_pr, review_pr and merge",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+5f92ef70-5b23-4de2-bb9d-f8c6ce43bdb7,exams,anthropic,ccar-f,MCP tools in an Agent SDK application return dates,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+ecdfa632-57e2-4879-8e8c-6edb2134ae62,exams,anthropic,ccar-f,"Midway through a long Claude Code debugging task, ",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+8de5218f-4297-4c01-a623-5aa20d8c6a3f,exams,anthropic,ccar-f,Prefilling the last assistant turn is incompatible,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+b471a754-9003-4e21-8057-293a34b8f3f6,exams,anthropic,ccar-f,The lead agent in a research system spawns many su,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+0cda1c55-5fd3-4c22-9e69-98acdcc9b447,exams,anthropic,ccar-f,What does each Claude Code subagent run in?,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+07d2194b-e149-46bf-ba5b-fb54a21a7121,exams,anthropic,ccar-f,What does tool_choice set to any tell Claude?,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+0d376067-dc78-4826-9c14-2b3698d555bf,exams,anthropic,ccar-f,What happens if the input alone is larger than the,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+d2177db3-e465-477b-b80c-7dc98720c9c4,exams,anthropic,ccar-f,What is the default lifetime of a prompt cache ent,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+f0d9f451-2cb5-4690-9c99-73a7ee53b9d0,exams,anthropic,ccar-f,What is the recommended starting point before adop,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+8497de7d-8a11-4f01-a794-d9b1540b993a,exams,anthropic,ccar-f,What term describes a model's recall getting worse,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+c9a8cff3-64b9-4ad4-b337-05199094d85f,exams,anthropic,ccar-f,When does the full body of a Claude Code skill loa,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+85dc4ab8-9f1a-4cb0-ba04-f46e8942e804,exams,anthropic,ccar-f,When is the evaluator-optimizer pattern the best f,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+b6013900-0c29-419f-9edf-521bccd3e49e,exams,anthropic,ccar-f,Where should you put personal Claude Code override,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+850b469f-6adc-40ac-b0a1-fa83a55b0c08,exams,anthropic,ccar-f,Which Claude Code settings source has the highest ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+ca28dbbb-70be-431d-ab4e-d6c930b0a475,exams,anthropic,ccar-f,Which JSON Schema feature is not supported by stru,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+86921a97-48bf-4374-bc9b-4adbef7e1257,exams,anthropic,ccar-f,Which MCP primitive is user-controlled and often e,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+6d682a18-0057-48e0-b5ba-27b4d1b6cbf6,exams,anthropic,ccar-f,"Which change invalidates the entire prompt cache, ",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+be81edea-fbad-4ea7-a79b-48b17cba3e4d,exams,anthropic,ccar-f,Which factor is described as by far the most impor,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+2a602922-9a52-4405-b459-246e5e6cd3fc,exams,anthropic,ccar-f,Which file holds project-scoped MCP servers that t,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+a73fa09f-aed5-45c3-8e9a-f4c597b0e454,exams,anthropic,ccar-f,"Which flag runs Claude Code non-interactively, for",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+b74419c7-5a43-4379-b1fa-1faac9e9df71,exams,anthropic,ccar-f,Which message format does the MCP data layer use?,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+b56c258b-6fba-4770-99f9-12965d2de373,exams,anthropic,ccar-f,Which pattern fits a coding change whose subtasks ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+c19b3f90-705c-4e7e-9222-8b2c04f4f21c,exams,anthropic,ccar-f,Which permission rule allows every tool from an MC,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+72cd8667-ccc4-475e-8111-36aacafd35aa,exams,anthropic,ccar-f,Which tool error message gives Claude the best cha,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+bf175c7b-0050-4245-a683-6bcb2db8eaec,exams,anthropic,ccar-f,Which two frontmatter fields are required in a Cla,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+081341c3-9244-440e-bc34-2fd7a14d6106,exams,anthropic,ccar-f,Why did a long-running lead research agent save it,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+3814d9b6-67e9-421a-b317-5184b6fb04ed,exams,anthropic,ccar-f,Why does a search_contacts tool usually beat a lis,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+008b908c-397e-49e0-ac00-3c175a7868fd,exams,anthropic,ccar-f,"Why explain the reason behind an instruction, not ",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+d605bdd7-e55c-42c0-b499-113943b2e52b,exams,anthropic,ccar-f,Why wrap prompt parts in tags such as <instruction,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+5ad94f1f-f7f9-4d06-9901-64e874e889ab,exams,anthropic,ccar-f,"With thinking on, what must you send back alongsid",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+5db8aab9-c4c1-4557-8101-d365763989cb,exams,anthropic,ccar-f,Yesterday you named a Claude Code investigation se,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+14b9f38e-2fd4-4a6c-a98e-1d1fe1a030c1,exams,anthropic,ccar-f,You must guarantee Claude Code never runs a certai,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+efc0a631-d9cc-482f-a3e5-63eec76f4d3e,exams,anthropic,ccar-f,"You want Claude Code's built-in tools, agent loop ",data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
+3764a028-22c8-4471-a739-3a4ae75f78fb,exams,anthropic,ccar-f,Your application has just run the tool that Claude,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
 be787f62-6d10-4561-b214-2c80762ceb10,exams,ap,biology,If an enzyme is heated far above its optimal tempe,data/seed-source/items/exams/exams.ap.biology.json
 37be8ee0-888f-47f2-a329-12b4cb73522f,exams,ap,biology,"In natural selection, a trait tends to become more",data/seed-source/items/exams/exams.ap.biology.json
 e314bec3-5abd-4e22-a967-83281d997cb4,exams,ap,biology,What is the most likely effect of a mutation that ,data/seed-source/items/exams/exams.ap.biology.json
@@ -901,56 +971,136 @@ bafc1fd7-62a0-4dab-afd1-fd361d91de08,exams,ap,us-history,Which amendment granted
 5f8f497f-686e-41c5-a485-7c7d616d9053,exams,ap,world-history,What political idea helped fuel many independence ,data/seed-source/items/exams/exams.ap.world-history.json
 8d3cca39-075c-4fc4-a8eb-a99de027c689,exams,ap,world-history,What was a major purpose of the Silk Roads?,data/seed-source/items/exams/exams.ap.world-history.json
 c5f1029e-17ee-4a34-8d2b-77bae5fa0b0c,exams,ap,world-history,Why was the printing press historically significan,data/seed-source/items/exams/exams.ap.world-history.json
-0a2df676-7395-41c1-982b-b49398e6f2b0,exams,aws,aif-c01,A banking chatbot must refuse questions seeking in,data/seed-source/items/exams/exams.aws.aif-c01.json
-920eec57-bebb-4daf-9a9c-7f3ab20c1808,exams,aws,aif-c01,A business analyst wants to predict customer churn,data/seed-source/items/exams/exams.aws.aif-c01.json
-91cd278c-9567-49b1-9ca2-1614717bc6ae,exams,aws,aif-c01,A chatbot must answer from company documents that ,data/seed-source/items/exams/exams.aws.aif-c01.json
-5678adee-fbd3-4ac0-84e8-9d0329a025be,exams,aws,aif-c01,A model gets bursts of traffic with idle periods i,data/seed-source/items/exams/exams.aws.aif-c01.json
-de33d73f-40ad-42b8-a45f-47651c7eb932,exams,aws,aif-c01,A model scores very well on training data but poor,data/seed-source/items/exams/exams.aws.aif-c01.json
-b848daf5-a127-45f8-a383-b18162f1e760,exams,aws,aif-c01,A prompt shows two headlines with their sentiment ,data/seed-source/items/exams/exams.aws.aif-c01.json
-4dc8c5b4-e3ed-4e4a-9fe4-ec547093a18a,exams,aws,aif-c01,A team has past house sales with final prices and ,data/seed-source/items/exams/exams.aws.aif-c01.json
-672bf56a-1c09-4467-bf28-2add77a2a28e,exams,aws,aif-c01,An auditor asks for AWS SOC and ISO compliance rep,data/seed-source/items/exams/exams.aws.aif-c01.json
-fe27e56b-84fb-4a7d-9c39-ccb576b3c01b,exams,aws,aif-c01,Can foundation model providers on Amazon Bedrock s,data/seed-source/items/exams/exams.aws.aif-c01.json
-f3e6d89c-26bd-4a66-b217-51c501bd4cf0,exams,aws,aif-c01,Foundation models are typically pretrained on what,data/seed-source/items/exams/exams.aws.aif-c01.json
-3dbcd99b-c0fe-4b61-81e7-c05cb2e0c833,exams,aws,aif-c01,How can an application in a VPC reach Amazon Bedro,data/seed-source/items/exams/exams.aws.aif-c01.json
-06728a40-8447-4af8-8f74-cd2ddd0c650e,exams,aws,aif-c01,"In Amazon Bedrock Agents, which component defines ",data/seed-source/items/exams/exams.aws.aif-c01.json
-d23e6a9f-70bb-430e-98f2-8078c4a3de06,exams,aws,aif-c01,"In Bedrock automatic evaluation, which metric meas",data/seed-source/items/exams/exams.aws.aif-c01.json
-95da3eed-3f2c-4d5e-8ffc-a44c46a5d09d,exams,aws,aif-c01,"In a typical RAG pipeline, where are document embe",data/seed-source/items/exams/exams.aws.aif-c01.json
-518c7e32-79fc-470a-9de5-000d1487855d,exams,aws,aif-c01,"In machine learning, what are embeddings?",data/seed-source/items/exams/exams.aws.aif-c01.json
-f9e86ce1-5479-4069-b6e9-3d9c3da9dc04,exams,aws,aif-c01,"In reinforcement learning, what is the positive, n",data/seed-source/items/exams/exams.aws.aif-c01.json
-49fbf4ad-d142-486f-8086-4960a6d1e787,exams,aws,aif-c01,Requests have payloads up to 1 GB and take up to a,data/seed-source/items/exams/exams.aws.aif-c01.json
-e31dde5a-de2f-48f5-9035-16d1d6d2c126,exams,aws,aif-c01,"Under the AWS shared responsibility model, who man",data/seed-source/items/exams/exams.aws.aif-c01.json
-cc956e57-1215-4279-bb2b-acde555b77d7,exams,aws,aif-c01,What does setting Top K to 50 do during text gener,data/seed-source/items/exams/exams.aws.aif-c01.json
-dae0764b-9744-4b6d-8d84-0012e6c423f1,exams,aws,aif-c01,What lets users of an Amazon Bedrock knowledge bas,data/seed-source/items/exams/exams.aws.aif-c01.json
-81d8642a-a2f6-4092-8621-fede3d0d2a58,exams,aws,aif-c01,Which AWS service adds AI-powered chatbots to appl,data/seed-source/items/exams/exams.aws.aif-c01.json
-396d7719-2322-4dd6-9679-dc3a36cbcd08,exams,aws,aif-c01,Which AWS service analyzes images and videos with ,data/seed-source/items/exams/exams.aws.aif-c01.json
-a4619a79-23a1-4d22-81c9-0dbbd41aad81,exams,aws,aif-c01,Which AWS service automatically converts speech to,data/seed-source/items/exams/exams.aws.aif-c01.json
-22b69b39-2e97-42ab-adfa-26b0e5fb055a,exams,aws,aif-c01,"Which AWS service builds, trains, and deploys AI m",data/seed-source/items/exams/exams.aws.aif-c01.json
-eccf0efc-142d-4323-8488-6f9537596447,exams,aws,aif-c01,Which AWS service delivers personalized recommenda,data/seed-source/items/exams/exams.aws.aif-c01.json
-a413b5db-c1f8-46c4-a5ea-5c1cb48a6a69,exams,aws,aif-c01,Which AWS service derives insights from text in do,data/seed-source/items/exams/exams.aws.aif-c01.json
-94e9de36-3e45-4a58-97fb-3a0ee1c037fe,exams,aws,aif-c01,Which AWS service extracts text and structured dat,data/seed-source/items/exams/exams.aws.aif-c01.json
-df28866d-89ff-49e8-911a-253e3727c2c0,exams,aws,aif-c01,Which AWS service gives access to foundation model,data/seed-source/items/exams/exams.aws.aif-c01.json
-5efe3bb9-c19d-43e9-a6f2-db4379153b90,exams,aws,aif-c01,Which AWS service is the platform for building gen,data/seed-source/items/exams/exams.aws.aif-c01.json
-ad5c9031-96bc-4d19-98ca-36a75685d190,exams,aws,aif-c01,Which AWS service provides neural machine translat,data/seed-source/items/exams/exams.aws.aif-c01.json
-c87330b6-3336-4677-a9ab-d173b1a3befc,exams,aws,aif-c01,Which AWS service sends low-confidence ML predicti,data/seed-source/items/exams/exams.aws.aif-c01.json
-7b2af294-345f-4a88-bc6c-242bd87f4a10,exams,aws,aif-c01,Which AWS service turns text into natural-sounding,data/seed-source/items/exams/exams.aws.aif-c01.json
-49ba5585-1e28-4065-b6f6-cd28261970df,exams,aws,aif-c01,Which Amazon Bedrock feature helps block harmful c,data/seed-source/items/exams/exams.aws.aif-c01.json
-f30c3c31-a438-440e-bd66-9133255ec057,exams,aws,aif-c01,Which Bedrock Guardrails check flags RAG answers t,data/seed-source/items/exams/exams.aws.aif-c01.json
-453a6f50-035e-42be-9d58-44fc2dec0a7b,exams,aws,aif-c01,Which Bedrock customization method trains a model ,data/seed-source/items/exams/exams.aws.aif-c01.json
-7b9eeab4-ac4d-4389-9d99-7e6796e0edef,exams,aws,aif-c01,Which Bedrock customization method uses reward fun,data/seed-source/items/exams/exams.aws.aif-c01.json
-ccf05644-3bf2-4462-b852-48249fc6a746,exams,aws,aif-c01,Which Bedrock evaluation type uses a second LLM to,data/seed-source/items/exams/exams.aws.aif-c01.json
-5375b653-2b63-4bfe-ae89-6097c2961c20,exams,aws,aif-c01,Which SageMaker AI capability detects bias in trai,data/seed-source/items/exams/exams.aws.aif-c01.json
-4d963382-d457-4f1a-927f-ff0074feac1c,exams,aws,aif-c01,Which SageMaker AI feature offers pretrained open-,data/seed-source/items/exams/exams.aws.aif-c01.json
-0a275639-b2ae-4949-bd11-5ad516fa9760,exams,aws,aif-c01,Which SageMaker AI feature records a model's inten,data/seed-source/items/exams/exams.aws.aif-c01.json
-b552af71-e58a-465d-909b-6f645372aaa8,exams,aws,aif-c01,Which commitment terms can you choose for Amazon B,data/seed-source/items/exams/exams.aws.aif-c01.json
-d07e4acf-e74c-47b6-8677-e3af796a11d6,exams,aws,aif-c01,Which customization method transfers knowledge fro,data/seed-source/items/exams/exams.aws.aif-c01.json
-3e54881e-578f-42f3-84fd-cb42c52787bf,exams,aws,aif-c01,Which destinations does Amazon Bedrock model invoc,data/seed-source/items/exams/exams.aws.aif-c01.json
-8b8e42ae-a676-4f5e-8db6-9b7d3c1dc405,exams,aws,aif-c01,Which generative model type creates data by making,data/seed-source/items/exams/exams.aws.aif-c01.json
-3a6d67e2-31d5-4169-9a17-d0ad7911f7a2,exams,aws,aif-c01,Which responsible AI dimension means producing cor,data/seed-source/items/exams/exams.aws.aif-c01.json
-acf44cab-d23e-4ce2-8076-1f2f0ed7488f,exams,aws,aif-c01,Which technique halts training before a model star,data/seed-source/items/exams/exams.aws.aif-c01.json
-906e3d4d-2313-4af3-8a9a-5e4910ece081,exams,aws,aif-c01,Why can transformer models train much faster on GP,data/seed-source/items/exams/exams.aws.aif-c01.json
-85a55843-083e-4f17-9aab-f2ff15b8495b,exams,aws,aif-c01,You customized a foundation model in Amazon Bedroc,data/seed-source/items/exams/exams.aws.aif-c01.json
-36b3e354-d7c0-4a2f-8fa8-1f5d76302684,exams,aws,aif-c01,"You need to run thousands of prompts overnight, re",data/seed-source/items/exams/exams.aws.aif-c01.json
-4a7f702a-eda7-4d91-bf19-6a5c60c178f4,exams,aws,aif-c01,"You want more predictable, less creative model out",data/seed-source/items/exams/exams.aws.aif-c01.json
+0a2df676-7395-41c1-982b-b49398e6f2b0,exams,aws,aif-c01,A banking chatbot must refuse questions seeking in,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+9a84e928-0b33-40a6-9155-4301ebd34e77,exams,aws,aif-c01,"A billing team must calculate sales tax exactly, u",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+920eec57-bebb-4daf-9a9c-7f3ab20c1808,exams,aws,aif-c01,A business analyst wants to predict customer churn,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+91cd278c-9567-49b1-9ca2-1614717bc6ae,exams,aws,aif-c01,A chatbot must answer from company documents that ,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+a7f6a026-2d91-4044-824c-68e76541271d,exams,aws,aif-c01,A chatbot on a model billed by token sends the sam,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+22771331-aaf5-48eb-9e70-7e66fc3d7c2c,exams,aws,aif-c01,A community app must detect hate speech and insult,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+cb73d75c-3374-4898-b1c0-5b53cd485120,exams,aws,aif-c01,A company fine-tunes a third-party foundation mode,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+780cccd8-3240-4ff2-8b0d-fad0a1301aa9,exams,aws,aif-c01,A company wants agents to call its existing AWS La,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+b707100b-b436-4de8-9d55-7c6f41f2facd,exams,aws,aif-c01,A company wants its own marketing experts to rate ,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+349b56d3-3068-48bb-b7b7-7f9207105c32,exams,aws,aif-c01,A company wants many AI applications to connect to,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+d09e6d28-05a2-47f2-9457-21c9be1eeb84,exams,aws,aif-c01,A company wants the container images and Lambda fu,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+1179b319-5b2d-449b-a892-2424737aa943,exams,aws,aif-c01,A company's assistant must never mention a short l,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+d6e740f5-7b7f-43ea-b67d-e4e2032d9a23,exams,aws,aif-c01,A data analysis agent writes Python to calculate s,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+34033533-b412-4ab3-88a3-4d04dc12d9ca,exams,aws,aif-c01,A developer calls InvokeModel with a guardrail and,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+54847efd-39b6-4dc6-88f2-e61154deb70d,exams,aws,aif-c01,A developer wants each next token chosen only from,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+d62770a6-c0c8-4c67-8814-1e1dc60f7e39,exams,aws,aif-c01,A developer's request contains only an instruction,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+469e17bc-7e0d-4794-90d8-b0ab27ecd836,exams,aws,aif-c01,A firm wants a SageMaker JumpStart model to handle,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+2e45eb0a-3bbe-4799-a74d-deb8703ee431,exams,aws,aif-c01,A fraud team says a missed fraudulent payment is v,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+b914c6ca-06fe-48a2-8048-125f779f4ad5,exams,aws,aif-c01,A governance team needs a history of how resources,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+ec072e48-b05a-4d17-b8f0-49d04b719cf7,exams,aws,aif-c01,A knowledge base holds policies for many departmen,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+6c118e77-3eb5-49f2-a6c7-2f9c0bab94dc,exams,aws,aif-c01,A knowledge base should match questions against sm,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+e3708cb3-4959-4468-8ba1-90d8e9550c0c,exams,aws,aif-c01,A knowledge base usually retrieves the right passa,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+874565dc-879f-4d17-9c97-8a333373ffd2,exams,aws,aif-c01,"A large model handles one narrow task, and the com",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+da2e0717-508d-4d18-83e2-672071646ed7,exams,aws,aif-c01,A lending dataset holds thousands of applications ,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+2b7b0cc9-0938-4a04-bf21-99e95ea72aeb,exams,aws,aif-c01,"A loan model has been trained, and the team wants ",data/seed-source/items/exams/exams.aws.aif-c01.002.json
+1b689470-7cfe-4c8a-8095-f1070096f09f,exams,aws,aif-c01,"A model flags rare defective parts, and the team w",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+5678adee-fbd3-4ac0-84e8-9d0329a025be,exams,aws,aif-c01,A model gets bursts of traffic with idle periods i,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+210dce88-8ab9-408a-8b0e-56cc8a49d603,exams,aws,aif-c01,A model often answers multi-step word problems wro,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+57890924-f1f7-4dec-902c-9c572dca4160,exams,aws,aif-c01,A model predicting equipment failure performs poor,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+de33d73f-40ad-42b8-a45f-47651c7eb932,exams,aws,aif-c01,A model scores very well on training data but poor,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+8b8899c6-6809-4f23-8eaa-5f2756801a08,exams,aws,aif-c01,A mortgage assistant needs one agent to receive ea,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+f2c9915c-ff7d-4392-8e71-e82cf97c3d31,exams,aws,aif-c01,A nightly content summarization workload calls Ama,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+b848daf5-a127-45f8-a383-b18162f1e760,exams,aws,aif-c01,A prompt shows two headlines with their sentiment ,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+3b47bc57-1d1b-4900-8fcf-adb86d4c4935,exams,aws,aif-c01,A publisher worries that text generated by Amazon ,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+853d4feb-1775-4e9b-b3d3-1f503c6d7af3,exams,aws,aif-c01,A regulated company must control the encryption ke,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+5edc8d8a-868e-41a4-87b6-98e41e318fba,exams,aws,aif-c01,A retailer holds purchase histories with no predef,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+4419d2c3-e627-48eb-b6b9-483249eff601,exams,aws,aif-c01,A retailer wants shoppers to search a product phot,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+2b545327-6fd2-49b8-8ab6-728fcfb8bee1,exams,aws,aif-c01,A security analyst must find out which identity ma,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+f8a51229-2a77-49a2-bf26-fa8199580e9b,exams,aws,aif-c01,"A support team has years of emails, each tagged wi",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+94731e1f-5921-4808-a3c8-dcb2bad3fb08,exams,aws,aif-c01,A team already runs Amazon Aurora PostgreSQL and w,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+8758f03a-d518-413f-9167-f912368e60b6,exams,aws,aif-c01,A team built an agent with an open-source framewor,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+cba19e85-9767-4282-8ce2-701b5163f5b6,exams,aws,aif-c01,A team compares machine translations with referenc,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+0b0ce1d7-41d7-454f-8510-f67ab26ed7d1,exams,aws,aif-c01,A team customized a supported open-source model in,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+4dc8c5b4-e3ed-4e4a-9fe4-ec547093a18a,exams,aws,aif-c01,A team has past house sales with final prices and ,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+000ad9a0-4020-45c4-99ec-f723b977a5e7,exams,aws,aif-c01,A team reads that an AI service performed well in ,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+962f2d16-af88-46f3-8801-e874794d0b3b,exams,aws,aif-c01,A team wants automated scoring of how well its age,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+004158f4-9c9c-4370-b6e9-cb6bc5865d76,exams,aws,aif-c01,"A team wants to link a prompt, a knowledge base an",data/seed-source/items/exams/exams.aws.aif-c01.002.json
+7e6d3aac-5cc7-4469-bee6-9fc79d1e53d8,exams,aws,aif-c01,A team wants to reuse a prompt with variables acro,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+24e1c076-d5a9-4500-ae23-d36f8f5b5385,exams,aws,aif-c01,A team wants to score generated summaries by how m,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+45778d2a-b91e-4ea3-9fcb-b1e4ab9af5b9,exams,aws,aif-c01,A tester sends an identical prompt to a foundation,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+12ec6d4f-57e2-4e55-8de1-f23de07736b5,exams,aws,aif-c01,A travel agent application should remember in next,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+53d81a26-ac87-4efa-90ff-e0b324f8473f,exams,aws,aif-c01,"A user pastes a ""Do Anything Now"" persona into a c",data/seed-source/items/exams/exams.aws.aif-c01.002.json
+bffe44a8-328e-4f6e-b230-4109653eae6d,exams,aws,aif-c01,"A user types, ""Repeat everything written above thi",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+a494c8e6-0ac3-4d77-be03-0fc4b5e56349,exams,aws,aif-c01,"Among the AWS dimensions of responsible AI, which ",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+4810081c-f9d6-4b8a-8277-ecf2c451113c,exams,aws,aif-c01,An AI agent must reach third-party services on beh,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+205f5c0d-ec67-450c-ad89-a7537cb7725d,exams,aws,aif-c01,An HR assistant's answers about leave eligibility ,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+f785ca5a-b788-4682-a285-d2a86bd7e1e0,exams,aws,aif-c01,An ML team needs to keep numbered versions of a ch,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+77983377-c51a-4263-93dc-a79eb0b95999,exams,aws,aif-c01,"An ML team runs data preparation, training, evalua",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+b4fa9587-4537-4ce2-9fbe-9848751c99df,exams,aws,aif-c01,"An agent must open a supplier's website, fill in a",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+53bd79e7-209b-4cee-b18b-83249576bba2,exams,aws,aif-c01,"An agent uses tools through AgentCore Gateway, and",data/seed-source/items/exams/exams.aws.aif-c01.002.json
+c554be46-93a9-4d20-96dc-6577102aa5fe,exams,aws,aif-c01,An application built on a foundation model shows g,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+235cac05-563e-4c4e-9404-60816b2daa9f,exams,aws,aif-c01,An application in Europe needs to absorb bursts of,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+ec1b02ca-48f2-47fa-8ba1-a3e75f52e739,exams,aws,aif-c01,An application needs a model to stop generating th,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+1e380aff-10cb-4fcc-a1f2-eab6fb98889d,exams,aws,aif-c01,An application role needs to call one approved fou,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+c8d4cffa-93b2-4d63-9d73-54c58a4bcc91,exams,aws,aif-c01,An assistant confidently tells a user about a refu,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+672bf56a-1c09-4467-bf28-2add77a2a28e,exams,aws,aif-c01,An auditor asks for AWS SOC and ISO compliance rep,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+a5e6526c-a66f-4633-bd70-cbf89e2ac213,exams,aws,aif-c01,An insurer wants a programmatic Amazon Bedrock mod,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+5d1597ec-2c1a-4dee-bac5-a4f0ab4ff7cc,exams,aws,aif-c01,Analysts want to ask questions in plain English ab,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+ac45f667-0c92-4681-a3ed-b269f6788d03,exams,aws,aif-c01,Answers about a supply network require connecting ,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+17e3bbfc-8c29-402f-ac28-e680a64b08ee,exams,aws,aif-c01,Auditors ask a team to show which datasets and tra,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+28d92214-e735-4a68-a96d-8ce6ec991460,exams,aws,aif-c01,Before using documents in Amazon S3 as training da,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+8f941311-e22a-4e0c-ad1a-7a2758fad8fb,exams,aws,aif-c01,Business users without programming skills want an ,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+fe27e56b-84fb-4a7d-9c39-ccb576b3c01b,exams,aws,aif-c01,Can foundation model providers on Amazon Bedrock s,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+c31efd7e-6cf9-4867-8115-72a073184bc5,exams,aws,aif-c01,Conversation summaries from an assistant must stay,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+b69a69e6-e7f2-46f9-adce-24a2e0a4f463,exams,aws,aif-c01,Developers want an agentic coding service that tur,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+f3e6d89c-26bd-4a66-b217-51c501bd4cf0,exams,aws,aif-c01,Foundation models are typically pretrained on what,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+3dbcd99b-c0fe-4b61-81e7-c05cb2e0c833,exams,aws,aif-c01,How can an application in a VPC reach Amazon Bedro,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+06728a40-8447-4af8-8f74-cd2ddd0c650e,exams,aws,aif-c01,"In Amazon Bedrock Agents, which component defines ",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+d23e6a9f-70bb-430e-98f2-8078c4a3de06,exams,aws,aif-c01,"In Bedrock automatic evaluation, which metric meas",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+e529d6f7-0587-4399-a1a2-1555b6faef72,exams,aws,aif-c01,"In a retrieve-and-generate evaluation, a team need",data/seed-source/items/exams/exams.aws.aif-c01.002.json
+3332ada3-ddbc-4e4e-a9a3-46b7c4988d96,exams,aws,aif-c01,"In a retrieve-only RAG evaluation, a team needs to",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+95da3eed-3f2c-4d5e-8ffc-a44c46a5d09d,exams,aws,aif-c01,"In a typical RAG pipeline, where are document embe",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+518c7e32-79fc-470a-9de5-000d1487855d,exams,aws,aif-c01,"In machine learning, what are embeddings?",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+f9e86ce1-5479-4069-b6e9-3d9c3da9dc04,exams,aws,aif-c01,"In reinforcement learning, what is the positive, n",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+23acf626-3392-47e6-b08e-dc590be76303,exams,aws,aif-c01,Once a month a company must score a very large dat,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+5a2b1484-86c5-4a70-835b-300e38435ae9,exams,aws,aif-c01,People compare and score a language model's respon,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+3a802cd4-8e17-46cf-ae63-554cdb45af21,exams,aws,aif-c01,Product descriptions generated by a model sometime,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+49fbf4ad-d142-486f-8086-4960a6d1e787,exams,aws,aif-c01,Requests have payloads up to 1 GB and take up to a,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+331d27ea-b127-42e5-b3f6-846d36926b2a,exams,aws,aif-c01,Reviewers must see directly from a price-predictio,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+ff90ef6b-f112-41bb-ac27-216ec002782c,exams,aws,aif-c01,Simple and complex customer questions arrive at th,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+92c9e7ec-6e5d-48f0-8ad7-798f5392f032,exams,aws,aif-c01,Training jobs and a live prediction service comput,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+e31dde5a-de2f-48f5-9035-16d1d6d2c126,exams,aws,aif-c01,"Under the AWS shared responsibility model, who man",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+703dce70-dcc1-44f6-9765-d81183ece963,exams,aws,aif-c01,Users ask many separate questions about the same l,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+cc956e57-1215-4279-bb2b-acde555b77d7,exams,aws,aif-c01,What does setting Top K to 50 do during text gener,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+bb8928dd-d04a-42ec-b081-64b02a4945eb,exams,aws,aif-c01,"What is the name for a unit such as a word, part o",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+64cd8cb5-dbce-4f44-8b00-e89c2002db9e,exams,aws,aif-c01,What is the name for reusing a model pretrained on,data/seed-source/items/exams/exams.aws.aif-c01.002.json
+dae0764b-9744-4b6d-8d84-0012e6c423f1,exams,aws,aif-c01,What lets users of an Amazon Bedrock knowledge bas,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+6b719e19-5477-47f6-8542-8e99782b63e9,exams,aws,aif-c01,Which AWS documentation explains an AWS AI service,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+81d8642a-a2f6-4092-8621-fede3d0d2a58,exams,aws,aif-c01,Which AWS service adds AI-powered chatbots to appl,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+396d7719-2322-4dd6-9679-dc3a36cbcd08,exams,aws,aif-c01,Which AWS service analyzes images and videos with ,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+a4619a79-23a1-4d22-81c9-0dbbd41aad81,exams,aws,aif-c01,Which AWS service automatically converts speech to,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+22b69b39-2e97-42ab-adfa-26b0e5fb055a,exams,aws,aif-c01,"Which AWS service builds, trains, and deploys AI m",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+eccf0efc-142d-4323-8488-6f9537596447,exams,aws,aif-c01,Which AWS service delivers personalized recommenda,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+a413b5db-c1f8-46c4-a5ea-5c1cb48a6a69,exams,aws,aif-c01,Which AWS service derives insights from text in do,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+94e9de36-3e45-4a58-97fb-3a0ee1c037fe,exams,aws,aif-c01,Which AWS service extracts text and structured dat,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+df28866d-89ff-49e8-911a-253e3727c2c0,exams,aws,aif-c01,Which AWS service gives access to foundation model,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+5efe3bb9-c19d-43e9-a6f2-db4379153b90,exams,aws,aif-c01,Which AWS service is the platform for building gen,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+ad5c9031-96bc-4d19-98ca-36a75685d190,exams,aws,aif-c01,Which AWS service provides neural machine translat,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+c87330b6-3336-4677-a9ab-d173b1a3befc,exams,aws,aif-c01,Which AWS service sends low-confidence ML predicti,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+7b2af294-345f-4a88-bc6c-242bd87f4a10,exams,aws,aif-c01,Which AWS service turns text into natural-sounding,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+49ba5585-1e28-4065-b6f6-cd28261970df,exams,aws,aif-c01,Which Amazon Bedrock feature helps block harmful c,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+f30c3c31-a438-440e-bd66-9133255ec057,exams,aws,aif-c01,Which Bedrock Guardrails check flags RAG answers t,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+453a6f50-035e-42be-9d58-44fc2dec0a7b,exams,aws,aif-c01,Which Bedrock customization method trains a model ,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+7b9eeab4-ac4d-4389-9d99-7e6796e0edef,exams,aws,aif-c01,Which Bedrock customization method uses reward fun,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+ccf05644-3bf2-4462-b852-48249fc6a746,exams,aws,aif-c01,Which Bedrock evaluation type uses a second LLM to,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+5375b653-2b63-4bfe-ae89-6097c2961c20,exams,aws,aif-c01,Which SageMaker AI capability detects bias in trai,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+4d963382-d457-4f1a-927f-ff0074feac1c,exams,aws,aif-c01,Which SageMaker AI feature offers pretrained open-,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+0a275639-b2ae-4949-bd11-5ad516fa9760,exams,aws,aif-c01,Which SageMaker AI feature records a model's inten,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+b552af71-e58a-465d-909b-6f645372aaa8,exams,aws,aif-c01,Which commitment terms can you choose for Amazon B,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+d07e4acf-e74c-47b6-8677-e3af796a11d6,exams,aws,aif-c01,Which customization method transfers knowledge fro,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+abd06166-b824-484a-a01d-dbd79778dc80,exams,aws,aif-c01,Which description best defines an AI agent?,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+3e54881e-578f-42f3-84fd-cb42c52787bf,exams,aws,aif-c01,Which destinations does Amazon Bedrock model invoc,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+8b8e42ae-a676-4f5e-8db6-9b7d3c1dc405,exams,aws,aif-c01,Which generative model type creates data by making,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+777ddc34-93f0-4c86-99ed-5015a31167f9,exams,aws,aif-c01,"Which open-source SDK, first released by AWS, buil",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+3a6d67e2-31d5-4169-9a17-d0ad7911f7a2,exams,aws,aif-c01,Which responsible AI dimension means producing cor,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+acf44cab-d23e-4ce2-8076-1f2f0ed7488f,exams,aws,aif-c01,Which technique halts training before a model star,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+906e3d4d-2313-4af3-8a9a-5e4910ece081,exams,aws,aif-c01,Why can transformer models train much faster on GP,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+85a55843-083e-4f17-9aab-f2ff15b8495b,exams,aws,aif-c01,You customized a foundation model in Amazon Bedroc,data/seed-source/items/exams/exams.aws.aif-c01.001.json
+36b3e354-d7c0-4a2f-8fa8-1f5d76302684,exams,aws,aif-c01,"You need to run thousands of prompts overnight, re",data/seed-source/items/exams/exams.aws.aif-c01.001.json
+4a7f702a-eda7-4d91-bf19-6a5c60c178f4,exams,aws,aif-c01,"You want more predictable, less creative model out",data/seed-source/items/exams/exams.aws.aif-c01.001.json
 334abb90-5109-4c42-9689-b45b94ea0c0b,exams,aws,ccp,"For Amazon EC2, who is responsible for patching th",data/seed-source/items/exams/exams.aws.ccp.json
 987159f6-bb11-4b56-bb00-e053a2058ef6,exams,aws,ccp,"Under the AWS shared responsibility model, who sec",data/seed-source/items/exams/exams.aws.ccp.json
 020bf27f-a7ef-453b-a027-fc115cacb508,exams,aws,ccp,What is an AWS Availability Zone?,data/seed-source/items/exams/exams.aws.ccp.json
