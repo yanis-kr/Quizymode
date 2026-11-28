@@ -17,6 +17,32 @@ Quizymode's React SPA is hosted on S3 behind CloudFront.
   - `404 -> /index.html` with HTTP `200`
 - Without that fallback, direct reloads of non-root routes can return the S3 `AccessDenied` page instead of the app shell.
 
+## Static pages for promoted scopes (#723)
+
+The web build writes `dist/categories/<category>/<l1>/<l2>/index.html` for every scope in `src/Quizymode.Web/seo/promoted-scopes.json` (`src/Quizymode.Web/scripts/generate-seo-pages.mjs`, run after `vite build`). The viewer-request Function `quizymode-spa-rewrite` (`scripts/infra/cloudfront/spa-rewrite.js`) serves those addresses, with and without a trailing slash, from that file. The pages keep the executable inline scripts of `index.html` byte for byte, so the security headers Function does not change. A change to seed data alone does not rebuild the web app, so the pages refresh at the next web deploy.
+
+Adding or removing a scope:
+
+1. Change one entry in `promoted-scopes.json` and the same line of the `PROMOTED` list in `spa-rewrite.js` (`scripts/tests/spa-rewrite.test.mjs` fails when they differ).
+2. Deploy the web app, and republish the Function only after `deploy-ui` has succeeded. Published before the pages exist, the new addresses fall back to the app shell through the 403 response.
+
+Republish the Function. Save the live code first; each command that needs `--if-match` takes the `ETag` printed by the command before it.
+
+```bash
+aws cloudfront get-function --name quizymode-spa-rewrite --stage LIVE spa-rewrite.previous.js
+aws cloudfront describe-function --name quizymode-spa-rewrite
+aws cloudfront update-function --name quizymode-spa-rewrite --if-match <ETag> \
+  --function-config Comment="SPA rewrite",Runtime=cloudfront-js-2.0 \
+  --function-code fileb://scripts/infra/cloudfront/spa-rewrite.js
+aws cloudfront publish-function --name quizymode-spa-rewrite --if-match <ETag>
+```
+
+Behaviour to expect:
+
+- A removed scope leaves its HTML in S3: the `--delete` sync of `deploy.yml` excludes `*.html`. Republish the Function so the address serves the app shell again.
+- A rollback to an earlier build serves the app shell for promoted addresses until the Function is restored. For a build from before #723, the `--delete` sync of `rollback.yml` removes the static pages, and the addresses reach the shell through the 403 fallback (possibly without the headers the viewer-response Function adds) until the previous Function code is republished. Restore the Function first, then run the Rollback workflow.
+- A rollback build checks out without history, so its "last updated" and sitemap dates are fallback dates.
+
 ## Private media bucket (uploaded pictures, #399)
 
 Uploaded pictures use a **separate private bucket, `quizymode-media-prod`**, never `quizymode-web`. The web bucket is synced with `--delete` on every deploy and CloudFront rewrites its 403 and 404 responses to `/index.html`, so anything uploaded there would be deleted or masked. The API reads and writes the media bucket itself and serves pictures through `GET /media/images/{id}/content` (AC 3.24.6); there is no CloudFront distribution, CORS rule or public URL for it. Until these steps are done and the Lightsail variables below are set, the feature answers 503 (AC 3.24.8).

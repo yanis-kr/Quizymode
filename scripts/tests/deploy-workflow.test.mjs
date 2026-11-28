@@ -22,3 +22,7 @@ test("a no-op scope writes the summary line using the workflow_run head sha", ()
 test("ci.yml runs every validation test file", () => {
   assert.match(ci, /node --test "scripts\/tests\/\*\.test\.mjs"/);
 });
+test("#723: the build-ui checkout has full history, so last-updated dates are real", () => {
+  const job = deploy.slice(deploy.indexOf("\n  build-ui:"), deploy.indexOf("\n  deploy-ui:"));
+  assert.match(job, /uses: actions\/checkout@v7\s+with:\s+ref: \$\{\{ github\.event\.workflow_run\.head_sha \}\}\s+fetch-depth: 0/);
+});

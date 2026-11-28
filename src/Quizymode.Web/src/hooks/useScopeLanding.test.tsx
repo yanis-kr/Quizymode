@@ -62,3 +62,62 @@ describe("useScopeLanding (#646)", () => {
     expect(featuredApi.get).not.toHaveBeenCalled();
   });
 });
+
+describe("useScopeLanding promoted scopes (#723)", () => {
+  const featured = (displayName: string, navKeyword2: string) => ({
+    sets: [
+      {
+        id: "f1",
+        displayName,
+        categorySlug: "exams",
+        navKeyword1: "aws",
+        navKeyword2,
+        itemCount: 50,
+        lastModifiedAt: null,
+        sortOrder: 1,
+      },
+    ],
+    collections: [],
+  });
+  const exam = (navKeyword2: string): ScopeLandingInput => ({
+    categoryName: "Exams",
+    categorySlug: "exams",
+    nav: ["aws", navKeyword2],
+    keywordDescriptions: [
+      { name: "aws", description: "AWS certs" },
+      { name: navKeyword2, description: "Taxonomy text" },
+    ],
+    enabled: true,
+  });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(itemsApi.getAll).mockResolvedValue({ items: [], totalCount: 50, page: 1, pageSize: 1, totalPages: 50 } as never);
+  });
+
+  it("AC8 the data-file heading wins over a Featured set name and sets the SEO title and description", async () => {
+    vi.mocked(featuredApi.get).mockResolvedValue(featured("Featured AI set", "aif-c01"));
+    const { result } = renderHook(() => useScopeLanding(exam("aif-c01")), { wrapper: wrapper() });
+    await waitFor(() => expect(result.current.countState).toBe("ready"));
+    await waitFor(() => expect(featuredApi.get).toHaveBeenCalled());
+
+    expect(result.current.title).toBe("AWS AI Practitioner (AIF-C01)");
+    expect(result.current.seoTitle).toBe("AWS AI Practitioner (AIF-C01) practice questions, free, no signup | Quizymode");
+    expect(result.current.seoDescription).toBe(
+      "Free practice questions for the AWS AI Practitioner exam (AIF-C01), with answers, explanations and sources.",
+    );
+    expect(result.current.description).toBe(result.current.seoDescription);
+  });
+
+  it("AC8 SAA-C03 keeps the Featured name and its own description, with no SEO override", async () => {
+    vi.mocked(featuredApi.get).mockResolvedValue(featured("AWS SAA-C03", "saa-c03"));
+    const { result } = renderHook(() => useScopeLanding(exam("saa-c03")), { wrapper: wrapper() });
+    await waitFor(() => expect(result.current.title).toBe("AWS SAA-C03"));
+
+    expect(result.current.description).toBe(
+      "Practice questions for the AWS Certified Solutions Architect Associate exam (SAA-C03).",
+    );
+    expect(result.current.seoTitle).toBeUndefined();
+    expect(result.current.seoDescription).toBeUndefined();
+  });
+});

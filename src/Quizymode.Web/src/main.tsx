@@ -43,6 +43,10 @@ if (!rootElement) {
   throw new Error("Root element not found");
 }
 
+// Static promoted pages (#723) mark their own head tags with data-rh="true". Helmet adds its tags without removing
+// these, so they go just before React takes over; the first commit replaces the static content of #root.
+document.head.querySelectorAll('[data-rh="true"]').forEach((node) => node.remove());
+
 createRoot(rootElement).render(
   <StrictMode>
     <HelmetProvider>
