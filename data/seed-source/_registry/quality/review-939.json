@@ -1,595 +1,595 @@
 {
-  "issue": 939,
-  "exam": "exams/anthropic/ccar-f",
-  "guide": {
-    "version": "1.1",
-    "effective": "November 2026",
-    "examCode": "CCAR-F",
-    "suppliedBy": "owner",
-    "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
-    "sha256": "d4b17b38f6e82efb6ffca39c7ae51eec47a3ab8efb3288d1a7c2b4c444323e01",
-    "checkedOn": "2026-11-28",
-    "weights": {
-      "agentic-architecture": 27,
-      "claude-code-config": 20,
-      "prompt-engineering": 20,
-      "tool-design-mcp": 18,
-      "context-management": 15
-    },
-    "weightsVerified": true
+ "issue": 939,
+ "exam": "exams/anthropic/ccar-f",
+ "guide": {
+  "version": "1.1",
+  "effective": "November 2026",
+  "examCode": "CCAR-F",
+  "suppliedBy": "owner",
+  "source": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+  "sha256": "d4b17b38f6e82efb6ffca39c7ae51eec47a3ab8efb3288d1a7c2b4c444323e01",
+  "checkedOn": "2026-11-28",
+  "weights": {
+   "agentic-architecture": 27,
+   "claude-code-config": 20,
+   "prompt-engineering": 20,
+   "tool-design-mcp": 18,
+   "context-management": 15
   },
-  "reviewerFields": {
-    "reviewerAnswer": "Exact option text chosen by an independent reviewer who saw shuffled options and no key.",
-    "explanationCheck": "Independent reviewer verdict, 'pass' or 'fail', on: one to three sentences saying why the key is right and why the strongest distractor is wrong.",
-    "resolution": "Empty string when reviewerAnswer equals correctAnswer and explanationCheck is 'pass'; otherwise a written resolution that cites an https source."
-  },
-  "items": [
+  "weightsVerified": true
+ },
+ "reviewerFields": {
+  "reviewerAnswer": "Exact option text chosen by an independent reviewer who saw shuffled options and no key.",
+  "explanationCheck": "Independent reviewer verdict, 'pass' or 'fail', on: one to three sentences saying why the key is right and why the strongest distractor is wrong.",
+  "resolution": "Empty string when reviewerAnswer equals correctAnswer and explanationCheck is 'pass'; otherwise a written resolution that cites an https source."
+ },
+ "items": [
+  {
+   "itemId": "8bb62632-426c-4fb9-9987-9ab199684be1",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "76c77e38710fb392ac29bb5f92543e81ef72eea493ad4aaec95ef72cce66d85f",
+   "reviewerAnswer": "Continue while stop_reason is tool_use",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Page keys the loop on stop_reason tool_use and its example response mixes text with a tool call; the text-block rule is rejected because the loop-ending end_turn answer is text.",
+   "strongestDistractor": "Continue until a response contains no text block",
+   "supportingSources": [
     {
-      "itemId": "8bb62632-426c-4fb9-9987-9ab199684be1",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "76c77e38710fb392ac29bb5f92543e81ef72eea493ad4aaec95ef72cce66d85f",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "3764a028-22c8-4471-a739-3a4ae75f78fb",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "2e37642f374fcba8028b977803aa79f8f4a98684ba8ec66df52b736c4d16708f",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "1c677475-6da0-4806-b282-e1586ad47584",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "64a2018676595244e29c53548dab60a3ccc630a39f9dc35ba64e22e0ccef474b",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "aadf1c0e-1d68-4b7c-a6a6-eb8542f7c7eb",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/subagents",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "dc40c131dfa30f7f7ee48f11c7da9912e0fe5e13c9d91c67bfd8538cf52161ea",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "10ce31a7-88bd-45ef-9a74-5828dd5e814f",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/sessions",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "e8203bddd01704b3d3cea3af42b1ba15912fa70c61179fe8f7ce6169c2f7f30f",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "5db8aab9-c4c1-4557-8101-d365763989cb",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://code.claude.com/docs/en/sessions",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "b0988ff9aa5ccfc8e261bf51ac692f180471c1ccb442229b0233ca08ce7485f1",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "5f92ef70-5b23-4de2-bb9d-f8c6ce43bdb7",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/hooks",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "308f15cefb21711ffd0cd61a36446c2672d3fccb6beca04bbf3d5f8844f6e07e",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "24b2277c-d541-4cae-adea-2427960d0948",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://www.anthropic.com/research/building-effective-agents",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "0c519b1993a1a4af65a7c9659274bb26b104f1580f1324c52c2e7d9c58520a01",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "b471a754-9003-4e21-8057-293a34b8f3f6",
-      "questionType": "scenario",
-      "domain": "agentic-architecture",
-      "sourceUrl": "https://www.anthropic.com/research/multi-agent-research-system",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "12f7f0791f05b2dd6ef39e9f53dd0bed204689452ea5ed9a4d472c5336050ad6",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "23c0b2b1-92ac-42c8-ac92-dd67fabe4cda",
-      "questionType": "scenario",
-      "domain": "claude-code-config",
-      "sourceUrl": "https://code.claude.com/docs/en/memory",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "ca08d917b47c7d8dec682cf3d29b818678935116f5a256678577534c91161c79",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "54f3bc71-63a0-4751-9612-f86a27bf712f",
-      "questionType": "scenario",
-      "domain": "claude-code-config",
-      "sourceUrl": "https://code.claude.com/docs/en/memory",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "efcf7d495c4d4d5e3a66af34c016cb09463b6ef84a63b7f33ca284aef598ed32",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "235df412-622e-44e5-b7ce-7b6c1613adef",
-      "questionType": "scenario",
-      "domain": "claude-code-config",
-      "sourceUrl": "https://code.claude.com/docs/en/skills",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "86a02ad3aaecf1d0a31da4e8e09d2daf2dcd779dd29db63f4fb116280532cbc7",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "c5c63cd8-58f4-44db-b13c-cd9037083f81",
-      "questionType": "scenario",
-      "domain": "claude-code-config",
-      "sourceUrl": "https://code.claude.com/docs/en/skills",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "db165479b84996f949f27f8da65378f2871962f0aa7e49b8b5ae620bf362002c",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "a5f22883-33cd-4581-b51d-4cb3b50cbf81",
-      "questionType": "scenario",
-      "domain": "claude-code-config",
-      "sourceUrl": "https://code.claude.com/docs/en/skills",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "b2241173248970210efaa8940e7eac71fafb7eada68fa681bda88e24940be25a",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "43499943-b9c6-468d-b8bd-ebec05b3fa55",
-      "questionType": "scenario",
-      "domain": "claude-code-config",
-      "sourceUrl": "https://code.claude.com/docs/en/headless",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "ade8ad419adcd696c8b388ae3db1ae7e0250d290274c6dbacfaa23caf96eee78",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "4dd18396-421b-4451-a1b0-fe651426776c",
-      "questionType": "scenario",
-      "domain": "claude-code-config",
-      "sourceUrl": "https://code.claude.com/docs/en/best-practices",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "a6f8cea435ee72f7f836138938ad1084b7274ccb8ec0338fe3b78d0f3daf7c23",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "3df5f647-e314-4934-84f6-11a5ff126640",
-      "questionType": "scenario",
-      "domain": "prompt-engineering",
-      "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "205448e67b1dcb5808ca809254d77c760eb154161f2ae03be3a0e80c2a5aebfd",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "7947b4da-428a-43ff-b0c5-a15a7ee81f72",
-      "questionType": "scenario",
-      "domain": "prompt-engineering",
-      "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "1d2a9ca411affb5b044c569a00611d7622ad15bddc752f568569e3b180acbe68",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "2c8956a8-dfdc-4962-8244-8156e9d95cf0",
-      "questionType": "scenario",
-      "domain": "prompt-engineering",
-      "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "b941ec516ef809475f3561c3bcc1976334427373b6c778480e2db01c2c2d7a1e",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "f3e81658-9d72-4eb7-b864-db5654d5a132",
-      "questionType": "scenario",
-      "domain": "prompt-engineering",
-      "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "1741c56351512786fa8c82e2f1ff6ec4e1050ae73e5d76be96d9386d5f711f8e",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "dda9e1c1-147c-453e-9e23-bc0e5a1b51f4",
-      "questionType": "scenario",
-      "domain": "prompt-engineering",
-      "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "e98668fc9e83a65da32d270f938c7880c00b7ab60478608e804185b0e524542b",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "8f9759c9-3105-420d-a5af-641ad3f048f0",
-      "questionType": "scenario",
-      "domain": "prompt-engineering",
-      "sourceUrl": "https://code.claude.com/docs/en/best-practices",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "28d6ca36636df519794cf03312e4efec337f68ca227c844ac023a41ca01c545a",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "9e22a16b-f0e0-4b6b-a2d8-99a914b8b80c",
-      "questionType": "scenario",
-      "domain": "prompt-engineering",
-      "sourceUrl": "https://code.claude.com/docs/en/best-practices",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "1505ffb85ca8c6332b9934c4c0a51e7ea9a61faf07f3ae50dc7d2e5ad4710bb0",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://code.claude.com/docs/en/sessions",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "168a6185-aea9-4c8d-80fa-647de754d0a7",
-      "questionType": "scenario",
-      "domain": "tool-design-mcp",
-      "sourceUrl": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "596d56ae8d185e040af82c798becc7372d346dc41a80f84ca0937b70c144ec39",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "bf4959d4-c47f-4de1-9459-7cc6a00b90ea",
-      "questionType": "scenario",
-      "domain": "tool-design-mcp",
-      "sourceUrl": "https://code.claude.com/docs/en/mcp",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "27cd7ab78bc1c0cdd924ce24d9c9c15acf4060d9d9b04330dc0f3968e657f873",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "12e44617-ccc4-40e4-b48e-07f7693e4160",
-      "questionType": "scenario",
-      "domain": "tool-design-mcp",
-      "sourceUrl": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "3489d155f95d03ff1520b003e7843b3430eb0b3b0b7bd8cc35c78a0d603c2775",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "1db74820-4668-4de1-ac51-94025bedd5c2",
-      "questionType": "scenario",
-      "domain": "tool-design-mcp",
-      "sourceUrl": "https://www.anthropic.com/research/writing-tools-for-agents",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "875895341ecb20e87aed9e102d4b8d3f95ffbe78fe6993e7d9b97dfdaa159b68",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "219d598d-6960-4615-a57f-d2191d49ce41",
-      "questionType": "scenario",
-      "domain": "tool-design-mcp",
-      "sourceUrl": "https://code.claude.com/docs/en/tools-reference",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "683384031d78df7dc4a49ac37439714ffa5116ca6d1a349a86849d0bd9f6e4c2",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "fb9a2541-3642-44c7-8ec9-2529b3bc2bb9",
-      "questionType": "scenario",
-      "domain": "tool-design-mcp",
-      "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/subagents",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "3d8d98608f05d1cda01f58c5032a09b78a48ff4f03e0d233430c94f7f7913426",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "906d0a9a-8256-4c9a-b55f-bdea9f6881f9",
-      "questionType": "scenario",
-      "domain": "context-management",
-      "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "9164fd0446e356c1f11616d4a3edb066e657de24eb214eb80fcd7335d08e8747",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "ecdfa632-57e2-4879-8e8c-6edb2134ae62",
-      "questionType": "scenario",
-      "domain": "context-management",
-      "sourceUrl": "https://code.claude.com/docs/en/sessions",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "003b895208524ae60487e194df895ae7ed8f51929825efe6c67d60bde7d63373",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "162641d9-1afa-4add-af2b-488f61566791",
-      "questionType": "scenario",
-      "domain": "context-management",
-      "sourceUrl": "https://code.claude.com/docs/en/context-window",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "7c79ecba3b62f93e1de83111e34d929f9254135fbe03ed7b1835500a9820ca8b",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "af231db3-d115-41d9-8cbf-f8ff6583bcfa",
-      "questionType": "scenario",
-      "domain": "context-management",
-      "sourceUrl": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "1b63b902cba3d82d5d419a255b9ee8945f278b60112c29ec2168e446250c1072",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
-    },
-    {
-      "itemId": "5392ac47-d71a-4d24-9774-c9bb69c273df",
-      "questionType": "scenario",
-      "domain": "context-management",
-      "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/citations",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "e84a3e9a2f55b21d8ae868b30869db1f8019748f71a3160a75e924b51a9ab7d2",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null,
-      "supportingSources": [
-        {
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
-          "status": 200,
-          "checkedOn": "2026-11-28"
-        }
-      ]
-    },
-    {
-      "itemId": "baf70e6b-3569-467a-a55a-f6749fc4829e",
-      "questionType": "scenario",
-      "domain": "context-management",
-      "sourceUrl": "https://www.anthropic.com/research/multi-agent-research-system",
-      "sourceStatus": 200,
-      "checkedOn": "2026-11-28",
-      "contentHash": "2e3dbd0fbe7e71c39ea8ea5c407966b02c7b0af10fbd3cd95429980b8d5167e1",
-      "reviewerAnswer": null,
-      "explanationCheck": null,
-      "resolution": null,
-      "explanationReason": null,
-      "strongestDistractor": null
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+     "status": 200,
+     "checkedOn": "2026-11-28"
     }
-  ]
+   ]
+  },
+  {
+   "itemId": "3764a028-22c8-4471-a739-3a4ae75f78fb",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "2e37642f374fcba8028b977803aa79f8f4a98684ba8ec66df52b736c4d16708f",
+   "reviewerAnswer": "Prior messages, Claude's tool call turn, then a user tool_result",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Working-with-messages calls the API stateless and the handle-tool-calls steps require earlier messages, unchanged assistant content and a matching tool_result, so a lone result has no preceding call.",
+   "strongestDistractor": "Only a new user message that holds the tool_result block",
+   "supportingSources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "1c677475-6da0-4806-b282-e1586ad47584",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "64a2018676595244e29c53548dab60a3ccc630a39f9dc35ba64e22e0ccef474b",
+   "reviewerAnswer": "One user message with three results, the failed one marked is_error",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Docs require one tool_result per tool_use in a single user message even on failure with is_error, which directly rules out omitting the timed-out call.",
+   "strongestDistractor": "One user message with only the two results from the tools that succeeded",
+   "supportingSources": [
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "aadf1c0e-1d68-4b7c-a6a6-eb8542f7c7eb",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "dc40c131dfa30f7f7ee48f11c7da9912e0fe5e13c9d91c67bfd8538cf52161ea",
+   "reviewerAnswer": "Include the findings in the prompt passed to the subagent",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Subagent docs state a non-fork subagent starts fresh, receives only the Agent prompt string from the parent and not the parent system prompt, matching both claims.",
+   "strongestDistractor": "Repeat the findings in the coordinator's system prompt"
+  },
+  {
+   "itemId": "10ce31a7-88bd-45ef-9a74-5828dd5e814f",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/sessions",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "e8203bddd01704b3d3cea3af42b1ba15912fa70c61179fe8f7ce6169c2f7f30f",
+   "reviewerAnswer": "Resume that session ID with the fork option enabled",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Sessions guide confirms fork copies history, leaves the original unchanged and does not branch the filesystem, while a plain resume continues the same session.",
+   "strongestDistractor": "Resume that session ID and describe the new strategy"
+  },
+  {
+   "itemId": "5db8aab9-c4c1-4557-8101-d365763989cb",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://code.claude.com/docs/en/sessions",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "b0988ff9aa5ccfc8e261bf51ac692f180471c1ccb442229b0233ca08ce7485f1",
+   "reviewerAnswer": "claude --resume auth-audit",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Sessions page lists --resume <name> as resuming the named session directly and --continue as reopening the most recent one in the directory, now an unrelated session.",
+   "strongestDistractor": "claude --continue"
+  },
+  {
+   "itemId": "5f92ef70-5b23-4de2-bb9d-f8c6ce43bdb7",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/hooks",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "308f15cefb21711ffd0cd61a36446c2672d3fccb6beca04bbf3d5f8844f6e07e",
+   "reviewerAnswer": "A PostToolUse hook that returns updatedToolOutput",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Hooks guide says additionalContext appends to the result while updatedToolOutput replaces it before Claude sees it, covering MCP tools; the older MCP-only field is not presented.",
+   "strongestDistractor": "A PostToolUse hook that returns additionalContext"
+  },
+  {
+   "itemId": "24b2277c-d541-4cae-adea-2427960d0948",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://www.anthropic.com/research/building-effective-agents",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "0c519b1993a1a4af65a7c9659274bb26b104f1580f1324c52c2e7d9c58520a01",
+   "reviewerAnswer": "Prompt chaining with a programmatic gate",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Building Effective Agents defines prompt chaining over fixed subtasks with programmatic gates and reserves orchestrator-workers for unpredictable subtasks, matching the explanation.",
+   "strongestDistractor": "Orchestrator-workers with dynamic subtasks"
+  },
+  {
+   "itemId": "b471a754-9003-4e21-8057-293a34b8f3f6",
+   "questionType": "scenario",
+   "domain": "agentic-architecture",
+   "sourceUrl": "https://www.anthropic.com/research/multi-agent-research-system",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "12f7f0791f05b2dd6ef39e9f53dd0bed204689452ea5ed9a4d472c5336050ad6",
+   "reviewerAnswer": "Add prompt rules that scale effort to query complexity",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The research-system post says agents struggle to judge effort and added query-complexity scaling rules to stop overinvestment; a fixed count contradicts that scaling by inference.",
+   "strongestDistractor": "Require the same fixed number of subagents for every query"
+  },
+  {
+   "itemId": "23c0b2b1-92ac-42c8-ac92-dd67fabe4cda",
+   "questionType": "scenario",
+   "domain": "claude-code-config",
+   "sourceUrl": "https://code.claude.com/docs/en/memory",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "ca08d917b47c7d8dec682cf3d29b818678935116f5a256678577534c91161c79",
+   "reviewerAnswer": "Move them into a project CLAUDE.md that is committed to the repository",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Memory docs scope project CLAUDE.md to team members via source control and ~/.claude rules to the individual machine, supporting both the fix and the rejection.",
+   "strongestDistractor": "Move them into topic files under the author's ~/.claude/rules/ folder"
+  },
+  {
+   "itemId": "54f3bc71-63a0-4751-9612-f86a27bf712f",
+   "questionType": "scenario",
+   "domain": "claude-code-config",
+   "sourceUrl": "https://code.claude.com/docs/en/memory",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "efcf7d495c4d4d5e3a66af34c016cb09463b6ef84a63b7f33ca284aef598ed32",
+   "reviewerAnswer": "Move the area-specific sections into path-scoped rules",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Memory page states imports load with the importing file, path-scoped rules load only on matching files, and rules lacking paths load at launch.",
+   "strongestDistractor": "Move the sections into rules files that have no paths field"
+  },
+  {
+   "itemId": "235df412-622e-44e5-b7ce-7b6c1613adef",
+   "questionType": "scenario",
+   "domain": "claude-code-config",
+   "sourceUrl": "https://code.claude.com/docs/en/skills",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "86a02ad3aaecf1d0a31da4e8e09d2daf2dcd779dd29db63f4fb116280532cbc7",
+   "reviewerAnswer": "List Edit and Write in the disallowed-tools field",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Skills docs define allowed-tools as permission pre-approval only and disallowed-tools as removal from the pool while active, so trimming the allow list removes nothing.",
+   "strongestDistractor": "Remove Grep so only Read stays in allowed-tools"
+  },
+  {
+   "itemId": "c5c63cd8-58f4-44db-b13c-cd9037083f81",
+   "questionType": "scenario",
+   "domain": "claude-code-config",
+   "sourceUrl": "https://code.claude.com/docs/en/skills",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "db165479b84996f949f27f8da65378f2871962f0aa7e49b8b5ae620bf362002c",
+   "reviewerAnswer": "context: fork",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Docs say context: fork runs the skill in an isolated subagent whose result arrives in the main conversation, while disable-model-invocation only governs who invokes it.",
+   "strongestDistractor": "disable-model-invocation: true"
+  },
+  {
+   "itemId": "a5f22883-33cd-4581-b51d-4cb3b50cbf81",
+   "questionType": "scenario",
+   "domain": "claude-code-config",
+   "sourceUrl": "https://code.claude.com/docs/en/skills",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "b2241173248970210efaa8940e7eac71fafb7eada68fa681bda88e24940be25a",
+   "reviewerAnswer": "disable-model-invocation: true",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Invocation table shows disable-model-invocation lets only the user invoke while user-invocable false hides the skill from the user and leaves Claude able to run it.",
+   "strongestDistractor": "user-invocable: false"
+  },
+  {
+   "itemId": "43499943-b9c6-468d-b8bd-ebec05b3fa55",
+   "questionType": "scenario",
+   "domain": "claude-code-config",
+   "sourceUrl": "https://code.claude.com/docs/en/headless",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "ade8ad419adcd696c8b388ae3db1ae7e0250d290274c6dbacfaa23caf96eee78",
+   "reviewerAnswer": "Bare mode skips the automatic loading of CLAUDE.md files",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Headless page says --bare skips auto-discovery including CLAUDE.md and that -p without it loads what an interactive session would.",
+   "strongestDistractor": "Print mode never loads CLAUDE.md, with or without bare mode"
+  },
+  {
+   "itemId": "4dd18396-421b-4451-a1b0-fe651426776c",
+   "questionType": "scenario",
+   "domain": "claude-code-config",
+   "sourceUrl": "https://code.claude.com/docs/en/best-practices",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "a6f8cea435ee72f7f836138938ad1084b7274ccb8ec0338fe3b78d0f3daf7c23",
+   "reviewerAnswer": "Ask Claude to interview them and then write a spec",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Brainstorm section recommends an interview when requirements are not pinned down, producing SPEC.md before building; implementing first skips those decisions by direct inference.",
+   "strongestDistractor": "Ask Claude to implement it right away using default choices"
+  },
+  {
+   "itemId": "3df5f647-e314-4934-84f6-11a5ff126640",
+   "questionType": "scenario",
+   "domain": "prompt-engineering",
+   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "205448e67b1dcb5808ca809254d77c760eb154161f2ae03be3a0e80c2a5aebfd",
+   "reviewerAnswer": "Vary the examples to cover multi-item and unusual invoices",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Prompting guide asks for diverse examples covering edge cases to avoid unintended patterns; more single-item samples plainly reinforce the one-item pattern.",
+   "strongestDistractor": "Add several more single-item invoices to the example set"
+  },
+  {
+   "itemId": "7947b4da-428a-43ff-b0c5-a15a7ee81f72",
+   "questionType": "scenario",
+   "domain": "prompt-engineering",
+   "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "1d2a9ca411affb5b044c569a00611d7622ad15bddc752f568569e3b180acbe68",
+   "reviewerAnswer": "tool_choice auto, strict true on the tool, and a prompt to use it",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Define-tools table lists Claude Sonnet 5.5 as rejecting both any and tool with a 400 and names auto plus strict tool use as the replacement.",
+   "strongestDistractor": "tool_choice of type tool, naming the one tool that must be called",
+   "supportingSources": [
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "2c8956a8-dfdc-4962-8244-8156e9d95cf0",
+   "questionType": "scenario",
+   "domain": "prompt-engineering",
+   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "b941ec516ef809475f3561c3bcc1976334427373b6c778480e2db01c2c2d7a1e",
+   "reviewerAnswer": "Check stop_reason and handle refusals before parsing",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Invalid-outputs section states refusals return 200 and override the schema, and ties raising max_tokens only to the separate max_tokens truncation stop reason.",
+   "strongestDistractor": "Raise max_tokens so that the refused output fits the schema"
+  },
+  {
+   "itemId": "f3e81658-9d72-4eb7-b864-db5654d5a132",
+   "questionType": "scenario",
+   "domain": "prompt-engineering",
+   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "1741c56351512786fa8c82e2f1ff6ec4e1050ae73e5d76be96d9386d5f711f8e",
+   "reviewerAnswer": "Fix the invalid requests and resubmit them with the expired ones",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Batch docs say invalid_request bodies must be fixed before resending and expired requests never reached the model; redoing succeeded requests is plainly wasteful.",
+   "strongestDistractor": "Resubmit the entire batch unchanged so every result is regenerated"
+  },
+  {
+   "itemId": "dda9e1c1-147c-453e-9e23-bc0e5a1b51f4",
+   "questionType": "scenario",
+   "domain": "prompt-engineering",
+   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "e98668fc9e83a65da32d270f938c7880c00b7ab60478608e804185b0e524542b",
+   "reviewerAnswer": "Make the field nullable and ask for null when no date is stated",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Null option is a direct application of allowing Claude to admit missing information, and the date string format only constrains shape; the cited page alone lacks the first point.",
+   "strongestDistractor": "Add the date string format to the field so that values are checked",
+   "supportingSources": [
+    {
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "8f9759c9-3105-420d-a5af-641ad3f048f0",
+   "questionType": "scenario",
+   "domain": "prompt-engineering",
+   "sourceUrl": "https://code.claude.com/docs/en/best-practices",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "28d6ca36636df519794cf03312e4efec337f68ca227c844ac023a41ca01c545a",
+   "reviewerAnswer": "State which kinds of issue to report and which to skip",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Best practices prompts to report correctness gaps and skip style, and the Opus 4.8 guide asks for a concrete reporting bar; confidence alone leaves style in scope by inference.",
+   "strongestDistractor": "Tell Claude to report only the findings it is confident about",
+   "supportingSources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "9e22a16b-f0e0-4b6b-a2d8-99a914b8b80c",
+   "questionType": "scenario",
+   "domain": "prompt-engineering",
+   "sourceUrl": "https://code.claude.com/docs/en/best-practices",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "1505ffb85ca8c6332b9934c4c0a51e7ea9a61faf07f3ae50dc7d2e5ad4710bb0",
+   "reviewerAnswer": "Have a fresh Claude context that never saw the work review the diff",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Best practices says a fresh subagent that never saw the conversation is not swayed by the reasoning, and compaction only summarizes that same session.",
+   "strongestDistractor": "Run /compact and then ask the same session to review the module",
+   "supportingSources": [
+    {
+     "url": "https://code.claude.com/docs/en/sessions",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "168a6185-aea9-4c8d-80fa-647de754d0a7",
+   "questionType": "scenario",
+   "domain": "tool-design-mcp",
+   "sourceUrl": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "596d56ae8d185e040af82c798becc7372d346dc41a80f84ca0937b70c144ec39",
+   "reviewerAnswer": "A tool result with isError true and an explanatory message",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "MCP 2026-07-28 tools spec lists input validation and business logic errors as isError results for self-correction and reserves protocol errors for unknown tools or malformed requests.",
+   "strongestDistractor": "A JSON-RPC error response carrying an invalid-params code"
+  },
+  {
+   "itemId": "bf4959d4-c47f-4de1-9459-7cc6a00b90ea",
+   "questionType": "scenario",
+   "domain": "tool-design-mcp",
+   "sourceUrl": "https://code.claude.com/docs/en/mcp",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "27cd7ab78bc1c0cdd924ce24d9c9c15acf4060d9d9b04330dc0f3968e657f873",
+   "reviewerAnswer": "Reference an environment variable such as ${INVENTORY_API_KEY}",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "MCP docs show ${VAR} expansion in headers for shared configs with sensitive values, custom names expand, and editing a committed placeholder exposes the key by direct inference.",
+   "strongestDistractor": "Leave a <YOUR_KEY> placeholder for each developer to edit in place"
+  },
+  {
+   "itemId": "12e44617-ccc4-40e4-b48e-07f7693e4160",
+   "questionType": "scenario",
+   "domain": "tool-design-mcp",
+   "sourceUrl": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "3489d155f95d03ff1520b003e7843b3430eb0b3b0b7bd8cc35c78a0d603c2775",
+   "reviewerAnswer": "Resources, each identified by its own URI",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Resources spec calls resources URI-identified, application-driven context and names database schemas as an example, while the tools spec calls tools model-controlled.",
+   "strongestDistractor": "Tools that the model calls to fetch a schema",
+   "supportingSources": [
+    {
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "1db74820-4668-4de1-ac51-94025bedd5c2",
+   "questionType": "scenario",
+   "domain": "tool-design-mcp",
+   "sourceUrl": "https://www.anthropic.com/research/writing-tools-for-agents",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "875895341ecb20e87aed9e102d4b8d3f95ffbe78fe6993e7d9b97dfdaa159b68",
+   "reviewerAnswer": "Prefix each tool name with its service, as in jira_search",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Writing tools for agents recommends service namespacing such as jira_search to delineate boundaries and aid selection; numbered names carry no service meaning by inference.",
+   "strongestDistractor": "Number the tools search_1 and search_2 in the order loaded",
+   "supportingSources": [
+    {
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "219d598d-6960-4615-a57f-d2191d49ce41",
+   "questionType": "scenario",
+   "domain": "tool-design-mcp",
+   "sourceUrl": "https://code.claude.com/docs/en/tools-reference",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "683384031d78df7dc4a49ac37439714ffa5116ca6d1a349a86849d0bd9f6e4c2",
+   "reviewerAnswer": "Extend old_string with nearby text until it matches only once",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Tools reference requires a unique old_string, resolved by longer surrounding context or replace_all which changes every occurrence, exactly as the explanation says.",
+   "strongestDistractor": "Keep old_string as it is and set replace_all to true"
+  },
+  {
+   "itemId": "fb9a2541-3642-44c7-8ec9-2529b3bc2bb9",
+   "questionType": "scenario",
+   "domain": "tool-design-mcp",
+   "sourceUrl": "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "3d8d98608f05d1cda01f58c5032a09b78a48ff4f03e0d233430c94f7f7913426",
+   "reviewerAnswer": "Set its AgentDefinition tools to Read, Grep and Glob",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Subagent docs show AgentDefinition tools restricting to read-only sets, and the permissions page says allowed_tools only auto-approves while unlisted tools remain available.",
+   "strongestDistractor": "Set allowedTools on the main query to Read, Grep and Glob",
+   "supportingSources": [
+    {
+     "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "906d0a9a-8256-4c9a-b55f-bdea9f6881f9",
+   "questionType": "scenario",
+   "domain": "context-management",
+   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "9164fd0446e356c1f11616d4a3edb066e657de24eb214eb80fcd7335d08e8747",
+   "reviewerAnswer": "Context editing with the tool result clearing strategy",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Context editing page says tool result clearing replaces the oldest results server-side with placeholders and a keep setting, while thinking clearing touches only thinking blocks.",
+   "strongestDistractor": "Context editing with the thinking block clearing strategy"
+  },
+  {
+   "itemId": "ecdfa632-57e2-4879-8e8c-6edb2134ae62",
+   "questionType": "scenario",
+   "domain": "context-management",
+   "sourceUrl": "https://code.claude.com/docs/en/sessions",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "003b895208524ae60487e194df895ae7ed8f51929825efe6c67d60bde7d63373",
+   "reviewerAnswer": "/compact with instructions to keep the root-cause findings",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Sessions page defines /compact [instructions] as a focused summary replacing history and lists /clear as starting over with the old conversation only recoverable by resume.",
+   "strongestDistractor": "/clear and then continue straight on with the next step"
+  },
+  {
+   "itemId": "162641d9-1afa-4add-af2b-488f61566791",
+   "questionType": "scenario",
+   "domain": "context-management",
+   "sourceUrl": "https://code.claude.com/docs/en/context-window",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "7c79ecba3b62f93e1de83111e34d929f9254135fbe03ed7b1835500a9820ca8b",
+   "reviewerAnswer": "Remove the paths field so the rule is re-injected from disk",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "What-survives-compaction table re-injects unscoped rules from disk but reloads paths rules and nested CLAUDE.md only on demand, and advises dropping paths to persist.",
+   "strongestDistractor": "Move the rule into a nested CLAUDE.md file in a subfolder"
+  },
+  {
+   "itemId": "af231db3-d115-41d9-8cbf-f8ff6583bcfa",
+   "questionType": "scenario",
+   "domain": "context-management",
+   "sourceUrl": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "1b63b902cba3d82d5d419a255b9ee8945f278b60112c29ec2168e446250c1072",
+   "reviewerAnswer": "A progress file and git history that it reads at the start",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Long-running harness post relies on a progress file plus git history read by each fresh context; a repeated task prompt conveys the goal but no completed state.",
+   "strongestDistractor": "The original task prompt sent again at the start of each window"
+  },
+  {
+   "itemId": "5392ac47-d71a-4d24-9774-c9bb69c273df",
+   "questionType": "scenario",
+   "domain": "context-management",
+   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/citations",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "e84a3e9a2f55b21d8ae868b30869db1f8019748f71a3160a75e924b51a9ab7d2",
+   "reviewerAnswer": "Enable the citations feature on the supplied documents",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Citations page guarantees parsed citations hold valid pointers into provided documents; a schema-required quote string enforces only structure, a direct inference.",
+   "strongestDistractor": "Use structured outputs with a required source_quote field",
+   "supportingSources": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+     "status": 200,
+     "checkedOn": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "itemId": "baf70e6b-3569-467a-a55a-f6749fc4829e",
+   "questionType": "scenario",
+   "domain": "context-management",
+   "sourceUrl": "https://www.anthropic.com/research/multi-agent-research-system",
+   "sourceStatus": 200,
+   "checkedOn": "2026-11-28",
+   "contentHash": "2e3dbd0fbe7e71c39ea8ea5c407966b02c7b0af10fbd3cd95429980b8d5167e1",
+   "reviewerAnswer": "Checkpoint progress so the run can resume where it failed",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Multi-agent post says restarting from the beginning is too expensive and pairs resume-from-failure with retry logic and regular checkpoints, so a whole-run retry is rightly rejected.",
+   "strongestDistractor": "Retry the whole run automatically with backoff"
+  }
+ ]
 }
