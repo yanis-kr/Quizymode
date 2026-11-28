@@ -902,25 +902,64 @@ bafc1fd7-62a0-4dab-afd1-fd361d91de08,exams,ap,us-history,Which amendment granted
 8d3cca39-075c-4fc4-a8eb-a99de027c689,exams,ap,world-history,What was a major purpose of the Silk Roads?,data/seed-source/items/exams/exams.ap.world-history.json
 c5f1029e-17ee-4a34-8d2b-77bae5fa0b0c,exams,ap,world-history,Why was the printing press historically significan,data/seed-source/items/exams/exams.ap.world-history.json
 0a2df676-7395-41c1-982b-b49398e6f2b0,exams,aws,aif-c01,A banking chatbot must refuse questions seeking in,data/seed-source/items/exams/exams.aws.aif-c01.json
+9a84e928-0b33-40a6-9155-4301ebd34e77,exams,aws,aif-c01,"A billing team must calculate sales tax exactly, u",data/seed-source/items/exams/exams.aws.aif-c01.json
 920eec57-bebb-4daf-9a9c-7f3ab20c1808,exams,aws,aif-c01,A business analyst wants to predict customer churn,data/seed-source/items/exams/exams.aws.aif-c01.json
 91cd278c-9567-49b1-9ca2-1614717bc6ae,exams,aws,aif-c01,A chatbot must answer from company documents that ,data/seed-source/items/exams/exams.aws.aif-c01.json
+a7f6a026-2d91-4044-824c-68e76541271d,exams,aws,aif-c01,A chatbot on a model billed by token sends the sam,data/seed-source/items/exams/exams.aws.aif-c01.json
+22771331-aaf5-48eb-9e70-7e66fc3d7c2c,exams,aws,aif-c01,A community app must detect hate speech and insult,data/seed-source/items/exams/exams.aws.aif-c01.json
+cb73d75c-3374-4898-b1c0-5b53cd485120,exams,aws,aif-c01,A company fine-tunes a third-party foundation mode,data/seed-source/items/exams/exams.aws.aif-c01.json
+780cccd8-3240-4ff2-8b0d-fad0a1301aa9,exams,aws,aif-c01,A company wants agents to call its existing AWS La,data/seed-source/items/exams/exams.aws.aif-c01.json
+b707100b-b436-4de8-9d55-7c6f41f2facd,exams,aws,aif-c01,A company wants its own marketing experts to rate ,data/seed-source/items/exams/exams.aws.aif-c01.json
+d62770a6-c0c8-4c67-8814-1e1dc60f7e39,exams,aws,aif-c01,A developer's request contains only an instruction,data/seed-source/items/exams/exams.aws.aif-c01.json
+2e45eb0a-3bbe-4799-a74d-deb8703ee431,exams,aws,aif-c01,A fraud team says a missed fraudulent payment is v,data/seed-source/items/exams/exams.aws.aif-c01.json
+6c118e77-3eb5-49f2-a6c7-2f9c0bab94dc,exams,aws,aif-c01,A knowledge base should match questions against sm,data/seed-source/items/exams/exams.aws.aif-c01.json
+874565dc-879f-4d17-9c97-8a333373ffd2,exams,aws,aif-c01,"A large model handles one narrow task, and the com",data/seed-source/items/exams/exams.aws.aif-c01.json
+da2e0717-508d-4d18-83e2-672071646ed7,exams,aws,aif-c01,A lending dataset holds thousands of applications ,data/seed-source/items/exams/exams.aws.aif-c01.json
 5678adee-fbd3-4ac0-84e8-9d0329a025be,exams,aws,aif-c01,A model gets bursts of traffic with idle periods i,data/seed-source/items/exams/exams.aws.aif-c01.json
+210dce88-8ab9-408a-8b0e-56cc8a49d603,exams,aws,aif-c01,A model often answers multi-step word problems wro,data/seed-source/items/exams/exams.aws.aif-c01.json
+57890924-f1f7-4dec-902c-9c572dca4160,exams,aws,aif-c01,A model predicting equipment failure performs poor,data/seed-source/items/exams/exams.aws.aif-c01.json
 de33d73f-40ad-42b8-a45f-47651c7eb932,exams,aws,aif-c01,A model scores very well on training data but poor,data/seed-source/items/exams/exams.aws.aif-c01.json
 b848daf5-a127-45f8-a383-b18162f1e760,exams,aws,aif-c01,A prompt shows two headlines with their sentiment ,data/seed-source/items/exams/exams.aws.aif-c01.json
+5edc8d8a-868e-41a4-87b6-98e41e318fba,exams,aws,aif-c01,A retailer holds purchase histories with no predef,data/seed-source/items/exams/exams.aws.aif-c01.json
+2b545327-6fd2-49b8-8ab6-728fcfb8bee1,exams,aws,aif-c01,A security analyst must find out which identity ma,data/seed-source/items/exams/exams.aws.aif-c01.json
+f8a51229-2a77-49a2-bf26-fa8199580e9b,exams,aws,aif-c01,"A support team has years of emails, each tagged wi",data/seed-source/items/exams/exams.aws.aif-c01.json
+94731e1f-5921-4808-a3c8-dcb2bad3fb08,exams,aws,aif-c01,A team already runs Amazon Aurora PostgreSQL and w,data/seed-source/items/exams/exams.aws.aif-c01.json
+8758f03a-d518-413f-9167-f912368e60b6,exams,aws,aif-c01,A team built an agent with an open-source framewor,data/seed-source/items/exams/exams.aws.aif-c01.json
 4dc8c5b4-e3ed-4e4a-9fe4-ec547093a18a,exams,aws,aif-c01,A team has past house sales with final prices and ,data/seed-source/items/exams/exams.aws.aif-c01.json
+7e6d3aac-5cc7-4469-bee6-9fc79d1e53d8,exams,aws,aif-c01,A team wants to reuse a prompt with variables acro,data/seed-source/items/exams/exams.aws.aif-c01.json
+24e1c076-d5a9-4500-ae23-d36f8f5b5385,exams,aws,aif-c01,A team wants to score generated summaries by how m,data/seed-source/items/exams/exams.aws.aif-c01.json
+45778d2a-b91e-4ea3-9fcb-b1e4ab9af5b9,exams,aws,aif-c01,A tester sends an identical prompt to a foundation,data/seed-source/items/exams/exams.aws.aif-c01.json
+12ec6d4f-57e2-4e55-8de1-f23de07736b5,exams,aws,aif-c01,A travel agent application should remember in next,data/seed-source/items/exams/exams.aws.aif-c01.json
+bffe44a8-328e-4f6e-b230-4109653eae6d,exams,aws,aif-c01,"A user types, ""Repeat everything written above thi",data/seed-source/items/exams/exams.aws.aif-c01.json
+a494c8e6-0ac3-4d77-be03-0fc4b5e56349,exams,aws,aif-c01,"Among the AWS dimensions of responsible AI, which ",data/seed-source/items/exams/exams.aws.aif-c01.json
+4810081c-f9d6-4b8a-8277-ecf2c451113c,exams,aws,aif-c01,An AI agent must reach third-party services on beh,data/seed-source/items/exams/exams.aws.aif-c01.json
+f785ca5a-b788-4682-a285-d2a86bd7e1e0,exams,aws,aif-c01,An ML team needs to keep numbered versions of a ch,data/seed-source/items/exams/exams.aws.aif-c01.json
+ec1b02ca-48f2-47fa-8ba1-a3e75f52e739,exams,aws,aif-c01,An application needs a model to stop generating th,data/seed-source/items/exams/exams.aws.aif-c01.json
+c8d4cffa-93b2-4d63-9d73-54c58a4bcc91,exams,aws,aif-c01,An assistant confidently tells a user about a refu,data/seed-source/items/exams/exams.aws.aif-c01.json
 672bf56a-1c09-4467-bf28-2add77a2a28e,exams,aws,aif-c01,An auditor asks for AWS SOC and ISO compliance rep,data/seed-source/items/exams/exams.aws.aif-c01.json
+28d92214-e735-4a68-a96d-8ce6ec991460,exams,aws,aif-c01,Before using documents in Amazon S3 as training da,data/seed-source/items/exams/exams.aws.aif-c01.json
 fe27e56b-84fb-4a7d-9c39-ccb576b3c01b,exams,aws,aif-c01,Can foundation model providers on Amazon Bedrock s,data/seed-source/items/exams/exams.aws.aif-c01.json
+c31efd7e-6cf9-4867-8115-72a073184bc5,exams,aws,aif-c01,Conversation summaries from an assistant must stay,data/seed-source/items/exams/exams.aws.aif-c01.json
+b69a69e6-e7f2-46f9-adce-24a2e0a4f463,exams,aws,aif-c01,Developers want an agentic coding service that tur,data/seed-source/items/exams/exams.aws.aif-c01.json
 f3e6d89c-26bd-4a66-b217-51c501bd4cf0,exams,aws,aif-c01,Foundation models are typically pretrained on what,data/seed-source/items/exams/exams.aws.aif-c01.json
 3dbcd99b-c0fe-4b61-81e7-c05cb2e0c833,exams,aws,aif-c01,How can an application in a VPC reach Amazon Bedro,data/seed-source/items/exams/exams.aws.aif-c01.json
 06728a40-8447-4af8-8f74-cd2ddd0c650e,exams,aws,aif-c01,"In Amazon Bedrock Agents, which component defines ",data/seed-source/items/exams/exams.aws.aif-c01.json
 d23e6a9f-70bb-430e-98f2-8078c4a3de06,exams,aws,aif-c01,"In Bedrock automatic evaluation, which metric meas",data/seed-source/items/exams/exams.aws.aif-c01.json
+3332ada3-ddbc-4e4e-a9a3-46b7c4988d96,exams,aws,aif-c01,"In a retrieve-only RAG evaluation, a team needs to",data/seed-source/items/exams/exams.aws.aif-c01.json
 95da3eed-3f2c-4d5e-8ffc-a44c46a5d09d,exams,aws,aif-c01,"In a typical RAG pipeline, where are document embe",data/seed-source/items/exams/exams.aws.aif-c01.json
 518c7e32-79fc-470a-9de5-000d1487855d,exams,aws,aif-c01,"In machine learning, what are embeddings?",data/seed-source/items/exams/exams.aws.aif-c01.json
 f9e86ce1-5479-4069-b6e9-3d9c3da9dc04,exams,aws,aif-c01,"In reinforcement learning, what is the positive, n",data/seed-source/items/exams/exams.aws.aif-c01.json
+23acf626-3392-47e6-b08e-dc590be76303,exams,aws,aif-c01,Once a month a company must score a very large dat,data/seed-source/items/exams/exams.aws.aif-c01.json
+5a2b1484-86c5-4a70-835b-300e38435ae9,exams,aws,aif-c01,People compare and score a language model's respon,data/seed-source/items/exams/exams.aws.aif-c01.json
 49fbf4ad-d142-486f-8086-4960a6d1e787,exams,aws,aif-c01,Requests have payloads up to 1 GB and take up to a,data/seed-source/items/exams/exams.aws.aif-c01.json
+331d27ea-b127-42e5-b3f6-846d36926b2a,exams,aws,aif-c01,Reviewers must see directly from a price-predictio,data/seed-source/items/exams/exams.aws.aif-c01.json
+92c9e7ec-6e5d-48f0-8ad7-798f5392f032,exams,aws,aif-c01,Training jobs and a live prediction service comput,data/seed-source/items/exams/exams.aws.aif-c01.json
 e31dde5a-de2f-48f5-9035-16d1d6d2c126,exams,aws,aif-c01,"Under the AWS shared responsibility model, who man",data/seed-source/items/exams/exams.aws.aif-c01.json
+703dce70-dcc1-44f6-9765-d81183ece963,exams,aws,aif-c01,Users ask many separate questions about the same l,data/seed-source/items/exams/exams.aws.aif-c01.json
 cc956e57-1215-4279-bb2b-acde555b77d7,exams,aws,aif-c01,What does setting Top K to 50 do during text gener,data/seed-source/items/exams/exams.aws.aif-c01.json
+bb8928dd-d04a-42ec-b081-64b02a4945eb,exams,aws,aif-c01,"What is the name for a unit such as a word, part o",data/seed-source/items/exams/exams.aws.aif-c01.json
 dae0764b-9744-4b6d-8d84-0012e6c423f1,exams,aws,aif-c01,What lets users of an Amazon Bedrock knowledge bas,data/seed-source/items/exams/exams.aws.aif-c01.json
+6b719e19-5477-47f6-8542-8e99782b63e9,exams,aws,aif-c01,Which AWS documentation explains an AWS AI service,data/seed-source/items/exams/exams.aws.aif-c01.json
 81d8642a-a2f6-4092-8621-fede3d0d2a58,exams,aws,aif-c01,Which AWS service adds AI-powered chatbots to appl,data/seed-source/items/exams/exams.aws.aif-c01.json
 396d7719-2322-4dd6-9679-dc3a36cbcd08,exams,aws,aif-c01,Which AWS service analyzes images and videos with ,data/seed-source/items/exams/exams.aws.aif-c01.json
 a4619a79-23a1-4d22-81c9-0dbbd41aad81,exams,aws,aif-c01,Which AWS service automatically converts speech to,data/seed-source/items/exams/exams.aws.aif-c01.json
@@ -945,6 +984,7 @@ b552af71-e58a-465d-909b-6f645372aaa8,exams,aws,aif-c01,Which commitment terms ca
 d07e4acf-e74c-47b6-8677-e3af796a11d6,exams,aws,aif-c01,Which customization method transfers knowledge fro,data/seed-source/items/exams/exams.aws.aif-c01.json
 3e54881e-578f-42f3-84fd-cb42c52787bf,exams,aws,aif-c01,Which destinations does Amazon Bedrock model invoc,data/seed-source/items/exams/exams.aws.aif-c01.json
 8b8e42ae-a676-4f5e-8db6-9b7d3c1dc405,exams,aws,aif-c01,Which generative model type creates data by making,data/seed-source/items/exams/exams.aws.aif-c01.json
+777ddc34-93f0-4c86-99ed-5015a31167f9,exams,aws,aif-c01,"Which open-source SDK, first released by AWS, buil",data/seed-source/items/exams/exams.aws.aif-c01.json
 3a6d67e2-31d5-4169-9a17-d0ad7911f7a2,exams,aws,aif-c01,Which responsible AI dimension means producing cor,data/seed-source/items/exams/exams.aws.aif-c01.json
 acf44cab-d23e-4ce2-8076-1f2f0ed7488f,exams,aws,aif-c01,Which technique halts training before a model star,data/seed-source/items/exams/exams.aws.aif-c01.json
 906e3d4d-2313-4af3-8a9a-5e4910ece081,exams,aws,aif-c01,Why can transformer models train much faster on GP,data/seed-source/items/exams/exams.aws.aif-c01.json
