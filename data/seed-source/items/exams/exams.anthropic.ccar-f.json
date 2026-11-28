@@ -998,5 +998,705 @@
       "context-management"
     ],
     "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  },
+  {
+    "itemId": "8bb62632-426c-4fb9-9987-9ab199684be1",
+    "seedId": "f48af34e-635b-4b13-a098-6a2e23d135e6",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An agent on the Messages API stops after Claude replies with the text 'I will check that order' plus a tool call, because the loop treats any text as the final answer. What rule should the loop follow?",
+    "correctAnswer": "Continue while stop_reason is tool_use",
+    "incorrectAnswers": [
+      "Continue until a response contains no text block",
+      "Stop after one round of tool results",
+      "Stop once the reply text no longer asks a question"
+    ],
+    "explanation": "The agentic loop is keyed on stop_reason: tool_use means the requested tools must run and their results go back, even when the same response also carries text. Waiting for a response with no text still reads the wrong signal, because the final answer that ends the loop is normally text.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+  },
+  {
+    "itemId": "3764a028-22c8-4471-a739-3a4ae75f78fb",
+    "seedId": "979f2c4c-d63d-46fc-a058-09cdb79ab1a5",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Your application has just run the tool that Claude requested through the Messages API. What should the next request contain so that Claude can reason about the result?",
+    "correctAnswer": "Prior messages, Claude's tool call turn, then a user tool_result",
+    "incorrectAnswers": [
+      "Only a new user message that holds the tool_result block",
+      "Prior messages, with the tool output added to the system prompt",
+      "Prior messages, with the tool call replaced by a short text summary"
+    ],
+    "explanation": "The Messages API is stateless, so the request carries the earlier messages, Claude's response content unchanged as an assistant turn, and a user message with the matching tool_result. Sending only the tool_result fails because the tool call it answers is missing from the history.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  },
+  {
+    "itemId": "1c677475-6da0-4806-b282-e1586ad47584",
+    "seedId": "22ef5fb9-172e-47c8-a4b8-52c8dc39a617",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A single Claude response holds three tool_use blocks for client tools. Two of the tools succeed and the third times out. How should the agent return the outcomes?",
+    "correctAnswer": "One user message with three results, the failed one marked is_error",
+    "incorrectAnswers": [
+      "Three user messages, one sent as each tool finishes",
+      "One user message with only the two results from the tools that succeeded",
+      "One user message that opens with a note on the timeout, then two results"
+    ],
+    "explanation": "Each tool_use block needs its own tool_result in one user message, even when the tool failed, and is_error tells Claude which call went wrong. Sending only the two successful results leaves the third call unanswered.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+  },
+  {
+    "itemId": "aadf1c0e-1d68-4b7c-a6a6-eb8542f7c7eb",
+    "seedId": "a15acb67-34da-42aa-a3f9-f5bdfcca7258",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A coordinator built with the Claude Agent SDK collects search findings and then calls a custom synthesis subagent, which is not a fork. The report ignores the findings because the subagent never saw them. What fixes this?",
+    "correctAnswer": "Include the findings in the prompt passed to the subagent",
+    "incorrectAnswers": [
+      "Repeat the findings in the coordinator's system prompt",
+      "List the findings in the subagent's description field",
+      "Give the synthesis subagent the same tools as the coordinator"
+    ],
+    "explanation": "A non-fork subagent starts with fresh context, and the Agent tool's prompt string is the only content passed from the parent to it. Adding the findings to the coordinator's system prompt does not help, because the subagent never receives the parent's system prompt.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/subagents"
+  },
+  {
+    "itemId": "10ce31a7-88bd-45ef-9a74-5828dd5e814f",
+    "seedId": "0deb1fef-c9b4-4c80-bfc7-ce391fcd92d6",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An Agent SDK session has finished a costly analysis of a codebase. You want to try a different refactoring strategy from that point while keeping the original session history unchanged. What should you do?",
+    "correctAnswer": "Resume that session ID with the fork option enabled",
+    "incorrectAnswers": [
+      "Resume that session ID and describe the new strategy",
+      "Continue the most recent session in the directory",
+      "Start a new session that has none of the earlier history"
+    ],
+    "explanation": "A fork creates a new session that starts with a copy of the original history and leaves the original unchanged, although the files on disk are not copied. A plain resume reuses the analysis but appends the new attempt to the original session.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/sessions"
+  },
+  {
+    "itemId": "5db8aab9-c4c1-4557-8101-d365763989cb",
+    "seedId": "f1c6aa5a-72ca-4939-9b7b-fdf072d57d82",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Yesterday you named a Claude Code investigation session auth-audit, and since then you have run several unrelated sessions in the same directory. Which command takes you straight back to the investigation?",
+    "correctAnswer": "claude --resume auth-audit",
+    "incorrectAnswers": [
+      "claude --continue",
+      "claude --continue --fork-session",
+      "claude --name auth-audit"
+    ],
+    "explanation": "Passing a session name to --resume opens that named session directly. --continue picks the most recent conversation in the directory, which is now one of the unrelated ones.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/sessions"
+  },
+  {
+    "itemId": "5f92ef70-5b23-4de2-bb9d-f8c6ce43bdb7",
+    "seedId": "2d52a6b1-84db-4523-bf58-5c0b31cfb246",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "MCP tools in an Agent SDK application return dates as Unix timestamps, ISO 8601 strings and local formats. The model should only ever see one format. What should you implement?",
+    "correctAnswer": "A PostToolUse hook that returns updatedToolOutput",
+    "incorrectAnswers": [
+      "A PostToolUse hook that returns additionalContext",
+      "A PreToolUse hook that returns updatedInput",
+      "A system prompt rule asking Claude to convert each date"
+    ],
+    "explanation": "A PostToolUse hook runs on the tool result, and updatedToolOutput replaces that output before Claude sees it, including output from MCP tools. additionalContext only appends information to the result, so the mixed formats would still reach the model.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/hooks"
+  },
+  {
+    "itemId": "24b2277c-d541-4cae-adea-2427960d0948",
+    "seedId": "1e8f35dd-a019-42b3-98f0-bc72b5e4f9a2",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A pipeline must draft an outline, check in code that it meets set criteria, and only then write the full document. The steps are the same on every run. Which pattern fits?",
+    "correctAnswer": "Prompt chaining with a programmatic gate",
+    "incorrectAnswers": [
+      "Orchestrator-workers with dynamic subtasks",
+      "Routing each request to a specialized prompt",
+      "Parallel sectioning with merged outputs"
+    ],
+    "explanation": "Prompt chaining runs a fixed sequence in which each call builds on the previous output, and a programmatic check between steps can catch a bad outline before drafting. Orchestrator-workers suits subtasks that cannot be predicted in advance, which is not the case when the steps never change.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://www.anthropic.com/research/building-effective-agents"
+  },
+  {
+    "itemId": "b471a754-9003-4e21-8057-293a34b8f3f6",
+    "seedId": "aa22c857-ad7b-4a6e-9c11-f2fa656d4238",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "The lead agent in a research system spawns many subagents and runs dozens of searches even for a simple fact lookup. Which change addresses this best?",
+    "correctAnswer": "Add prompt rules that scale effort to query complexity",
+    "incorrectAnswers": [
+      "Require the same fixed number of subagents for every query",
+      "Lower the max_tokens limit on every subagent response",
+      "Run the subagents one after another instead of in parallel"
+    ],
+    "explanation": "Agents judge effort poorly, so explicit guidance on how many subagents and tool calls each level of query complexity deserves curbs overinvestment in simple questions. A fixed subagent count ignores complexity, so it still overspends on lookups or falls short on broad research.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://www.anthropic.com/research/multi-agent-research-system"
+  },
+  {
+    "itemId": "23c0b2b1-92ac-42c8-ac92-dd67fabe4cda",
+    "seedId": "2ee528a9-ce89-42c7-8b11-e0b1e5bbc599",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A new teammate's Claude Code does not follow the team's commit conventions, although it does on the author's machine. The conventions are in the author's ~/.claude/CLAUDE.md. What is the right fix?",
+    "correctAnswer": "Move them into a project CLAUDE.md that is committed to the repository",
+    "incorrectAnswers": [
+      "Move them into topic files under the author's ~/.claude/rules/ folder",
+      "Move them into a CLAUDE.local.md file that stays out of version control",
+      "Ask the teammate to run /compact at the start of every session"
+    ],
+    "explanation": "A project CLAUDE.md is shared with the team through source control, while files under ~/.claude belong to one user on one machine. Moving the conventions to ~/.claude/rules/ keeps them personal, so the teammate would still not receive them.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/memory"
+  },
+  {
+    "itemId": "54f3bc71-63a0-4751-9612-f86a27bf712f",
+    "seedId": "1bc9fc6c-6714-4b2c-a7fc-02b9470cebe1",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A team split a very long CLAUDE.md into several files pulled in with @path imports, yet the context used at startup is unchanged. Most sections apply to only one area of the code. What should they do?",
+    "correctAnswer": "Move the area-specific sections into path-scoped rules",
+    "incorrectAnswers": [
+      "Chain the imports so each file imports the next",
+      "Move the sections into rules files that have no paths field",
+      "Break the imported files into a larger number of smaller imports"
+    ],
+    "explanation": "Imported files load together with the CLAUDE.md that references them, whereas a rule with a paths field loads only when Claude works with matching files. Rules without a paths field load at launch, so moving the sections there would save nothing.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/memory"
+  },
+  {
+    "itemId": "235df412-622e-44e5-b7ce-7b6c1613adef",
+    "seedId": "851c6659-2bf7-4130-9c78-d8f409655127",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A skill sets allowed-tools to Read and Grep so that it cannot modify files, yet Claude edits a file while running it. Which change removes the editing tools while the skill is active?",
+    "correctAnswer": "List Edit and Write in the disallowed-tools field",
+    "incorrectAnswers": [
+      "Remove Grep so only Read stays in allowed-tools",
+      "Set user-invocable to false in the skill frontmatter",
+      "Set disable-model-invocation to true in the frontmatter"
+    ],
+    "explanation": "allowed-tools only pre-approves the listed tools and leaves every other tool callable, while disallowed-tools removes tools from the pool while the skill is active. Shortening the allowed-tools list therefore changes which calls are pre-approved, not which tools Claude can use.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/skills"
+  },
+  {
+    "itemId": "c5c63cd8-58f4-44db-b13c-cd9037083f81",
+    "seedId": "fccad09e-3859-42dc-925a-86e539751ba7",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A codebase audit skill reads hundreds of files, and the material crowds the main Claude Code conversation. The skill's instructions are self-contained. Which frontmatter setting addresses this?",
+    "correctAnswer": "context: fork",
+    "incorrectAnswers": [
+      "disable-model-invocation: true",
+      "allowed-tools: Read Grep Glob",
+      "argument-hint: [directory]"
+    ],
+    "explanation": "context: fork runs the skill in a separate subagent, so its file reads stay out of the main conversation and only the result comes back. disable-model-invocation changes who can start the skill, not where its work accumulates.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/skills"
+  },
+  {
+    "itemId": "a5f22883-33cd-4581-b51d-4cb3b50cbf81",
+    "seedId": "1404bb47-dd48-4ca1-af86-612a5a66c0f7",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A deploy skill must run only when a developer invokes it by name, never because Claude decides the code looks ready. Which frontmatter setting achieves this?",
+    "correctAnswer": "disable-model-invocation: true",
+    "incorrectAnswers": [
+      "user-invocable: false",
+      "context: fork",
+      "allowed-tools: Bash(deploy *)"
+    ],
+    "explanation": "disable-model-invocation: true stops Claude from invoking the skill on its own while the developer can still type its name. user-invocable: false does the reverse, hiding the skill from the user while Claude can still run it.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/skills"
+  },
+  {
+    "itemId": "43499943-b9c6-468d-b8bd-ebec05b3fa55",
+    "seedId": "42060b0e-7389-4637-9071-f3b24d514fd2",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A CI job reviews pull requests with claude --bare -p, and the reviews ignore the testing standards written in the repository's CLAUDE.md. What explains this?",
+    "correctAnswer": "Bare mode skips the automatic loading of CLAUDE.md files",
+    "incorrectAnswers": [
+      "Print mode never loads CLAUDE.md, with or without bare mode",
+      "CLAUDE.md is loaded only when a session has been resumed",
+      "Non-interactive runs load only the user-level CLAUDE.md file"
+    ],
+    "explanation": "The --bare flag skips auto-discovery of hooks, skills, MCP servers, auto memory and CLAUDE.md, so the standards must be supplied another way or the flag dropped. Print mode is not the cause, because a -p run without --bare loads what an interactive session would.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/headless"
+  },
+  {
+    "itemId": "4dd18396-421b-4451-a1b0-fe651426776c",
+    "seedId": "09968835-555a-4c6e-8144-e35f93e5a124",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A developer has to add caching in a domain they barely know and suspects there are design decisions they have not thought of. What is the best first step with Claude Code?",
+    "correctAnswer": "Ask Claude to interview them and then write a spec",
+    "incorrectAnswers": [
+      "Ask Claude to implement it right away using default choices",
+      "Add caching notes to CLAUDE.md before prompting",
+      "Ask Claude to add the most popular caching library first"
+    ],
+    "explanation": "Having Claude ask questions surfaces the undecided points before any code exists, and the answers become a written spec to build from. Implementing right away with default choices settles those points without the developer ever weighing them.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+    "itemId": "3df5f647-e314-4934-84f6-11a5ff126640",
+    "seedId": "1c61149d-527b-469f-b131-dc7797aa9294",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Every few-shot example in an extraction prompt shows an invoice with exactly one line item, and the output now often drops later items on longer invoices. What should change?",
+    "correctAnswer": "Vary the examples to cover multi-item and unusual invoices",
+    "incorrectAnswers": [
+      "Add several more single-item invoices to the example set",
+      "Remove the tags that separate examples from instructions",
+      "Repeat the existing example again at the end of the prompt"
+    ],
+    "explanation": "Examples should be diverse and cover edge cases so that Claude does not pick up an unintended pattern, here that an invoice has one item. Adding more single-item invoices reinforces that same pattern.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+    "itemId": "7947b4da-428a-43ff-b0c5-a15a7ee81f72",
+    "seedId": "c8a16a8d-41d3-478f-bcb7-d033d3538a64",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A service on Claude Sonnet 5.5 needs tool arguments that always match the tool's schema. Its request with tool_choice any returns a 400 error. What should it send instead?",
+    "correctAnswer": "tool_choice auto, strict true on the tool, and a prompt to use it",
+    "incorrectAnswers": [
+      "tool_choice of type tool, naming the one tool that must be called",
+      "tool_choice auto with disable_parallel_tool_use set to true",
+      "tool_choice any with a much longer description for each tool"
+    ],
+    "explanation": "Claude Sonnet 5.5 does not support forced tool use, and the documented alternative is auto with strict tool use for schema-valid inputs, using the prompt to steer the call. Naming a specific tool is also forced tool use, so it returns the same kind of error.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+  },
+  {
+    "itemId": "2c8956a8-dfdc-4962-8244-8156e9d95cf0",
+    "seedId": "55da9556-ac2e-4c0f-91d0-f8871f43655d",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An extraction pipeline uses structured outputs and parses every HTTP 200 response straight into typed records. A few responses fail to parse and report stop_reason refusal. What should the code do?",
+    "correctAnswer": "Check stop_reason and handle refusals before parsing",
+    "incorrectAnswers": [
+      "Raise max_tokens so that the refused output fits the schema",
+      "Mark every property required so refusals comply",
+      "Treat HTTP 200 as proof of validity and loosen the parser"
+    ],
+    "explanation": "A refusal returns HTTP 200 and takes precedence over the schema, so the code must branch on stop_reason before expecting schema-shaped output. Raising max_tokens addresses truncated output, which is reported with the max_tokens stop reason instead.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  },
+  {
+    "itemId": "f3e81658-9d72-4eb7-b864-db5654d5a132",
+    "seedId": "7f191f79-801d-4b54-a039-4235ff8c2dcc",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A finished Message Batch of document extractions shows mostly succeeded results, a few errored with invalid_request_error, and a few expired. What is the efficient way to recover?",
+    "correctAnswer": "Fix the invalid requests and resubmit them with the expired ones",
+    "incorrectAnswers": [
+      "Resubmit the entire batch unchanged so every result is regenerated",
+      "Resubmit the invalid requests unchanged and wait for the expired ones",
+      "Raise max_tokens on every request and submit the whole batch again"
+    ],
+    "explanation": "Each custom_id identifies a failed request: an invalid one needs a corrected body, and an expired one never reached the model and can be sent again. Resubmitting the whole batch repeats work that has already succeeded.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  },
+  {
+    "itemId": "dda9e1c1-147c-453e-9e23-bc0e5a1b51f4",
+    "seedId": "85dda779-c026-455c-a371-321b87336d64",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An extraction schema requires contract_end_date as a string. For contracts that state no end date, Claude returns believable but invented dates. Which change addresses this?",
+    "correctAnswer": "Make the field nullable and ask for null when no date is stated",
+    "incorrectAnswers": [
+      "Add the date string format to the field so that values are checked",
+      "Run each request twice and keep the date that appears first",
+      "Keep the field as it is and ask for the best available estimate"
+    ],
+    "explanation": "Allowing null and telling Claude to use it when the document is silent gives the model an honest way to report missing information. A date format only controls the shape of the string, so an invented date would still pass.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+  },
+  {
+    "itemId": "8f9759c9-3105-420d-a5af-641ad3f048f0",
+    "seedId": "4c934343-f907-4174-b3d0-ff8387b9b181",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A code review prompt says only 'review carefully and be conservative', and developers complain that style nitpicks bury real defects. Which revision helps most?",
+    "correctAnswer": "State which kinds of issue to report and which to skip",
+    "incorrectAnswers": [
+      "Tell Claude to report only the findings it is confident about",
+      "Tell Claude that the review matters a great deal to the team",
+      "Tell Claude to be more conservative on each finding"
+    ],
+    "explanation": "Explicit criteria, such as reporting gaps that affect correctness and skipping style, tell Claude exactly what counts as a finding. A confidence filter does not say that style comments are unwanted, since Claude can be fully confident about a nitpick.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+    "itemId": "9e22a16b-f0e0-4b6b-a2d8-99a914b8b80c",
+    "seedId": "a9161fc1-d157-422b-aa2a-5d6506592967",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Claude wrote a payment module and, asked in the same session to check it, approved it. The team wants a review that is less biased by how the code was written. What should they do?",
+    "correctAnswer": "Have a fresh Claude context that never saw the work review the diff",
+    "incorrectAnswers": [
+      "Ask the same session to check the module again with more care",
+      "Run /compact and then ask the same session to review the module",
+      "Ask the same session to rate how confident it is in the module"
+    ],
+    "explanation": "A reviewer with a fresh context judges the diff without being swayed by the reasoning that produced it. Running /compact keeps a summary of that same work in the author's session, so the review is still not independent.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+    "itemId": "168a6185-aea9-4c8d-80fa-647de754d0a7",
+    "seedId": "61f28e18-7cfa-4801-8185-4f5c70196ebd",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An MCP flight booking tool receives a departure date that is in the past. How should the server report this so that the model can correct its call?",
+    "correctAnswer": "A tool result with isError true and an explanatory message",
+    "incorrectAnswers": [
+      "A JSON-RPC error response carrying an invalid-params code",
+      "A successful tool result that has an empty content array",
+      "A successful result that silently books the next free date"
+    ],
+    "explanation": "The MCP specification treats input validation and business logic failures as tool execution errors, returned with isError true so the model can correct itself and retry. JSON-RPC protocol errors are meant for problems such as unknown tools or malformed requests, which models are less likely to fix.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+  },
+  {
+    "itemId": "bf4959d4-c47f-4de1-9459-7cc6a00b90ea",
+    "seedId": "89eff0cc-b390-40a1-8709-63163aa7f2f8",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A team commits .mcp.json for a shared HTTP MCP server, and each developer has a personal key for it. How should the Authorization header in that file be written?",
+    "correctAnswer": "Reference an environment variable such as ${INVENTORY_API_KEY}",
+    "incorrectAnswers": [
+      "Commit one shared key that developers can override on their machines",
+      "Use shell substitution such as $(cat ~/.inventory-key) in the value",
+      "Leave a <YOUR_KEY> placeholder for each developer to edit in place"
+    ],
+    "explanation": "Claude Code expands ${VAR} references in .mcp.json headers, so the file can be shared while each key stays in that developer's environment. A placeholder edited in place puts a real key into a tracked file, where it can be committed by mistake.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "itemId": "12e44617-ccc4-40e4-b48e-07f7693e4160",
+    "seedId": "849db88b-37fb-4e4d-aead-6e37bfa6b80f",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An MCP server author wants client applications to browse database schemas and decide which ones to give the model as context, without performing any action. What should the server expose?",
+    "correctAnswer": "Resources, each identified by its own URI",
+    "incorrectAnswers": [
+      "Tools that the model calls to fetch a schema",
+      "Prompt templates that the user picks from a menu",
+      "Elicitation requests that ask the user for a schema"
+    ],
+    "explanation": "Resources provide context identified by URI and are application-driven, so the host application chooses what to include. Tools are model-controlled, which would leave the model rather than the application deciding when to fetch a schema.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources"
+  },
+  {
+    "itemId": "1db74820-4668-4de1-ac51-94025bedd5c2",
+    "seedId": "4377135b-0578-4ff1-baf6-e27c62c5ab7d",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An agent connected to two project trackers often calls the wrong search tool, because both tools have vague names and cover similar items. Which naming change helps most?",
+    "correctAnswer": "Prefix each tool name with its service, as in jira_search",
+    "incorrectAnswers": [
+      "Number the tools search_1 and search_2 in the order loaded",
+      "Name each tool after the HTTP method it sends to the service",
+      "Merge both into one search tool with no service parameter"
+    ],
+    "explanation": "Namespacing tools by service draws a clear boundary between overlapping tools, which helps the model choose the right one. Numbering makes the names unique but says nothing about which tracker each tool searches.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://www.anthropic.com/research/writing-tools-for-agents"
+  },
+  {
+    "itemId": "219d598d-6960-4615-a57f-d2191d49ce41",
+    "seedId": "f6d3df2e-1ccc-4c6e-a7db-ed608b090c76",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Claude Code's Edit tool has to change one of five identical lines in a configuration file, and the chosen old_string matches all five. How can the edit change only the intended line?",
+    "correctAnswer": "Extend old_string with nearby text until it matches only once",
+    "incorrectAnswers": [
+      "Keep old_string as it is and set replace_all to true",
+      "Shorten old_string to just the word that needs changing",
+      "Run Grep with the replacement text to apply the change"
+    ],
+    "explanation": "Edit requires old_string to match exactly once unless replace_all is set, so adding surrounding context pins down the intended occurrence. Setting replace_all would change all five lines instead of the one requested.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://code.claude.com/docs/en/tools-reference"
+  },
+  {
+    "itemId": "fb9a2541-3642-44c7-8ec9-2529b3bc2bb9",
+    "seedId": "1c4bb5f9-f8d1-4c85-b3e6-ef2af817044c",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A reviewer subagent defined in an Agent SDK application must read and search code but never modify files or run commands. How should it be restricted?",
+    "correctAnswer": "Set its AgentDefinition tools to Read, Grep and Glob",
+    "incorrectAnswers": [
+      "Omit its tools field and tell its prompt not to edit files",
+      "Set allowedTools on the main query to Read, Grep and Glob",
+      "State in its description field that the agent is read-only"
+    ],
+    "explanation": "Listing tools in the AgentDefinition limits the subagent to those tools, so it has no Edit, Write or Bash tool to call. allowedTools on the query only pre-approves calls and does not remove other tools.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/subagents"
+  },
+  {
+    "itemId": "906d0a9a-8256-4c9a-b55f-bdea9f6881f9",
+    "seedId": "3183b345-c2a6-4720-aebf-446fac8a362f",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A long-running Messages API agent piles up large file reads and search results that it no longer needs. The application wants old results removed on the server while recent ones stay. What should it use?",
+    "correctAnswer": "Context editing with the tool result clearing strategy",
+    "incorrectAnswers": [
+      "Context editing with the thinking block clearing strategy",
+      "A higher max_tokens value on each of the later requests",
+      "A system prompt line telling Claude to ignore older results"
+    ],
+    "explanation": "Tool result clearing replaces the oldest results with placeholders on the server and can be set to keep the most recent ones. Thinking block clearing manages only thinking blocks, so the file and search results would remain.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+  },
+  {
+    "itemId": "ecdfa632-57e2-4879-8e8c-6edb2134ae62",
+    "seedId": "67e5fe2a-2a5d-48e4-a066-3b44867d297e",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Midway through a long Claude Code debugging task, verbose log output is filling the context. You want to carry on with the same task and keep the root-cause findings in view. What should you run?",
+    "correctAnswer": "/compact with instructions to keep the root-cause findings",
+    "incorrectAnswers": [
+      "/clear and then continue straight on with the next step",
+      "/context to remove the largest log output from the history",
+      "/resume to reload this session with a shorter history"
+    ],
+    "explanation": "/compact replaces the history with a summary and accepts instructions about what that summary should focus on. /clear starts with an empty context, so the findings would no longer be in view for the task.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://code.claude.com/docs/en/sessions"
+  },
+  {
+    "itemId": "162641d9-1afa-4add-af2b-488f61566791",
+    "seedId": "18b11367-1d3c-47f1-a8e7-35d702a4887d",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A rule file in .claude/rules/ uses a paths field. It must stay in effect right after compaction, even before Claude touches a matching file again. What should you do?",
+    "correctAnswer": "Remove the paths field so the rule is re-injected from disk",
+    "incorrectAnswers": [
+      "Widen the paths pattern so that it matches more directories",
+      "Move the rule into a nested CLAUDE.md file in a subfolder",
+      "Repeat the rule in a chat message early in the session"
+    ],
+    "explanation": "Rules without a paths field are re-injected after compaction, while path-scoped rules return only when Claude works with a matching file again. A nested CLAUDE.md also reloads only on demand, so moving the rule there leaves the same gap.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://code.claude.com/docs/en/context-window"
+  },
+  {
+    "itemId": "af231db3-d115-41d9-8cbf-f8ff6583bcfa",
+    "seedId": "a1e03d74-47c6-402e-84ca-eba9b8506a14",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An agent's code migration will span many context windows, and each new window starts without the earlier conversation. What best lets the agent pick up where it left off?",
+    "correctAnswer": "A progress file and git history that it reads at the start",
+    "incorrectAnswers": [
+      "A larger max_tokens value on the first request of each window",
+      "A system prompt that tells it to remember all earlier work",
+      "The original task prompt sent again at the start of each window"
+    ],
+    "explanation": "A progress log kept outside the context window, together with git history, lets a fresh window learn what was done and what remains. Sending the original prompt again restates the goal but carries no record of progress.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  },
+  {
+    "itemId": "5392ac47-d71a-4d24-9774-c9bb69c273df",
+    "seedId": "18e103aa-006a-4802-baac-480c203160af",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A research assistant answers from supplied documents, and each cited claim must point to a source passage with a pointer that is guaranteed to be valid. Which approach fits?",
+    "correctAnswer": "Enable the citations feature on the supplied documents",
+    "incorrectAnswers": [
+      "Use structured outputs with a required source_quote field",
+      "Ask in the prompt for a page reference after every claim",
+      "List every document title and page count in the system prompt"
+    ],
+    "explanation": "With citations enabled, the API parses them and guarantees that they hold valid pointers into the provided documents. A required source_quote field only constrains the shape of the output, so it does not guarantee that the quoted text exists in a document.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/citations"
+  },
+  {
+    "itemId": "baf70e6b-3569-467a-a55a-f6749fc4829e",
+    "seedId": "11ad856e-a5c3-4fa0-9d23-7fff4532fe9e",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A research agent that runs for hours fails near the end when one of its tool services goes down, and starting again from the beginning is too expensive. Which design addresses this?",
+    "correctAnswer": "Checkpoint progress so the run can resume where it failed",
+    "incorrectAnswers": [
+      "Retry the whole run automatically with backoff",
+      "Have the model write the report from memory without the tool",
+      "Give the original request to a second agent to start afresh"
+    ],
+    "explanation": "Long-running agents need durable state, so saving regular checkpoints lets work resume from the point of failure once the problem is handled. Retrying the entire run repeats the expensive work that had already been completed.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://www.anthropic.com/research/multi-agent-research-system"
   }
 ]

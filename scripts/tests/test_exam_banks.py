@@ -75,6 +75,51 @@ EXAMS: dict[str, dict[str, object]] = {
             e31dde5a-de2f-48f5-9035-16d1d6d2c126 0a275639-b2ae-4949-bd11-5ad516fa9760
         """.split(),
     },
+    "ccar-f": {
+        "file_stem": "exams.anthropic.ccar-f",
+        "min_items": 85,
+        "weights": {
+            "agentic-architecture": 27,
+            "claude-code-config": 20,
+            "prompt-engineering": 20,
+            "tool-design-mcp": 18,
+            "context-management": 15,
+        },
+        "hosts": (
+            "platform.claude.com",
+            "code.claude.com",
+            "www.anthropic.com",
+            "docs.anthropic.com",
+            "modelcontextprotocol.io",
+        ),
+        "original_ids": """
+            efb833fe-65e6-41c2-b3ed-ec55f8907a61 b56c258b-6fba-4770-99f9-12965d2de373
+            42860673-d893-4532-92da-2268e087d0c4 85dc4ab8-9f1a-4cb0-ba04-f46e8942e804
+            9fa75b5c-c384-4b9d-aad5-0affbd7b2e01 f0d9f451-2cb5-4690-9c99-73a7ee53b9d0
+            85e91d07-86da-4326-ae72-4b50b2e83d0b a4a2b5d1-aa66-4f5e-b6f7-86deeffd1f04
+            081341c3-9244-440e-bc34-2fd7a14d6106 0cda1c55-5fd3-4c22-9e69-98acdcc9b447
+            efc0a631-d9cc-482f-a3e5-63eec76f4d3e 6979481f-526d-4f44-a022-3a247142c8f2
+            3f33be5f-cff8-47f4-b905-d41d61abb789 be81edea-fbad-4ea7-a79b-48b17cba3e4d
+            2b2255bc-78e0-4cd5-ad92-bcd53ccf99bd 3814d9b6-67e9-421a-b317-5184b6fb04ed
+            72cd8667-ccc4-475e-8111-36aacafd35aa e2040fc2-687a-4155-b45c-a0417bc7d75e
+            63351a67-0bf2-4a0f-870d-f028cb66120b 1e43b4aa-5c4c-4f17-a406-69a99364c017
+            b74419c7-5a43-4379-b1fa-1faac9e9df71 85e4e76c-1010-4ce7-b7bc-17776cc05e8e
+            86921a97-48bf-4374-bc9b-4adbef7e1257 850b469f-6adc-40ac-b0a1-fa83a55b0c08
+            b6013900-0c29-419f-9edf-521bccd3e49e 51199392-7254-412a-a096-dc8213ec9fe6
+            c19b3f90-705c-4e7e-9222-8b2c04f4f21c 14b9f38e-2fd4-4a6c-a98e-1d1fe1a030c1
+            389c71ad-b691-4862-a57b-43cbd0a5b73c c9a8cff3-64b9-4ad4-b337-05199094d85f
+            2a602922-9a52-4405-b459-246e5e6cd3fc a73fa09f-aed5-45c3-8e9a-f4c597b0e454
+            bf175c7b-0050-4245-a683-6bcb2db8eaec 713fa656-e3bb-4cbb-a027-c6b0b321d7c2
+            9dfcc04b-f254-416a-a11b-c03cc5f0621e d605bdd7-e55c-42c0-b499-113943b2e52b
+            8de5218f-4297-4c01-a623-5aa20d8c6a3f 008b908c-397e-49e0-ac00-3c175a7868fd
+            0757dbaa-8794-4897-aacd-c185a945e081 faf3acbc-6b8b-4600-94ed-d5c33d9e5827
+            ca28dbbb-70be-431d-ab4e-d6c930b0a475 07d2194b-e149-46bf-ba5b-fb54a21a7121
+            ef7499f9-e81a-4af0-b5f9-a837c3e8b227 0d376067-dc78-4826-9c14-2b3698d555bf
+            5ad94f1f-f7f9-4d06-9901-64e874e889ab d2177db3-e465-477b-b80c-7dc98720c9c4
+            6d682a18-0057-48e0-b5ba-27b4d1b6cbf6 8497de7d-8a11-4f01-a794-d9b1540b993a
+            362a5f15-8262-494d-95c9-c988a7838f1d 1cc62f9d-dd0f-4166-a62e-dbcfb2c3ee93
+        """.split(),
+    },
 }
 
 # One entry per slice, in issue order. domain_targets: expected added items per domain, within tolerance.
@@ -102,6 +147,19 @@ SLICES: tuple[dict[str, object], ...] = (
             "foundation-models": 15,
             "responsible-ai": 6,
             "ai-security": 7,
+        },
+        "tolerance": 2,
+    },
+    {
+        "issue": 939,
+        "exam": "ccar-f",
+        "added": 35,
+        "domain_targets": {
+            "agentic-architecture": 9,
+            "claude-code-config": 7,
+            "prompt-engineering": 7,
+            "tool-design-mcp": 6,
+            "context-management": 6,
         },
         "tolerance": 2,
     },

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T19:36:43.895677+00:00",
-  "totalItems": 14344,
+  "generatedAt": "2026-11-28T19:50:05.153903+00:00",
+  "totalItems": 14379,
   "files": [
     {
       "path": "data/seed-source/items/business/business.accounting.audit.json",
@@ -1087,7 +1087,7 @@
       "category": "exams",
       "nav1": "anthropic",
       "nav2": "ccar-f",
-      "itemCount": 50,
+      "itemCount": 85,
       "modifiedAt": "2026-11-26T11:49:43.181969+00:00"
     },
     {

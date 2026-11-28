@@ -811,20 +811,50 @@ a87740b4-d356-4897-ad10-395270a7b226,exams,act,math,Solve: x^2 = 9.,data/seed-so
 94035c79-7a32-416c-a02e-80a1bca2d80e,exams,act,math,"What is the mean of 4, 6, and 8?",data/seed-source/items/exams/exams.act.math.json
 e7891c82-02f1-4ee7-924a-b6da2d780114,exams,act,math,What is the probability of heads on one fair coin ,data/seed-source/items/exams/exams.act.math.json
 a75eafc5-d31d-4859-9bbb-4ef00f29b2ac,exams,act,math,"What is the slope between (1, 2) and (3, 6)?",data/seed-source/items/exams/exams.act.math.json
+43499943-b9c6-468d-b8bd-ebec05b3fa55,exams,anthropic,ccar-f,A CI job reviews pull requests with claude --bare ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 389c71ad-b691-4862-a57b-43cbd0a5b73c,exams,anthropic,ccar-f,A PreToolUse hook exits with code 2. What happens?,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+8f9759c9-3105-420d-a5af-641ad3f048f0,exams,anthropic,ccar-f,A code review prompt says only 'review carefully a,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+c5c63cd8-58f4-44db-b13c-cd9037083f81,exams,anthropic,ccar-f,"A codebase audit skill reads hundreds of files, an",data/seed-source/items/exams/exams.anthropic.ccar-f.json
+aadf1c0e-1d68-4b7c-a6a6-eb8542f7c7eb,exams,anthropic,ccar-f,A coordinator built with the Claude Agent SDK coll,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 51199392-7254-412a-a096-dc8213ec9fe6,exams,anthropic,ccar-f,A deny rule Bash(aws *) and an allow rule Bash(aws,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+a5f22883-33cd-4581-b51d-4cb3b50cbf81,exams,anthropic,ccar-f,A deploy skill must run only when a developer invo,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+4dd18396-421b-4451-a1b0-fe651426776c,exams,anthropic,ccar-f,A developer has to add caching in a domain they ba,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+f3e81658-9d72-4eb7-b864-db5654d5a132,exams,anthropic,ccar-f,A finished Message Batch of document extractions s,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 a4a2b5d1-aa66-4f5e-b6f7-86deeffd1f04,exams,anthropic,ccar-f,A lead agent gave subagents vague one-line tasks a,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+906d0a9a-8256-4c9a-b55f-bdea9f6881f9,exams,anthropic,ccar-f,A long-running Messages API agent piles up large f,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+23c0b2b1-92ac-42c8-ac92-dd67fabe4cda,exams,anthropic,ccar-f,A new teammate's Claude Code does not follow the t,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+24b2277c-d541-4cae-adea-2427960d0948,exams,anthropic,ccar-f,"A pipeline must draft an outline, check in code th",data/seed-source/items/exams/exams.anthropic.ccar-f.json
 3f33be5f-cff8-47f4-b905-d41d61abb789,exams,anthropic,ccar-f,A project subagent and a user subagent share a nam,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 9dfcc04b-f254-416a-a11b-c03cc5f0621e,exams,anthropic,ccar-f,"A prompt includes a 30,000-token report. Where sho",data/seed-source/items/exams/exams.anthropic.ccar-f.json
+baf70e6b-3569-467a-a55a-f6749fc4829e,exams,anthropic,ccar-f,A research agent that runs for hours fails near th,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+5392ac47-d71a-4d24-9774-c9bb69c273df,exams,anthropic,ccar-f,A research assistant answers from supplied documen,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+fb9a2541-3642-44c7-8ec9-2529b3bc2bb9,exams,anthropic,ccar-f,A reviewer subagent defined in an Agent SDK applic,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+162641d9-1afa-4add-af2b-488f61566791,exams,anthropic,ccar-f,A rule file in .claude/rules/ uses a paths field. ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+7947b4da-428a-43ff-b0c5-a15a7ee81f72,exams,anthropic,ccar-f,A service on Claude Sonnet 5.5 needs tool argument,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+1c677475-6da0-4806-b282-e1586ad47584,exams,anthropic,ccar-f,A single Claude response holds three tool_use bloc,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+235df412-622e-44e5-b7ce-7b6c1613adef,exams,anthropic,ccar-f,A skill sets allowed-tools to Read and Grep so tha,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 faf3acbc-6b8b-4600-94ed-d5c33d9e5827,exams,anthropic,ccar-f,A structured-output response ends with stop_reason,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 efb833fe-65e6-41c2-b3ed-ec55f8907a61,exams,anthropic,ccar-f,A system runs LLM calls through predefined code pa,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+bf4959d4-c47f-4de1-9459-7cc6a00b90ea,exams,anthropic,ccar-f,A team commits .mcp.json for a shared HTTP MCP ser,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 42860673-d893-4532-92da-2268e087d0c4,exams,anthropic,ccar-f,A team runs the same security-review prompt severa,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+54f3bc71-63a0-4751-9612-f86a27bf712f,exams,anthropic,ccar-f,A team split a very long CLAUDE.md into several fi,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 e2040fc2-687a-4155-b45c-a0417bc7d75e,exams,anthropic,ccar-f,A tool call is missing a required parameter and yo,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 63351a67-0bf2-4a0f-870d-f028cb66120b,exams,anthropic,ccar-f,A tool returns webpage text that may contain hidde,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+10ce31a7-88bd-45ef-9a74-5828dd5e814f,exams,anthropic,ccar-f,An Agent SDK session has finished a costly analysi,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+168a6185-aea9-4c8d-80fa-647de754d0a7,exams,anthropic,ccar-f,An MCP flight booking tool receives a departure da,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 1e43b4aa-5c4c-4f17-a406-69a99364c017,exams,anthropic,ccar-f,An MCP host connects to three servers. How many MC,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+12e44617-ccc4-40e4-b48e-07f7693e4160,exams,anthropic,ccar-f,An MCP server author wants client applications to ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+1db74820-4668-4de1-ac51-94025bedd5c2,exams,anthropic,ccar-f,An agent connected to two project trackers often c,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 362a5f15-8262-494d-95c9-c988a7838f1d,exams,anthropic,ccar-f,"An agent keeps file paths and stored queries, then",data/seed-source/items/exams/exams.anthropic.ccar-f.json
 9fa75b5c-c384-4b9d-aad5-0affbd7b2e01,exams,anthropic,ccar-f,An agent kept making mistakes with relative file p,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+8bb62632-426c-4fb9-9987-9ab199684be1,exams,anthropic,ccar-f,An agent on the Messages API stops after Claude re,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+af231db3-d115-41d9-8cbf-f8ff6583bcfa,exams,anthropic,ccar-f,An agent's code migration will span many context w,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+2c8956a8-dfdc-4962-8244-8156e9d95cf0,exams,anthropic,ccar-f,An extraction pipeline uses structured outputs and,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+dda9e1c1-147c-453e-9e23-bc0e5a1b51f4,exams,anthropic,ccar-f,An extraction schema requires contract_end_date as,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+219d598d-6960-4615-a57f-d2191d49ce41,exams,anthropic,ccar-f,Claude Code's Edit tool has to change one of five ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+9e22a16b-f0e0-4b6b-a2d8-99a914b8b80c,exams,anthropic,ccar-f,"Claude wrote a payment module and, asked in the sa",data/seed-source/items/exams/exams.anthropic.ccar-f.json
 85e91d07-86da-4326-ae72-4b50b2e83d0b,exams,anthropic,ccar-f,"Compared with chat, roughly how many times more to",data/seed-source/items/exams/exams.anthropic.ccar-f.json
+3df5f647-e314-4934-84f6-11a5ff126640,exams,anthropic,ccar-f,Every few-shot example in an extraction prompt sho,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 ef7499f9-e81a-4af0-b5f9-a837c3e8b227,exams,anthropic,ccar-f,How do you make a Claude Code CLI run return outpu,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 713fa656-e3bb-4cbb-a027-c6b0b321d7c2,exams,anthropic,ccar-f,How many examples does prompting guidance suggest ,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 85e4e76c-1010-4ce7-b7bc-17776cc05e8e,exams,anthropic,ccar-f,"In MCP, which server feature is model-controlled, ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
@@ -832,7 +862,10 @@ ef7499f9-e81a-4af0-b5f9-a837c3e8b227,exams,anthropic,ccar-f,How do you make a Cl
 1cc62f9d-dd0f-4166-a62e-dbcfb2c3ee93,exams,anthropic,ccar-f,"In a sub-agent architecture for long tasks, what s",data/seed-source/items/exams/exams.anthropic.ccar-f.json
 6979481f-526d-4f44-a022-3a247142c8f2,exams,anthropic,ccar-f,"In the Messages API, what stop_reason signals that",data/seed-source/items/exams/exams.anthropic.ccar-f.json
 2b2255bc-78e0-4cd5-ad92-bcd53ccf99bd,exams,anthropic,ccar-f,"Instead of separate create_pr, review_pr and merge",data/seed-source/items/exams/exams.anthropic.ccar-f.json
+5f92ef70-5b23-4de2-bb9d-f8c6ce43bdb7,exams,anthropic,ccar-f,MCP tools in an Agent SDK application return dates,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+ecdfa632-57e2-4879-8e8c-6edb2134ae62,exams,anthropic,ccar-f,"Midway through a long Claude Code debugging task, ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
 8de5218f-4297-4c01-a623-5aa20d8c6a3f,exams,anthropic,ccar-f,Prefilling the last assistant turn is incompatible,data/seed-source/items/exams/exams.anthropic.ccar-f.json
+b471a754-9003-4e21-8057-293a34b8f3f6,exams,anthropic,ccar-f,The lead agent in a research system spawns many su,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 0cda1c55-5fd3-4c22-9e69-98acdcc9b447,exams,anthropic,ccar-f,What does each Claude Code subagent run in?,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 07d2194b-e149-46bf-ba5b-fb54a21a7121,exams,anthropic,ccar-f,What does tool_choice set to any tell Claude?,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 0d376067-dc78-4826-9c14-2b3698d555bf,exams,anthropic,ccar-f,What happens if the input alone is larger than the,data/seed-source/items/exams/exams.anthropic.ccar-f.json
@@ -859,8 +892,10 @@ bf175c7b-0050-4245-a683-6bcb2db8eaec,exams,anthropic,ccar-f,Which two frontmatte
 008b908c-397e-49e0-ac00-3c175a7868fd,exams,anthropic,ccar-f,"Why explain the reason behind an instruction, not ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
 d605bdd7-e55c-42c0-b499-113943b2e52b,exams,anthropic,ccar-f,Why wrap prompt parts in tags such as <instruction,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 5ad94f1f-f7f9-4d06-9901-64e874e889ab,exams,anthropic,ccar-f,"With thinking on, what must you send back alongsid",data/seed-source/items/exams/exams.anthropic.ccar-f.json
+5db8aab9-c4c1-4557-8101-d365763989cb,exams,anthropic,ccar-f,Yesterday you named a Claude Code investigation se,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 14b9f38e-2fd4-4a6c-a98e-1d1fe1a030c1,exams,anthropic,ccar-f,You must guarantee Claude Code never runs a certai,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 efc0a631-d9cc-482f-a3e5-63eec76f4d3e,exams,anthropic,ccar-f,"You want Claude Code's built-in tools, agent loop ",data/seed-source/items/exams/exams.anthropic.ccar-f.json
+3764a028-22c8-4471-a739-3a4ae75f78fb,exams,anthropic,ccar-f,Your application has just run the tool that Claude,data/seed-source/items/exams/exams.anthropic.ccar-f.json
 be787f62-6d10-4561-b214-2c80762ceb10,exams,ap,biology,If an enzyme is heated far above its optimal tempe,data/seed-source/items/exams/exams.ap.biology.json
 37be8ee0-888f-47f2-a329-12b4cb73522f,exams,ap,biology,"In natural selection, a trait tends to become more",data/seed-source/items/exams/exams.ap.biology.json
 e314bec3-5abd-4e22-a967-83281d997cb4,exams,ap,biology,What is the most likely effect of a mutation that ,data/seed-source/items/exams/exams.ap.biology.json
