@@ -849,3 +849,62 @@ describe("Categories map button (#926)", () => {
     expect(screen.getByRole("dialog", { name: /map/i })).toBeInTheDocument();
   });
 });
+
+describe("CategoriesPage promoted scope SEO (#723)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    installMemoryLocalStorage();
+    document.title = "";
+    document.head.innerHTML = "";
+    vi.mocked(categoriesApi.getAll).mockResolvedValue({
+      categories: [{ category: "Exams", count: 50, description: "Certification exam practice", averageRating: null }],
+    } as never);
+    vi.mocked(keywordsApi.getNavigationKeywords).mockResolvedValue({ keywords: [] });
+    vi.mocked(keywordsApi.getKeywordDescriptions).mockResolvedValue({
+      keywords: [
+        { name: "aws", description: "AWS certs" },
+        { name: "aif-c01", description: "AI basics" },
+      ],
+    });
+    vi.mocked(keywordsApi.getItemTagKeywords).mockResolvedValue({ names: [] });
+    vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
+    vi.mocked(gamesApi.getRoster).mockResolvedValue({ items: [], scopes: [] } as never);
+    vi.mocked(itemsApi.getAll).mockResolvedValue({
+      items: [makeItem("1", "Q one", "Answer one")], totalCount: 50, page: 1, pageSize: 10, totalPages: 5,
+    } as never);
+  });
+
+  const metaDescription = () =>
+    [...document.querySelectorAll('meta[name="description"]')].map((meta) => meta.getAttribute("content"));
+
+  it.each(["?view=items", "?view=sets", ""])(
+    "AC8 uses the data-file heading, title and description on AIF-C01 (%s)",
+    async (query) => {
+      renderAt(`/categories/exams/aws/aif-c01${query}`);
+
+      expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("AWS AI Practitioner (AIF-C01)");
+      await waitFor(() =>
+        expect(document.title).toBe("AWS AI Practitioner (AIF-C01) practice questions, free, no signup | Quizymode"),
+      );
+      await waitFor(() =>
+        expect(metaDescription()).toEqual([
+          "Free practice questions for the AWS AI Practitioner exam (AIF-C01), with answers, explanations and sources.",
+        ]),
+      );
+    },
+  );
+
+  it("AC8 SAA-C03 keeps the category description and title built from its heading", async () => {
+    vi.mocked(keywordsApi.getKeywordDescriptions).mockResolvedValue({
+      keywords: [
+        { name: "aws", description: "AWS certs" },
+        { name: "saa-c03", description: "Arch associate" },
+      ],
+    });
+    renderAt("/categories/exams/aws/saa-c03?view=items");
+
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("SAA-C03");
+    await waitFor(() => expect(document.title).toBe("SAA-C03 | Quizymode"));
+    await waitFor(() => expect(metaDescription()).toEqual(["Certification exam practice"]));
+  });
+});

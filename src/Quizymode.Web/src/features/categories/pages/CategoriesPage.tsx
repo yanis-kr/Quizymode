@@ -1009,8 +1009,8 @@ const CategoriesPage = () => {
     return (
       <>
         <SEO
-          title={showLanding ? landing.title : "All categories"}
-          description={categoryName ? (currentCategoryMeta?.description ?? `Browse questions in the ${categoryName} category on Quizymode.`) : "Browse questions across all categories on Quizymode."}
+          title={showLanding ? (landing.seoTitle ?? landing.title) : "All categories"}
+          description={landing.seoDescription ?? (categoryName ? (currentCategoryMeta?.description ?? `Browse questions in the ${categoryName} category on Quizymode.`) : "Browse questions across all categories on Quizymode.")}
           canonical={`https://www.quizymode.com${scopePath}`}
         />
         <div className="space-y-4 px-3 py-4 sm:px-0">
@@ -1422,8 +1422,8 @@ const CategoriesPage = () => {
     return (
       <>
         <SEO
-          title={landing.title}
-          description={currentCategoryMeta?.description ?? `Browse topics in the ${categoryName} category on Quizymode.`}
+          title={landing.seoTitle ?? landing.title}
+          description={landing.seoDescription ?? currentCategoryMeta?.description ?? `Browse topics in the ${categoryName} category on Quizymode.`}
           canonical={`https://www.quizymode.com${scopePathWithNav}${filterKeywordsFromQuery.length > 0 ? `?keywords=${filterKeywordsFromQuery.map(encodeURIComponent).join(",")}` : ""}`}
         />
         <div className="space-y-4 px-3 py-4 sm:px-0">

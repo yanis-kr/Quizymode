@@ -3,7 +3,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
-import { HelmetProvider } from "react-helmet-async";
+import { Helmet, HelmetProvider } from "react-helmet-async";
 import "aws-amplify/auth/enable-oauth-listener";
 import { configureAmplify } from "./utils/amplifyConfig";
 import { isGoogleSignInEnabled } from "./utils/googleSignInConfig";
@@ -13,6 +13,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { installClientErrorReporting } from "./features/errorReporting/clientErrorReporter";
 import { captureAttribution } from "./utils/attributionCapture";
+import { StaticBreadcrumbCleanup, takeStaticHeadDefaults } from "./utils/promotedScopes";
 import "./index.css";
 import App from "./App.tsx";
 
@@ -43,12 +44,19 @@ if (!rootElement) {
   throw new Error("Root element not found");
 }
 
+// Static promoted pages (#723) carry their own head tags. They go just before React takes over (the first commit
+// replaces the static content of #root), and the index.html values they replaced come back as the Helmet defaults.
+const headDefaults = takeStaticHeadDefaults(document.head);
+
 createRoot(rootElement).render(
   <StrictMode>
     <HelmetProvider>
+      {/* Mounted first, so every page's own tags override these. */}
+      {headDefaults && <Helmet title={headDefaults.title} meta={headDefaults.meta} />}
       <ErrorBoundary>
         <QueryClientProvider client={queryClient}>
           <BrowserRouter>
+            <StaticBreadcrumbCleanup />
             <AuthProvider>
               <App />
             </AuthProvider>
