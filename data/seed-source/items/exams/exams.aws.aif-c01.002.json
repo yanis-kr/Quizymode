@@ -33,7 +33,7 @@
       "Prompt management",
       "Provisioned Throughput"
     ],
-    "explanation": "Custom Model Import brings a foundation model customized elsewhere into Amazon Bedrock, where it can be invoked with on-demand throughput. Distillation trains a smaller student model from a teacher and does not import the weights the team already has.",
+    "explanation": "Custom Model Import brings a foundation model customized elsewhere into Amazon Bedrock, where it can be invoked with on-demand throughput. Provisioned Throughput instead buys a set level of model throughput at a fixed cost, so it is neither the import step nor on-demand use.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -285,7 +285,7 @@
       "Perplexity",
       "Toxicity"
     ],
-    "explanation": "BLEU measures the precision of n-gram matches between generated and reference text and is commonly used to evaluate translation. Perplexity measures how well a model predicts the next word rather than how closely an output matches a reference translation.",
+    "explanation": "BLEU measures the precision of n-gram matches between generated and reference text and is commonly used to evaluate translation. ROUGE also compares n-grams with reference text, but it is a recall-oriented family covering precision and recall that AWS illustrates with tasks such as summarization, not the precision-based translation metric asked for.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -411,7 +411,7 @@
       "Automatic copyright registration of every output",
       "Human legal review of each completion"
     ],
-    "explanation": "AWS offers uncapped intellectual property indemnity that protects customers from third-party infringement claims over completions of generally available Amazon Nova models, subject to the Service Terms. It is not a promise of accuracy, since AWS notes that generative models can produce unintended or wrong completions.",
+    "explanation": "AWS offers uncapped intellectual property indemnity that protects customers from third-party infringement claims over completions of generally available Amazon Nova models, subject to the Service Terms. That indemnity is protection against claims others bring, and the Nova service card describes no automatic copyright registration of outputs. It is also not a promise of accuracy, since AWS notes that generative models can produce unintended or wrong completions.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",

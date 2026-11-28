@@ -86,12 +86,19 @@
       "sourceUrl": "https://aws.amazon.com/comprehend/",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "e8704d9527e938bed1e3fe9bca3594f5be797b73dc9bca9bd140cc9689850582",
+      "contentHash": "dc82eeb6cf37f360dba13a52ff67ea4ba760f503957da98432bd847bd1d99784",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
       "explanationReason": null,
-      "strongestDistractor": null
+      "strongestDistractor": null,
+      "supportingSources": [
+        {
+          "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+          "status": 200,
+          "checkedOn": "2026-11-28"
+        }
+      ]
     },
     {
       "itemId": "a4619a79-23a1-4d22-81c9-0dbbd41aad81",
@@ -408,7 +415,7 @@
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "cb9954ebef89832ac9e4519eda6d13a4a8e753e4153ff4b39506fe74d0904785",
+      "contentHash": "d356a661ce81fb2cba1f009e15435b51bbcdd9f83cf43c70f44feb0e42c06e83",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
@@ -420,7 +427,14 @@
         ],
         "error": "The original question said a customized model cannot be used without buying Provisioned Throughput. Amazon Bedrock also lets you deploy a custom model for on-demand inference, so the question now asks for dedicated, guaranteed capacity; the answers are unchanged. Source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html",
         "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
-      }
+      },
+      "supportingSources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+          "status": 200,
+          "checkedOn": "2026-11-28"
+        }
+      ]
     },
     {
       "itemId": "b552af71-e58a-465d-909b-6f645372aaa8",
@@ -499,7 +513,7 @@
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "ba9b59add9cd0d4cee1172dab3bdc16ab254869b792234689ce5791d4b3228a0",
+      "contentHash": "6e818b707cff831fafe5ad4766db33555ee65256079dcfd94cc71844a1a03357",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
@@ -639,7 +653,7 @@
       "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "a404098bd993c3a878ee4312b85ecff58ab52a1e063b3c732562ac7c4272d6b3",
+      "contentHash": "f63eb74c7e68502ecb06f0843468ef6bf9d43ed997538d9ba959a5b2d6df75ab",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
@@ -653,12 +667,19 @@
       "sourceUrl": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "a2e0bd515a93a1a7ac0ada5f9b65314ff6eed640462cb318925b8deafe399eb4",
+      "contentHash": "70a876af47f8967f909de3b4c8d53985df02dd5a747ceae72308936629bfe50d",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
       "explanationReason": null,
-      "strongestDistractor": null
+      "strongestDistractor": null,
+      "supportingSources": [
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+          "status": 200,
+          "checkedOn": "2026-11-28"
+        }
+      ]
     },
     {
       "itemId": "3a6d67e2-31d5-4169-9a17-d0ad7911f7a2",
@@ -716,12 +737,19 @@
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "a6080d6b26b9e0adbf790237d294ba06daf2210fd08ad98e7f80a50dd27f6206",
+      "contentHash": "15a14b0cabcfc3a325f8602a32fcd6ebe3dc75854b1bc1b2c0db95e75d63e171",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
       "explanationReason": null,
-      "strongestDistractor": null
+      "strongestDistractor": null,
+      "supportingSources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_LoggingConfig.html",
+          "status": 200,
+          "checkedOn": "2026-11-28"
+        }
+      ]
     },
     {
       "itemId": "672bf56a-1c09-4467-bf28-2add77a2a28e",
@@ -926,12 +954,19 @@
       "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "3198752ee21bc1eb6a5ec936b9b6067a134836464b6b0a36e82db6490ad11578",
+      "contentHash": "8f38d5c8e259566ab3c26fe80bd1912c3487e97ca84f559b46f8697d289e730a",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
       "explanationReason": null,
-      "strongestDistractor": null
+      "strongestDistractor": null,
+      "supportingSources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "status": 200,
+          "checkedOn": "2026-11-28"
+        }
+      ]
     },
     {
       "itemId": "3a802cd4-8e17-46cf-ae63-554cdb45af21",
@@ -1094,12 +1129,19 @@
       "sourceUrl": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/nova-model-evaluation.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "a9cdbc1bfcb83eef1b8ef9422faa022e80d455c4636786a4d60a5b54ddc6d796",
+      "contentHash": "0d80128db1ef8cc3b14d49c341dc4089b1f935b2c9813d540be64ef23f0a0874",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
       "explanationReason": null,
-      "strongestDistractor": null
+      "strongestDistractor": null,
+      "supportingSources": [
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-llms-finetuning-metrics.html",
+          "status": 200,
+          "checkedOn": "2026-11-28"
+        }
+      ]
     },
     {
       "itemId": "e529d6f7-0587-4399-a1a2-1555b6faef72",
@@ -1178,7 +1220,7 @@
       "sourceUrl": "https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "4dfb02fe9d0051bee0cf9b52c036cec5e120632649c1bdbd1843da4b7e4739c4",
+      "contentHash": "103b0dba6cb62a484507377da36d9f0038e215c1edeef0d333b7bf34e70dc125",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,

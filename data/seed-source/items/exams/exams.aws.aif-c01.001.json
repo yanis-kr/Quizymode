@@ -100,7 +100,7 @@
       "Amazon Polly",
       "AWS Lambda"
     ],
-    "explanation": "Amazon Comprehend uses natural language processing to find insights such as key phrases, topics and sentiment in text. Amazon Rekognition works on images and video rather than on the meaning of written language.",
+    "explanation": "Amazon Comprehend uses natural language processing to find insights such as entities, key phrases and sentiment in text. Amazon Rekognition works on images and video rather than on the meaning of written language.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -549,7 +549,7 @@
       "A Guardrails version",
       "Reserved EC2 Instances"
     ],
-    "explanation": "Provisioned Throughput buys dedicated capacity for a custom model at a fixed hourly price, although a custom model can alternatively be deployed for on-demand inference where supported. A batch inference job processes prompts asynchronously and reserves no guaranteed throughput.",
+    "explanation": "Provisioned Throughput buys dedicated capacity for a custom model at a fixed hourly price, although a custom model can alternatively be deployed for on-demand inference where supported. Reserved EC2 Instances are a billing discount on matching Amazon EC2 usage, so they provide no capacity for a Bedrock model. A batch inference job processes prompts asynchronously and reserves no guaranteed throughput.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -675,7 +675,7 @@
       "Guardrail",
       "Inference profile"
     ],
-    "explanation": "An agent needs at least one action group or knowledge base. Action groups define the actions; knowledge bases supply information.",
+    "explanation": "In Amazon Bedrock Agents Classic, which is no longer open to new customers, action groups define the actions an agent can perform. A knowledge base instead augments the agent with information from your data and does not define those actions.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -885,7 +885,7 @@
       "SageMaker JumpStart",
       "Amazon Augmented AI"
     ],
-    "explanation": "SageMaker Clarify computes bias metrics and uses feature attributions to explain predictions. Amazon Augmented AI sends predictions to human reviewers but does not calculate bias metrics or attributions.",
+    "explanation": "SageMaker Clarify, which is no longer open to new customers, computes bias metrics and uses feature attributions to explain predictions. Amazon Augmented AI sends predictions to human reviewers but does not calculate bias metrics or attributions.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -906,7 +906,7 @@
       "Amazon Comprehend",
       "SageMaker Model Monitor"
     ],
-    "explanation": "Amazon Augmented AI builds human review workflows for low-confidence predictions or random samples. SageMaker Clarify analyzes bias and explains predictions without routing individual results to people.",
+    "explanation": "Amazon Augmented AI, which is no longer open to new customers, builds human review workflows for low-confidence predictions or random samples. SageMaker Model Monitor watches the quality of models in production and alerts on deviations instead of sending individual predictions to reviewers.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -990,7 +990,7 @@
       "AWS Config and Security Hub",
       "Kinesis and DynamoDB"
     ],
-    "explanation": "Model invocation logging can deliver request, response and metadata records to Amazon CloudWatch Logs, Amazon S3 or both. AWS Config records resource configurations and, like Security Hub, is not a supported destination for these logs.",
+    "explanation": "Model invocation logging can deliver request, response and metadata records to Amazon CloudWatch Logs, Amazon S3 or both. Its configuration has delivery settings only for those two services, so Kinesis and DynamoDB, like AWS Config and Security Hub, cannot be chosen as destinations.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
