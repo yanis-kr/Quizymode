@@ -42,7 +42,8 @@ for (const [shape, templateHtml] of [["source", sourceHtml], ["vite-built", dist
       const code = scope.scope.split("/")[2].toUpperCase();
 
       const title = tags(html, /<title\b[^>]*>[^<]*<\/title>/g);
-      assert.deepEqual(title, [`<title data-rh="true">${scope.title}</title>`]);
+      const appTitle = /<title>([^<]*)<\/title>/.exec(templateHtml)[1];
+      assert.deepEqual(title, [`<title data-rh="true" data-default="${appTitle}">${scope.title}</title>`]);
       assert.ok(scope.title.includes(code));
       titles.add(scope.title);
       descriptions.add(scope.description);
@@ -61,6 +62,8 @@ for (const [shape, templateHtml] of [["source", sourceHtml], ["vite-built", dist
         assert.equal(found.length, 1, name);
         assert.equal(attribute(found[0], "content"), value, name);
         assert.equal(attribute(found[0], "data-rh"), "true", name);
+        const original = tags(templateHtml, /<meta\b[^>]*>/g).find((tag) => tag.includes(` ${name}`));
+        assert.equal(attribute(found[0], "data-default"), attribute(original, "content"), name);
       }
 
       assert.deepEqual(tags(html, /<link\b[^>]*rel="canonical"[^>]*>/g), [
@@ -171,7 +174,8 @@ test("#723 AC2: the first 10 public items in file order, options, marked answer,
     sample(3, { isPrivate: true }),
     sample(4, { source: 'HTTP://example.com/a?b=1&c="><b>' }),
     sample(5, { source: "", explanation: "" }),
-    ...Array.from({ length: 8 }, (_, i) => sample(i + 6)),
+    sample(6, { source: "ftp://example.com/file" }),
+    ...Array.from({ length: 7 }, (_, i) => sample(i + 7)),
   ];
   const block = blockOf(render(distHtml, scopes[0], items));
   const articles = block.match(/<article>[\s\S]*?<\/article>/g);
@@ -202,6 +206,8 @@ test("#723 AC2: the first 10 public items in file order, options, marked answer,
   assert.ok(articles[1].includes(">Source: javascript:alert(1)</p>"));
   assert.ok(articles[2].includes('href="HTTP://example.com/a?b=1&amp;c=&quot;&gt;&lt;b&gt;"'));
   assert.ok(!articles[3].includes("Source:") && !articles[3].includes("Explanation:"));
+  assert.ok(!articles[4].includes("<a "), "only http and https sources are linked");
+  assert.ok(articles[4].includes(">Source: ftp://example.com/file</p>"));
   const links = block.match(/<a href="[^"]*"/g).filter((link) => !link.includes('href="/"'));
   assert.ok(links.every((link) => /href="https?:\/\//i.test(link)));
 });

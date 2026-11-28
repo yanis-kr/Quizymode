@@ -148,3 +148,32 @@ for (const { scope, h1 } of scopes) {
     });
   }
 }
+
+test("AC5 #723 a route without its own head tags gets the app defaults after a promoted page, and back gives no duplicates", async ({
+  page,
+}) => {
+  const index = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
+  const appDefault = (pattern: RegExp) => pattern.exec(index)![1].replaceAll("&amp;", "&");
+  const appTitle = appDefault(/<title>([^<]*)<\/title>/);
+  const appDescription = appDefault(/<meta name="description" content="([^"]*)"/);
+  const { scope, h1 } = scopes[0];
+  const csp = buildCsp({ html: index, env: parseEnv(fs.readFileSync(path.join(web, ".env.production"), "utf8")) });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await serveBuiltApp(page, { distDir, csp, api: stubApi(scope, staticCount(scope)) });
+  await page.goto(`${BUILT_APP_ORIGIN}/categories/${scope}`, { waitUntil: "networkidle", timeout: 30_000 });
+  await expect(page.getByTestId("scope-landing-header")).toBeVisible({ timeout: 15_000 });
+  await expect.poll(async () => (await readHead(page))[0]).toHaveLength(1);
+  const promotedHead = await readHead(page);
+  expect(promotedHead.map((values) => values.length)).toEqual(HEAD_TAGS.map(() => 1));
+
+  await page.locator("nav").getByRole("link", { name: "Games", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/games$/);
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(page).toHaveTitle(appTitle);
+  await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
+  await expect(page.locator('head meta[name="description"]')).toHaveAttribute("content", appDescription);
+
+  await page.goBack();
+  await expect(page.locator("h1")).toHaveText([h1]);
+  await expect.poll(() => readHead(page)).toEqual(promotedHead);
+});

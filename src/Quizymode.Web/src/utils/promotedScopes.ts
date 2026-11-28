@@ -17,6 +17,37 @@ export function promotedScopePage(path: string): PromotedScopePage | null {
   return PROMOTED_SCOPE_PAGES.get(path) ?? null;
 }
 
+/** The index.html head values that a static promoted page replaced. */
+export interface StaticHeadDefaults {
+  title: string | undefined;
+  meta: { name?: string; property?: string; content: string }[];
+}
+
+/**
+ * Removes the head tags a static promoted page marked with data-rh="true" (Helmet adds its own and never removes
+ * these) and returns the app defaults they carried in data-default, so a route without its own tags still has them.
+ * Null on every other page.
+ */
+export function takeStaticHeadDefaults(head: HTMLHeadElement): StaticHeadDefaults | null {
+  const nodes = Array.from(head.querySelectorAll('[data-rh="true"]'));
+  if (nodes.length === 0) return null;
+
+  const defaults: StaticHeadDefaults = { title: undefined, meta: [] };
+  for (const node of nodes) {
+    node.remove();
+    const content = node.getAttribute("data-default");
+    if (content === null) continue;
+    if (node.tagName === "TITLE") {
+      defaults.title = content;
+    } else {
+      const name = node.getAttribute("name");
+      const property = node.getAttribute("property");
+      defaults.meta.push({ ...(name ? { name } : {}), ...(property ? { property } : {}), content });
+    }
+  }
+  return defaults;
+}
+
 /**
  * One-sentence landing descriptions for promoted scopes (#714, option a: a frontend map, no migration).
  * Keys are the URL path below /categories (for example "exams/aws/saa-c03"). Scopes not listed keep the

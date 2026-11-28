@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { buildSitemap } from "../../src/Quizymode.Web/scripts/generate-sitemap.mjs";
 import {
@@ -91,6 +92,17 @@ test("#723 AC3: the threshold counts public items and unknown taxonomy slugs are
   );
 });
 
+test("#723 AC3: a promoted scope is listed even with fewer than 40 items", () => {
+  const item = { itemId: "i1", category: "exams", navigationKeyword1: "aws", navigationKeyword2: "small" };
+  const xml = build({
+    taxonomyText: "exams:\n  keywords:\n    aws:\n      keywords:\n        small: Small\n",
+    seedItems: [{ file: "data/seed-source/items/x.json", item }],
+    collections: [],
+    promoted: [{ scope: "exams/aws/small" }],
+  });
+  assert.ok(pathsOf(xml).includes("/categories/exams/aws/small"));
+});
+
 test("#723 AC3: public collections with 10 or more questions are listed with the in-app address", () => {
   const listed = paths.filter((p) => p.startsWith("/collections/"));
   assert.ok(listed.includes("/collections/13a16730-649b-4adc-a2b3-fee79a5a8393/genai+exams"), "counted by keywordPaths");
@@ -131,6 +143,38 @@ test("#723 AC3: dates come from lastMod for the files of each entry, else today"
   const entry = (p) => new RegExp(`<loc>https://www\\.quizymode\\.com${p}</loc>\\s*<lastmod>([^<]+)<`).exec(xml)[1];
   assert.equal(entry("/categories/exams/aws/aif-c01"), "2025-05-05");
   assert.equal(entry("/about"), "2030-01-01");
+});
+
+test("#723 AC1: git dates are the newest commit date of the asked files or folders", () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "qm-lastmod-repo-"));
+  const git = (args, date) =>
+    execFileSync(
+      "git",
+      ["-c", "user.name=t", "-c", "user.email=t@example.test", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=none", ...args],
+      { cwd: folder, stdio: "pipe", env: { ...process.env, GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } },
+    );
+  const commit = (file, text, date) => {
+    fs.mkdirSync(path.dirname(path.join(folder, file)), { recursive: true });
+    fs.writeFileSync(path.join(folder, file), text);
+    git(["add", file], date);
+    git(["commit", "-q", "-m", file], date);
+  };
+  try {
+    git(["init", "-q"]);
+    commit("data/a.json", "1", "2020-03-04T12:00:00Z");
+    commit("data/b.json", "1", "2021-05-06T12:00:00Z");
+    commit("other.txt", "1", "2022-07-08T12:00:00Z");
+    const lastMod = createGitLastMod(folder, ["data"]);
+    assert.equal(lastMod(["data/a.json"]), "2020-03-04");
+    assert.equal(lastMod(["data/b.json"]), "2021-05-06");
+    assert.equal(lastMod(["data/a.json", "data/b.json"]), "2021-05-06");
+    assert.equal(lastMod(["data"]), "2021-05-06");
+    commit("data/a.json", "2", "2023-09-10T12:00:00Z");
+    assert.equal(createGitLastMod(folder, ["data"])(["data/a.json"]), "2023-09-10");
+    assert.equal(lastMod(["data/missing.json"]), new Date().toISOString().slice(0, 10));
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 test("#723 AC3: git dates fall back to today outside a repository", () => {

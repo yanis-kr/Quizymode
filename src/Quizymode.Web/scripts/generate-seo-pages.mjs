@@ -54,8 +54,23 @@ function replaceMeta(html, attribute, name, content) {
   if (matches.length !== 1) {
     throw new Error(`index.html must contain meta ${name} exactly once, found ${matches.length}`);
   }
-  const tag = `<meta ${attribute}="${name}" content="${escapeHtml(content)}" data-rh="true" />`;
+  const original = /\scontent="([^"]*)"/.exec(matches[0]);
+  if (!original) throw new Error(`index.html must give meta ${name} a content`);
+  const tag = `<meta ${attribute}="${name}" content="${escapeHtml(content)}" data-rh="true" data-default="${original[1]}" />`;
   return html.replace(matches[0], () => tag);
+}
+
+/** The title keeps the index.html text in data-default, like the meta tags: the app restores it on other routes. */
+function replaceTitle(html, title) {
+  return replaceOnce(
+    html,
+    /<title>[\s\S]*?<\/title>/g,
+    (match) => {
+      const original = match.slice("<title>".length, -"</title>".length).replaceAll('"', "&quot;");
+      return `<title data-rh="true" data-default="${original}">${escapeHtml(title)}</title>`;
+    },
+    "<title>",
+  );
 }
 
 function breadcrumb(scope) {
@@ -159,12 +174,7 @@ export function renderScopePage({ templateHtml, scope, items, lastmod }) {
   if (publicItems.length === 0) throw new Error(`promoted scope ${scope.scope} has no public seed items`);
 
   const url = `${SITE_URL}/categories/${scope.scope}`;
-  let html = replaceOnce(
-    templateHtml,
-    /<title>[\s\S]*?<\/title>/g,
-    () => `<title data-rh="true">${escapeHtml(scope.title)}</title>`,
-    "<title>",
-  );
+  let html = replaceTitle(templateHtml, scope.title);
   html = replaceMeta(html, "name", "title", scope.title);
   html = replaceMeta(html, "name", "description", scope.description);
   html = replaceMeta(html, "property", "og:url", url);
