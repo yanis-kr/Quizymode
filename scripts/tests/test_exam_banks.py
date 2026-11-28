@@ -77,7 +77,9 @@ EXAMS: dict[str, dict[str, object]] = {
     },
     "ccar-f": {
         "file_stem": "exams.anthropic.ccar-f",
-        "min_items": 85,
+        "min_items": 120,
+        # Whole-set rules apply from slice 4 on (#940).
+        "whole_set": True,
         "weights": {
             "agentic-architecture": 27,
             "claude-code-config": 20,
@@ -160,6 +162,19 @@ SLICES: tuple[dict[str, object], ...] = (
             "prompt-engineering": 7,
             "tool-design-mcp": 6,
             "context-management": 6,
+        },
+        "tolerance": 2,
+    },
+    {
+        "issue": 940,
+        "exam": "ccar-f",
+        "added": 35,
+        "domain_targets": {
+            "agentic-architecture": 10,
+            "claude-code-config": 7,
+            "prompt-engineering": 7,
+            "tool-design-mcp": 6,
+            "context-management": 5,
         },
         "tolerance": 2,
     },
@@ -421,6 +436,258 @@ FROZEN_ORIGINALS: dict[str, dict[str, tuple[str, str, tuple[str, ...]]]] = {
             "Which SageMaker AI feature records a model's intended uses and risk rating in one place for audits?",
             "SageMaker Model Cards",
             ("SageMaker JumpStart", "SageMaker Canvas", "Amazon Augmented AI"),
+        ),
+    },
+    "ccar-f": {
+        "efb833fe-65e6-41c2-b3ed-ec55f8907a61": (
+            "A system runs LLM calls through predefined code paths instead of letting the model direct its own steps. What is it called?",
+            "A workflow",
+            ("An autonomous agent", "An augmented LLM", "An agent team"),
+        ),
+        "b56c258b-6fba-4770-99f9-12965d2de373": (
+            "Which pattern fits a coding change whose subtasks can't be known until the input is seen?",
+            "Orchestrator-workers",
+            ("Prompt chaining", "Routing", "Parallelization by sectioning"),
+        ),
+        "42860673-d893-4532-92da-2268e087d0c4": (
+            "A team runs the same security-review prompt several times and compares the results for confidence. Which pattern is this?",
+            "Parallelization by voting",
+            ("Prompt chaining", "Evaluator-optimizer", "Routing"),
+        ),
+        "85dc4ab8-9f1a-4cb0-ba04-f46e8942e804": (
+            "When is the evaluator-optimizer pattern the best fit?",
+            "When clear criteria exist and refinement measurably helps",
+            ("When subtasks must be discovered at runtime", "When inputs fall into distinct categories", "When independent subtasks can run at once"),
+        ),
+        "9fa75b5c-c384-4b9d-aad5-0affbd7b2e01": (
+            "An agent kept making mistakes with relative file paths. Which tool change fixed the problem?",
+            "Requiring absolute file paths",
+            ("Adding a path-checking subagent", "Raising the tool's timeout", "Listing path rules in the system prompt"),
+        ),
+        "f0d9f451-2cb5-4690-9c99-73a7ee53b9d0": (
+            "What is the recommended starting point before adopting an agent framework?",
+            "Calling LLM APIs directly",
+            ("Choosing the framework with most integrations", "Building a multi-agent system first", "Fine-tuning a model for the task"),
+        ),
+        "85e91d07-86da-4326-ae72-4b50b2e83d0b": (
+            "Compared with chat, roughly how many times more tokens did multi-agent research runs use?",
+            "About 15 times",
+            ("About 2 times", "About 4 times", "About 50 times"),
+        ),
+        "a4a2b5d1-aa66-4f5e-b6f7-86deeffd1f04": (
+            "A lead agent gave subagents vague one-line tasks and they duplicated work. What should each delegation include?",
+            "Objective, output format, tools, boundaries",
+            ("A topic, a deadline and a model name", "The lead agent's full transcript so far", "A token budget and a retry count limit"),
+        ),
+        "081341c3-9244-440e-bc34-2fd7a14d6106": (
+            "Why did a long-running lead research agent save its plan to external memory?",
+            "Context past 200,000 tokens gets truncated",
+            ("Subagents bill memory reads at a lower rate", "Human reviewers must approve every plan", "Plans cannot be stored in the system prompt"),
+        ),
+        "0cda1c55-5fd3-4c22-9e69-98acdcc9b447": (
+            "What does each Claude Code subagent run in?",
+            "Its own context window",
+            ("The main conversation's context", "A context shared by all subagents", "The parent's context in read-only mode"),
+        ),
+        "efc0a631-d9cc-482f-a3e5-63eec76f4d3e": (
+            "You want Claude Code's built-in tools, agent loop and context management inside your own Python app. What do you use?",
+            "The Claude Agent SDK",
+            ("The Client SDK with your own tool loop", "Managed Agents in a hosted sandbox", "The Claude Code CLI in interactive mode"),
+        ),
+        "6979481f-526d-4f44-a022-3a247142c8f2": (
+            "In the Messages API, what stop_reason signals that your code must run a client tool?",
+            "tool_use",
+            ("end_turn", "pause_turn", "max_tokens"),
+        ),
+        "3f33be5f-cff8-47f4-b905-d41d61abb789": (
+            "A project subagent and a user subagent share a name. Which one does Claude Code use?",
+            "The project subagent",
+            ("The user subagent", "The most recently edited one", "Neither, startup fails"),
+        ),
+        "be81edea-fbad-4ea7-a79b-48b17cba3e4d": (
+            "Which factor is described as by far the most important for tool-use performance?",
+            "Detailed tool descriptions",
+            ("Short tool names", "Many input examples", "Fewer required parameters"),
+        ),
+        "2b2255bc-78e0-4cd5-ad92-bcd53ccf99bd": (
+            "Instead of separate create_pr, review_pr and merge_pr tools, what design is recommended?",
+            "One tool with an action parameter",
+            ("Three tools with longer descriptions", "A subagent for each operation", "A separate MCP server per tool"),
+        ),
+        "3814d9b6-67e9-421a-b317-5184b6fb04ed": (
+            "Why does a search_contacts tool usually beat a list_contacts tool for an agent?",
+            "It avoids flooding context with irrelevant records",
+            ("Agents cannot paginate list results", "List tools always need extra auth", "Search tools skip the permission prompt"),
+        ),
+        "72cd8667-ccc4-475e-8111-36aacafd35aa": (
+            "Which tool error message gives Claude the best chance to recover?",
+            "Rate limit exceeded. Retry after 60 seconds.",
+            ("failed", "Error code 0x80004005", "Unexpected exception in handler"),
+        ),
+        "e2040fc2-687a-4155-b45c-a0417bc7d75e": (
+            "A tool call is missing a required parameter and you return an is_error result. What does Claude usually do?",
+            "Retry 2 to 3 times with corrections",
+            ("End the conversation with an error", "Stop calling tools for the session", "Ask the API to repair the input"),
+        ),
+        "63351a67-0bf2-4a0f-870d-f028cb66120b": (
+            "A tool returns webpage text that may contain hidden instructions. Where should that content go?",
+            "Inside the tool_result block",
+            ("In the system prompt", "In a plain user text block", "In the tool description"),
+        ),
+        "1e43b4aa-5c4c-4f17-a406-69a99364c017": (
+            "An MCP host connects to three servers. How many MCP clients does it create?",
+            "Three, one per server",
+            ("One shared client", "Six, one per direction", "One per tool exposed"),
+        ),
+        "b74419c7-5a43-4379-b1fa-1faac9e9df71": (
+            "Which message format does the MCP data layer use?",
+            "JSON-RPC 2.0",
+            ("GraphQL", "Protocol Buffers over gRPC", "REST with OpenAPI"),
+        ),
+        "85e4e76c-1010-4ce7-b7bc-17776cc05e8e": (
+            "In MCP, which server feature is model-controlled, meaning the model decides when to call it?",
+            "Tools",
+            ("Resources", "Prompts", "Elicitation"),
+        ),
+        "86921a97-48bf-4374-bc9b-4adbef7e1257": (
+            "Which MCP primitive is user-controlled and often exposed as a slash command?",
+            "Prompts",
+            ("Tools", "Resources", "Notifications"),
+        ),
+        "850b469f-6adc-40ac-b0a1-fa83a55b0c08": (
+            "Which Claude Code settings source has the highest precedence?",
+            "Managed settings",
+            ("The --settings command-line flag", "Project local settings", "User settings"),
+        ),
+        "b6013900-0c29-419f-9edf-521bccd3e49e": (
+            "Where should you put personal Claude Code overrides for one project that teammates should not get?",
+            ".claude/settings.local.json",
+            (".claude/settings.json", "~/.claude/settings.json", ".mcp.json"),
+        ),
+        "51199392-7254-412a-a096-dc8213ec9fe6": (
+            "A deny rule Bash(aws *) and an allow rule Bash(aws s3 ls) both match a command. What happens?",
+            "The command is denied",
+            ("It runs, as the narrower rule wins", "Claude Code prompts the user", "The last file loaded decides"),
+        ),
+        "c19b3f90-705c-4e7e-9222-8b2c04f4f21c": (
+            "Which permission rule allows every tool from an MCP server named github?",
+            "mcp__github__*",
+            ("mcp__*", "github__*", "Bash(github *)"),
+        ),
+        "14b9f38e-2fd4-4a6c-a98e-1d1fe1a030c1": (
+            "You must guarantee Claude Code never runs a certain action. What should you use instead of a CLAUDE.md rule?",
+            "A PreToolUse hook",
+            ("A longer CLAUDE.md instruction", "An auto memory note", "A CLAUDE.local.md entry"),
+        ),
+        "389c71ad-b691-4862-a57b-43cbd0a5b73c": (
+            "A PreToolUse hook exits with code 2. What happens?",
+            "The call is blocked, stderr given as reason",
+            ("The tool runs and stderr is only logged", "The whole Claude Code session ends", "The user is asked to approve the call"),
+        ),
+        "c9a8cff3-64b9-4ad4-b337-05199094d85f": (
+            "When does the full body of a Claude Code skill load into context?",
+            "Only when the skill is invoked",
+            ("At every session start", "Whenever CLAUDE.md loads", "After each compaction"),
+        ),
+        "2a602922-9a52-4405-b459-246e5e6cd3fc": (
+            "Which file holds project-scoped MCP servers that the team shares through version control?",
+            ".mcp.json at the project root",
+            ("~/.claude.json", ".claude/settings.local.json", "~/.claude/mcp.json"),
+        ),
+        "a73fa09f-aed5-45c3-8e9a-f4c597b0e454": (
+            "Which flag runs Claude Code non-interactively, for example in a CI script?",
+            "-p",
+            ("--continue", "--verbose", "--resume"),
+        ),
+        "bf175c7b-0050-4245-a683-6bcb2db8eaec": (
+            "Which two frontmatter fields are required in a Claude Code subagent file?",
+            "name and description",
+            ("name and tools", "description and model", "name and model"),
+        ),
+        "713fa656-e3bb-4cbb-a027-c6b0b321d7c2": (
+            "How many examples does prompting guidance suggest including for best results?",
+            "3 to 5",
+            ("Exactly 1", "10 to 20", "At least 50"),
+        ),
+        "9dfcc04b-f254-416a-a11b-c03cc5f0621e": (
+            "A prompt includes a 30,000-token report. Where should the question go?",
+            "At the end, after the report",
+            ("At the very start, before the report", "In a separate later request", "Repeated inside every section"),
+        ),
+        "d605bdd7-e55c-42c0-b499-113943b2e52b": (
+            "Why wrap prompt parts in tags such as <instructions>, <context> and <input>?",
+            "So Claude parses mixed content clearly",
+            ("To switch on structured outputs mode", "To lower the input token price", "To trigger extended thinking mode"),
+        ),
+        "8de5218f-4297-4c01-a623-5aa20d8c6a3f": (
+            "Prefilling the last assistant turn is incompatible with JSON outputs. Which feature provides a JSON-shaped response instead?",
+            "Structured outputs",
+            ("A higher temperature", "A stop sequence of '}'", "A longer system prompt"),
+        ),
+        "008b908c-397e-49e0-ac00-3c175a7868fd": (
+            "Why explain the reason behind an instruction, not just state it?",
+            "It tells Claude more about your goals",
+            ("It disables default safety behavior", "It lets Claude skip the system prompt", "It reduces the output token count"),
+        ),
+        "0757dbaa-8794-4897-aacd-c185a945e081": (
+            "In a structured-output JSON schema, what must additionalProperties be set to on objects?",
+            "false",
+            ("true", "An empty object", "It must be omitted"),
+        ),
+        "faf3acbc-6b8b-4600-94ed-d5c33d9e5827": (
+            "A structured-output response ends with stop_reason max_tokens. What is the risk?",
+            "Truncated JSON that may not match the schema",
+            ("A 400 error from the API instead of output", "The schema is ignored for later requests", "The response is not billed at all"),
+        ),
+        "ca28dbbb-70be-431d-ab4e-d6c930b0a475": (
+            "Which JSON Schema feature is not supported by structured outputs?",
+            "Minimum and maximum limits",
+            ("enum value lists", "required field lists", "anyOf union types"),
+        ),
+        "07d2194b-e149-46bf-ba5b-fb54a21a7121": (
+            "What does tool_choice set to any tell Claude?",
+            "It must call some tool, of its choosing",
+            ("It may answer without calling a tool", "It must call one tool you name", "It may not call any of the tools"),
+        ),
+        "ef7499f9-e81a-4af0-b5f9-a837c3e8b227": (
+            "How do you make a Claude Code CLI run return output that matches a specific JSON Schema?",
+            "Use --output-format json with --json-schema",
+            ("Use --output-format stream-json alone", "Put the schema in --append-system-prompt", "Set a schema key with --settings"),
+        ),
+        "0d376067-dc78-4826-9c14-2b3698d555bf": (
+            "What happens if the input alone is larger than the model's context window?",
+            "The API returns a 400 'prompt is too long' error",
+            ("The oldest turns are silently dropped", "Output stops with model_context_window_exceeded", "Compaction runs automatically"),
+        ),
+        "5ad94f1f-f7f9-4d06-9901-64e874e889ab": (
+            "With thinking on, what must you send back alongside a tool result?",
+            "The unmodified thinking block and signature",
+            ("Only the final text block of the turn", "A short summary of the thinking", "Nothing, since thinking is always dropped"),
+        ),
+        "d2177db3-e465-477b-b80c-7dc98720c9c4": (
+            "What is the default lifetime of a prompt cache entry?",
+            "5 minutes",
+            ("1 minute", "1 hour", "24 hours"),
+        ),
+        "6d682a18-0057-48e0-b5ba-27b4d1b6cbf6": (
+            "Which change invalidates the entire prompt cache, not just the message blocks?",
+            "Editing a tool definition",
+            ("Changing tool_choice", "Adding an image to a message", "Appending a new user message"),
+        ),
+        "8497de7d-8a11-4f01-a794-d9b1540b993a": (
+            "What term describes a model's recall getting worse as more tokens fill its context?",
+            "Context rot",
+            ("Context drift", "Attention collapse", "Token decay"),
+        ),
+        "362a5f15-8262-494d-95c9-c988a7838f1d": (
+            "An agent keeps file paths and stored queries, then loads data with tools only when needed. What is this called?",
+            "Just-in-time context retrieval",
+            ("Context compaction", "Tool result clearing", "Upfront retrieval"),
+        ),
+        "1cc62f9d-dd0f-4166-a62e-dbcfb2c3ee93": (
+            "In a sub-agent architecture for long tasks, what should each sub-agent return to the lead agent?",
+            "A condensed summary of its work",
+            ("Its full raw transcript", "Every tool result it received", "Only a pass or fail flag"),
         ),
     },
 }

@@ -12,12 +12,12 @@
       "An augmented LLM",
       "An agent team"
     ],
-    "explanation": "Workflows orchestrate LLMs and tools through predefined code paths, while agents dynamically direct their own process and tool use.",
+    "explanation": "Anthropic defines workflows as systems that orchestrate LLMs and tools through predefined code paths. An autonomous agent is the contrasting case, because there the model dynamically directs its own process and tool use.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/building-effective-agents"
+    "source": "https://www.anthropic.com/research/building-effective-agents"
   },
   {
     "itemId": "b56c258b-6fba-4770-99f9-12965d2de373",
@@ -37,7 +37,7 @@
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/building-effective-agents"
+    "source": "https://www.anthropic.com/research/building-effective-agents"
   },
   {
     "itemId": "42860673-d893-4532-92da-2268e087d0c4",
@@ -52,12 +52,12 @@
       "Evaluator-optimizer",
       "Routing"
     ],
-    "explanation": "Voting runs the same task several times to get diverse outputs, which raises confidence in the final answer.",
+    "explanation": "Voting runs the same task several times to get diverse outputs, which can give higher confidence in the result. Evaluator-optimizer instead pairs a call that generates a response with another that critiques it in a loop, rather than comparing repeated attempts.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/building-effective-agents"
+    "source": "https://www.anthropic.com/research/building-effective-agents"
   },
   {
     "itemId": "85dc4ab8-9f1a-4cb0-ba04-f46e8942e804",
@@ -72,12 +72,12 @@
       "When inputs fall into distinct categories",
       "When independent subtasks can run at once"
     ],
-    "explanation": "One LLM generates and another evaluates in a loop, which pays off only when the evaluation criteria are clear and iteration improves results.",
+    "explanation": "The pattern loops a generator and an evaluator, so it pays off when there are clear evaluation criteria and iterative feedback measurably improves the output. Subtasks that must be discovered at runtime call for orchestrator-workers, where a central model decides the breakdown, not for a critique loop.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/building-effective-agents"
+    "source": "https://www.anthropic.com/research/building-effective-agents"
   },
   {
     "itemId": "9fa75b5c-c384-4b9d-aad5-0affbd7b2e01",
@@ -92,12 +92,12 @@
       "Raising the tool's timeout",
       "Listing path rules in the system prompt"
     ],
-    "explanation": "Changing the tool's arguments so mistakes are harder to make (poka-yoke) worked: with absolute paths required, the model used them flawlessly.",
+    "explanation": "Anthropic changed the tool to require absolute file paths and the model then used it flawlessly, an example of changing arguments so mistakes are harder to make. Adding path rules to the system prompt only asks the model to be careful and leaves the error-prone relative argument in place.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/building-effective-agents"
+    "source": "https://www.anthropic.com/research/building-effective-agents"
   },
   {
     "itemId": "f0d9f451-2cb5-4690-9c99-73a7ee53b9d0",
@@ -112,12 +112,12 @@
       "Building a multi-agent system first",
       "Fine-tuning a model for the task"
     ],
-    "explanation": "Many agent patterns take only a few lines of code, and frameworks can hide the prompts and responses that you need to debug.",
+    "explanation": "Anthropic suggests starting with LLM APIs directly because many patterns take only a few lines of code. Picking a framework for its many integrations adds abstraction layers that can hide the underlying prompts and responses and make debugging harder.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/building-effective-agents"
+    "source": "https://www.anthropic.com/research/building-effective-agents"
   },
   {
     "itemId": "85e91d07-86da-4326-ae72-4b50b2e83d0b",
@@ -132,12 +132,12 @@
       "About 4 times",
       "About 50 times"
     ],
-    "explanation": "Single agents used about 4 times the tokens of chat, and multi-agent systems about 15 times, so the approach suits high-value tasks.",
+    "explanation": "In the data Anthropic published in June 2025, agents typically used about 4 times the tokens of chat and multi-agent systems about 15 times. The 4 times figure is therefore the number for agents in general, not for the multi-agent research runs.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    "source": "https://www.anthropic.com/research/multi-agent-research-system"
   },
   {
     "itemId": "a4a2b5d1-aa66-4f5e-b6f7-86deeffd1f04",
@@ -152,12 +152,12 @@
       "The lead agent's full transcript so far",
       "A token budget and a retry count limit"
     ],
-    "explanation": "Each subagent needs a clear objective, an output format, guidance on tools and sources, and boundaries so work doesn't overlap.",
+    "explanation": "Each subagent needs an objective, an output format, guidance on tools and sources, and clear task boundaries, because vague instructions led subagents to duplicate work. Forwarding the lead agent's whole transcript adds volume without saying which part of the work belongs to which subagent.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    "source": "https://www.anthropic.com/research/multi-agent-research-system"
   },
   {
     "itemId": "081341c3-9244-440e-bc34-2fd7a14d6106",
@@ -172,12 +172,12 @@
       "Human reviewers must approve every plan",
       "Plans cannot be stored in the system prompt"
     ],
-    "explanation": "Once the context grows beyond about 200,000 tokens it is truncated, so saving the plan keeps it available.",
+    "explanation": "In the system Anthropic described in June 2025, the lead agent saved its plan to memory because context beyond 200,000 tokens would be truncated and the plan had to survive. The design has no step where a person approves the plan, so approval is not why it was written out.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    "source": "https://www.anthropic.com/research/multi-agent-research-system"
   },
   {
     "itemId": "0cda1c55-5fd3-4c22-9e69-98acdcc9b447",
@@ -192,7 +192,7 @@
       "A context shared by all subagents",
       "The parent's context in read-only mode"
     ],
-    "explanation": "Each subagent has its own context window, system prompt, tool access and permissions, and only its summary returns to the main conversation.",
+    "explanation": "Each subagent runs in its own context window with its own system prompt, tool access and permissions, and reports back a result. Working inside the main conversation's context would let its searches and file reads flood that window, which is what delegating to a subagent avoids.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
@@ -212,7 +212,7 @@
       "Managed Agents in a hosted sandbox",
       "The Claude Code CLI in interactive mode"
     ],
-    "explanation": "The Agent SDK is a library that gives you the same tools, agent loop and context management that power Claude Code, in Python or TypeScript.",
+    "explanation": "The Agent SDK is a library with the same tools, agent loop and context management that power Claude Code, programmable in Python and TypeScript. The Client SDK gives direct API access where you supply the tools and drive the loop yourself or with its tool runner, without Claude Code's built-in tools.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
@@ -232,7 +232,7 @@
       "pause_turn",
       "max_tokens"
     ],
-    "explanation": "For client tools, Claude responds with stop_reason tool_use and one or more tool_use blocks. Your code runs them and returns tool_result blocks.",
+    "explanation": "For client tools Claude responds with stop_reason tool_use and one or more tool_use blocks, which your code runs before returning tool_result blocks. pause_turn instead means a server-tool loop reached its iteration limit, and you send the assistant content back without running a tool yourself.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
@@ -252,7 +252,7 @@
       "The most recently edited one",
       "Neither, startup fails"
     ],
-    "explanation": "Project subagents in .claude/agents/ have higher priority than user subagents in ~/.claude/agents/, so the project definition wins.",
+    "explanation": "Claude Code uses the definition from the higher-priority location, and .claude/agents/ ranks above ~/.claude/agents/. The user-level file therefore loses even though it is available in every project.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
@@ -272,7 +272,7 @@
       "Many input examples",
       "Fewer required parameters"
     ],
-    "explanation": "Descriptions should explain what the tool does, when to use it, what each parameter means and its limits, ideally in at least 3 to 4 sentences.",
+    "explanation": "The tool definition guide calls extremely detailed descriptions by far the most important factor, covering what a tool does, when to use it, its parameters and its limits. Input examples can help with complex inputs, but the same guide says to prioritize descriptions over them.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
@@ -292,7 +292,7 @@
       "A subagent for each operation",
       "A separate MCP server per tool"
     ],
-    "explanation": "Consolidating related operations into fewer tools reduces selection ambiguity and makes the tool surface easier to navigate.",
+    "explanation": "The guide recommends grouping related operations into one tool with an action parameter, because fewer, more capable tools reduce selection ambiguity. Longer descriptions on three separate tools still leave Claude choosing among close neighbors.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
@@ -312,12 +312,12 @@
       "List tools always need extra auth",
       "Search tools skip the permission prompt"
     ],
-    "explanation": "Agents have limited context, so a targeted search returns only relevant records instead of dumping every contact.",
+    "explanation": "A targeted search returns only relevant records, whereas listing every contact spends the agent's limited context on entries it does not need. Pagination is something such tools can offer, so the problem is the irrelevant data rather than an agent being unable to page through results.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
     ],
-    "source": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    "source": "https://www.anthropic.com/research/writing-tools-for-agents"
   },
   {
     "itemId": "72cd8667-ccc4-475e-8111-36aacafd35aa",
@@ -332,7 +332,7 @@
       "Error code 0x80004005",
       "Unexpected exception in handler"
     ],
-    "explanation": "Instructive errors say what went wrong and what to try next, so Claude can adapt without guessing.",
+    "explanation": "The guide advises instructive errors that say what went wrong and what to try next, such as a rate limit with a retry delay, so Claude can adapt without guessing. A raw error code looks precise but gives Claude no cause it can interpret and no next step.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
@@ -346,13 +346,13 @@
     "navigationKeyword1": "anthropic",
     "navigationKeyword2": "ccar-f",
     "question": "A tool call is missing a required parameter and you return an is_error result. What does Claude usually do?",
-    "correctAnswer": "Retry 2 to 3 times with corrections",
+    "correctAnswer": "Call the tool again with the gap filled",
     "incorrectAnswers": [
       "End the conversation with an error",
       "Stop calling tools for the session",
       "Ask the API to repair the input"
     ],
-    "explanation": "Claude treats the error as feedback and retries the call with the missing information filled in a few times before apologizing to the user.",
+    "explanation": "The docs say that after an is_error result naming the missing parameter, Claude can call the tool again with it filled in; no retry count is promised, so your loop should limit retries. Sending that error result is a documented way to continue the conversation, so it does not by itself end the conversation with an error.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
@@ -372,7 +372,7 @@
       "In a plain user text block",
       "In the tool description"
     ],
-    "explanation": "Tool output from outside sources is untrusted. Keeping it in tool_result blocks helps guard against indirect prompt injection.",
+    "explanation": "Content from outside your control may carry injected instructions, and the guide says to keep it inside tool_result blocks. Moving it into a plain user text block or the system prompt presents it as trusted input, which weakens that protection.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
@@ -392,12 +392,12 @@
       "Six, one per direction",
       "One per tool exposed"
     ],
-    "explanation": "The host creates one MCP client for each server, and each client keeps a dedicated connection to its server.",
+    "explanation": "An MCP host creates one MCP client for each MCP server, and each client keeps a dedicated connection to its server. One shared client would break that one-to-one structure, so three servers mean three clients.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
     ],
-    "source": "https://modelcontextprotocol.io/docs/learn/architecture"
+    "source": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "itemId": "b74419c7-5a43-4379-b1fa-1faac9e9df71",
@@ -412,12 +412,12 @@
       "Protocol Buffers over gRPC",
       "REST with OpenAPI"
     ],
-    "explanation": "The data layer is a JSON-RPC 2.0 based protocol, and the same message format is used across every transport.",
+    "explanation": "The MCP data layer is a JSON-RPC 2.0 based protocol, and the transport layer carries that same message format over each transport. HTTP can be the transport, but that does not turn the messages into REST resources described with OpenAPI.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
     ],
-    "source": "https://modelcontextprotocol.io/docs/learn/architecture"
+    "source": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture"
   },
   {
     "itemId": "85e4e76c-1010-4ce7-b7bc-17776cc05e8e",
@@ -432,12 +432,12 @@
       "Prompts",
       "Elicitation"
     ],
-    "explanation": "Tools are model-controlled: the language model can discover and invoke them automatically based on its context.",
+    "explanation": "The specification describes tools as model-controlled, meaning the model can discover and invoke them automatically from context. Resources are application-driven instead, so the host application decides how and when their data is included.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
     ],
-    "source": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
+    "source": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
   },
   {
     "itemId": "86921a97-48bf-4374-bc9b-4adbef7e1257",
@@ -452,12 +452,12 @@
       "Resources",
       "Notifications"
     ],
-    "explanation": "Prompts are reusable templates that require explicit user invocation, often surfaced through slash commands or command palettes.",
+    "explanation": "MCP prompts are templates that require explicit user invocation, and applications often surface them as slash commands. Resources are application-driven context that the host selects and presents, not templates the user is meant to invoke.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
     ],
-    "source": "https://modelcontextprotocol.io/docs/learn/server-concepts"
+    "source": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts"
   },
   {
     "itemId": "850b469f-6adc-40ac-b0a1-fa83a55b0c08",
@@ -472,7 +472,7 @@
       "Project local settings",
       "User settings"
     ],
-    "explanation": "Managed settings from the organization sit at the top. Nothing in personal files or --settings overrides a managed key.",
+    "explanation": "Managed settings sit at the top of the precedence order, and neither --settings nor your own files override a managed key, apart from a few security keys where a stricter lower value is honored. The command line ranks second, above project local, shared project and user settings.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -492,7 +492,7 @@
       "~/.claude/settings.json",
       ".mcp.json"
     ],
-    "explanation": "The project local file applies only to you in that project and is kept out of git, while .claude/settings.json is shared with the team.",
+    "explanation": "The project local file applies only to you in that one project, and Claude Code keeps it out of git when it creates the file. .claude/settings.json is the shared file meant to be committed, so teammates would receive overrides placed there.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -512,7 +512,7 @@
       "Claude Code prompts the user",
       "The last file loaded decides"
     ],
-    "explanation": "Rules are checked deny, then ask, then allow. The first match wins and specificity does not change the order.",
+    "explanation": "Rules are evaluated deny, then ask, then allow, and rule specificity does not change that order. The narrower allow rule therefore cannot carve an exception out of the broader deny rule.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -532,7 +532,7 @@
       "github__*",
       "Bash(github *)"
     ],
-    "explanation": "MCP rules use the mcp__<server>__ prefix. An unanchored glob like mcp__* is skipped and approves nothing.",
+    "explanation": "mcp__github__* matches every tool from the github server, because an allow glob is accepted only after a literal server name. The broader mcp__* pattern is skipped as an allow rule and auto-approves nothing.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -552,7 +552,7 @@
       "An auto memory note",
       "A CLAUDE.local.md entry"
     ],
-    "explanation": "CLAUDE.md and memory are treated as context, not enforced configuration. A PreToolUse hook can block an action regardless of what Claude decides.",
+    "explanation": "CLAUDE.md and auto memory are treated as context rather than enforced configuration, while a PreToolUse hook can block an action regardless of what Claude decides. A longer or firmer CLAUDE.md instruction still depends on Claude following it.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -572,7 +572,7 @@
       "The whole Claude Code session ends",
       "The user is asked to approve the call"
     ],
-    "explanation": "Exit code 2 blocks the action, and the hook's stderr is fed back as the reason.",
+    "explanation": "On PreToolUse, exit code 2 blocks the tool call and the hook's stderr is used as the blocking message. Logging stderr while the tool still runs would describe a non-blocking failure, which this exit code is not.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -592,7 +592,7 @@
       "Whenever CLAUDE.md loads",
       "After each compaction"
     ],
-    "explanation": "Only skill descriptions sit in context by default, so long reference material costs almost nothing until the skill is used.",
+    "explanation": "In a regular session only skill descriptions sit in context, and a skill's full content loads when it is invoked. Loading at every session start is how CLAUDE.md behaves, although subagents with preloaded skills do receive them at startup.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -612,7 +612,7 @@
       ".claude/settings.local.json",
       "~/.claude/mcp.json"
     ],
-    "explanation": "Project scope stores servers in .mcp.json so they can be committed. Local and user scopes are stored in ~/.claude.json.",
+    "explanation": "Project-scoped servers are stored in .mcp.json at the project root, which is meant to be committed so the whole team gets them. ~/.claude.json holds local and user scoped servers, which stay private to you.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -632,7 +632,7 @@
       "--verbose",
       "--resume"
     ],
-    "explanation": "Adding -p (or --print) runs a prompt without the interactive interface and prints the result.",
+    "explanation": "The -p or --print flag runs a prompt non-interactively and prints the result, which suits CI. --continue picks up the most recent conversation and does not by itself make the run non-interactive.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -652,7 +652,7 @@
       "description and model",
       "name and model"
     ],
-    "explanation": "Only name and description are required. Fields such as tools and model are optional; omitting tools inherits the available tools.",
+    "explanation": "Only name and description are required in subagent frontmatter. tools is optional, and a subagent that omits it inherits the tools available to subagents.",
     "keywords": [
       "anthropic-ccar-f",
       "claude-code-config"
@@ -672,7 +672,7 @@
       "10 to 20",
       "At least 50"
     ],
-    "explanation": "A few relevant, diverse examples, wrapped in example tags, steer output format and tone most reliably.",
+    "explanation": "The prompting guide says to include 3 to 5 examples for best results, kept relevant and diverse. A single example falls short of that range and gives no variety, so Claude can pick up its incidental details as a pattern.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -692,7 +692,7 @@
       "In a separate later request",
       "Repeated inside every section"
     ],
-    "explanation": "Long documents belong near the top. Putting the query at the end improved response quality by up to 30 percent in tests.",
+    "explanation": "For long inputs the guide says to place documents near the top with the query after them, and reports that queries at the end can improve response quality by up to 30 percent in tests. Asking before the report reverses that recommended order.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -712,7 +712,7 @@
       "To lower the input token price",
       "To trigger extended thinking mode"
     ],
-    "explanation": "Tagging each type of content keeps instructions, context, examples and inputs clearly separated, which reduces misinterpretation.",
+    "explanation": "Tags help Claude parse a prompt that mixes instructions, context, examples and inputs, which reduces misinterpretation. They are ordinary prompt text and do not switch on structured outputs, which is requested through an output format schema in the API call.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -732,7 +732,7 @@
       "A stop sequence of '}'",
       "A longer system prompt"
     ],
-    "explanation": "Structured outputs constrain the response to a given schema, which is how you get JSON-shaped output when prefilling is not an option.",
+    "explanation": "Structured outputs constrain the response to a JSON schema, which replaces prefill for this purpose; last-turn prefill is also unsupported on Claude 4.6 and later models. A longer system prompt can ask for JSON but does not guarantee the shape.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -752,7 +752,7 @@
       "It lets Claude skip the system prompt",
       "It reduces the output token count"
     ],
-    "explanation": "Context or motivation behind an instruction helps Claude understand the goal and give a more targeted response.",
+    "explanation": "Explaining the motivation behind an instruction gives Claude more information about your goals and helps it respond in a more targeted way. The guide credits that added context with better targeting rather than shorter output, while the limit you set on output tokens is the max_tokens request parameter.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -772,7 +772,7 @@
       "An empty object",
       "It must be omitted"
     ],
-    "explanation": "Structured outputs reject additionalProperties set to anything other than false.",
+    "explanation": "Structured outputs do not support additionalProperties set to anything other than false, and the documented schema preparation adds additionalProperties: false to every object. Omitting it is therefore not the rule for a schema you write yourself, even though SDK helpers can add it for you.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -792,7 +792,7 @@
       "The schema is ignored for later requests",
       "The response is not billed at all"
     ],
-    "explanation": "Hitting the token limit can cut the output short. The fix is to retry with a higher max_tokens value.",
+    "explanation": "A response cut off at max_tokens can be incomplete and fail to match the schema, so the guide says to retry with a higher limit. It does not arrive as a 400 error, because the request was accepted and the stop reason reports the truncation.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -812,7 +812,7 @@
       "required field lists",
       "anyOf union types"
     ],
-    "explanation": "Numerical constraints such as minimum, maximum and multipleOf are unsupported, while enum, required and anyOf are supported.",
+    "explanation": "Numerical constraints such as minimum, maximum and multipleOf are not supported by structured outputs, although some SDK helpers move them into descriptions and validate afterwards. anyOf unions are supported, apart from a few listed combinations.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -832,7 +832,7 @@
       "It must call one tool you name",
       "It may not call any of the tools"
     ],
-    "explanation": "auto lets Claude decide, any requires some tool, tool forces a named tool, and none blocks tool use.",
+    "explanation": "On models that support forced tool use, any requires Claude to call one of the provided tools while leaving the choice to Claude; newer models such as Claude Opus 5.5 and Claude Sonnet 5.5 reject any and tool with a 400 error. Requiring one named tool is the separate tool type, not any.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -852,7 +852,7 @@
       "Put the schema in --append-system-prompt",
       "Set a schema key with --settings"
     ],
-    "explanation": "With --json-schema the structured result appears in the structured_output field of the JSON response.",
+    "explanation": "Using --output-format json with --json-schema returns output conforming to the schema in the structured_output field. Pasting the schema into --append-system-prompt only asks for that shape and does not produce the schema-conforming field.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -872,7 +872,7 @@
       "Output stops with model_context_window_exceeded",
       "Compaction runs automatically"
     ],
-    "explanation": "When input already exceeds the window, the request is rejected with an invalid_request_error on every model.",
+    "explanation": "If the input alone exceeds the context window, the API returns a 400 invalid_request_error saying the prompt is too long, on every model. model_context_window_exceeded applies instead when an accepted request reaches the window while generating.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"
@@ -892,7 +892,7 @@
       "A short summary of the thinking",
       "Nothing, since thinking is always dropped"
     ],
-    "explanation": "The thinking block that came with the tool request must be returned unchanged. The API checks its signature and errors if it was modified.",
+    "explanation": "The thinking block that accompanied the tool request must be returned complete and unmodified, including the signature the API uses to verify it. A summary you write yourself is not that signed block, so it does not meet the requirement.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"
@@ -912,7 +912,7 @@
       "1 hour",
       "24 hours"
     ],
-    "explanation": "The cache lasts 5 minutes by default and is refreshed at no cost each time it is used. A 1-hour option costs more to write.",
+    "explanation": "A cache entry lasts 5 minutes by default and is refreshed at no extra cost each time it is used. The 1-hour duration exists but has to be requested and costs more to write.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"
@@ -932,7 +932,7 @@
       "Adding an image to a message",
       "Appending a new user message"
     ],
-    "explanation": "Tools sit first in the cache prefix, so changing their names, descriptions or parameters invalidates everything after them.",
+    "explanation": "The cache follows the order tools, system, messages, so changing a tool name, description or parameter invalidates the entire cache. Changing tool_choice invalidates only cached message blocks and leaves the tool and system caches intact.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"
@@ -952,7 +952,7 @@
       "Attention collapse",
       "Token decay"
     ],
-    "explanation": "As the window grows, the model's ability to recall information from it declines, so context should be treated as a finite resource.",
+    "explanation": "The documentation calls the loss of accuracy and recall as token count grows context rot, which is why curating context matters as much as window size. Context drift is not the name it gives this effect.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"
@@ -972,12 +972,12 @@
       "Tool result clearing",
       "Upfront retrieval"
     ],
-    "explanation": "Instead of preloading everything, the agent holds lightweight identifiers and pulls data into context at runtime.",
+    "explanation": "Just-in-time retrieval keeps lightweight identifiers such as file paths and stored queries and loads data with tools only at runtime. Upfront retrieval is the opposite approach, preparing and loading the relevant data before the agent starts working.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"
     ],
-    "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    "source": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
   },
   {
     "itemId": "1cc62f9d-dd0f-4166-a62e-dbcfb2c3ee93",
@@ -992,12 +992,12 @@
       "Every tool result it received",
       "Only a pass or fail flag"
     ],
-    "explanation": "Sub-agents may explore extensively in clean context windows but return a distilled summary, often 1,000 to 2,000 tokens.",
+    "explanation": "Sub-agents can explore extensively in clean context windows but return a distilled summary, often 1,000 to 2,000 tokens, so the lead agent can focus on synthesis. Returning the raw transcript would push all that exploration into the lead's context, which the design exists to avoid.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"
     ],
-    "source": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    "source": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
   },
   {
     "itemId": "8bb62632-426c-4fb9-9987-9ab199684be1",
@@ -1698,5 +1698,305 @@
       "context-management"
     ],
     "source": "https://www.anthropic.com/research/multi-agent-research-system"
+  },
+  {
+    "itemId": "920eef3f-7225-53fc-8128-2de541c660c7",
+    "seedId": "a36b5bf4-2a0d-5809-b454-f9e76f516ce0",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An Agent SDK job caps each run with max_turns and files the result text of every result message as a finished report. Some runs now yield no report text. What should the code do?",
+    "correctAnswer": "Check each result's subtype before reading its result text",
+    "incorrectAnswers": [
+      "Raise max_turns and keep treating each result as success",
+      "Treat the last assistant message as the finished report",
+      "Rerun each empty job with the same prompt and turn cap"
+    ],
+    "explanation": "A run that hits the cap ends with subtype error_max_turns, and the result field exists only on the success variant, so the code must branch on the subtype first. Raising the cap makes this rarer but still files any limit or error ending as if it were a finished report.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+  },
+  {
+    "itemId": "777b81f6-3a17-511c-a14b-fd8b50b1962a",
+    "seedId": "edff27bb-78a9-554f-a87b-c3079476e583",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A Messages API loop that offers the web search server tool treats every stop_reason other than tool_use as final. Some long research answers stop unfinished with pause_turn. What should the loop do?",
+    "correctAnswer": "Send the assistant content back so Claude can continue",
+    "incorrectAnswers": [
+      "Run the search locally and return its output as a tool_result",
+      "Accept the response as final in the same way as end_turn",
+      "Resend the original messages without the paused assistant turn"
+    ],
+    "explanation": "pause_turn means a server-tool loop reached its iteration limit, and the documented response is to send the assistant content back to continue. There is no client tool for your code to run, because web search executes on Anthropic's servers, so a hand-built tool_result is the wrong reply.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
+  },
+  {
+    "itemId": "abaf03c0-01ec-5903-8ad9-ef11e477c275",
+    "seedId": "afb9f242-68ae-5ea3-a53c-4ad270687946",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "In an Agent SDK application, each file the agent writes must be redirected into a sandbox folder before anything reaches disk, and the write should still go ahead. Which hook design does this?",
+    "correctAnswer": "PreToolUse that returns updatedInput with the new path",
+    "incorrectAnswers": [
+      "PostToolUse that returns updatedToolOutput with the new path",
+      "PreToolUse that denies the write and gives the reason",
+      "PostToolUse that returns additionalContext naming the folder"
+    ],
+    "explanation": "A PreToolUse hook runs before the tool and can return updatedInput with a rewritten file path, paired with an allow decision so the call proceeds. updatedToolOutput on PostToolUse only changes what Claude sees after the file has already been written to the original path.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/hooks"
+  },
+  {
+    "itemId": "d077ff88-9082-5be0-93cf-665c117217b3",
+    "seedId": "ffa2e496-c236-5de7-a587-3deac184d1fe",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Claude Code must not end a turn while the project's typecheck is failing, even when Claude judges the work finished. The team wants the harness to enforce this. What should they add?",
+    "correctAnswer": "A Stop hook that runs the typecheck and blocks on failure",
+    "incorrectAnswers": [
+      "A CLAUDE.md rule that requires a typecheck before finishing",
+      "A prompt telling Claude to keep going until types pass",
+      "A PreToolUse hook that typechecks before every file edit"
+    ],
+    "explanation": "A Stop hook runs when Claude finishes responding and can send it back to work while the check fails, up to a block limit, so the harness enforces the gate. A PreToolUse hook runs before a tool call, so a typecheck there sees the code as it stood before that edit and is not triggered when Claude ends its turn, which leaves the last edit unchecked. A prompt asking Claude to keep going leaves Claude to decide when it is satisfied.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+    "itemId": "102051e9-d116-5570-b7c9-0a7e311f446b",
+    "seedId": "69651885-decb-54ef-bbad-347cc5875657",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An Agent SDK app defines a database tuning subagent whose description reads only 'Helper agent', and Claude keeps analyzing slow queries itself. What is the best first change?",
+    "correctAnswer": "Rewrite the description to say when to use this agent",
+    "incorrectAnswers": [
+      "Add more tools to the subagent's list of allowed tools",
+      "Expand the subagent's prompt with detailed tuning advice",
+      "Set a more capable model in the subagent's definition"
+    ],
+    "explanation": "Claude decides when to delegate from the task and each subagent's description, so a clear and specific description is what lets it match query tuning to this agent. A longer subagent prompt shapes behavior after it starts but does not tell Claude when this agent is the right choice.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/subagents"
+  },
+  {
+    "itemId": "e8034b78-977a-5d4e-9056-f4277d90466e",
+    "seedId": "b477b75e-e5e6-5e8e-850e-3178a6d24ad5",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A code review coordinator runs style, security and test coverage subagents one after another. The three checks are independent and slow reviews are the complaint. Which change cuts the wait most directly?",
+    "correctAnswer": "Launch all three subagents so that they run concurrently",
+    "incorrectAnswers": [
+      "Merge the three checks into one long-running subagent",
+      "Pass each subagent's report into the next one's prompt",
+      "Give all three subagents the same complete set of tools"
+    ],
+    "explanation": "Subagents can run concurrently, so independent subtasks finish in about the time of the slowest one instead of the sum of all three. Merging them into one subagent keeps the checks inside a single worker and gives up both that overlap and the separate specialized instructions.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/subagents"
+  },
+  {
+    "itemId": "6c307354-df0d-5027-8a4f-362375506746",
+    "seedId": "ca13e592-2444-52ca-9804-2b108fe066b6",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A CI job saves an Agent SDK session ID. A follow-up job on a new, empty container passes it to resume but cannot recover the earlier conversation. What should the pipeline do?",
+    "correctAnswer": "Carry the session transcript over to the new host",
+    "incorrectAnswers": [
+      "Enable the fork option so the ID works on any host",
+      "Switch the follow-up job from resume to continue",
+      "Check out the same git commit before it resumes"
+    ],
+    "explanation": "Session files are local to the machine that created them, so a new host needs the transcript restored or mirrored through a session store, or the needed results passed into a fresh prompt. Forking still starts from the saved history, which the empty container does not have.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/sessions"
+  },
+  {
+    "itemId": "4f46a637-9ced-5a31-84b5-24128f2aae77",
+    "seedId": "3cee0fc0-d371-5f68-a379-fa1fdabcedf5",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A help desk assistant uses one prompt for simple billing FAQs and rare hard technical faults. Tuning it for one group hurts the other, and the easy majority should be cheap. Which design fits?",
+    "correctAnswer": "Route each query to a prompt and model suited to its type",
+    "incorrectAnswers": [
+      "Run every query several times and take a majority vote",
+      "Have a second call critique and revise every answer",
+      "Let a central model split each query into new subtasks"
+    ],
+    "explanation": "Routing classifies an input and sends it to a specialized follow-up, so each category gets its own prompt and easy questions can go to a cheaper model. Orchestrator-workers is meant for work whose subtasks cannot be predicted, while these queries only need to reach the right handler.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://www.anthropic.com/research/building-effective-agents"
+  },
+  {
+    "itemId": "3c4841cd-0307-51f0-94de-d3db99386589",
+    "seedId": "439c0c2d-83fd-5360-bbf5-5ba75e2299a2",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A team must automate fixing failures across a large codebase, where the number of steps differs per bug and cannot be hardcoded, and tests give feedback in a sandbox. Which design fits best?",
+    "correctAnswer": "An agent that loops on tool and test feedback",
+    "incorrectAnswers": [
+      "A fixed five-step prompt chain per bug",
+      "A router that picks one of three fixed repair prompts",
+      "A single call that is given retrieved example fixes"
+    ],
+    "explanation": "Agents suit open-ended problems where the number of steps cannot be predicted, using tool results as ground truth at each step, with stopping conditions and sandboxed testing as guardrails. A prompt chain needs work that splits cleanly into fixed subtasks, which these bugs do not.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://www.anthropic.com/research/building-effective-agents"
+  },
+  {
+    "itemId": "af7984be-37b4-5bc4-be63-22b8a68fc574",
+    "seedId": "4f9cb126-6de9-5b02-b007-9024d70bcf4b",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A research coordinator writes the report as soon as its first round of subagents returns, even when some questions are still thinly covered. Which design change addresses this?",
+    "correctAnswer": "Let the lead review findings and send follow-up subagents",
+    "incorrectAnswers": [
+      "Double the number of subagents launched in the first round",
+      "Have the citation step attach more sources to thin sections",
+      "Require each first-round subagent to write a longer report"
+    ],
+    "explanation": "In an iterative research loop the lead synthesizes returned results, decides whether more research is needed and can create further subagents before finishing. Launching more subagents at the start is a guess made before any gap is known and can overspend on simple questions.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "agentic-architecture"
+    ],
+    "source": "https://www.anthropic.com/research/multi-agent-research-system"
+  },
+  {
+    "itemId": "5a02c65c-874d-57d9-9e13-495e1429aee4",
+    "seedId": "24688f7a-c6fb-586c-ac38-76afb2c5d102",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Claude Code has presented a plan in plan mode. The developer agrees with it but wants to approve each file edit during implementation. What should they do?",
+    "correctAnswer": "Approve the plan and choose to review edits manually",
+    "incorrectAnswers": [
+      "Choose to keep planning and ask Claude to start editing",
+      "Approve the plan with the auto mode option selected",
+      "Stay in plan mode and approve each edit as it appears"
+    ],
+    "explanation": "Approving a plan leaves plan mode, and the manual approval choice starts implementation while you review each edit individually. Plan mode keeps source edits blocked until the plan is approved, so asking for edits while staying in it does not meet the goal.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/permission-modes"
+  },
+  {
+    "itemId": "e9ba553b-60cd-5b9f-bf46-ed556e1bb53c",
+    "seedId": "ef1a6cdf-c845-5dae-aaec-57447eccc642",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Before changing a payment flow in an unfamiliar repository, a Claude Code user expects broad searches that would fill the main conversation with file contents. What keeps that output out?",
+    "correctAnswer": "Delegating the search to the built-in Explore subagent",
+    "incorrectAnswers": [
+      "Running /compact after every search that Claude performs",
+      "Saving the search results into the project's CLAUDE.md",
+      "Raising the effort level before asking Claude to search"
+    ],
+    "explanation": "Claude Code's read-only Explore subagent searches in its own context, which keeps exploration results out of the main conversation. Compacting after each search still lets every result enter the main window first and then costs a summarizing request.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/sub-agents"
+  },
+  {
+    "itemId": "b598913b-f32e-5218-a4c9-5b8762764bf2",
+    "seedId": "4d4f786d-e9f3-5d3b-a9f9-81a4a85bfe19",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A team's fix-issue skill must insert the number typed after /fix-issue into a particular sentence of its instructions. How should SKILL.md be written?",
+    "correctAnswer": "Write $ARGUMENTS at that point in the skill's instructions",
+    "incorrectAnswers": [
+      "Put the number's name in the argument-hint field",
+      "Mention the issue number in the description field",
+      "Add the issue number to the allowed-tools field"
+    ],
+    "explanation": "Text typed after the skill name replaces the $ARGUMENTS placeholder wherever it appears in the skill content. argument-hint only shows during autocomplete which arguments are expected and does not insert their values into the instructions.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/skills"
+  },
+  {
+    "itemId": "e54cd85d-e2b7-54e4-b138-09f7d629a9c6",
+    "seedId": "abbbe6c2-a5bc-5d47-b31d-c8aa8381e962",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A developer wants a personal variant of the team's project skill named deploy, while still being able to run the team version and without affecting teammates. What should they do?",
+    "correctAnswer": "Save it in ~/.claude/skills/ under a new name",
+    "incorrectAnswers": [
+      "Save it in ~/.claude/skills/ and keep the name deploy",
+      "Edit the project's deploy skill and leave it uncommitted",
+      "Add a file named deploy.md under .claude/commands/"
+    ],
+    "explanation": "A differently named skill in the personal folder is available only to that developer and leaves the project skill runnable. Keeping the name deploy makes the personal skill take precedence over the project one, so /deploy would no longer run the team version.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/skills"
+  },
+  {
+    "itemId": "a6f021ce-35fc-584c-ba1d-465a09f13bcc",
+    "seedId": "e9a0dab6-d2e6-581e-a4b7-78ca2d7e3d6e",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A locked-down CI step runs claude -p. Any call that would need approval must be refused unless the pipeline has listed it in advance. Which configuration fits?",
+    "correctAnswer": "--permission-mode dontAsk plus --allowedTools",
+    "incorrectAnswers": [
+      "--permission-mode acceptEdits plus --allowedTools",
+      "--permission-mode bypassPermissions plus --allowedTools",
+      "--permission-mode auto plus --allowedTools"
+    ],
+    "explanation": "dontAsk denies every call that would otherwise prompt, while listed tools and actions that need no approval still run. acceptEdits goes further than the list by writing files and running common filesystem commands without prompting.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/headless"
   }
 ]
