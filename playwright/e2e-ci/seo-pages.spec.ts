@@ -93,7 +93,7 @@ const overflow = (page: Page) =>
 
 for (const { scope, h1 } of scopes) {
   for (const viewport of VIEWPORTS) {
-    test(`AC5 #723 the app takes over the static page of ${scope} at ${viewport.width}px without moving the heading`, async ({
+    test(`AC 5.2.36 AC5 #723 the app takes over the static page of ${scope} at ${viewport.width}px without moving the heading`, async ({
       page,
       browser,
     }) => {
@@ -149,7 +149,7 @@ for (const { scope, h1 } of scopes) {
   }
 }
 
-test("AC5 #723 a route without its own head tags gets the app defaults after a promoted page, and back gives no duplicates", async ({
+test("AC 5.2.36 AC5 #723 a route without its own head tags gets the app defaults after a promoted page, and back gives no duplicates", async ({
   page,
 }) => {
   const index = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
