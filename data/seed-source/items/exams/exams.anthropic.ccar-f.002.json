@@ -372,7 +372,7 @@
       "Move the question so that it comes before the policy",
       "Invite it to fill gaps from its general knowledge"
     ],
-    "explanation": "For long documents, extracting word-for-word quotes before the task grounds the response in the actual text and reduces hallucinations. A longer analysis asks for more claims without tying any of them to wording in the policy.",
+    "explanation": "For long documents, extracting word-for-word quotes before the task grounds the response in the actual text and reduces hallucinations. Moving the question ahead of the policy reverses the prompting guide's advice to place long documents at the top with the query after them, and it still does not tie any claim to wording in the policy.",
     "keywords": [
       "anthropic-ccar-f",
       "context-management"

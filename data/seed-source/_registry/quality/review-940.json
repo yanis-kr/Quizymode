@@ -276,7 +276,7 @@
       "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "c43e6b823af2995d154e0048fe65811331c3abd3fb8f570c9570c5232956ecaa",
+      "contentHash": "361a047e3ecb18811af1c0f2b832b4bf0ba2f70d459d8428f38ee9fef839cd4e",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
@@ -598,12 +598,19 @@
       "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "ceee61820884433f59bf1386efa62e4d377ea2c121941f5eab5d88a77fbb28b1",
+      "contentHash": "c1a8d69c158d82ffc8024d17a5c51ff319c4a6a2302a3ac68acfb240aff22483",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
       "explanationReason": null,
-      "strongestDistractor": null
+      "strongestDistractor": null,
+      "supportingSources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+          "status": 200,
+          "checkedOn": "2026-11-28"
+        }
+      ]
     },
     {
       "itemId": "0757dbaa-8794-4897-aacd-c185a945e081",
@@ -836,7 +843,7 @@
       "sourceUrl": "https://code.claude.com/docs/en/best-practices",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "769e2147df61bb936787a00616a96bedeffc74bdc5ccacfa19aa4484f7e1e120",
+      "contentHash": "50ee9e3faab4b8721dc9b4f4e2b1241996d3ba4c2d27611b632c8b02c52a60de",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,
@@ -1291,7 +1298,7 @@
       "sourceUrl": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "83f350924d6cfdba80a7f5125a4c1b3847eec592415962f4fcce37aaf4ac42ee",
+      "contentHash": "2aaddd866c76a1292aabd2c9f9e8c19a71f01baab7c42ccaef592ce18d177ebf",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,

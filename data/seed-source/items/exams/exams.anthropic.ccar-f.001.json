@@ -352,7 +352,7 @@
       "Stop calling tools for the session",
       "Ask the API to repair the input"
     ],
-    "explanation": "The guide says that after an is_error result naming the missing parameter, Claude can call the tool again with the information filled in, and it advises limiting how many retries your loop allows. The API does not repair a bad call afterwards; preventing invalid inputs in advance is the job of strict tool use.",
+    "explanation": "The docs say that after an is_error result naming the missing parameter, Claude can call the tool again with it filled in; no retry count is promised, so your loop should limit retries. Sending that error result is a documented way to continue the conversation, so it does not by itself end the conversation with an error.",
     "keywords": [
       "anthropic-ccar-f",
       "tool-design-mcp"
@@ -752,7 +752,7 @@
       "It lets Claude skip the system prompt",
       "It reduces the output token count"
     ],
-    "explanation": "Explaining the motivation behind an instruction gives Claude more information about your goals and helps it respond in a more targeted way. It is ordinary prompt context and does not disable any safety behavior.",
+    "explanation": "Explaining the motivation behind an instruction gives Claude more information about your goals and helps it respond in a more targeted way. The guide credits that added context with better targeting rather than shorter output, while the limit you set on output tokens is the max_tokens request parameter.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
@@ -1772,7 +1772,7 @@
       "A prompt telling Claude to keep going until types pass",
       "A PreToolUse hook that typechecks before every file edit"
     ],
-    "explanation": "A Stop hook runs when Claude tries to end its turn and sends it back to work if the check fails, up to a block limit, so the gate is enforced by the harness. A prompt asking Claude to keep going leaves Claude to decide when it is satisfied.",
+    "explanation": "A Stop hook runs when Claude finishes responding and can send it back to work while the check fails, up to a block limit, so the harness enforces the gate. A PreToolUse hook runs before a tool call, so a typecheck there sees the code as it stood before that edit and is not triggered when Claude ends its turn, which leaves the last edit unchecked. A prompt asking Claude to keep going leaves Claude to decide when it is satisfied.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
