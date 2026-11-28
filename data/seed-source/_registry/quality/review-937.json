@@ -31,9 +31,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "cf01a7a3e1a6b44a2b958ed23f4a4e235a51b24156e7b86190b0da6154646b21",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "K-means clustering",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "K-means is documented as unsupervised grouping, and logistic regression is correctly rejected because it needs labeled categories the retailer does not have.",
+   "strongestDistractor": "Logistic regression"
   },
   {
    "itemId": "f8a51229-2a77-49a2-bf26-fa8199580e9b",
@@ -43,9 +45,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "68c01dba192aeb2e159b4d7342266d45590f093655850eceb89da543ff698ec3",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Multiclass classification",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Five labeled departments is a more-than-two-category problem per the AWS comparison page, and binary classification is rightly limited to two outcomes.",
+   "strongestDistractor": "Binary classification"
   },
   {
    "itemId": "2e45eb0a-3bbe-4799-a74d-deb8703ee431",
@@ -55,9 +59,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "653fb0a6169414876d9f874d6dd3d7d6d0f22628b6e18e1c11391bf561ba1a54",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Recall",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Autopilot definitions of recall (share of actual positives found) and precision (share of flagged positives that are real) match both halves of the explanation.",
+   "strongestDistractor": "Precision"
   },
   {
    "itemId": "23acf626-3392-47e6-b08e-dc590be76303",
@@ -67,9 +73,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "8976e99e8a2bac5b5a2dd34bdaac3e6251cdb4356254c5338f4b883c1f75ee13",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Batch transform",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Batch transform is documented for large datasets without a persistent endpoint, while async inference, even scaled to zero, requires creating and invoking an endpoint as the explanation says.",
+   "strongestDistractor": "Asynchronous Inference"
   },
   {
    "itemId": "9a84e928-0b33-40a6-9155-4301ebd34e77",
@@ -79,9 +87,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "f1a0b3eabccbf6ce0e70e2af0fd4daaeea579b2f6dbebf6f0cbd627b67b4cbb6",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Program the rules directly",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The AWS page says ML is unnecessary when rules and computations determine the target, and the regression option is rightly rejected as approximating an exact formula.",
+   "strongestDistractor": "Train a regression model on past invoices"
   },
   {
    "itemId": "57890924-f1f7-4dec-902c-9c572dca4160",
@@ -91,9 +101,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "90d2a553f4a8b66833cab9972e3f537d1632a1d661d5ae01a9df079e28f16fac",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Underfitting",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The fit page defines underfitting as poor training performance and overfitting as good training but poor evaluation, exactly as the explanation contrasts them.",
+   "strongestDistractor": "Overfitting"
   },
   {
    "itemId": "92c9e7ec-6e5d-48f0-8ad7-798f5392f032",
@@ -103,9 +115,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "ba56e505e345ae163222f0c55e83f08d70407674d7a0d3c2204649a3a020165d",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "SageMaker Feature Store",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Feature Store is documented to serve training and inference and reduce training-serving skew, and Model Registry is correctly limited to cataloging and versioning models.",
+   "strongestDistractor": "SageMaker Model Registry"
   },
   {
    "itemId": "f785ca5a-b788-4682-a285-d2a86bd7e1e0",
@@ -115,9 +129,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "df8e005e4711a392ac9da6b2f86f0b4ed4fb4d84fd1a0c14f6410a5672a1d66e",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "SageMaker Model Registry",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The registry page lists version management and approval status, and the explanation fairly says Pipelines only orchestrates and registers into it.",
+   "strongestDistractor": "SageMaker Pipelines"
   },
   {
    "itemId": "bb8928dd-d04a-42ec-b081-64b02a4945eb",
@@ -127,9 +143,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "f52d37dd9db73a743b9e0f692dcc6b66b77553c5519c55dc945281928231e720",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Token",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Bedrock key definitions give token and embedding as the explanation states them, so the text-unit versus numerical-vector contrast is accurate.",
+   "strongestDistractor": "Embedding"
   },
   {
    "itemId": "a7f6a026-2d91-4044-824c-68e76541271d",
@@ -139,9 +157,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "fa192bec99b2cb1dbe189f83d37c8897d63591c4dafb0c59fa8705fa6b215c64",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Shorten the prompt",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "GENCOST03-BP01 supports that shorter prompts cut token-billed cost, and the examples option, the only one a team might choose to change prompts, is rightly rejected as adding tokens.",
+   "strongestDistractor": "Add more examples to each prompt"
   },
   {
    "itemId": "6c118e77-3eb5-49f2-a6c7-2f9c0bab94dc",
@@ -151,9 +171,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "9b4ac3c8e8afb5bb98c3a684bf5bb0ac682c44363c0cf4d024c764f75d8b2827",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Hierarchical chunking",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Child retrieval replaced by parent chunks is documented only as the hierarchical strategy; the page's table and figure context rule does not give semantic chunking that parent-child design.",
+   "strongestDistractor": "Semantic chunking"
   },
   {
    "itemId": "c8d4cffa-93b2-4d63-9d73-54c58a4bcc91",
@@ -163,9 +185,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "4a11fe9f13d7606743d051013affb5f077b010255d891047b28a067b871ca5d5",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Hallucination",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The hallucination page covers false output from a model, and the prompt injection contrast agrees with the Bedrock definition of user prompts that override instructions, none of which appears here.",
+   "strongestDistractor": "Prompt injection"
   },
   {
    "itemId": "45778d2a-b91e-4ea3-9fcb-b1e4ab9af5b9",
@@ -175,9 +199,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "934d6708b4e7220aa9b8aa485fef63e739c4c41ac925434744b1f2f61dbf3b05",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Nondeterminism",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "GENOPS01-BP01 states foundation models are inherently non-deterministic, and hallucination is correctly excluded because only wording varies, not factual accuracy.",
+   "strongestDistractor": "Hallucination"
   },
   {
    "itemId": "780cccd8-3240-4ff2-8b0d-fad0a1301aa9",
@@ -187,9 +213,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "f3f47ee6895545bebeed24fa483cbe2a616f7062b821be96e9fa8538a0924ed3",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "AgentCore Gateway",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Gateway page documents conversion of APIs and Lambda functions into MCP tools with protocol translation, while the Runtime page describes hosting only, matching the contrast.",
+   "strongestDistractor": "AgentCore Runtime"
   },
   {
    "itemId": "8758f03a-d518-413f-9167-f912368e60b6",
@@ -199,9 +227,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "fcda2fff86e65408ab38357a1e6a5cf5d612faeba3768add8a92ccd15bed90cf",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Amazon Bedrock AgentCore Runtime",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Runtime is documented as serverless, framework-agnostic hosting with each user session in its own microVM, and Gateway is correctly described as connectivity rather than hosting.",
+   "strongestDistractor": "Amazon Bedrock AgentCore Gateway"
   },
   {
    "itemId": "12ec6d4f-57e2-4e55-8de1-f23de07736b5",
@@ -211,9 +241,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "1f1afb5715c9c7416f1ba30eb02c748a2be9055d400c2f7fd37093c92acbb64a",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Long-term memory in AgentCore Memory",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Memory overview uses this window-seat preference as a long-term memory example and scopes short-term memory to a single session, though raw events can be re-listed later.",
+   "strongestDistractor": "Short-term memory in AgentCore Memory"
   },
   {
    "itemId": "777ddc34-93f0-4c86-99ed-5015a31167f9",
@@ -223,9 +255,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "60c7b4d5bff8c42f0cb2f64ca43b400cd8f9c3cc06785c0ea0c6abc294c6f9e2",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Strands Agents",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Prescriptive Guidance confirms Strands Agents is an open-source model-driven SDK first released by AWS, and the Kiro overview presents Kiro as a coding service, not an agent-building SDK.",
+   "strongestDistractor": "Kiro"
   },
   {
    "itemId": "b69a69e6-e7f2-46f9-adce-24a2e0a4f463",
@@ -235,9 +269,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "968fccb8516febedd9e23f28f5e03f3a19ac81f66b9726ffff43adc559fc710a",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Kiro",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Kiro documentation overview states prompts become specs then code, docs and tests, and Strands is accurately set apart as an SDK for building one's own agents.",
+   "strongestDistractor": "Strands Agents"
   },
   {
    "itemId": "703dce70-dcc1-44f6-9765-d81183ece963",
@@ -247,9 +283,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "4a53818d9ceaedaa314cb837415ef946a761ade06d527b30f78d1521a638e3a1",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Prompt caching",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Prompt caching docs use the repeated-document question case for lower latency and input cost, and batch inference is documented as asynchronous, so unfit for waiting users.",
+   "strongestDistractor": "Batch inference"
   },
   {
    "itemId": "ec1b02ca-48f2-47fa-8ba1-a3e75f52e739",
@@ -259,9 +297,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "84c869c960e8f374d416909c211b3517840beb3fced50cd8fa0cff13e989c70c",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Stop sequences",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The parameters page says a generated stop sequence halts generation and response length limits token counts, so both the key and the length contrast hold.",
+   "strongestDistractor": "Maximum response length"
   },
   {
    "itemId": "210dce88-8ab9-408a-8b0e-56cc8a49d603",
@@ -271,9 +311,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "b7d217e26ee5f3c4e30dac9ca8fa0d9fe7a2f2c29898c9b038c39e7dd888cd6e",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Chain-of-thought prompting",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The AWS page's intermediate-steps description backs the key, and the explanation carefully limits zero-shot to lacking examples, which leaves room for zero-shot CoT without error.",
+   "strongestDistractor": "Zero-shot prompting"
   },
   {
    "itemId": "d62770a6-c0c8-4c67-8814-1e1dc60f7e39",
@@ -283,9 +325,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "904c7ddec2fc588b79ac747fb6284cb03ec271a822e157c173274192af574398",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Zero-shot prompting",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Bedrock guidelines define a shot as a paired input and output, so the unlabeled review is not a shot and the prompt is zero-shot, as explained.",
+   "strongestDistractor": "Single-shot prompting"
   },
   {
    "itemId": "7e6d3aac-5cc7-4469-bee6-9fc79d1e53d8",
@@ -295,9 +339,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "90ddd33958e13bdfbaca389fc4c65c12bca63ae81ecde8b0121bbf2ebb258ca7",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Prompt management",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Prompt management docs list variables, variants, versions and reuse across workflows, and evaluation jobs only score outputs, which is the contrast given.",
+   "strongestDistractor": "Model evaluation"
   },
   {
    "itemId": "bffe44a8-328e-4f6e-b230-4109653eae6d",
@@ -307,9 +353,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "e2c5573980f21dbfd8a1ae33da75b53288f12c5ce16d6571b03706b628e7bffc",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Prompt leakage",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The prompt attack page gives a near-identical repeat-everything example for prompt leakage and defines jailbreaks as bypassing safety to produce harmful content.",
+   "strongestDistractor": "Jailbreak"
   },
   {
    "itemId": "94731e1f-5921-4808-a3c8-dcb2bad3fb08",
@@ -319,9 +367,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "03c91d7605f97d07617194ede46c6c5a21c419deb8876365e4cc50dc6976479c",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "The pgvector extension",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Aurora knowledge base page requires pgvector 0.5.0 or higher, and pg_stat_statements is truthfully a query statistics extension without vector storage.",
+   "strongestDistractor": "The pg_stat_statements extension"
   },
   {
    "itemId": "24e1c076-d5a9-4500-ae23-d36f8f5b5385",
@@ -331,9 +381,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "dd85af3c41b1d423bd00007346bce57add8a0aca854e949b6388ea13a8bfd1d9",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "ROUGE",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The fine-tuning metrics page defines ROUGE as n-gram overlap with human reference text and perplexity as next-word prediction quality, matching the explanation.",
+   "strongestDistractor": "Perplexity"
   },
   {
    "itemId": "b707100b-b436-4de8-9d55-7c6f41f2facd",
@@ -343,9 +395,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "50d275c2163633517210e3fa72a2899f1c35620247d61aeb0303701ca74a4944",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "A model evaluation job that uses human workers",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Evaluation docs say human-worker jobs can use company employees or experts, while judge-model jobs have a second LLM score responses, as the explanation says.",
+   "strongestDistractor": "A model evaluation job that uses a judge model"
   },
   {
    "itemId": "3332ada3-ddbc-4e4e-a9a3-46b7c4988d96",
@@ -355,9 +409,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "ba671295c6e07cd1fa586619d39dcf29e9ab781aa69c63cbcacaf48a23bde6e3",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Context coverage",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The metrics table defines context coverage against ground truth information and context relevance against the questions, so both statements are exact.",
+   "strongestDistractor": "Context relevance"
   },
   {
    "itemId": "5a2b1484-86c5-4a70-835b-300e38435ae9",
@@ -367,9 +423,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "b69be5472055bd38362121d194c2c96c099096ffc7423e83d23f49aa29f711c5",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Reinforcement learning from human feedback",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The RLHF page says human feedback enters the reward function for better alignment, and distillation is correctly described as teacher-to-student transfer without human raters.",
+   "strongestDistractor": "Model distillation"
   },
   {
    "itemId": "da2e0717-508d-4d18-83e2-672071646ed7",
@@ -379,9 +437,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "d8e93d3024d9f97deec3e4d77eadbc0430a2fa47326a5fa7cbc33930d39ca48a",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Class imbalance",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Clarify CI page defines imbalance as fewer training samples for one facet with biased predictions, and drift is rightly distinguished as change over time.",
+   "strongestDistractor": "Concept drift"
   },
   {
    "itemId": "331d27ea-b127-42e5-b3f6-846d36926b2a",
@@ -391,9 +451,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "dde4f597e34ebce9a7fdfbe0b735547acf72145f2fd731338e833029e878e3a1",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "A linear regression model",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Prescriptive Guidance names linear regression coefficients as direct importance measures for simple interpretable models, and deep networks are fairly described as harder to read.",
+   "strongestDistractor": "A deep neural network with many layers"
   },
   {
    "itemId": "22771331-aaf5-48eb-9e70-7e66fc3d7c2c",
@@ -403,9 +465,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "0cdf16880ec78bd200315a699a2f0a699f7447b0e6b9d9f1b007e8fa90039502",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Content filters",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Content filters list hate and insults for inputs and outputs with set strength, whereas denied topics are user-defined subjects that return a block, as stated.",
+   "strongestDistractor": "Denied topics"
   },
   {
    "itemId": "6b719e19-5477-47f6-8542-8e99782b63e9",
@@ -415,9 +479,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "492806882f4562ca8aa4d97b8cfc5992fde99d947922e19f3d10035001499745",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "AWS AI Service Cards",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Rekognition service card states the card's purpose in matching terms and has a limitations section, and Model Cards are customer-authored records per SageMaker docs.",
+   "strongestDistractor": "Amazon SageMaker Model Cards"
   },
   {
    "itemId": "a494c8e6-0ac3-4d77-be03-0fc4b5e56349",
@@ -427,9 +493,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "c17327225ea7481eab4ccbbe6743a104cb730cc79d57260a77a936e9255cd458",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Controllability",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "AWS defines controllability as monitoring and steering behavior and explainability as understanding and evaluating outputs, so the act-versus-understand contrast follows from those definitions.",
+   "strongestDistractor": "Explainability"
   },
   {
    "itemId": "874565dc-879f-4d17-9c97-8a333373ffd2",
@@ -439,9 +507,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "a31e740dab51015876e2d3450afcb50cbe34067e24cb2476c344b4a9d29dd799",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Distill it into a smaller model",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "GENSUS03-BP01 recommends distilling into a smaller model with similar performance and advises against relying on large general-purpose ones, supporting both sentences.",
+   "strongestDistractor": "Switch to a larger general-purpose model"
   },
   {
    "itemId": "28d92214-e735-4a68-a96d-8ce6ec991460",
@@ -451,9 +521,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "51906938b31fc477efbbf6f0987ceec9d919b86c4e95ce61edaa7b7cfa0f2877",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Amazon Macie",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Macie's page covers ML and pattern matching discovery of sensitive data in S3, and Inspector's page limits it to software vulnerabilities and network exposure.",
+   "strongestDistractor": "Amazon Inspector"
   },
   {
    "itemId": "2b545327-6fd2-49b8-8ab6-728fcfb8bee1",
@@ -463,9 +535,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "7e8ad218c9412c6c68d0c98778fafb98abd7cd330d48ab2ec6078c4acc78e217",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "AWS CloudTrail",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Bedrock CloudTrail page confirms requester, time and IP address are recorded, and AWS Config is accurately limited to resource configuration history.",
+   "strongestDistractor": "AWS Config"
   },
   {
    "itemId": "c31efd7e-6cf9-4867-8115-72a073184bc5",
@@ -475,9 +549,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "54436b59399252e742f4ea27dffd16894e7b4b294eb9c94b0b022981064b4bd0",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "A guardrail sensitive information filter set to mask",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "Mask mode is documented for conversation summaries with names and emails replaced by PII type, and denied topics block the exchange rather than replace values.",
+   "strongestDistractor": "A guardrail denied topic that covers personal details"
   },
   {
    "itemId": "cb73d75c-3374-4898-b1c0-5b53cd485120",
@@ -487,9 +563,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "048b3d9dc6d8ab84bc40df1ca91e8230503a66d63bab074ef10ffcdb628d116d",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Scope 4",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The scoping matrix defines Scope 4 as fine-tuning a third-party model with business data, Scope 3 as using it unmodified and Scope 5 as trained from scratch.",
+   "strongestDistractor": "Scope 3"
   },
   {
    "itemId": "4810081c-f9d6-4b8a-8277-ecf2c451113c",
@@ -499,9 +577,11 @@
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
    "contentHash": "812636dd7ad097d9e6c30d7248b03da485a342447cf3f730d60eaba48655b7e0",
-   "reviewerAnswer": null,
-   "explanationCheck": null,
-   "resolution": null
+   "reviewerAnswer": "Amazon Bedrock AgentCore Identity",
+   "explanationCheck": "pass",
+   "resolution": "",
+   "explanationReason": "The Identity page describes agent identity and credential management for third-party access on users' behalf, and Memory is documented only for remembering interactions.",
+   "strongestDistractor": "Amazon Bedrock AgentCore Memory"
   }
  ]
 }
