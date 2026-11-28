@@ -1018,13 +1018,13 @@
       "strongestDistractor": null
     },
     {
-      "itemId": "1d165ee4-f8f1-4044-b65c-3713128eb275",
+      "itemId": "a5e6526c-a66f-4633-bd70-cbf89e2ac213",
       "questionType": "scenario",
       "domain": "foundation-models",
-      "sourceUrl": "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html",
+      "sourceUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
       "sourceStatus": 200,
       "checkedOn": "2026-11-28",
-      "contentHash": "cefc960796908898055cabc920ae652a49fa808153a7dd0a71d32870ec42e3a1",
+      "contentHash": "0682e0e05b255885aa10d5c16ba4d59c97f6ed5e5db4a9c0f407279ee63b6b81",
       "reviewerAnswer": null,
       "explanationCheck": null,
       "resolution": null,

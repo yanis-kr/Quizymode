@@ -168,25 +168,25 @@
     "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html"
   },
   {
-    "itemId": "1d165ee4-f8f1-4044-b65c-3713128eb275",
-    "seedId": "f7f11543-5367-4027-ae4d-8c111af364c2",
+    "itemId": "a5e6526c-a66f-4633-bd70-cbf89e2ac213",
+    "seedId": "9100e1f8-9819-42bd-85ea-4bd86728f247",
     "category": "exams",
     "navigationKeyword1": "aws",
     "navigationKeyword2": "aif-c01",
-    "question": "An image generated from a prompt about a ship at sea should contain no clouds. With Amazon Nova Canvas, where should that exclusion be specified?",
-    "correctAnswer": "In the negative prompt",
+    "question": "An insurer wants a programmatic Amazon Bedrock model evaluation to reflect the kinds of questions its own policyholders ask. What should it give the evaluation job?",
+    "correctAnswer": "A custom prompt dataset",
     "incorrectAnswers": [
-      "In the stop sequences",
-      "In the Top K setting",
-      "In a guardrail word filter"
+      "A built-in prompt dataset",
+      "A larger response length limit",
+      "A guardrail word filter"
     ],
-    "explanation": "Nova Canvas negative prompts, passed as negativeText, exclude objects or styles that might otherwise appear in the image. A word filter blocks listed words in prompts or responses, which does not steer what the image model draws.",
+    "explanation": "A programmatic model evaluation job accepts a custom prompt dataset that you tailor to your own use case, so it can contain the insurer's kinds of questions. A built-in dataset is available ready-made, but it is not tailored to this company's policyholders.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
       "foundation-models"
     ],
-    "source": "https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html"
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
   },
   {
     "itemId": "004158f4-9c9c-4370-b6e9-cb6bc5865d76",
