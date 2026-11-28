@@ -270,7 +270,7 @@
    "sourceUrl": "https://aws.amazon.com/what-is/prompt-engineering/",
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
-   "contentHash": "a95246f41ab86d882215ff33e93f45dc12e91e10373184e50175f7e587adf53f",
+   "contentHash": "b7d217e26ee5f3c4e30dac9ca8fa0d9fe7a2f2c29898c9b038c39e7dd888cd6e",
    "reviewerAnswer": null,
    "explanationCheck": null,
    "resolution": null
@@ -414,7 +414,7 @@
    "sourceUrl": "https://docs.aws.amazon.com/ai/responsible-ai/rekognition-face-matching/overview.html",
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
-   "contentHash": "b6c49619effb9bcf4d6d40c0310c682d413e12156460dfafb5f4c52c3d4c37a8",
+   "contentHash": "492806882f4562ca8aa4d97b8cfc5992fde99d947922e19f3d10035001499745",
    "reviewerAnswer": null,
    "explanationCheck": null,
    "resolution": null
@@ -426,7 +426,7 @@
    "sourceUrl": "https://aws.amazon.com/ai/responsible-ai/",
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
-   "contentHash": "7bea3dc67658009e4becaf07a54ae674d26ed467d68f53f04a0340694280196e",
+   "contentHash": "c17327225ea7481eab4ccbbe6743a104cb730cc79d57260a77a936e9255cd458",
    "reviewerAnswer": null,
    "explanationCheck": null,
    "resolution": null
@@ -498,7 +498,7 @@
    "sourceUrl": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html",
    "sourceStatus": 200,
    "checkedOn": "2026-11-28",
-   "contentHash": "de0f7d6254dff10a9e329250ad954c86aff4ebf0bf9e6faaad546930489c222d",
+   "contentHash": "812636dd7ad097d9e6c30d7248b03da485a342447cf3f730d60eaba48655b7e0",
    "reviewerAnswer": null,
    "explanationCheck": null,
    "resolution": null

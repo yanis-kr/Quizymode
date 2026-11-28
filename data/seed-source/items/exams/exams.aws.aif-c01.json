@@ -1482,7 +1482,7 @@
       "Negative prompting",
       "Prompt templating"
     ],
-    "explanation": "Chain-of-thought prompting breaks a complex question into logical intermediate steps, which supports better reasoning. A prompt template standardizes wording but does not by itself make the model reason step by step.",
+    "explanation": "Chain-of-thought prompting breaks a complex question into smaller logical steps, so the model solves it through intermediate results instead of answering directly. Zero-shot prompting only means that no worked examples are supplied, so by itself it does not ask for any intermediate steps.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -1734,7 +1734,7 @@
       "AWS Artifact compliance reports",
       "AWS Trusted Advisor checks"
     ],
-    "explanation": "AI Service Cards are AWS-published transparency documents about its AI services. SageMaker Model Cards are records that customers create to document their own models.",
+    "explanation": "An AI Service Card documents an AWS AI service's intended use cases and limitations, how the service uses machine learning, and key considerations for designing and using it responsibly. SageMaker Model Cards are records that customers create to document their own models.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -1755,7 +1755,7 @@
       "Transparency",
       "Fairness"
     ],
-    "explanation": "Controllability is the dimension about mechanisms to monitor and steer AI system behavior. Explainability concerns understanding and evaluating outputs, which does not by itself let anyone steer the system.",
+    "explanation": "Controllability fits because the need is to act on the system, watching its behavior and correcting its course, and not only to learn about it. Explainability, the closest alternative, concerns understanding and evaluating outputs, which informs people but does not steer anything.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -1881,7 +1881,7 @@
       "Amazon Bedrock Guardrails",
       "AWS Artifact"
     ],
-    "explanation": "AgentCore Identity manages identities, authorization, and credentials so agents can access resources and third-party services for users. Guardrails filters content in prompts and responses and does not manage agent credentials.",
+    "explanation": "AgentCore Identity is built for agent identity and credential management, so an agent can securely access third-party services on behalf of users. AgentCore Memory lets agents remember past interactions and conversation context, but it does not manage their identities or credentials.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
