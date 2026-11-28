@@ -36,7 +36,9 @@ SENTENCE_BREAK = re.compile(r"(?<=[.!?])[\"')]*\s+(?=[\"'(]*[A-Z0-9])")
 EXAMS: dict[str, dict[str, object]] = {
     "aif-c01": {
         "file_stem": "exams.aws.aif-c01",
-        "min_items": 90,
+        "min_items": 130,
+        # Every item, originals included, meets the whole-set rules from this slice on (#938).
+        "whole_set": True,
         "weights": {
             "ml-fundamentals": 20,
             "genai-fundamentals": 24,
@@ -90,7 +92,280 @@ SLICES: tuple[dict[str, object], ...] = (
         },
         "tolerance": 2,
     },
+    {
+        "issue": 938,
+        "exam": "aif-c01",
+        "added": 40,
+        "domain_targets": {
+            "ml-fundamentals": 2,
+            "genai-fundamentals": 10,
+            "foundation-models": 15,
+            "responsible-ai": 6,
+            "ai-security": 7,
+        },
+        "tolerance": 2,
+    },
 )
+
+MAX_SHARE_DRIFT = 5  # percentage points between a domain's share of a whole set and its guide weight
+FROZEN_FIELDS = ("question", "correctAnswer", "incorrectAnswers")
+
+# Question, correct answer and incorrect answers of the original items at source commit d64e4a70.
+# A change is allowed only when the item's latest review row records the error and its source.
+FROZEN_ORIGINALS: dict[str, dict[str, tuple[str, str, tuple[str, ...]]]] = {
+    "aif-c01": {
+        "5efe3bb9-c19d-43e9-a6f2-db4379153b90": (
+            "Which AWS service is the platform for building generative AI applications and agents at production scale?",
+            "Amazon Bedrock",
+            ("Amazon Rekognition", "Amazon Polly", "Amazon SQS"),
+        ),
+        "df28866d-89ff-49e8-911a-253e3727c2c0": (
+            "Which AWS service gives access to foundation models from leading AI companies?",
+            "Amazon Bedrock",
+            ("Amazon Textract", "Amazon Transcribe", "Amazon Translate"),
+        ),
+        "396d7719-2322-4dd6-9679-dc3a36cbcd08": (
+            "Which AWS service analyzes images and videos with machine learning?",
+            "Amazon Rekognition",
+            ("Amazon Comprehend", "Amazon Polly", "Amazon Route 53"),
+        ),
+        "94e9de36-3e45-4a58-97fb-3a0ee1c037fe": (
+            "Which AWS service extracts text and structured data from documents?",
+            "Amazon Textract",
+            ("Amazon Translate", "Amazon Lex", "Amazon CloudWatch"),
+        ),
+        "a413b5db-c1f8-46c4-a5ea-5c1cb48a6a69": (
+            "Which AWS service derives insights from text in documents, emails, and reviews?",
+            "Amazon Comprehend",
+            ("Amazon Rekognition", "Amazon Polly", "AWS Lambda"),
+        ),
+        "a4619a79-23a1-4d22-81c9-0dbbd41aad81": (
+            "Which AWS service automatically converts speech to text?",
+            "Amazon Transcribe",
+            ("Amazon Translate", "Amazon Textract", "Amazon EventBridge"),
+        ),
+        "ad5c9031-96bc-4d19-98ca-36a75685d190": (
+            "Which AWS service provides neural machine translation?",
+            "Amazon Translate",
+            ("Amazon Textract", "Amazon Rekognition", "Amazon S3"),
+        ),
+        "7b2af294-345f-4a88-bc6c-242bd87f4a10": (
+            "Which AWS service turns text into natural-sounding speech?",
+            "Amazon Polly",
+            ("Amazon Comprehend", "AWS CloudTrail", "Amazon SQS"),
+        ),
+        "81d8642a-a2f6-4092-8621-fede3d0d2a58": (
+            "Which AWS service adds AI-powered chatbots to applications?",
+            "Amazon Lex",
+            ("Amazon Aurora", "Amazon EFS", "AWS Backup"),
+        ),
+        "eccf0efc-142d-4323-8488-6f9537596447": (
+            "Which AWS service delivers personalized recommendations in real time?",
+            "Amazon Personalize",
+            ("Amazon Route 53", "AWS CloudFormation", "Amazon EBS"),
+        ),
+        "22b69b39-2e97-42ab-adfa-26b0e5fb055a": (
+            "Which AWS service builds, trains, and deploys AI models with fully managed infrastructure?",
+            "Amazon SageMaker AI",
+            ("Amazon CloudFront", "AWS WAF", "Amazon SNS"),
+        ),
+        "49ba5585-1e28-4065-b6f6-cd28261970df": (
+            "Which Amazon Bedrock feature helps block harmful content in generative AI applications?",
+            "Bedrock Guardrails",
+            ("AWS Auto Scaling", "Amazon Route 53 health checks", "Amazon EBS snapshots"),
+        ),
+        "4dc8c5b4-e3ed-4e4a-9fe4-ec547093a18a": (
+            "A team has past house sales with final prices and wants to predict prices for new listings. Which learning approach fits?",
+            "Supervised learning",
+            ("Unsupervised learning", "Reinforcement learning", "Dimensionality reduction"),
+        ),
+        "de33d73f-40ad-42b8-a45f-47651c7eb932": (
+            "A model scores very well on training data but poorly on new test data. What is the most likely problem?",
+            "Overfitting",
+            ("Underfitting", "Class imbalance", "Low learning rate"),
+        ),
+        "acf44cab-d23e-4ce2-8076-1f2f0ed7488f": (
+            "Which technique halts training before a model starts learning noise in the data?",
+            "Early stopping",
+            ("Data augmentation", "Feature scaling", "Batch inference"),
+        ),
+        "f9e86ce1-5479-4069-b6e9-3d9c3da9dc04": (
+            "In reinforcement learning, what is the positive, negative, or zero value an agent receives after an action?",
+            "Reward",
+            ("Label", "Embedding", "Hyperparameter"),
+        ),
+        "49fbf4ad-d142-486f-8086-4960a6d1e787": (
+            "Requests have payloads up to 1 GB and take up to an hour, with near real-time needs. Which SageMaker AI inference option fits?",
+            "Asynchronous inference",
+            ("Real-time inference", "Serverless Inference", "SageMaker Neo"),
+        ),
+        "5678adee-fbd3-4ac0-84e8-9d0329a025be": (
+            "A model gets bursts of traffic with idle periods in between and can tolerate cold starts. Which SageMaker AI inference option fits best?",
+            "Serverless Inference",
+            ("Real-time inference", "Asynchronous inference", "Provisioned Throughput"),
+        ),
+        "920eec57-bebb-4daf-9a9c-7f3ab20c1808": (
+            "A business analyst wants to predict customer churn from their own data without writing code. Which tool fits?",
+            "Amazon SageMaker Canvas",
+            ("Amazon SageMaker Clarify", "Amazon Augmented AI", "Amazon SageMaker Model Monitor"),
+        ),
+        "4a7f702a-eda7-4d91-bf19-6a5c60c178f4": (
+            "You want more predictable, less creative model output. How should you change temperature?",
+            "Lower it",
+            ("Raise it", "Set it equal to Top K", "Remove the stop sequence"),
+        ),
+        "cc956e57-1215-4279-bb2b-acde555b77d7": (
+            "What does setting Top K to 50 do during text generation?",
+            "Samples from the 50 likeliest tokens",
+            ("Caps the response at 50 tokens", "Keeps the top 50% of probability", "Stops after 50 sentences"),
+        ),
+        "f3e6d89c-26bd-4a66-b217-51c501bd4cf0": (
+            "Foundation models are typically pretrained on what kind of data?",
+            "Broad, mostly unlabeled data",
+            ("Small hand-labeled datasets", "Only structured tabular data", "Rewards from a game environment"),
+        ),
+        "906e3d4d-2313-4af3-8a9a-5e4910ece081": (
+            "Why can transformer models train much faster on GPUs than older recurrent networks?",
+            "They process whole sequences in parallel",
+            ("They have far fewer parameters", "They skip tokenization", "They read one word at a time"),
+        ),
+        "518c7e32-79fc-470a-9de5-000d1487855d": (
+            "In machine learning, what are embeddings?",
+            "Numerical vectors representing objects",
+            ("Compressed copies of model weights", "Labels added by human annotators", "Rules that block harmful output"),
+        ),
+        "8b8e42ae-a676-4f5e-8db6-9b7d3c1dc405": (
+            "Which generative model type creates data by making controlled random changes to a sample and then reversing them?",
+            "Diffusion model",
+            ("Generative adversarial network", "Variational autoencoder", "Decision tree"),
+        ),
+        "85a55843-083e-4f17-9aab-f2ff15b8495b": (
+            "You customized a foundation model in Amazon Bedrock. What must you purchase before you can use it?",
+            "Provisioned Throughput",
+            ("A batch inference job", "A Guardrails version", "Reserved EC2 Instances"),
+        ),
+        "b552af71-e58a-465d-909b-6f645372aaa8": (
+            "Which commitment terms can you choose for Amazon Bedrock Provisioned Throughput?",
+            "None, 1 month, or 6 months",
+            ("1 year or 3 years", "Hourly, daily, or weekly", "Only 12 months"),
+        ),
+        "36b3e354-d7c0-4a2f-8fa8-1f5d76302684": (
+            "You need to run thousands of prompts overnight, read from and written to Amazon S3. Which Bedrock option fits?",
+            "Batch inference",
+            ("Provisioned Throughput", "Response streaming", "Model invocation logging"),
+        ),
+        "91cd278c-9567-49b1-9ca2-1614717bc6ae": (
+            "A chatbot must answer from company documents that change weekly, without retraining the model. Which approach fits?",
+            "Retrieval Augmented Generation",
+            ("Continued pretraining", "Supervised fine-tuning", "Model distillation"),
+        ),
+        "95da3eed-3f2c-4d5e-8ffc-a44c46a5d09d": (
+            "In a typical RAG pipeline, where are document embeddings stored so relevant content can be retrieved?",
+            "A vector database",
+            ("The model's weights", "The prompt template", "A guardrail policy"),
+        ),
+        "dae0764b-9744-4b6d-8d84-0012e6c423f1": (
+            "What lets users of an Amazon Bedrock knowledge base check which document an answer came from?",
+            "Citations in the response",
+            ("Stop sequences", "Provisioned Throughput", "Word filters"),
+        ),
+        "06728a40-8447-4af8-8f74-cd2ddd0c650e": (
+            "In Amazon Bedrock Agents, which component defines the actions the agent can perform, such as calling company APIs?",
+            "Action group",
+            ("Knowledge base", "Guardrail", "Inference profile"),
+        ),
+        "453a6f50-035e-42be-9d58-44fc2dec0a7b": (
+            "Which Bedrock customization method trains a model on labeled input-output examples?",
+            "Supervised fine-tuning",
+            ("Few-shot prompting", "Reinforcement fine-tuning", "Retrieval Augmented Generation"),
+        ),
+        "d07e4acf-e74c-47b6-8677-e3af796a11d6": (
+            "Which customization method transfers knowledge from a large teacher model to a smaller, cheaper student model?",
+            "Distillation",
+            ("Supervised fine-tuning", "Continued pretraining", "Prompt chaining"),
+        ),
+        "7b9eeab4-ac4d-4389-9d99-7e6796e0edef": (
+            "Which Bedrock customization method uses reward functions to score responses instead of labeled pairs?",
+            "Reinforcement fine-tuning",
+            ("Supervised fine-tuning", "Distillation", "Few-shot prompting"),
+        ),
+        "b848daf5-a127-45f8-a383-b18162f1e760": (
+            "A prompt shows two headlines with their sentiment labels, then asks for the label of a third. What technique is this?",
+            "Few-shot prompting",
+            ("Zero-shot prompting", "Fine-tuning", "Prompt injection"),
+        ),
+        "ccf05644-3bf2-4462-b852-48249fc6a746": (
+            "Which Bedrock evaluation type uses a second LLM to score each response and explain the score?",
+            "LLM-as-a-judge evaluation",
+            ("Human worker evaluation", "Built-in dataset evaluation", "Contextual grounding check"),
+        ),
+        "d23e6a9f-70bb-430e-98f2-8078c4a3de06": (
+            "In Bedrock automatic evaluation, which metric measures accuracy for text summarization?",
+            "BERTScore",
+            ("NLP-F1", "Word error rate", "Real world knowledge score"),
+        ),
+        "4d963382-d457-4f1a-927f-ff0074feac1c": (
+            "Which SageMaker AI feature offers pretrained open-source models you can fine-tune and deploy from Studio?",
+            "SageMaker JumpStart",
+            ("SageMaker Canvas", "SageMaker Model Cards", "SageMaker Clarify"),
+        ),
+        "0a2df676-7395-41c1-982b-b49398e6f2b0": (
+            "A banking chatbot must refuse questions seeking investment advice. Which Bedrock Guardrails policy fits best?",
+            "Denied topics",
+            ("Word filters", "Contextual grounding checks", "Sensitive information filters"),
+        ),
+        "f30c3c31-a438-440e-bd66-9133255ec057": (
+            "Which Bedrock Guardrails check flags RAG answers that are not supported by the retrieved source?",
+            "Contextual grounding check",
+            ("Content filter", "Denied topic", "Word filter"),
+        ),
+        "5375b653-2b63-4bfe-ae89-6097c2961c20": (
+            "Which SageMaker AI capability detects bias in training data and explains predictions using feature attributions?",
+            "SageMaker Clarify",
+            ("SageMaker Canvas", "SageMaker JumpStart", "Amazon Augmented AI"),
+        ),
+        "c87330b6-3336-4677-a9ab-d173b1a3befc": (
+            "Which AWS service sends low-confidence ML predictions to people for review?",
+            "Amazon Augmented AI",
+            ("SageMaker Clarify", "Amazon Comprehend", "SageMaker Model Monitor"),
+        ),
+        "3a6d67e2-31d5-4169-9a17-d0ad7911f7a2": (
+            "Which responsible AI dimension means producing correct outputs even with unexpected or adversarial inputs?",
+            "Veracity and robustness",
+            ("Controllability", "Transparency", "Fairness"),
+        ),
+        "fe27e56b-84fb-4a7d-9c39-ccb576b3c01b": (
+            "Can foundation model providers on Amazon Bedrock see customers' prompts and completions?",
+            "No, they have no access",
+            ("Yes, for model training", "Only for open-weight models", "Only if logging is enabled"),
+        ),
+        "3dbcd99b-c0fe-4b61-81e7-c05cb2e0c833": (
+            "How can an application in a VPC reach Amazon Bedrock without traffic going over the internet?",
+            "An interface VPC endpoint",
+            ("An internet gateway", "A NAT gateway", "A public subnet route"),
+        ),
+        "3e54881e-578f-42f3-84fd-cb42c52787bf": (
+            "Which destinations does Amazon Bedrock model invocation logging support?",
+            "CloudWatch Logs and Amazon S3",
+            ("Amazon SQS and Amazon SNS", "AWS Config and Security Hub", "Kinesis and DynamoDB"),
+        ),
+        "672bf56a-1c09-4467-bf28-2add77a2a28e": (
+            "An auditor asks for AWS SOC and ISO compliance reports. Where can you download them on demand?",
+            "AWS Artifact",
+            ("AWS Config", "Amazon Inspector", "AWS Trusted Advisor"),
+        ),
+        "e31dde5a-de2f-48f5-9035-16d1d6d2c126": (
+            "Under the AWS shared responsibility model, who manages encryption options for data an AI app stores in AWS?",
+            "The customer",
+            ("AWS", "The model provider", "AWS and the model provider jointly"),
+        ),
+        "0a275639-b2ae-4949-bd11-5ad516fa9760": (
+            "Which SageMaker AI feature records a model's intended uses and risk rating in one place for audits?",
+            "SageMaker Model Cards",
+            ("SageMaker JumpStart", "SageMaker Canvas", "Amazon Augmented AI"),
+        ),
+    },
+}
 
 
 def load_review(issue: int) -> dict:
@@ -111,6 +386,10 @@ def sentence_count(text: str) -> int:
 
 def domain_keywords(item: SourceItem, exam: dict) -> list[str]:
     return [k for k in (item.keywords or []) if k in exam["weights"]]
+
+
+def whole_sets() -> list[tuple[str, dict]]:
+    return [(name, exam) for name, exam in EXAMS.items() if exam.get("whole_set")]
 
 
 def is_iso_date(value: object) -> bool:
@@ -200,6 +479,59 @@ class ExamBankTests(unittest.TestCase):
             for domain, target in entry["domain_targets"].items():
                 with self.subTest(issue=entry["issue"], domain=domain):
                     self.assertLessEqual(abs(counts[domain] - target), entry["tolerance"], dict(counts))
+
+    # Whole set (#938 AC3)
+    def exam_items(self, exam: dict) -> list[SourceItem]:
+        return [self.items[r["itemId"]] for r in raw_exam_items(exam)]
+
+    def test_whole_set_items_are_well_sourced_and_explained(self) -> None:
+        for name, exam in whole_sets():
+            for item in self.exam_items(exam):
+                with self.subTest(exam=name, item=item.item_id):
+                    self.assertEqual(len(domain_keywords(item, exam)), 1)
+                    url = urlparse(item.source or "")
+                    self.assertEqual(url.scheme, "https")
+                    self.assertIn(url.hostname, exam["hosts"])
+                    self.assertIn(sentence_count(item.explanation or ""), (1, 2, 3))
+
+    def test_whole_set_domain_shares_follow_the_weights(self) -> None:
+        for name, exam in whole_sets():
+            items = self.exam_items(exam)
+            counts = Counter(k for item in items for k in domain_keywords(item, exam))
+            for domain, weight in exam["weights"].items():
+                with self.subTest(exam=name, domain=domain):
+                    share = 100 * counts[domain] / len(items)
+                    self.assertLessEqual(abs(share - weight), MAX_SHARE_DRIFT, dict(counts))
+
+    def test_whole_set_items_are_all_reviewed(self) -> None:
+        # Source status, check date, hash and reviewer fields of these rows are checked by the row tests below.
+        for name, exam in whole_sets():
+            with self.subTest(exam=name):
+                missing = [i.item_id for i in self.exam_items(exam) if i.item_id not in self.latest_rows]
+                self.assertEqual(missing, [])
+
+    # Frozen originals (#938 AC6)
+    def test_original_items_are_unchanged_unless_an_error_is_recorded(self) -> None:
+        for name, frozen in FROZEN_ORIGINALS.items():
+            self.assertEqual(list(frozen), EXAMS[name]["original_ids"])
+            for item_id, (question, correct, incorrect) in frozen.items():
+                with self.subTest(exam=name, item=item_id):
+                    self.assertIn(item_id, self.items)
+                    item = self.items[item_id]
+                    actual = (item.question, item.correct_answer, tuple(item.incorrect_answers))
+                    changed = [f for f, now, then in zip(FROZEN_FIELDS, actual, (question, correct, incorrect)) if now != then]
+                    # A later review row may drop the note, so every review that lists the item is searched.
+                    corrections = [
+                        row["correction"]
+                        for review in self.reviews.values()
+                        for row in review["items"]
+                        if row["itemId"] == item_id and row.get("correction")
+                    ]
+                    recorded = {f for c in corrections for f in c["fields"]}
+                    self.assertEqual([f for f in changed if f not in recorded], [], "changed without a recorded error")
+                    for correction in corrections:
+                        self.assertTrue(str(correction.get("error") or "").strip())
+                        self.assertRegex(str(correction.get("source") or ""), r"^https://\S+$")
 
     # AC4
     def test_review_records_guide(self) -> None:

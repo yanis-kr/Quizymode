@@ -139,7 +139,10 @@ test("#723 AC1: main writes only into dist/, dated from the scope's seed files",
 
     assert.deepEqual(snapshot(), before);
     assert.deepEqual(asked, [
-      ["data/seed-source/items/exams/exams.aws.aif-c01.json"],
+      [
+        "data/seed-source/items/exams/exams.aws.aif-c01.001.json",
+        "data/seed-source/items/exams/exams.aws.aif-c01.002.json",
+      ],
       ["data/seed-source/items/exams/exams.anthropic.ccar-f.json"],
     ]);
     const written = fs
