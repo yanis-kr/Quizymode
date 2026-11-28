@@ -1,10 +1,14 @@
 // Serves the production web build (src/Quizymode.Web/dist) to a Playwright page under the production
-// Content-Security-Policy, without a server (#918, AC 4.6.27). Every other origin is answered with empty JSON, so the
-// check never reaches the production API or sign-in service.
+// Content-Security-Policy, without a server (#918, AC 4.6.27). Addresses go through the CloudFront SPA rewrite
+// Function (#723). Every other origin is answered by the test (empty JSON by default), so the check never reaches the
+// production API or sign-in service.
 import fs from "node:fs";
 import path from "node:path";
 
 export const BUILT_APP_ORIGIN = "https://built.quizymode.test";
+
+const rewriteSource = fs.readFileSync(new URL("./cloudfront/spa-rewrite.js", import.meta.url), "utf8");
+const rewrite = new Function(`${rewriteSource}; return handler;`)();
 
 const CONTENT_TYPES = {
   ".css": "text/css",
@@ -19,7 +23,8 @@ const CONTENT_TYPES = {
   ".webp": "image/webp",
 };
 
-export async function serveBuiltApp(page, { distDir, csp }) {
+/** `api(url)` may return the JSON body for a request to another origin; the default answer is `{}`. */
+export async function serveBuiltApp(page, { distDir, csp, api }) {
   const root = path.resolve(distDir);
   await page.route("**/*", async (route) => {
     const url = new URL(route.request().url());
@@ -28,13 +33,13 @@ export async function serveBuiltApp(page, { distDir, csp }) {
         status: 200,
         contentType: "application/json",
         headers: { "access-control-allow-origin": BUILT_APP_ORIGIN, "access-control-allow-credentials": "true" },
-        body: "{}",
+        body: JSON.stringify(api?.(url) ?? {}),
       });
     }
 
-    // Paths without an extension are app routes and get index.html, like the CloudFront rewrite Function.
-    let file = path.join(root, decodeURIComponent(url.pathname));
-    if (!file.startsWith(root) || !path.extname(file)) file = path.join(root, "index.html");
+    const { uri } = rewrite({ request: { uri: url.pathname } });
+    let file = path.join(root, decodeURIComponent(uri));
+    if (!file.startsWith(root)) file = path.join(root, "index.html");
     if (!fs.existsSync(file)) return route.fulfill({ status: 404, body: "" });
     const contentType = CONTENT_TYPES[path.extname(file)] ?? "application/octet-stream";
     const headers = contentType.startsWith("text/html") ? { "content-security-policy": csp } : {};

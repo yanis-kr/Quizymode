@@ -7,7 +7,7 @@
     "dev": "vite",
     "generate:theme-palette": "node ./scripts/generate-theme-palette.mjs",
     "generate:sitemap": "node ./scripts/generate-sitemap.mjs",
-    "build": "npm run generate:sitemap && tsc -b && vite build",
+    "build": "npm run generate:sitemap && tsc -b && vite build && node ./scripts/generate-seo-pages.mjs",
     "check:curated-images": "node ./scripts/check-curated-images.mjs",
     "lint": "eslint .",
     "preview": "vite preview",

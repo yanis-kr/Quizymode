@@ -1,29 +1,28 @@
+// Writes public/sitemap.xml before vite build. The only sitemap writer in the repo (#723, AC 5.2.20).
 import { readFileSync, writeFileSync } from "node:fs";
-import { execSync } from "node:child_process";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  SITE_URL,
+  collectionNameToSlug,
+  createGitLastMod,
+  escapeHtml,
+  isPublic,
+  loadPromotedScopes,
+  loadPublicCollections,
+  loadSeedItems,
+  today as currentDay,
+  topicScope,
+} from "./seo-data.mjs";
 
-const SITE_URL = "https://www.quizymode.com";
 const WEB_ROOT = resolve(import.meta.dirname, "..");
-const TAXONOMY_PATH = resolve(WEB_ROOT, "..", "..", "docs", "quizymode_taxonomy.yaml");
-const SITEMAP_PATH = resolve(WEB_ROOT, "public", "sitemap.xml");
 const REPO_ROOT = resolve(WEB_ROOT, "..", "..");
+const TAXONOMY_REPO_PATH = "docs/quizymode_taxonomy.yaml";
+const SITEMAP_PATH = resolve(WEB_ROOT, "public", "sitemap.xml");
 
-const TODAY = new Date().toISOString().slice(0, 10);
-
-function gitLastMod(...repoPaths) {
-  try {
-    const args = repoPaths.join(" ");
-    const date = execSync(`git log -1 --format=%cs -- ${args}`, {
-      cwd: REPO_ROOT,
-      encoding: "utf8",
-    }).trim();
-    return date || TODAY;
-  } catch {
-    return TODAY;
-  }
-}
-
-const TAXONOMY_LAST_MOD = gitLastMod("docs/quizymode_taxonomy.yaml");
+/** A topic page is listed from this many public seed items; a collection from the smaller number. */
+const MIN_TOPIC_ITEMS = 40;
+const MIN_COLLECTION_ITEMS = 10;
 
 function parseTaxonomy(yamlText) {
   const categories = [];
@@ -90,20 +89,11 @@ function parseTaxonomy(yamlText) {
   return categories;
 }
 
-function xmlEscape(value) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
-}
-
 function buildUrlEntry(path, changefreq, priority, lastmod) {
   const loc = `${SITE_URL}${path}`;
   return [
     "  <url>",
-    `    <loc>${xmlEscape(loc)}</loc>`,
+    `    <loc>${escapeHtml(loc)}</loc>`,
     `    <lastmod>${lastmod}</lastmod>`,
     `    <changefreq>${changefreq}</changefreq>`,
     `    <priority>${priority.toFixed(1)}</priority>`,
@@ -124,42 +114,99 @@ const staticPaths = [
   { path: "/terms", changefreq: "yearly", priority: 0.3, srcPaths: [`${WEB_SRC}/features/legal`] },
 ];
 
-const taxonomy = parseTaxonomy(readFileSync(TAXONOMY_PATH, "utf8"));
-const dynamicPaths = [];
-
-for (const category of taxonomy) {
-  dynamicPaths.push({
-    path: `/categories/${encodeURIComponent(category.slug)}`,
-    changefreq: "weekly",
-    priority: 0.8,
-    lastmod: TAXONOMY_LAST_MOD,
-  });
-
-  for (const group of category.groups) {
-    dynamicPaths.push({
-      path: `/categories/${encodeURIComponent(category.slug)}/${encodeURIComponent(group.slug)}`,
-      changefreq: "weekly",
-      priority: 0.7,
-      lastmod: TAXONOMY_LAST_MOD,
-    });
+/** Ids of the seed items a collection holds: its itemIds plus the public items under its keywordPaths. */
+function collectionItemIds(collection, publicItems) {
+  const ids = new Set(collection.itemIds ?? []);
+  for (const path of collection.keywordPaths ?? []) {
+    for (const item of publicItems) {
+      if (
+        item.category === path.category &&
+        item.navigationKeyword1 === path.keyword1 &&
+        (!path.keyword2 || item.navigationKeyword2 === path.keyword2)
+      ) {
+        ids.add(item.itemId);
+      }
+    }
   }
+  return ids;
 }
 
-const uniquePaths = new Map();
-for (const entry of [...staticPaths, ...dynamicPaths]) {
-  uniquePaths.set(entry.path, entry);
+/**
+ * The sitemap XML. `seedItems` and `collections` are the shapes loadSeedItems and loadPublicCollections return and
+ * `lastMod(repoPaths)` gives a date; `today` is used when it gives none.
+ */
+export function buildSitemap({ taxonomyText, seedItems, collections, promoted, lastMod, today = currentDay() }) {
+  const dateOf = (paths) => lastMod(paths) || today;
+  const taxonomyLastMod = dateOf([TAXONOMY_REPO_PATH]);
+  const entries = staticPaths.map((entry) => ({ ...entry, lastmod: dateOf(entry.srcPaths) }));
+  const add = (path, changefreq, priority, lastmod) => entries.push({ path, changefreq, priority, lastmod });
+
+  const publicEntries = seedItems.filter(({ item }) => isPublic(item));
+  const topics = new Map();
+  for (const { item, file } of publicEntries) {
+    const scope = topicScope(item);
+    const topic = topics.get(scope) ?? { count: 0, files: new Set() };
+    topic.count += 1;
+    topic.files.add(file);
+    topics.set(scope, topic);
+  }
+  const topicLastMod = (scope) => dateOf([...(topics.get(scope)?.files ?? [])]);
+
+  for (const category of parseTaxonomy(taxonomyText)) {
+    const categoryPath = `/categories/${encodeURIComponent(category.slug)}`;
+    add(categoryPath, "weekly", 0.8, taxonomyLastMod);
+
+    for (const group of category.groups) {
+      const groupPath = `${categoryPath}/${encodeURIComponent(group.slug)}`;
+      add(groupPath, "weekly", 0.7, taxonomyLastMod);
+
+      for (const keyword of group.keywords) {
+        const scope = `${category.slug}/${group.slug}/${keyword}`;
+        if ((topics.get(scope)?.count ?? 0) >= MIN_TOPIC_ITEMS) {
+          add(`${groupPath}/${encodeURIComponent(keyword)}`, "weekly", 0.6, topicLastMod(scope));
+        }
+      }
+    }
+  }
+
+  for (const { scope } of promoted) {
+    add(`/categories/${scope}`, "weekly", 0.7, topicLastMod(scope));
+  }
+
+  const publicItems = publicEntries.map(({ item }) => item);
+  for (const { collection, file } of collections) {
+    if (collectionItemIds(collection, publicItems).size >= MIN_COLLECTION_ITEMS) {
+      const path = `/collections/${collection.collectionId}/${collectionNameToSlug(collection.name)}`;
+      add(path, "weekly", 0.6, dateOf([file]));
+    }
+  }
+
+  // A later entry for the same path wins (a promoted scope is usually also a topic page).
+  const uniquePaths = new Map(entries.map((entry) => [entry.path, entry]));
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...Array.from(uniquePaths.values(), (entry) =>
+      buildUrlEntry(entry.path, entry.changefreq, entry.priority, entry.lastmod),
+    ),
+    "</urlset>",
+    "",
+  ].join("\n");
 }
 
-const xml = [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-  ...Array.from(uniquePaths.values()).map((entry) => {
-    const lastmod = entry.lastmod ?? gitLastMod(...entry.srcPaths);
-    return buildUrlEntry(entry.path, entry.changefreq, entry.priority, lastmod);
-  }),
-  "</urlset>",
-  "",
-].join("\n");
+function main() {
+  const xml = buildSitemap({
+    taxonomyText: readFileSync(resolve(REPO_ROOT, TAXONOMY_REPO_PATH), "utf8"),
+    seedItems: loadSeedItems(REPO_ROOT),
+    collections: loadPublicCollections(REPO_ROOT),
+    promoted: loadPromotedScopes(WEB_ROOT),
+    lastMod: createGitLastMod(REPO_ROOT),
+  });
+  writeFileSync(SITEMAP_PATH, xml, "utf8");
+  console.log(`Generated ${xml.match(/<url>/g).length} sitemap URLs at ${SITEMAP_PATH}`);
+}
 
-writeFileSync(SITEMAP_PATH, xml, "utf8");
-console.log(`Generated ${uniquePaths.size} sitemap URLs at ${SITEMAP_PATH}`);
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

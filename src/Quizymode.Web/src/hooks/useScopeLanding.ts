@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { featuredApi } from "@/api/featured";
 import { itemsApi } from "@/api/items";
 import { categoryDisplayName, keywordDisplayName } from "@/utils/categorySlug";
-import { promotedScopeDescription } from "@/utils/promotedScopes";
+import { promotedScopeDescription, promotedScopePage } from "@/utils/promotedScopes";
 
 export type LandingLoadState = "loading" | "ready" | "error";
 
@@ -21,6 +21,9 @@ export interface ScopeLandingInput {
 export interface ScopeLanding {
   title: string;
   description: string | null;
+  /** Tab title and meta description, set only for scopes with a static page (#723). */
+  seoTitle?: string;
+  seoDescription?: string;
   /** Unfiltered number of questions in the scope. */
   count: number | undefined;
   countState: LandingLoadState;
@@ -76,7 +79,11 @@ export function useScopeLanding(input: ScopeLandingInput): ScopeLanding {
 
   const deepest = keywordDescriptions && nav.length > 0 ? keywordDescriptions[nav.length - 1] : undefined;
   const deepestName = deepest?.name || nav[nav.length - 1];
+  const scopePath = categorySlug ? [categorySlug, ...nav].join("/") : null;
+  // A scope with a static page keeps that page's heading, so it wins over a Featured set name (#723).
+  const page = scopePath ? promotedScopePage(scopePath) : null;
   const title =
+    page?.h1 ??
     featuredSet?.displayName ??
     (nav.length > 0 && deepestName
       ? keywordDisplayName(deepestName)
@@ -84,10 +91,17 @@ export function useScopeLanding(input: ScopeLandingInput): ScopeLanding {
 
   const keywordDescription = deepest?.description?.trim() || null;
   // Promoted scopes get a hand-written one-sentence description first (#714); the taxonomy text is the fallback.
-  const promoted = categorySlug ? promotedScopeDescription([categorySlug, ...nav].join("/")) : null;
+  const promoted = scopePath ? promotedScopeDescription(scopePath) : null;
   const description = promoted ?? keywordDescription ?? (nav.length === 0 ? categoryDescription?.trim() || null : null);
 
   const countState: LandingLoadState = countQuery.isError ? "error" : countQuery.isSuccess ? "ready" : "loading";
 
-  return { title, description, count: countQuery.data, countState };
+  return {
+    title,
+    description,
+    seoTitle: page?.title,
+    seoDescription: page?.description,
+    count: countQuery.data,
+    countState,
+  };
 }
