@@ -12,11 +12,12 @@
       "Amazon Polly",
       "Amazon SQS"
     ],
-    "explanation": "Amazon Bedrock is AWS's platform for building generative AI applications and agents.",
+    "explanation": "AWS describes Amazon Bedrock as its platform for building generative AI applications and agents at production scale. Amazon Rekognition is a narrower service whose APIs analyze images and video.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "genai-fundamentals"
     ],
     "source": "https://aws.amazon.com/bedrock/"
   },
@@ -33,11 +34,12 @@
       "Amazon Transcribe",
       "Amazon Translate"
     ],
-    "explanation": "Amazon Bedrock provides access to foundation models and evaluation tools.",
+    "explanation": "Amazon Bedrock offers a choice of foundation models from leading AI companies as a managed service. Amazon Textract extracts text and data from documents instead of offering a catalog of foundation models.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "genai-fundamentals"
     ],
     "source": "https://aws.amazon.com/bedrock/"
   },
@@ -54,11 +56,12 @@
       "Amazon Polly",
       "Amazon Route 53"
     ],
-    "explanation": "Amazon Rekognition provides image recognition and video analysis capabilities.",
+    "explanation": "Amazon Rekognition provides machine learning APIs for image recognition and video analysis. Amazon Comprehend derives insights from text, so it does not analyze visual content.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/rekognition/"
   },
@@ -75,11 +78,12 @@
       "Amazon Lex",
       "Amazon CloudWatch"
     ],
-    "explanation": "Amazon Textract is AWS's document text and data extraction service.",
+    "explanation": "Amazon Textract extracts text, handwriting, forms and tables from documents and returns their structure. Amazon Translate converts text between languages but does not pull fields out of a scanned page.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/textract/"
   },
@@ -96,11 +100,12 @@
       "Amazon Polly",
       "AWS Lambda"
     ],
-    "explanation": "Amazon Comprehend analyzes text to uncover useful insights.",
+    "explanation": "Amazon Comprehend uses natural language processing to find insights such as key phrases, topics and sentiment in text. Amazon Rekognition works on images and video rather than on the meaning of written language.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/comprehend/"
   },
@@ -117,11 +122,12 @@
       "Amazon Textract",
       "Amazon EventBridge"
     ],
-    "explanation": "Amazon Transcribe is AWS's speech-to-text service.",
+    "explanation": "Amazon Transcribe is an automatic speech recognition service that turns recorded or streaming speech into text. Amazon Translate changes text from one language to another and is not the speech recognition step.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/transcribe/"
   },
@@ -138,11 +144,12 @@
       "Amazon Rekognition",
       "Amazon S3"
     ],
-    "explanation": "Amazon Translate is AWS's machine translation service.",
+    "explanation": "Amazon Translate is a neural machine translation service for translating text between languages. Amazon Textract reads text and data out of documents but does not translate what it reads.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/translate/"
   },
@@ -159,11 +166,12 @@
       "AWS CloudTrail",
       "Amazon SQS"
     ],
-    "explanation": "Amazon Polly is AWS's text-to-speech service.",
+    "explanation": "Amazon Polly converts text into lifelike spoken audio. Amazon Comprehend analyzes the meaning of text and produces insights rather than speech.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/polly/"
   },
@@ -180,11 +188,12 @@
       "Amazon EFS",
       "AWS Backup"
     ],
-    "explanation": "Amazon Lex is AWS's service for building conversational chatbots.",
+    "explanation": "Amazon Lex builds conversational voice and chat interfaces that can be added to applications. Amazon Aurora is a relational database engine, which can store chatbot data but does not interpret what a user says.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/lex/"
   },
@@ -201,11 +210,12 @@
       "AWS CloudFormation",
       "Amazon EBS"
     ],
-    "explanation": "Amazon Personalize provides AI-powered personalization and recommendations.",
+    "explanation": "Amazon Personalize trains on user interaction data to return tailored recommendations with low latency. AWS CloudFormation models and provisions AWS resources from templates and makes no predictions about users.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/personalize/"
   },
@@ -222,11 +232,12 @@
       "AWS WAF",
       "Amazon SNS"
     ],
-    "explanation": "Amazon SageMaker AI provides managed infrastructure, tools, and workflows for AI models.",
+    "explanation": "Amazon SageMaker AI is the managed service for customizing, training and deploying models. Amazon CloudFront is a content delivery service that speeds up distribution of web content, not a model development environment.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "ml-fundamentals"
     ],
     "source": "https://aws.amazon.com/sagemaker/ai/"
   },
@@ -243,11 +254,12 @@
       "Amazon Route 53 health checks",
       "Amazon EBS snapshots"
     ],
-    "explanation": "Bedrock Guardrails helps apply safety controls to generative AI applications.",
+    "explanation": "Bedrock Guardrails provides configurable safeguards that detect and filter undesirable content in prompts and model responses. AWS Auto Scaling adjusts compute capacity and never inspects what the content says.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
-      "aws-services"
+      "aws-services",
+      "responsible-ai"
     ],
     "source": "https://aws.amazon.com/bedrock/"
   },
@@ -264,7 +276,7 @@
       "Reinforcement learning",
       "Dimensionality reduction"
     ],
-    "explanation": "The training data pairs inputs with known output labels (prices), which is supervised learning. Predicting a number is a regression task.",
+    "explanation": "Each past sale pairs input features with a known price, so a supervised model can learn to predict a continuous value. Unsupervised learning works on data without labeled outputs and finds patterns such as groups instead of predicting a known target.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -285,7 +297,7 @@
       "Class imbalance",
       "Low learning rate"
     ],
-    "explanation": "An overfit model learns the training data too closely, including noise, so it fails to generalize. A large train-test accuracy gap is the classic sign.",
+    "explanation": "An overfit model fits the training data, including its noise, and then fails on data it has not seen. An underfit model would perform poorly on the training data as well as on the test data.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -306,7 +318,7 @@
       "Feature scaling",
       "Batch inference"
     ],
-    "explanation": "Early stopping pauses training at the point where further training would make the model fit noise. It is one way to reduce overfitting.",
+    "explanation": "Early stopping pauses training before the model learns the noise in the data. Data augmentation also counters overfitting, but it does so by slightly changing training samples rather than by ending training.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -327,7 +339,7 @@
       "Embedding",
       "Hyperparameter"
     ],
-    "explanation": "The reward is the feedback signal for an action. The agent learns by trial and error to maximize it.",
+    "explanation": "In reinforcement learning the reward is the feedback value for an action, and the agent learns to maximize cumulative reward. A label is the known correct output attached to a training example in supervised learning.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -369,7 +381,7 @@
       "Asynchronous inference",
       "Provisioned Throughput"
     ],
-    "explanation": "Serverless Inference needs no infrastructure management and scales with traffic, which suits spiky workloads that can accept cold starts.",
+    "explanation": "Serverless Inference needs no infrastructure management and suits traffic with idle periods when cold starts are acceptable. Asynchronous inference queues requests and is aimed at large payloads and long processing times, which this workload does not describe.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -390,7 +402,7 @@
       "Amazon Augmented AI",
       "Amazon SageMaker Model Monitor"
     ],
-    "explanation": "SageMaker Canvas lets users build models and generate predictions with no code. Churn prediction is one of its listed use cases.",
+    "explanation": "SageMaker Canvas generates predictions without any code and lists customer churn as a use case. SageMaker Clarify examines bias and explains predictions and is not the no-code tool for building the churn model.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -411,7 +423,7 @@
       "Set it equal to Top K",
       "Remove the stop sequence"
     ],
-    "explanation": "A lower temperature steepens the next-token distribution, so the model favors high-probability tokens and responds more deterministically.",
+    "explanation": "A lower temperature steepens the probability distribution, so the model favors likely tokens and responds more deterministically. Raising it flattens the distribution and makes the output more random.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -453,7 +465,7 @@
       "Only structured tabular data",
       "Rewards from a game environment"
     ],
-    "explanation": "Foundation models train on massive, generalized, unlabeled data using self-supervised learning, where the model generates its own labels from the input.",
+    "explanation": "Foundation models are trained on a broad spectrum of generalized, unlabeled data and use self-supervised learning to create labels from the input. Small hand-labeled datasets are what a team might use later to adapt a model, not what gives it general capability.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -474,7 +486,7 @@
       "They skip tokenization",
       "They read one word at a time"
     ],
-    "explanation": "Recurrent networks process inputs step by step. Transformers handle entire sequences at once, which suits parallel GPU training.",
+    "explanation": "Transformers process entire sequences in parallel, whereas recurrent networks handle input step by step. A smaller parameter count is not the reason, because large transformer models can have hundreds of billions of parameters.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -495,7 +507,7 @@
       "Labels added by human annotators",
       "Rules that block harmful output"
     ],
-    "explanation": "Embeddings are multi-dimensional numerical representations of real-world objects, such as words, that let models measure how similar items are.",
+    "explanation": "Embeddings are numerical representations of real-world objects that place related items close together in a vector space. Human annotator labels are supervision attached to data, not a learned numerical representation of an object.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -516,7 +528,7 @@
       "Variational autoencoder",
       "Decision tree"
     ],
-    "explanation": "Diffusion models add noise step by step and learn the reverse process that removes it, producing a new sample.",
+    "explanation": "Diffusion models add controlled noise to a sample step by step and then reverse the process to produce new data. A generative adversarial network instead trains a generator against a discriminator.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -530,20 +542,20 @@
     "category": "exams",
     "navigationKeyword1": "aws",
     "navigationKeyword2": "aif-c01",
-    "question": "You customized a foundation model in Amazon Bedrock. What must you purchase before you can use it?",
+    "question": "You customized a foundation model in Amazon Bedrock and need dedicated capacity with guaranteed throughput for it. What should you purchase?",
     "correctAnswer": "Provisioned Throughput",
     "incorrectAnswers": [
       "A batch inference job",
       "A Guardrails version",
       "Reserved EC2 Instances"
     ],
-    "explanation": "Bedrock requires Provisioned Throughput to run inference on a customized model. It is billed hourly based on model units.",
+    "explanation": "Provisioned Throughput buys dedicated capacity for a custom model at a fixed hourly price, although a custom model can alternatively be deployed for on-demand inference where supported. A batch inference job processes prompts asynchronously and reserves no guaranteed throughput.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
       "genai-fundamentals"
     ],
-    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-use.html"
   },
   {
     "itemId": "b552af71-e58a-465d-909b-6f645372aaa8",
@@ -558,7 +570,7 @@
       "Hourly, daily, or weekly",
       "Only 12 months"
     ],
-    "explanation": "Provisioned Throughput offers no commitment, a 1-month term, or a 6-month term. Longer commitments get a lower hourly price.",
+    "explanation": "Amazon Bedrock lists no commitment, 1 month and 6 months as Provisioned Throughput terms, with longer terms priced lower per hour. One-year and three-year terms are familiar from other AWS commitments but are not offered for this feature.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -579,7 +591,7 @@
       "Response streaming",
       "Model invocation logging"
     ],
-    "explanation": "Batch inference processes many prompts asynchronously from input files in S3 and writes the responses back to S3.",
+    "explanation": "Batch inference takes many prompts from files in Amazon S3, processes them asynchronously and writes the responses back to S3. Provisioned Throughput buys dedicated capacity for a model and is not a way to submit a file-based bulk job.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -600,7 +612,7 @@
       "Supervised fine-tuning",
       "Model distillation"
     ],
-    "explanation": "RAG retrieves relevant data at query time and adds it to the prompt, so the model can use fresh information without retraining.",
+    "explanation": "RAG retrieves current company documents at query time and adds them to the prompt, so the model needs no retraining when they change. Supervised fine-tuning changes model parameters through training, which would have to be repeated to absorb weekly updates.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -621,7 +633,7 @@
       "The prompt template",
       "A guardrail policy"
     ],
-    "explanation": "An embedding model converts documents into vectors stored in a vector database. The query is also embedded and matched against it.",
+    "explanation": "An embedding model converts documents into vectors held in a vector database, and the query vector is matched against them. The model weights hold what was learned in training and are not rewritten when documents are indexed for retrieval.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -642,7 +654,7 @@
       "Provisioned Throughput",
       "Word filters"
     ],
-    "explanation": "Knowledge Bases can include citations in generated responses so the original data source can be referenced and accuracy checked.",
+    "explanation": "Knowledge bases can include citations in generated responses so users can trace the data source and check accuracy. Stop sequences only tell the model where to stop generating and identify no source.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -684,7 +696,7 @@
       "Reinforcement fine-tuning",
       "Retrieval Augmented Generation"
     ],
-    "explanation": "Supervised fine-tuning uses labeled examples so the model learns which outputs to produce for certain inputs, adjusting its parameters.",
+    "explanation": "Supervised fine-tuning trains on labeled examples and adjusts model parameters. Reinforcement fine-tuning replaces labeled input and output pairs with reward functions that score responses.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -705,7 +717,7 @@
       "Continued pretraining",
       "Prompt chaining"
     ],
-    "explanation": "Distillation generates responses from a teacher model and uses them to fine-tune a smaller, faster student model.",
+    "explanation": "Distillation uses responses from a larger teacher model to fine-tune a smaller, faster and cheaper student model. Supervised fine-tuning trains a model on labeled examples you supply, without a teacher model as the source of knowledge.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -726,7 +738,7 @@
       "Distillation",
       "Few-shot prompting"
     ],
-    "explanation": "Reinforcement fine-tuning learns iteratively from feedback scores produced by reward functions, which can be defined in AWS Lambda.",
+    "explanation": "Reinforcement fine-tuning learns iteratively from the scores that reward functions give to responses. Supervised fine-tuning depends on labeled input and output pairs, which this method does not require.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -747,7 +759,7 @@
       "Fine-tuning",
       "Prompt injection"
     ],
-    "explanation": "Including paired example inputs and outputs in the prompt is few-shot prompting, also called in-context learning.",
+    "explanation": "Including paired example inputs and outputs in the prompt is few-shot prompting, also called in-context learning. Zero-shot prompting gives no example pairs, so it does not describe a prompt that shows two labeled headlines.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -768,7 +780,7 @@
       "Built-in dataset evaluation",
       "Contextual grounding check"
     ],
-    "explanation": "Judge-model evaluation jobs use a second LLM to score the responses and provide an explanation for each one.",
+    "explanation": "A judge-model evaluation job uses a second LLM to score each response and explain the score. Human worker evaluation also rates responses, but people rather than a model provide the judgment.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -810,7 +822,7 @@
       "SageMaker Model Cards",
       "SageMaker Clarify"
     ],
-    "explanation": "JumpStart provides pretrained models, solution templates, and example notebooks, with fine-tune, deploy, and evaluate workflows.",
+    "explanation": "SageMaker JumpStart provides pretrained open-source models that can be deployed, fine-tuned and evaluated from Studio. SageMaker Canvas is the no-code prediction workspace rather than the pretrained model hub that this question describes.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -831,7 +843,7 @@
       "Contextual grounding checks",
       "Sensitive information filters"
     ],
-    "explanation": "Denied topics let you define subjects that are undesirable for your application and block them in queries or responses.",
+    "explanation": "Denied topics let you define a subject such as investment advice and block it in user queries or model responses. Word filters match listed words and phrases exactly, so rewording a request for advice could slip past them.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -852,7 +864,7 @@
       "Denied topic",
       "Word filter"
     ],
-    "explanation": "Contextual grounding checks detect responses that are not grounded in the source or are irrelevant to the query, a common sign of hallucination.",
+    "explanation": "Contextual grounding checks detect responses that are not grounded in the source or are irrelevant to the query. Content filters look for harmful categories such as hate or violence, not for unsupported claims.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -873,7 +885,7 @@
       "SageMaker JumpStart",
       "Amazon Augmented AI"
     ],
-    "explanation": "Clarify computes pre-training and post-training bias metrics and uses Shapley values to explain how features affect predictions.",
+    "explanation": "SageMaker Clarify computes bias metrics and uses feature attributions to explain predictions. Amazon Augmented AI sends predictions to human reviewers but does not calculate bias metrics or attributions.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -894,7 +906,7 @@
       "Amazon Comprehend",
       "SageMaker Model Monitor"
     ],
-    "explanation": "Amazon Augmented AI (A2I) builds human review workflows for low-confidence or sampled predictions from services like Textract and Rekognition.",
+    "explanation": "Amazon Augmented AI builds human review workflows for low-confidence predictions or random samples. SageMaker Clarify analyzes bias and explains predictions without routing individual results to people.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -936,7 +948,7 @@
       "Only for open-weight models",
       "Only if logging is enabled"
     ],
-    "explanation": "Bedrock deploys models into accounts owned by the Bedrock team. Model providers have no access to them, so they cannot see logs, prompts, or completions.",
+    "explanation": "Models run in deployment accounts owned by the Amazon Bedrock service team that providers cannot access, so providers see no prompts or completions. Enabling invocation logging does not change this, because it delivers logs to destinations in the customer's own account.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -957,7 +969,7 @@
       "A NAT gateway",
       "A public subnet route"
     ],
-    "explanation": "An interface VPC endpoint powered by AWS PrivateLink creates a private connection between your VPC and Bedrock.",
+    "explanation": "An interface VPC endpoint powered by AWS PrivateLink creates a private connection from the VPC to Amazon Bedrock. A NAT gateway gives private instances outbound access to outside services, which for a public NAT gateway goes through an internet gateway.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -978,7 +990,7 @@
       "AWS Config and Security Hub",
       "Kinesis and DynamoDB"
     ],
-    "explanation": "Invocation logging can publish request and response data to CloudWatch Logs, Amazon S3, or both. It is disabled by default.",
+    "explanation": "Model invocation logging can deliver request, response and metadata records to Amazon CloudWatch Logs, Amazon S3 or both. AWS Config records resource configurations and, like Security Hub, is not a supported destination for these logs.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -999,7 +1011,7 @@
       "Amazon Inspector",
       "AWS Trusted Advisor"
     ],
-    "explanation": "AWS Artifact provides free, on-demand downloads of AWS security and compliance documents such as SOC, ISO, and PCI reports.",
+    "explanation": "AWS Artifact provides on-demand downloads of AWS security and compliance documents such as SOC and ISO reports. AWS Config tracks the configuration of your own resources and does not supply the AWS audit reports.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -1020,7 +1032,7 @@
       "The model provider",
       "AWS and the model provider jointly"
     ],
-    "explanation": "AWS secures the cloud infrastructure. Customers are responsible for their data, including encryption options and IAM permissions.",
+    "explanation": "Under the shared responsibility model, customers manage their data, including encryption options and access permissions. AWS is responsible for protecting the infrastructure that runs its services, which does not extend to choosing how the customer's data is encrypted.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -1041,7 +1053,7 @@
       "SageMaker Canvas",
       "Amazon Augmented AI"
     ],
-    "explanation": "Model Cards document model details such as intended use, risk rating, and evaluation results to support governance and audits.",
+    "explanation": "SageMaker Model Cards record details such as intended use and risk rating in one place for governance and audits. SageMaker JumpStart is a source of pretrained models to deploy and fine-tune, not a governance record.",
     "keywords": [
       "aws-aif-c01",
       "aws-ai",
@@ -1888,5 +1900,215 @@
       "ai-security"
     ],
     "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
+  },
+  {
+    "itemId": "1b689470-7cfe-4c8a-8095-f1070096f09f",
+    "seedId": "0e208d4b-8382-459d-b81b-860fd272ee71",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "A model flags rare defective parts, and the team wants one score that balances how many flagged parts are truly defective against how many defective parts are caught. Which metric fits?",
+    "correctAnswer": "F1 score",
+    "incorrectAnswers": [
+      "Accuracy",
+      "Precision",
+      "Inference latency"
+    ],
+    "explanation": "The F1 score is the harmonic mean of precision and recall, so it rewards a model only when both are reasonably high. Precision covers just the share of flagged parts that are truly defective and says nothing about defects the model misses.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "ml-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html"
+  },
+  {
+    "itemId": "77983377-c51a-4263-93dc-a79eb0b95999",
+    "seedId": "29da812b-8142-4ec3-b276-63a85b45f381",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "An ML team runs data preparation, training, evaluation and model registration by hand and wants these steps to run as a repeatable, automated workflow in SageMaker AI. What should the team use?",
+    "correctAnswer": "SageMaker Pipelines",
+    "incorrectAnswers": [
+      "SageMaker Model Registry",
+      "SageMaker Canvas",
+      "SageMaker JumpStart"
+    ],
+    "explanation": "SageMaker Pipelines is a workflow orchestration service that connects processing, training, evaluation and registration steps and runs them automatically. Model Registry stores and versions the resulting models but does not orchestrate the steps that produce them.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "ml-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html"
+  },
+  {
+    "itemId": "4419d2c3-e627-48eb-b6b9-483249eff601",
+    "seedId": "4deb19cb-3e66-4a88-80d1-0f9d789bf147",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "A retailer wants shoppers to search a product photo catalog by typing a description or by uploading a similar picture. Which kind of model produces vectors that support both searches?",
+    "correctAnswer": "A multimodal embeddings model",
+    "incorrectAnswers": [
+      "A text-only embeddings model",
+      "An image generation model",
+      "A text summarization model"
+    ],
+    "explanation": "A multimodal embeddings model maps text, images or both into a shared semantic space, so either kind of query can be compared with the photos. A text-only embeddings model cannot embed the pictures or an uploaded image.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/titan-multiemb-models.html"
+  },
+  {
+    "itemId": "abd06166-b824-484a-a01d-dbd79778dc80",
+    "seedId": "0b239bf1-c642-4981-bb38-911dab6ffdb1",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "Which description best defines an AI agent?",
+    "correctAnswer": "Software that pursues goals by choosing and performing actions",
+    "incorrectAnswers": [
+      "Software that follows only a fixed, hard-coded script",
+      "A model that returns one label for each input",
+      "A database that stores embeddings for similarity search"
+    ],
+    "explanation": "An AI agent interacts with its environment, collects data and independently chooses actions to meet goals that humans set. Software that only follows hard-coded instructions cannot decide the next step for itself.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://aws.amazon.com/what-is/ai-agents/"
+  },
+  {
+    "itemId": "349b56d3-3068-48bb-b7b7-7f9207105c32",
+    "seedId": "c5c68b22-c5ee-4a4b-89c9-306aa31f2678",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "A company wants many AI applications to connect to its tools and data sources through one standardized protocol instead of a custom integration for each pair. Which protocol is designed for this?",
+    "correctAnswer": "Model Context Protocol (MCP)",
+    "incorrectAnswers": [
+      "Simple Mail Transfer Protocol (SMTP)",
+      "Security Assertion Markup Language (SAML)",
+      "Message Queuing Telemetry Transport (MQTT)"
+    ],
+    "explanation": "MCP provides a standardized protocol for communication between AI agents and external tools and resources. SAML is an identity federation standard for signing users in, so it does not define how an agent discovers or calls tools.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/mcp-strategies/introduction.html"
+  },
+  {
+    "itemId": "8b8899c6-6809-4f23-8eaa-5f2756801a08",
+    "seedId": "7bddc50a-4b8f-4310-b0a1-4f007f4cbbf9",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "A mortgage assistant needs one agent to receive each question, plan the work and route it to specialist agents for new loans or existing loans. Which multi-agent arrangement is this?",
+    "correctAnswer": "A supervisor agent with collaborator agents",
+    "incorrectAnswers": [
+      "A single agent with one very long prompt",
+      "Independent agents that never exchange results",
+      "A batch inference job for each question"
+    ],
+    "explanation": "In hierarchical multi-agent collaboration, a supervisor agent plans the work and routes tasks to collaborator agents that each have a defined role. A single agent with a long prompt does not divide the work among specialists that can be assigned separate tasks.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html"
+  },
+  {
+    "itemId": "f2c9915c-ff7d-4392-8e71-e82cf97c3d31",
+    "seedId": "5d8e5940-4d56-4d6d-8a87-9e71fba6ea7f",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "A nightly content summarization workload calls Amazon Bedrock synchronously, can tolerate slower responses and should cost less than standard on-demand requests. Which service tier fits?",
+    "correctAnswer": "Flex",
+    "incorrectAnswers": [
+      "Priority",
+      "Reserved",
+      "Standard"
+    ],
+    "explanation": "The Flex tier gives a pricing discount to workloads that can handle longer processing times, such as content summarization. The Standard tier serves everyday requests without that discount.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+  },
+  {
+    "itemId": "235cac05-563e-4c4e-9404-60816b2daa9f",
+    "seedId": "9902cc5f-2f78-4024-aba8-a0dccbfdd971",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "An application in Europe needs to absorb bursts of Amazon Bedrock traffic by using capacity in several Regions, but requests must be processed inside the EU. What should it use?",
+    "correctAnswer": "A geographic cross-Region inference profile",
+    "incorrectAnswers": [
+      "A global cross-Region inference profile",
+      "A single-Region model ID",
+      "A model invocation logging configuration"
+    ],
+    "explanation": "A geographic inference profile routes requests among Regions within its geography, such as the EU. A global profile can send requests to any supported commercial Region, which breaks the residency requirement.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+  },
+  {
+    "itemId": "b4fa9587-4537-4ce2-9fbe-9848751c99df",
+    "seedId": "e65c3ac1-0db6-4bb9-9946-6456a8a39e40",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "An agent must open a supplier's website, fill in a form and click through pages in an isolated, managed environment. Which Amazon Bedrock AgentCore capability fits?",
+    "correctAnswer": "AgentCore Browser",
+    "incorrectAnswers": [
+      "AgentCore Code Interpreter",
+      "AgentCore Memory",
+      "AgentCore Identity"
+    ],
+    "explanation": "AgentCore Browser gives agents a secure, isolated browser for navigating sites, clicking elements and filling forms. Code Interpreter is a sandbox for writing and running code rather than a managed way to operate web pages.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/browser-tool.html"
+  },
+  {
+    "itemId": "d6e740f5-7b7f-43ea-b67d-e4e2032d9a23",
+    "seedId": "f9bd9c98-2e41-466f-b406-842431fd58ae",
+    "category": "exams",
+    "navigationKeyword1": "aws",
+    "navigationKeyword2": "aif-c01",
+    "question": "A data analysis agent writes Python to calculate statistics and needs to execute that generated code safely, isolated from the company's systems. Which AgentCore capability should it use?",
+    "correctAnswer": "AgentCore Code Interpreter",
+    "incorrectAnswers": [
+      "AgentCore Gateway",
+      "AgentCore Browser",
+      "AgentCore Memory"
+    ],
+    "explanation": "Code Interpreter lets agents write and run code in a containerized sandbox that keeps execution isolated. AgentCore Gateway turns APIs and functions into tools an agent can call, but it is not a sandbox for running newly generated code.",
+    "keywords": [
+      "aws-aif-c01",
+      "aws-ai",
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html"
   }
 ]
