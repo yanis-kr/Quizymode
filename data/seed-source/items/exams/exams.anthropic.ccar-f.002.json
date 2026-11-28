@@ -1,0 +1,402 @@
+[
+  {
+    "itemId": "2a62ff3f-cae4-5dfe-a330-067833d25e3d",
+    "seedId": "505e1238-de87-5ec2-b6f5-c046aa3cbd1b",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Claude Code seems to ignore a team convention, and a developer needs to confirm which instruction files were actually loaded at the start of the session. What should they check?",
+    "correctAnswer": "The Memory files list from /context all",
+    "incorrectAnswers": [
+      "The new file that running /init proposes",
+      "The summary produced by running /compact",
+      "Claude's own recital of the team convention"
+    ],
+    "explanation": "The memory documentation says to run /context all and check the Memory files list, which shows the instruction files that loaded. Asking Claude to recite the convention is not a load report, because its answer does not show which file, if any, supplied the text.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/memory"
+  },
+  {
+    "itemId": "c851f003-02ef-5294-92de-3e61506ed449",
+    "seedId": "31e42bb1-fc4e-5047-8234-c97fc5b0a33f",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Claude Code keeps handing back a date parser as finished, and the developer then finds failing edge cases and pastes them back by hand. What best lets Claude iterate on its own?",
+    "correctAnswer": "Give it tests to run and ask it to continue until they pass",
+    "incorrectAnswers": [
+      "Ask it to be very thorough and double-check the parser",
+      "Raise the effort level and repeat the same request",
+      "Describe the parser's edge cases in longer prose"
+    ],
+    "explanation": "A pass or fail check that Claude can run lets it change the code, read the failures and fix them without a person relaying errors. A request to be thorough gives it nothing that shows whether the work is actually done.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "claude-code-config"
+    ],
+    "source": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+    "itemId": "f0b75e01-9950-5d21-bd93-3aa71d066d28",
+    "seedId": "de7a4b4d-0ffa-5a7b-a1e7-ea7b1840ebfc",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A repository using Claude Code Review sees naming suggestions marked Important, although the team reserves that level for broken behavior and data leaks. What should they change?",
+    "correctAnswer": "Redefine in REVIEW.md which findings count as Important",
+    "incorrectAnswers": [
+      "Cap the number of Nit comments allowed in REVIEW.md",
+      "Ask in REVIEW.md for a more conservative review overall",
+      "Switch the repository to the quickest review level"
+    ],
+    "explanation": "REVIEW.md can redefine Important for a repository, stating which classes of finding qualify and which are Nit at most. A cap on Nit comments limits how many are posted but leaves the rule that decides which findings are Important unchanged.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://code.claude.com/docs/en/code-review-customize"
+  },
+  {
+    "itemId": "f8d4288e-9c4f-5660-b86f-39a733e81666",
+    "seedId": "a7ccafb5-c8f5-5cc7-832b-540a5b6163af",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A home-grown multi-agent code reviewer posts many plausible findings that turn out to be wrong. Which added stage most directly removes them before posting?",
+    "correctAnswer": "Verify each candidate finding against the actual code first",
+    "incorrectAnswers": [
+      "Add more finder agents and merge everything they report",
+      "Rank all of the candidate findings by their severity",
+      "Deduplicate findings that describe the same line of code"
+    ],
+    "explanation": "A verification step checks candidate findings against the actual code and filters out false positives before anything is reported. Ranking by severity only changes the order, so an incorrect finding would still be posted.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://code.claude.com/docs/en/code-review"
+  },
+  {
+    "itemId": "687c021c-5e8d-513a-93c4-8603603d5cd5",
+    "seedId": "82f22079-33df-5fa7-a84a-9e64d4e1945d",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A job pairs Message Batches results with its input documents by line position, and some records receive another document's extracted data. What is the fix?",
+    "correctAnswer": "Match each result to its request by using the custom_id",
+    "incorrectAnswers": [
+      "Wait for the whole batch to end before reading by position",
+      "Split the job into smaller batches read by position",
+      "Sort the downloaded results by their output length"
+    ],
+    "explanation": "Batch results can be returned in any order, so the custom_id given to each request is the documented way to pair a result with its input. Waiting for the batch to finish changes when you read the results but does not make their order match the requests.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  },
+  {
+    "itemId": "0743db0a-accb-58ef-8938-28c80875dc6b",
+    "seedId": "b08421db-ae87-5161-99fb-5b932b24bd25",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Before submitting a very large Message Batch, a team wants to learn immediately whether its request parameters are shaped correctly. What should they do first?",
+    "correctAnswer": "Send one such request to the Messages API",
+    "incorrectAnswers": [
+      "Rely on batch creation to reject malformed parameters",
+      "Poll the batch status for early validation errors",
+      "Submit the full batch and cancel at the first failure"
+    ],
+    "explanation": "Batch request parameters are validated asynchronously and errors are returned when processing of the whole batch ends, so trying the shape on the Messages API gives immediate feedback. A successfully created batch therefore does not show that the parameters inside it are valid.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+  },
+  {
+    "itemId": "624f4ada-1f8b-5537-ae42-622168794d85",
+    "seedId": "bff12333-8573-5bba-ba39-f78608b67610",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An Agent SDK extraction often ends with error_max_structured_output_retries. Its schema is deeply nested and requires fields that many source documents do not contain. What should change?",
+    "correctAnswer": "Simplify the schema and make absent fields optional",
+    "incorrectAnswers": [
+      "Read structured_output from the failed result anyway",
+      "Mark more fields required so the model has more guidance",
+      "Repeat the identical call until one attempt succeeds"
+    ],
+    "explanation": "That subtype means no valid output remained after the retry limit, and the guidance is to keep schemas focused and make fields optional when the information may be missing. Repeating the identical call keeps demands that the documents cannot satisfy.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://code.claude.com/docs/en/agent-sdk/structured-outputs"
+  },
+  {
+    "itemId": "b0fe8249-2f15-565b-94d8-ccf44f71cd58",
+    "seedId": "f859392e-205e-5c69-a93d-98f48d44c820",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A system prompt says 'Do not use markdown', yet replies still arrive as bulleted lists. Which revision follows Anthropic's prompting guidance most closely?",
+    "correctAnswer": "Ask for replies written as flowing prose paragraphs",
+    "incorrectAnswers": [
+      "Repeat the ban on markdown in capital letters",
+      "Add a markdown bulleted list of banned formats",
+      "Lower max_tokens so that long lists cannot fit"
+    ],
+    "explanation": "The guide says to tell Claude what to do instead of what not to do, for example asking for smoothly flowing prose paragraphs. Writing the prohibitions as a markdown list works against this, since the style of the prompt can influence the style of the reply.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+    "itemId": "99d1d7cb-d9f3-5391-8593-6cda898f30e0",
+    "seedId": "4e1eda82-0690-5153-8968-a8878a843fef",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A contract summary must be checked against written criteria, and the team wants to log that check and branch on its outcome before the text is revised. Which design fits?",
+    "correctAnswer": "Separate calls that draft, review against criteria, then refine",
+    "incorrectAnswers": [
+      "One call that drafts the summary and rates its own confidence",
+      "Three identical drafting calls with the longest draft kept",
+      "One drafting call with a request to be accurate and complete"
+    ],
+    "explanation": "Self-correction chaining makes drafting, review and refinement separate API calls, so each step can be logged, evaluated or branched on. A single call that adds its own rating exposes no intermediate review that the application can act on before the final text exists.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "prompt-engineering"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+    "itemId": "625d06c0-96fc-52f1-b8cf-fd8bd4ff42f5",
+    "seedId": "d7313c2d-4b36-51a1-8fb2-9fee2d9c5503",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A developer wants a personal MCP server available in every project on their machine without sharing it with anyone. How should they add it in Claude Code?",
+    "correctAnswer": "With --scope user",
+    "incorrectAnswers": [
+      "With --scope local",
+      "With --scope project",
+      "Through each repository's .mcp.json"
+    ],
+    "explanation": "User scope stores the server privately and loads it in all of your projects. Local scope is also private but loads only in the project where the server was added.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "itemId": "fac78219-c743-5ba9-a7b7-ff7fc9a4d49f",
+    "seedId": "51c80f4b-c554-56fe-a7ba-b224a75d24df",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A committed .mcp.json must use the URL in API_BASE_URL when a developer has set it and a standard address otherwise. How should the url value begin?",
+    "correctAnswer": "${API_BASE_URL:-https://api.example.com}",
+    "incorrectAnswers": [
+      "${API_BASE_URL}||https://api.example.com",
+      "${API_BASE_URL}",
+      "$(echo $API_BASE_URL https://api.example.com)"
+    ],
+    "explanation": "The ${VAR:-default} form expands to the variable when it is set and to the default when it is unset. Plain ${VAR} has no fallback, so a developer without the variable gets a warning and the unexpanded text.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "itemId": "fb27ed63-e6dd-527a-9a72-8b1d2d6ab07a",
+    "seedId": "4b68bc66-6e7d-5c59-ad34-d6ed5282e8a8",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A Messages API agent sends over a hundred tool definitions on each request, they crowd its context, and it often picks the wrong tool. Which change addresses both problems?",
+    "correctAnswer": "Add tool search and defer the loading of rarely used tools",
+    "incorrectAnswers": [
+      "Set tool_choice to any on each of the agent's requests",
+      "Write much longer descriptions for all of the tools",
+      "Enable parallel tool calls so that more tools are tried"
+    ],
+    "explanation": "Selection accuracy degrades beyond roughly 30 to 50 available tools, and tool search loads deferred definitions only when they are relevant. Longer descriptions on every tool add still more context while leaving just as many candidates to choose among.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+  },
+  {
+    "itemId": "44e9b319-b4b8-522d-8853-d9a3427a4b76",
+    "seedId": "97c5d90c-3748-5605-b0a8-8ecaf2e3c5d8",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A custom lookup tool returns dozens of internal fields and opaque IDs, and the agent often confuses one record with another. Which redesign helps most?",
+    "correctAnswer": "Return only relevant fields with meaningful identifiers",
+    "incorrectAnswers": [
+      "Return every field along with a schema that explains each",
+      "Return the same records with a second opaque ID added",
+      "Raise max_tokens so the agent can restate all the fields"
+    ],
+    "explanation": "Tools should return high-signal context, and resolving cryptic identifiers into meaningful ones reduced hallucinations in Anthropic's retrieval tasks. A schema explaining every field still fills the context with data the next step does not need and leaves the confusing IDs in place.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://www.anthropic.com/research/writing-tools-for-agents"
+  },
+  {
+    "itemId": "b0e7b42a-693f-5160-9c32-9379d08a8f85",
+    "seedId": "cbc8becf-5295-5f53-8a1a-f897c778f72e",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An agent with Claude Code's search tools enabled must find every file in a large repository that calls retryPayment. Which step should it take first?",
+    "correctAnswer": "Use Grep to search file contents for retryPayment",
+    "incorrectAnswers": [
+      "Use Glob to match file names that contain retryPayment",
+      "Use Read on every source file, starting at the root",
+      "Use Edit with retryPayment as the old_string value"
+    ],
+    "explanation": "Grep finds matching lines inside files, so searching for the function name locates its callers; it may need enabling on macOS and Linux. Glob matches file names only, and a file that calls the function need not mention it in its name.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://code.claude.com/docs/en/tools-reference"
+  },
+  {
+    "itemId": "86051c1f-1268-5fb2-a2cf-b920795129aa",
+    "seedId": "95ac1446-9b98-51a4-83b4-03e2fe7c5004",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "An MCP server exposes a database schema as a resource. A user in an interactive Claude Code session wants that exact schema attached to their prompt. What should they do?",
+    "correctAnswer": "Type @ in the prompt and select that resource from the server",
+    "incorrectAnswers": [
+      "Run one of the server's prompts as a slash command",
+      "Add the resource's URI to the allowed tools list",
+      "Record the resource's URI in the project settings file"
+    ],
+    "explanation": "Claude Code lets you reference MCP resources with @ mentions, and a referenced resource is fetched and attached automatically. Slash commands run MCP prompts, which are templates, so they are not the way to pick a specific resource.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "tool-design-mcp"
+    ],
+    "source": "https://code.claude.com/docs/en/mcp"
+  },
+  {
+    "itemId": "4e912fe6-4af2-5c75-9c78-b273dab3e0a4",
+    "seedId": "38137795-21b1-5788-b9f8-7d7996890a9c",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A support team cites a high share of chats closed without a human as proof that its assistant escalates well. Which measure would actually test escalation judgment?",
+    "correctAnswer": "Correct escalations compared with missed ones",
+    "incorrectAnswers": [
+      "The share of chats resolved without any human help",
+      "The average time the assistant takes to close a chat",
+      "The change in customer sentiment across each chat"
+    ],
+    "explanation": "Escalation efficiency tracks how well the assistant recognizes queries that need a person, comparing correct escalations with cases that should have been escalated but were not. The share resolved without a human is a deflection rate, which can look high while needed escalations are being missed.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
+  },
+  {
+    "itemId": "b7c9e7b9-1ca0-56f1-b2b4-0f5479ab8a8b",
+    "seedId": "88f2d79b-db18-5789-bfd1-113c6c5b0148",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A moderation pipeline's yes or no verdict forces it to auto-block borderline posts or let them through, and only a few human reviewers are available. What design helps?",
+    "correctAnswer": "Assign risk levels and queue the middle band for people",
+    "incorrectAnswers": [
+      "Send every post to a reviewer after Claude labels it",
+      "Auto-block each post that Claude does not mark as safe",
+      "Ask for the verdict twice and act on the second answer"
+    ],
+    "explanation": "Multiple risk levels let the system block high-risk content automatically while flagging medium-risk items for human review, which aims reviewer effort at the uncertain cases. Sending every labeled post to a person ignores the limited reviewer capacity.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
+  },
+  {
+    "itemId": "0b64d27d-5556-5b1f-acbf-4bfc5f4a1ee9",
+    "seedId": "22638004-3283-593c-bc32-4b0bbaed94cd",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "A team is about to let an LLM grader decide whether releases of its research agent pass, with open-ended answers as input. What should establish trust in the grader?",
+    "correctAnswer": "Calibrate its grades against human expert judgment",
+    "incorrectAnswers": [
+      "Have the same grader score every answer a second time",
+      "Replace the rubric with exact string comparison",
+      "Average its score with the agent's own self-rating"
+    ],
+    "explanation": "LLM graders should be closely calibrated with human experts to confirm that model and human grading rarely diverge, especially for subjective research quality. A second pass by the same grader can agree with itself while both scores differ from what experts would give.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  {
+    "itemId": "33e01a2a-2989-523a-a282-2e52321507be",
+    "seedId": "28dfe87d-b54b-5677-a9c6-64cadcf2febf",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Claude's analysis of a very long privacy policy contains claims the policy never makes. Which prompt change best grounds the work in the document?",
+    "correctAnswer": "Have it extract exact quotes first, then analyze those",
+    "incorrectAnswers": [
+      "Ask for a longer analysis that covers every section",
+      "Move the question so that it comes before the policy",
+      "Invite it to fill gaps from its general knowledge"
+    ],
+    "explanation": "For long documents, extracting word-for-word quotes before the task grounds the response in the actual text and reduces hallucinations. A longer analysis asks for more claims without tying any of them to wording in the policy.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+    "itemId": "698d10f0-cdf9-589a-95d7-ed54781c1ae0",
+    "seedId": "d4511ddc-aba0-50ce-b532-b32547b02977",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ccar-f",
+    "question": "Detailed tables produced by research subagents lose information as the coordinator re-summarizes and relays them to later stages. Which design preserves them best?",
+    "correctAnswer": "Subagents store their outputs and pass back references",
+    "incorrectAnswers": [
+      "The coordinator condenses each table before relaying it",
+      "The coordinator rewrites each table as narrative prose",
+      "Subagents report only the headline figure of each table"
+    ],
+    "explanation": "Having subagents write artifacts to external storage and return lightweight references avoids loss during multi-stage processing and cuts the tokens copied through the coordinator. Condensing each table before relaying it adds another lossy rewrite, which is the cause of the problem.",
+    "keywords": [
+      "anthropic-ccar-f",
+      "context-management"
+    ],
+    "source": "https://www.anthropic.com/research/multi-agent-research-system"
+  }
+]
