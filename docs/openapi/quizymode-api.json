@@ -73,7 +73,7 @@
           "Admin"
         ],
         "summary": "List feedback submissions, newest first (Admin only)",
-        "description": "Paged (pageSize max 100). Filters: type (reportIssue, requestItems, generalFeedback), status (New, Reviewed, Archived), from/to (UTC dates, inclusive), and search over details, page URL, and emails. Also returns the count of New submissions.",
+        "description": "Paged (pageSize max 100). Filters: type (reportIssue, requestItems, generalFeedback, reportCollection), status (New, Reviewed, Archived), from/to (UTC dates, inclusive), and search over details, page URL, and emails. Also returns the count of New submissions.",
         "parameters": [
           {
             "name": "page",
@@ -4484,6 +4484,9 @@
           "400": {
             "description": "Bad Request"
           },
+          "404": {
+            "description": "Not Found"
+          },
           "429": {
             "description": "Too Many Requests"
           }
@@ -8244,7 +8247,9 @@
           "contactEmail",
           "userAgent",
           "sessionId",
-          "createdAt"
+          "createdAt",
+          "collectionId",
+          "userId"
         ],
         "type": "object",
         "properties": {
@@ -8318,6 +8323,28 @@
           },
           "createdAt": {
             "$ref": "#/components/schemas/System.DateTime"
+          },
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Reported collection, for collection reports. Kept after the collection is deleted.",
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
+              }
+            ]
+          },
+          "userId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Id of the signed-in submitter, when any.",
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
+              }
+            ]
           }
         }
       },
@@ -15554,6 +15581,17 @@
                 "$ref": "#/components/schemas/System.String"
               }
             ]
+          },
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Id of the reported collection. Required for reportCollection and ignored for every other type, so it is a\nstring: an unreadable value, of any JSON kind, is a validation error only where the field is used.",
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
           }
         }
       },
@@ -15600,6 +15638,16 @@
             ]
           },
           "userId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "collectionId": {
             "oneOf": [
               {
                 "type": "null"
