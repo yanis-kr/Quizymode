@@ -19,19 +19,24 @@ interface Viewer {
 
 const token = () => randomUUID().replace(/-/g, "").slice(0, 16);
 
+/** A fixed module: the viewer reaches the page as data, never as generated code. */
+const VIEWER_MODULE = [
+  "export const parseDevTestUser = () => window.__qmViewer.identity;",
+  "export const devTestIdentity = () => window.__qmViewer.identity;",
+  "export const devTestAuthorization = () => window.__qmViewer.header;",
+].join("\n");
+
 /** Serves the DevTest identity module as the given viewer; null is a signed-out visitor. */
 async function viewAs(page: Page, viewer: Viewer | null): Promise<void> {
   const header = viewer ? `DevTest ${viewer.userId}${viewer.isAdmin ? " admin" : ""}` : null;
+  await page.addInitScript(
+    (stub) => {
+      Object.assign(window, { __qmViewer: stub });
+    },
+    { identity: viewer, header },
+  );
   await page.route(/\/src\/api\/devTestAuth\.ts(\?.*)?$/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "text/javascript",
-      body: [
-        `export const parseDevTestUser = () => (${JSON.stringify(viewer)});`,
-        `export const devTestIdentity = () => (${JSON.stringify(viewer)});`,
-        `export const devTestAuthorization = () => (${JSON.stringify(header)});`,
-      ].join("\n"),
-    }),
+    route.fulfill({ status: 200, contentType: "text/javascript", body: VIEWER_MODULE }),
   );
 }
 
