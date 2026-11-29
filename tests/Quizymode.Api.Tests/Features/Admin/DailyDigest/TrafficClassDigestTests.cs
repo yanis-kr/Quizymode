@@ -269,6 +269,31 @@ public sealed class TrafficClassDigestTests : DatabaseTestFixture
     }
 
     [Fact]
+    public async Task AC_15_24_CollectionReports_CountAsProblemReports_AndInTheOpenBacklog()
+    {
+        DbContext.PageViews.AddRange(
+            Hit("cr-aud", Mid, trafficClass: TrafficClassifier.Audience),
+            Hit("cr-bot", Mid, isBot: true, trafficClass: TrafficClassifier.KnownBot));
+        DbContext.FeedbackSubmissions.AddRange(
+            Feedback("cr-aud", "reportCollection"),
+            Feedback(null, "reportCollection"),
+            Feedback("cr-bot", "reportCollection"),
+            Feedback(null, "reportIssue"),
+            Feedback(null, "requestItems"),
+            Feedback(null, "generalFeedback"));
+        await DbContext.SaveChangesAsync();
+
+        DaySummary day = await BuildAsync();
+
+        day.Problems!.ProblemReports.Should().Be(3);
+        day.Problems.OtherFeedback.Should().Be(2);
+
+        DailyDigestComposer composer = new(DbContext, new FakeClock(End.AddHours(2)), NullLogger<DailyDigestComposer>.Instance);
+        DigestReport report = await composer.ComposeDailyAsync(new DateOnly(2026, 11, 6), TimeZoneInfo.FindSystemTimeZoneById("America/Chicago"), CancellationToken.None);
+        report.Waiting!.NewFeedback.Should().Be(6);
+    }
+
+    [Fact]
     public async Task PictureReports_CountAudienceAndUnclassified_NotMaintainerAutomatedOrBot()
     {
         foreach (string? trafficClass in new string?[] { null, TrafficClassifier.Audience, TrafficClassifier.Maintainer, TrafficClassifier.Automated, TrafficClassifier.KnownBot })

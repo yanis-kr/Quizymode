@@ -27,6 +27,8 @@ public static class AdminFeedback
     /// <param name="UserEmail">Email of the signed-in submitter, when any.</param>
     /// <param name="ContactEmail">Email typed into the feedback form, when any.</param>
     /// <param name="SessionId">Analytics session the report was sent from; the journey is read via the page-view session endpoint.</param>
+    /// <param name="CollectionId">Reported collection, for collection reports. Kept after the collection is deleted.</param>
+    /// <param name="UserId">Id of the signed-in submitter, when any.</param>
     public sealed record FeedbackResponse(
         Guid Id,
         string Type,
@@ -38,7 +40,9 @@ public static class AdminFeedback
         string? ContactEmail,
         string? UserAgent,
         string? SessionId,
-        DateTime CreatedAt);
+        DateTime CreatedAt,
+        Guid? CollectionId,
+        Guid? UserId);
 
     /// <param name="NewCount">Submissions currently in the New status (unfiltered), for the dashboard badge.</param>
     public sealed record ListResponse(
@@ -67,7 +71,7 @@ public static class AdminFeedback
             app.MapGet("admin/feedback", ListHandler)
                 .WithTags("Admin")
                 .WithSummary("List feedback submissions, newest first (Admin only)")
-                .WithDescription("Paged (pageSize max 100). Filters: type (reportIssue, requestItems, generalFeedback), status (New, Reviewed, Archived), from/to (UTC dates, inclusive), and search over details, page URL, and emails. Also returns the count of New submissions.")
+                .WithDescription("Paged (pageSize max 100). Filters: type (reportIssue, requestItems, generalFeedback, reportCollection), status (New, Reviewed, Archived), from/to (UTC dates, inclusive), and search over details, page URL, and emails. Also returns the count of New submissions.")
                 .RequireAuthorization("Admin")
                 .Produces<ListResponse>(StatusCodes.Status200OK)
                 .ProducesProblem(StatusCodes.Status400BadRequest);
@@ -267,5 +271,7 @@ public static class AdminFeedback
             submission.Email,
             submission.UserAgent,
             submission.SessionId,
-            submission.CreatedAt));
+            submission.CreatedAt,
+            submission.CollectionId,
+            submission.UserId));
 }

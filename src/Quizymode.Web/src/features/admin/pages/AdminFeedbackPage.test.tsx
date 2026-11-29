@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -116,5 +116,58 @@ describe("AdminFeedbackPage", () => {
     mockAdminApi.getAdminFeedback.mockRejectedValue(new Error("boom"));
     renderPage();
     expect(await screen.findByText(/failed to load feedback/i)).toBeInTheDocument();
+  });
+
+  it("labels a collection report and shows its collection, reason, time and reporter (#945)", async () => {
+    const report = {
+      ...item,
+      type: "reportCollection",
+      details: "Copied from a paid exam",
+      collectionId: "11111111-1111-4111-8111-111111111111",
+      sessionId: null,
+      contactEmail: null,
+    };
+    mockAdminApi.getAdminFeedback.mockResolvedValue({
+      items: [
+        { ...report, id: "r1", userId: "u1" },
+        { ...report, id: "r2", userEmail: null, userId: "22222222-2222-4222-8222-222222222222" },
+        { ...report, id: "r3", userEmail: null, userId: null },
+      ],
+      totalCount: 3,
+      page: 1,
+      pageSize: 20,
+      newCount: 3,
+    });
+    renderPage();
+
+    const cards = await screen.findAllByTestId("feedback-item");
+    const card = within(cards[0]);
+    expect(card.getByText("Collection report")).toBeInTheDocument();
+    expect(card.getByText("Reason")).toBeInTheDocument();
+    expect(card.getByText("Copied from a paid exam")).toBeInTheDocument();
+    expect(cards[0]).toHaveTextContent(`Collection id: ${report.collectionId}`);
+    expect(card.getByRole("link", { name: "Open collection" })).toHaveAttribute(
+      "href",
+      `/collections/${report.collectionId}`
+    );
+    expect(cards[0]).toHaveTextContent(new Date(report.createdAt).toLocaleString());
+    expect(cards[0]).toHaveTextContent("Reporter: member@example.com");
+    expect(cards[1]).toHaveTextContent("Reporter: 22222222-2222-4222-8222-222222222222");
+    expect(cards[2]).toHaveTextContent("Reporter: anonymous");
+
+    await userEvent.selectOptions(screen.getByLabelText("Type"), "reportCollection");
+    await waitFor(() =>
+      expect(mockAdminApi.getAdminFeedback).toHaveBeenLastCalledWith(
+        expect.objectContaining({ type: "reportCollection" })
+      )
+    );
+  });
+
+  it("shows no collection fields on other feedback types (#945)", async () => {
+    renderPage();
+    await screen.findByText("The quiz button is broken");
+
+    expect(screen.queryByRole("link", { name: "Open collection" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("feedback-item")).not.toHaveTextContent(/Collection id|Reporter:/);
   });
 });

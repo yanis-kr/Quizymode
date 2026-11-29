@@ -30,6 +30,7 @@ import { ChildCollectionsSection } from "../components/ChildCollectionsSection";
 import { TopicMembersSection } from "../components/TopicMembersSection";
 import { AddToCollectionDialog } from "../components/AddToCollectionDialog";
 import { ShareCollectionButton } from "../components/ShareCollectionButton";
+import { ReportCollectionButton } from "../components/ReportCollectionButton";
 import { CollectionExportControls } from "../components/CollectionExportControls";
 import { CollectionPrintView } from "../components/CollectionPrintView";
 import { PlanForTestButton } from "@/features/studyPlans/PlanForTestButton";
@@ -42,7 +43,7 @@ const CollectionDetailPage = () => {
   const [searchParams] = useSearchParams();
   const view = searchParams.get("view") || "list";
   const itemId = searchParams.get("item") || null;
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading: isLoadingAuth } = useAuth();
   const knownCount = useKnownCount(id ? collectionSetKey(id) : null);
   const currentUserId = useCurrentUserId();
   const queryClient = useQueryClient();
@@ -142,6 +143,10 @@ const CollectionDetailPage = () => {
     updateCollectionMutation.variables?.isDiscoverable !== undefined;
 
   const isOwner = isAuthenticated && !!currentUserId && collectionData?.createdBy === currentUserId;
+
+  // Anyone but the owner may report a public collection (#945). Signed in, it waits until ownership is known.
+  const canReport =
+    !isLoadingAuth && !!collectionData?.isPublic && (!isAuthenticated || (!!currentUserId && !isOwner));
 
   const { data: bookmarkedByData } = useQuery({
     queryKey: ["collectionBookmarkedBy", id],
@@ -329,6 +334,7 @@ const CollectionDetailPage = () => {
               isPublic={collectionData.isPublic ?? false}
             />
           )}
+          {id && canReport && <ReportCollectionButton key={id} collectionId={id} />}
           {collectionData && id && allItems.length > 0 && (
             <PlanForTestButton collectionId={id} collectionName={collectionData.name} />
           )}

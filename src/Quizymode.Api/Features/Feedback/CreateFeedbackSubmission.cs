@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using FluentValidation;
+using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Services;
@@ -12,12 +14,14 @@ public static class CreateFeedbackSubmission
     internal const string ReportIssueType = "reportIssue";
     internal const string RequestItemsType = "requestItems";
     internal const string GeneralFeedbackType = "generalFeedback";
+    internal const string ReportCollectionType = "reportCollection";
 
     private static readonly HashSet<string> AllowedTypes = new(StringComparer.OrdinalIgnoreCase)
     {
         ReportIssueType,
         RequestItemsType,
-        GeneralFeedbackType
+        GeneralFeedbackType,
+        ReportCollectionType
     };
 
     public sealed class Request
@@ -34,6 +38,13 @@ public static class CreateFeedbackSubmission
 
         /// <summary>Current analytics session id, so an admin can see the journey that led to the report.</summary>
         public string? SessionId { get; init; }
+
+        /// <summary>
+        /// Id of the reported collection. Required for reportCollection and ignored for every other type, so it is a
+        /// string: an unreadable value, of any JSON kind, is a validation error only where the field is used.
+        /// </summary>
+        [JsonConverter(typeof(LenientStringJsonConverter))]
+        public string? CollectionId { get; init; }
     }
 
     public sealed class Response
@@ -52,6 +63,8 @@ public static class CreateFeedbackSubmission
 
         public string? UserId { get; init; }
 
+        public string? CollectionId { get; init; }
+
         public required DateTime CreatedAt { get; init; }
     }
 
@@ -64,6 +77,14 @@ public static class CreateFeedbackSubmission
                 .WithMessage("Feedback type is required")
                 .Must(type => AllowedTypes.Contains(type))
                 .WithMessage("Feedback type is invalid");
+
+            RuleFor(x => x.CollectionId)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty()
+                .WithMessage("Collection id is required")
+                .Must(value => Guid.TryParse(value, out _))
+                .WithMessage("Collection id is invalid")
+                .When(x => IsCollectionReport(x.Type));
 
             RuleFor(x => x.CurrentUrl)
                 .NotEmpty()
@@ -117,6 +138,7 @@ public static class CreateFeedbackSubmission
                 .RequireRateLimiting("feedback-submissions")
                 .Produces<Response>(StatusCodes.Status201Created)
                 .Produces(StatusCodes.Status400BadRequest)
+                .Produces(StatusCodes.Status404NotFound)
                 .Produces(StatusCodes.Status429TooManyRequests);
         }
 
@@ -173,6 +195,24 @@ public static class CreateFeedbackSubmission
                 : null;
             string? userAgent = NormalizeOptional(httpContext.Request.Headers.UserAgent.ToString());
 
+            Guid? collectionId = null;
+            if (normalizedType == ReportCollectionType)
+            {
+                // Missing and private collections (the caller's own included) share one answer, so a report cannot be
+                // used to find out whether a private collection exists. Reporting never changes the collection.
+                bool isId = Guid.TryParse(request.CollectionId, out Guid reportedId);
+                bool isPublic = isId && await db.Collections
+                    .AsNoTracking()
+                    .AnyAsync(collection => collection.Id == reportedId && collection.IsPublic, cancellationToken);
+                if (!isPublic)
+                {
+                    return Result.Failure<Response>(
+                        Error.NotFound("Feedback.CollectionNotFound", "Collection not found."));
+                }
+
+                collectionId = reportedId;
+            }
+
             FeedbackSubmission entity = new()
             {
                 Id = Guid.NewGuid(),
@@ -184,6 +224,7 @@ public static class CreateFeedbackSubmission
                 UserId = userId,
                 UserAgent = userAgent,
                 SessionId = NormalizeOptional(request.SessionId),
+                CollectionId = collectionId,
                 Status = FeedbackStatus.New,
                 CreatedAt = DateTime.UtcNow
             };
@@ -200,6 +241,7 @@ public static class CreateFeedbackSubmission
                 Email = entity.Email,
                 AdditionalKeywords = entity.AdditionalKeywords,
                 UserId = entity.UserId?.ToString(),
+                CollectionId = entity.CollectionId?.ToString(),
                 CreatedAt = entity.CreatedAt
             };
 
@@ -246,8 +288,16 @@ public static class CreateFeedbackSubmission
             return RequestItemsType;
         }
 
+        if (IsCollectionReport(type))
+        {
+            return ReportCollectionType;
+        }
+
         return GeneralFeedbackType;
     }
+
+    private static bool IsCollectionReport(string? type) =>
+        string.Equals(type, ReportCollectionType, StringComparison.OrdinalIgnoreCase);
 
     private static string? NormalizeOptional(string? value)
     {
