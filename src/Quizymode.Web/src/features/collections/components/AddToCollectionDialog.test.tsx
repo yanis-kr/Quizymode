@@ -4,6 +4,19 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AddToCollectionDialog } from "./AddToCollectionDialog";
 import { categoriesApi } from "@/api/categories";
+import { collectionsApi } from "@/api/collections";
+import { itemsApi } from "@/api/items";
+import { searchApi } from "@/api/search";
+import { refusal } from "@/test/refusal";
+
+/** The API's refusal for blocked language (#944). */
+const blockedRefusal = () => {
+  const error = refusal("Blocked language found. Edit and try again: 1 question (Question).", 400, "Content.Blocked");
+  Object.assign(error.response!.data as object, { blockedContent: [{ field: "question", itemId: "item-1" }] });
+  return error;
+};
+
+vi.mock("@/api/items", () => ({ itemsApi: { getById: vi.fn() } }));
 
 const mocks = vi.hoisted(() => ({
   getAll: vi.fn(),
@@ -55,6 +68,24 @@ describe("AddToCollectionDialog", () => {
     expect(tabs.map((t) => t.textContent)).toEqual(["Questions", "Topics", "Collections"]);
     expect(screen.getByRole("tab", { name: "Questions" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("dialog", { name: "Add to collection" })).toBeInTheDocument();
+  });
+
+  it("names the blocked question after a refused add and keeps the search text (#944)", async () => {
+    vi.mocked(searchApi.search).mockResolvedValue({
+      query: "which",
+      groups: { mine: { results: [{ kind: "item", id: "item-1", title: "Which one?" }] } },
+    } as never);
+    vi.mocked(itemsApi.getById).mockResolvedValue({ question: "Which one exactly?" } as never);
+    vi.mocked(collectionsApi.addItem).mockRejectedValue(blockedRefusal());
+    const user = userEvent.setup({ delay: null });
+    renderDialog();
+
+    await user.type(screen.getByLabelText("Find your question"), "which");
+    await user.click(await screen.findByRole("button", { name: "Add" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Blocked language found.");
+    expect(await screen.findByRole("link", { name: "Which one exactly?" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Find your question")).toHaveValue("which");
   });
 
   it("renders at the body, outside a transformed ancestor, so it is not clipped", () => {

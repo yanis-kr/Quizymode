@@ -1,0 +1,247 @@
+/**
+ * A change refused for blocked language shows what needs attention, keeps what was typed and is not shown as saved
+ * (#944), against the real API through the Development DevTest identity (CI job `e2e`). Data is seeded through the API
+ * with unique names and removed afterwards.
+ */
+import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { test, expect } from "../fixtures";
+import type { APIRequestContext, Page } from "@playwright/test";
+
+const HEADERS = { Authorization: "DevTest ci-user" };
+const REFUSAL = /Blocked language found\./;
+
+// Read from the API's own list, so no blocked word is written into this file.
+const BLOCKED_TERM = (
+  JSON.parse(
+    readFileSync(resolve("src/Quizymode.Api/Data/moderation/text-moderation-terms.json"), "utf8"),
+  ) as { blockedTerms: string[] }
+).blockedTerms[0];
+
+interface Scope {
+  category: string;
+  navigationKeyword1: string;
+  navigationKeyword2: string;
+}
+
+interface Seed {
+  items: string[];
+  collections: string[];
+}
+
+const token = () => randomUUID().replace(/-/g, "").slice(0, 16);
+
+async function pickScope(request: APIRequestContext): Promise<Scope> {
+  const response = await request.get("/api/taxonomy", { headers: HEADERS, timeout: 30_000 });
+  expect(response.status()).toBe(200);
+  const body = (await response.json()) as {
+    categories: { slug: string; groups: { slug: string; keywords: { slug: string }[] }[] }[];
+  };
+  for (const category of body.categories) {
+    for (const group of category.groups) {
+      const keyword = group.keywords[0];
+      if (keyword) return { category: category.slug, navigationKeyword1: group.slug, navigationKeyword2: keyword.slug };
+    }
+  }
+  throw new Error("The seeded taxonomy has no category with a topic and a subtopic.");
+}
+
+async function createItem(request: APIRequestContext, seed: Seed, question: string): Promise<string> {
+  const response = await request.post("/api/items", {
+    headers: HEADERS,
+    timeout: 30_000,
+    data: {
+      ...(await pickScope(request)),
+      question,
+      correctAnswer: `Right ${token()}`,
+      incorrectAnswers: ["Wrong one", "Wrong two"],
+      explanation: "Because it is.",
+      isPrivate: true,
+    },
+  });
+  expect(response.status(), await response.text()).toBeLessThan(300);
+  const { id } = (await response.json()) as { id: string };
+  seed.items.push(id);
+  return id;
+}
+
+async function createCollection(request: APIRequestContext, seed: Seed, name: string, isPublic: boolean): Promise<string> {
+  const response = await request.post("/api/collections", { headers: HEADERS, data: { name, isPublic } });
+  expect(response.status(), await response.text()).toBe(201);
+  const { id } = (await response.json()) as { id: string };
+  seed.collections.push(id);
+  return id;
+}
+
+async function addItem(request: APIRequestContext, collectionId: string, itemId: string): Promise<void> {
+  const response = await request.post(`/api/collections/${collectionId}/items`, { headers: HEADERS, data: { itemId } });
+  expect(response.status(), await response.text()).toBe(201);
+}
+
+async function read<T>(request: APIRequestContext, path: string): Promise<T> {
+  const response = await request.get(path, { headers: HEADERS, timeout: 30_000 });
+  expect(response.status(), await response.text()).toBe(200);
+  return (await response.json()) as T;
+}
+
+const itemIdsOf = async (request: APIRequestContext, collectionId: string) =>
+  (await read<{ items: { id: string }[] }>(request, `/api/items?collectionId=${collectionId}&page=1&pageSize=20`)).items.map(
+    (item) => item.id,
+  );
+
+const refusal = (page: Page) => page.getByRole("alert").filter({ hasText: REFUSAL });
+
+/** Runs a case with its own seeded data and removes that data whatever the outcome. */
+async function seeded(request: APIRequestContext, run: (seed: Seed) => Promise<void>): Promise<void> {
+  const seed: Seed = { items: [], collections: [] };
+  try {
+    await run(seed);
+  } finally {
+    for (const id of seed.items) await request.delete(`/api/items/${id}`, { headers: HEADERS, timeout: 30_000 });
+    for (const id of seed.collections) await request.delete(`/api/collections/${id}`, { headers: HEADERS, timeout: 30_000 });
+  }
+}
+
+test.describe("AC 1.7.7 @e2e blocked language in content others can see", () => {
+  test.describe.configure({ timeout: 90_000 });
+
+  test("AC 1.7.7 @e2e creating a public collection with a blocked name", async ({ page, request }) => {
+    const name = `${BLOCKED_TERM} ${token()}`;
+
+    await page.goto("/collections?tab=mine", { timeout: 30_000 });
+    await page.getByRole("button", { name: "Create Collection" }).first().click({ timeout: 30_000 });
+    await page.getByLabel("Collection Name").fill(name);
+    await page.getByLabel(/Anyone with the link can view/).check();
+    await page.getByRole("button", { name: "Create", exact: true }).click();
+
+    await expect(refusal(page)).toContainText("Collection name", { timeout: 15_000 });
+    await expect(page.getByLabel("Collection Name")).toHaveValue(name);
+    const { collections } = await read<{ collections: { name: string }[] }>(request, "/api/collections");
+    expect(collections.map((collection) => collection.name)).not.toContain(name);
+  });
+
+  test("AC 1.7.7 @e2e editing a public collection to a blocked name", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const name = `Clean set ${token()}`;
+      const blockedName = `${BLOCKED_TERM} ${token()}`;
+      const id = await createCollection(request, seed, name, true);
+
+      await page.goto("/collections?tab=mine", { timeout: 30_000 });
+      const card = page
+        .locator("div")
+        .filter({ has: page.getByRole("heading", { name }) })
+        .filter({ has: page.getByTitle("Edit collection") })
+        .last();
+      await card.getByTitle("Edit collection").click({ timeout: 30_000 });
+      await page.locator("#edit-collection-name").fill(blockedName);
+      await page.getByRole("button", { name: "Save", exact: true }).click();
+
+      await expect(refusal(page)).toContainText("Collection name", { timeout: 15_000 });
+      await expect(page.locator("#edit-collection-name")).toHaveValue(blockedName);
+      expect((await read<{ name: string }>(request, `/api/collections/${id}`)).name).toBe(name);
+    });
+  });
+
+  test("AC 1.7.7 @e2e turning link access on while a question is blocked", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const question = `${BLOCKED_TERM} ${token()}?`;
+      const itemId = await createItem(request, seed, question);
+      const id = await createCollection(request, seed, `Private set ${token()}`, false);
+      await addItem(request, id, itemId);
+
+      await page.goto(`/collections/${id}`, { timeout: 30_000 });
+      const access = page.getByRole("switch", { name: "Anyone with the link can view" });
+      await access.click({ timeout: 30_000 });
+
+      await expect(refusal(page)).toBeVisible({ timeout: 15_000 });
+      await expect(refusal(page).getByRole("link", { name: question })).toHaveAttribute("href", `/items/${itemId}/edit`);
+      await expect(access).toHaveAttribute("aria-checked", "false");
+      expect((await read<{ isPublic: boolean }>(request, `/api/collections/${id}`)).isPublic).toBe(false);
+    });
+  });
+
+  test("AC 1.7.7 @e2e adding a blocked question to a public collection from both dialogs", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const search = token();
+      const question = `${BLOCKED_TERM} ${search}?`;
+      const itemId = await createItem(request, seed, question);
+      const name = `Public set ${token()}`;
+      const id = await createCollection(request, seed, name, true);
+
+      await page.goto(`/collections/${id}`, { timeout: 30_000 });
+      await page.getByRole("button", { name: "Add to collection" }).click({ timeout: 30_000 });
+      const picker = page.getByRole("dialog", { name: "Add to collection" });
+      await picker.getByLabel("Find your question").fill(search);
+      await picker.getByRole("button", { name: "Add", exact: true }).click({ timeout: 15_000 });
+
+      await expect(refusal(page)).toBeVisible({ timeout: 15_000 });
+      await expect(picker.getByLabel("Find your question")).toHaveValue(search);
+      expect(await itemIdsOf(request, id)).toEqual([]);
+
+      await page.goto(`/explore/item/${itemId}`, { timeout: 30_000 });
+      await page.getByTitle("Manage collections").filter({ visible: true }).first().click({ timeout: 30_000 });
+      const manage = page.getByRole("dialog", { name: "Manage Collections" });
+      const box = manage.getByRole("checkbox", { name, exact: true });
+      await box.click({ timeout: 15_000 });
+
+      await expect(refusal(page)).toBeVisible({ timeout: 15_000 });
+      await expect(box).not.toBeChecked();
+      expect(await itemIdsOf(request, id)).toEqual([]);
+    });
+  });
+
+  test("AC 1.7.7 @e2e editing a question in a public collection", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const question = `Clean question ${token()}?`;
+      const blockedQuestion = `${BLOCKED_TERM} ${token()}?`;
+      const itemId = await createItem(request, seed, question);
+      const id = await createCollection(request, seed, `Public set ${token()}`, true);
+      await addItem(request, id, itemId);
+
+      await page.goto(`/items/${itemId}/edit`, { timeout: 30_000 });
+      const field = page.locator("textarea").first();
+      await expect(field).toHaveValue(question, { timeout: 30_000 });
+      await field.fill(blockedQuestion);
+      await page.getByRole("button", { name: "Save", exact: true }).click();
+
+      await expect(page.getByText(REFUSAL)).toContainText("Question", { timeout: 15_000 });
+      await expect(field).toHaveValue(blockedQuestion);
+      expect(page.url()).toContain(`/items/${itemId}/edit`);
+      expect((await read<{ question: string }>(request, `/api/items/${itemId}`)).question).toBe(question);
+    });
+  });
+
+  test("AC 1.7.7 @e2e adding and editing a blocked comment", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const itemId = await createItem(request, seed, `Commented question ${token()}?`);
+      const blockedComment = `${BLOCKED_TERM} ${token()}`;
+      const comments = async () =>
+        (await read<{ comments: { text: string }[] }>(request, `/api/comments?itemId=${itemId}`)).comments.map(
+          (comment) => comment.text,
+        );
+
+      await page.goto(`/items/${itemId}/comments`, { timeout: 30_000 });
+      const draft = page.getByPlaceholder("Write your comment...");
+      await draft.fill(blockedComment, { timeout: 30_000 });
+      await page.getByRole("button", { name: "Post Comment" }).click();
+
+      await expect(refusal(page)).toContainText("Comment", { timeout: 15_000 });
+      await expect(draft).toHaveValue(blockedComment);
+      expect(await comments()).toEqual([]);
+
+      const earlier = `Earlier comment ${token()}`;
+      await draft.fill(earlier);
+      await page.getByRole("button", { name: "Post Comment" }).click();
+      await page.getByTitle("Edit comment").click({ timeout: 15_000 });
+      const edit = page.locator("textarea").nth(1);
+      await expect(edit).toHaveValue(earlier);
+      await edit.fill(blockedComment);
+      await page.getByRole("button", { name: "Save", exact: true }).click();
+
+      await expect(refusal(page)).toContainText("Comment", { timeout: 15_000 });
+      await expect(edit).toHaveValue(blockedComment);
+      expect(await comments()).toEqual([earlier]);
+    });
+  });
+});

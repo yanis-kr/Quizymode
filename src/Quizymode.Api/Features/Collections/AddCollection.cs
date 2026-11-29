@@ -61,6 +61,7 @@ public static class AddCollection
             IUserContext userContext,
             ILogger<Endpoint> logger,
             IOptions<QuotaSettings> quotaOptions,
+            ITextModerationService moderation,
             CancellationToken cancellationToken)
         {
             if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
@@ -76,7 +77,7 @@ public static class AddCollection
                 return Results.BadRequest(validationResult.Errors);
             }
 
-            Result<Response> result = await HandleAsync(request, db, userContext, logger, cancellationToken, quotaOptions.Value);
+            Result<Response> result = await HandleAsync(request, db, userContext, logger, moderation, cancellationToken, quotaOptions.Value);
 
             return result.Match(
                 value => Results.Created($"/api/collections/{value.Id}", value),
@@ -89,6 +90,7 @@ public static class AddCollection
         ApplicationDbContext db,
         IUserContext userContext,
         ILogger<Endpoint> logger,
+        ITextModerationService moderation,
         CancellationToken cancellationToken,
         QuotaSettings? quotas = null)
     {
@@ -103,6 +105,16 @@ public static class AddCollection
 
             string userId = userContext.UserId;
             logger.LogInformation("Creating collection '{Name}' for user '{UserId}'", request.Name, userId);
+
+            if (request.IsPublic == true)
+            {
+                BlockedContentError? blocked = PublicTextModeration.Check(
+                    moderation, new("name", request.Name), new("description", request.Description));
+                if (blocked is not null)
+                {
+                    return Result.Failure<Response>(blocked);
+                }
+            }
 
             Collection entity = new()
             {

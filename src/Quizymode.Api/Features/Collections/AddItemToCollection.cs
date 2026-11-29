@@ -98,6 +98,7 @@ public static class CollectionItems
             IValidator<AddRequest> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            ITextModerationService moderation,
             ILogger<Endpoint> logger,
             CancellationToken cancellationToken)
         {
@@ -112,6 +113,7 @@ public static class CollectionItems
                 request,
                 db,
                 userContext,
+                moderation,
                 cancellationToken);
 
             return result.Match(
@@ -129,6 +131,7 @@ public static class CollectionItems
             IValidator<BulkAddRequest> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            ITextModerationService moderation,
             ILogger<Endpoint> logger,
             CancellationToken cancellationToken)
         {
@@ -143,6 +146,7 @@ public static class CollectionItems
                 request,
                 db,
                 userContext,
+                moderation,
                 cancellationToken);
 
             return result.Match(
@@ -179,6 +183,7 @@ public static class CollectionItems
         AddRequest request,
         ApplicationDbContext db,
         IUserContext userContext,
+        ITextModerationService moderation,
         CancellationToken cancellationToken)
     {
         try
@@ -229,6 +234,16 @@ public static class CollectionItems
                     existing.AddedAt));
             }
 
+            if (collection.IsPublic && item.CreatedBy == userContext.UserId)
+            {
+                BlockedContentError? blocked = PublicTextModeration.ToError(await PublicTextModeration.FindBlockedItemsAsync(
+                    moderation, db.Items.Where(i => i.Id == item.Id), cancellationToken));
+                if (blocked is not null)
+                {
+                    return Result.Failure<CollectionItemResponse>(blocked);
+                }
+            }
+
             CollectionItem entity = new()
             {
                 Id = Guid.NewGuid(),
@@ -260,6 +275,7 @@ public static class CollectionItems
         BulkAddRequest request,
         ApplicationDbContext db,
         IUserContext userContext,
+        ITextModerationService moderation,
         CancellationToken cancellationToken)
     {
         try
@@ -310,6 +326,19 @@ public static class CollectionItems
                     0,
                     request.ItemIds.Count,
                     new List<string>()));
+            }
+
+            if (collection.IsPublic)
+            {
+                // One blocked question of the owner rejects the whole request; every failing one is named.
+                BlockedContentError? blocked = PublicTextModeration.ToError(await PublicTextModeration.FindBlockedItemsAsync(
+                    moderation,
+                    db.Items.Where(i => itemIdsToAdd.Contains(i.Id) && i.CreatedBy == userContext.UserId),
+                    cancellationToken));
+                if (blocked is not null)
+                {
+                    return Result.Failure<BulkAddResponse>(blocked);
+                }
             }
 
             // Create collection items

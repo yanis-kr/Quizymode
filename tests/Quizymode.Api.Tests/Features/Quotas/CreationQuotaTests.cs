@@ -28,6 +28,7 @@ public sealed class CreationQuotaTests : ItemTestFixture
     private Task<Result<AddCollection.Response>> AddCollectionAsync(string name, int limit) =>
         AddCollection.HandleAsync(
             new AddCollection.Request(name), DbContext, Member(), NullLogger<AddCollection.Endpoint>.Instance,
+            FakeTextModeration.Instance,
             CancellationToken.None, Limits(limit));
 
     private Task<Result<AddItem.Response>> AddItemAsync(string question, int limit, Guid? requestId = null) =>
@@ -106,7 +107,7 @@ public sealed class CreationQuotaTests : ItemTestFixture
         await DbContext.SaveChangesAsync();
 
         Task<Result<AddComment.Response>> Add() => AddComment.HandleAsync(
-            new AddComment.Request(item.Id, "New"), DbContext, Member(), Mock.Of<IAuditService>(), CancellationToken.None, Limits(1));
+            new AddComment.Request(item.Id, "New"), DbContext, Member(), Mock.Of<IAuditService>(), FakeTextModeration.Instance, CancellationToken.None, Limits(1));
 
         (await Add()).IsSuccess.Should().BeTrue();
         (await Add()).Error.Code.Should().Be("Quota.CommentsPerDay");
@@ -159,6 +160,7 @@ public sealed class CreationQuotaTests : ItemTestFixture
 
         Result<AddCollection.Response> result = await AddCollection.HandleAsync(
             new AddCollection.Request("Fifty-one"), DbContext, Member(), NullLogger<AddCollection.Endpoint>.Instance,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.Error.Code.Should().Be("Quota.CollectionsPerDay");

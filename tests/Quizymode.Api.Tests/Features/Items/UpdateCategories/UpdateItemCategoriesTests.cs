@@ -81,7 +81,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
         var categoryResolver = Mock.Of<ICategoryResolver>();
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
-            "not-a-guid", request, DbContext, userCtx, categoryResolver, CancellationToken.None);
+            "not-a-guid", request, DbContext, userCtx, categoryResolver, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Item.InvalidId");
@@ -96,7 +96,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
         var categoryResolver = Mock.Of<ICategoryResolver>();
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
-            Guid.NewGuid().ToString(), request, DbContext, userCtx, categoryResolver, CancellationToken.None);
+            Guid.NewGuid().ToString(), request, DbContext, userCtx, categoryResolver, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Item.NotFound");
@@ -116,7 +116,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
         var categoryResolver = Mock.Of<ICategoryResolver>();
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
-            item.Id.ToString(), request, DbContext, userCtx, categoryResolver, CancellationToken.None);
+            item.Id.ToString(), request, DbContext, userCtx, categoryResolver, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Category.NotFound");
@@ -136,7 +136,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
         var categoryResolver = Mock.Of<ICategoryResolver>();
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
-            item.Id.ToString(), request, DbContext, userCtx, categoryResolver, CancellationToken.None);
+            item.Id.ToString(), request, DbContext, userCtx, categoryResolver, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Category.AccessDenied");
@@ -156,7 +156,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
         var categoryResolver = Mock.Of<ICategoryResolver>();
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
-            item.Id.ToString(), request, DbContext, userCtx, categoryResolver, CancellationToken.None);
+            item.Id.ToString(), request, DbContext, userCtx, categoryResolver, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Category.Id.Should().Be(newCat.Id);
@@ -184,7 +184,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
         var userCtx = AuthenticatedUser("user-1").Object;
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
-            item.Id.ToString(), request, DbContext, userCtx, categoryResolver.Object, CancellationToken.None);
+            item.Id.ToString(), request, DbContext, userCtx, categoryResolver.Object, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Category.Name.Should().Be("resolved-cat");
@@ -201,7 +201,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
             item.Id.ToString(), new UpdateItemCategories.Request(null, "brand-new", false),
-            DbContext, AuthenticatedUser("user-1").Object, resolver.Object, CancellationToken.None);
+            DbContext, AuthenticatedUser("user-1").Object, resolver.Object, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be(Quizymode.Api.Shared.Helpers.ItemWriteAccess.ForbiddenCode);
@@ -221,7 +221,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
             item.Id.ToString(), new UpdateItemCategories.Request(null, "brand-new", false),
-            DbContext, AuthenticatedUser("user-1").Object, Mock.Of<ICategoryResolver>(), CancellationToken.None);
+            DbContext, AuthenticatedUser("user-1").Object, Mock.Of<ICategoryResolver>(), FakeTextModeration.Instance, CancellationToken.None);
 
         result.Error!.Type.Should().Be(ErrorType.NotFound);
         result.Error.Code.Should().Be("Item.NotFound");
@@ -241,7 +241,7 @@ public sealed class UpdateItemCategoriesHandlerTests : DatabaseTestFixture
 
         var result = await UpdateItemCategoriesHandler.HandleAsync(
             item.Id.ToString(), new UpdateItemCategories.Request(null, "brand-new", false),
-            DbContext, ctx.Object, Mock.Of<ICategoryResolver>(), CancellationToken.None);
+            DbContext, ctx.Object, Mock.Of<ICategoryResolver>(), FakeTextModeration.Instance, CancellationToken.None);
 
         result.Error!.Code.Should().Be(Quizymode.Api.Shared.Helpers.ItemWriteAccess.ForbiddenCode);
     }

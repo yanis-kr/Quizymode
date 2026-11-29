@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Helpers;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Kernel;
@@ -53,6 +54,7 @@ public static class UpdateComment
             IValidator<Request> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            ITextModerationService moderation,
             CancellationToken cancellationToken)
         {
             if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
@@ -66,7 +68,7 @@ public static class UpdateComment
                 return Results.BadRequest(validationResult.Errors);
             }
 
-            Result<Response> result = await HandleAsync(id, request, db, userContext, cancellationToken);
+            Result<Response> result = await HandleAsync(id, request, db, userContext, moderation, cancellationToken);
 
             return result.Match(
                 value => Results.Ok(value),
@@ -85,6 +87,7 @@ public static class UpdateComment
         Request request,
         ApplicationDbContext db,
         IUserContext userContext,
+        ITextModerationService moderation,
         CancellationToken cancellationToken)
     {
         try
@@ -109,6 +112,12 @@ public static class UpdateComment
             {
                 return Result.Failure<Response>(
                     Error.Validation("Comment.NotOwner", "You can only edit your own comments"));
+            }
+
+            if (request.Text != comment.Text
+                && PublicTextModeration.Check(moderation, new ModeratedText("text", request.Text)) is { } blocked)
+            {
+                return Result.Failure<Response>(blocked);
             }
 
             comment.Text = request.Text;

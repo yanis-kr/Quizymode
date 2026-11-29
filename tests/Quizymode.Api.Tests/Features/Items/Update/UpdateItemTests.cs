@@ -60,6 +60,7 @@ public sealed class UpdateItemTests : ItemTestFixture
             _auditServiceMock.Object,
             TaxonomyItemCategoryResolver,
             TaxonomyRegistry,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -126,6 +127,7 @@ public sealed class UpdateItemTests : ItemTestFixture
             _auditServiceMock.Object,
             TaxonomyItemCategoryResolver,
             TaxonomyRegistry,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -170,6 +172,7 @@ public sealed class UpdateItemTests : ItemTestFixture
             _auditServiceMock.Object,
             TaxonomyItemCategoryResolver,
             TaxonomyRegistry,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -205,6 +208,7 @@ public sealed class UpdateItemTests : ItemTestFixture
             _auditServiceMock.Object,
             TaxonomyItemCategoryResolver,
             TaxonomyRegistry,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -239,6 +243,7 @@ public sealed class UpdateItemTests : ItemTestFixture
             _auditServiceMock.Object,
             TaxonomyItemCategoryResolver,
             TaxonomyRegistry,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -289,6 +294,7 @@ public sealed class UpdateItemTests : ItemTestFixture
             _auditServiceMock.Object,
             TaxonomyItemCategoryResolver,
             TaxonomyRegistry,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -338,6 +344,7 @@ public sealed class UpdateItemTests : ItemTestFixture
             _auditServiceMock.Object,
             TaxonomyItemCategoryResolver,
             TaxonomyRegistry,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -362,7 +369,7 @@ public sealed class UpdateItemTests : ItemTestFixture
 
         Result<UpdateItem.Response> result = await UpdateItem.HandleAsync(
             itemId.ToString(), request, DbContext, SimHashService, ctx.Object, _auditServiceMock.Object,
-            TaxonomyItemCategoryResolver, TaxonomyRegistry, CancellationToken.None);
+            TaxonomyItemCategoryResolver, TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be(Quizymode.Api.Shared.Helpers.ItemWriteAccess.ForbiddenCode);
@@ -392,7 +399,7 @@ public sealed class UpdateItemTests : ItemTestFixture
 
         Result<UpdateItem.Response> result = await UpdateItem.HandleAsync(
             itemId.ToString(), request, DbContext, SimHashService, ctx.Object, _auditServiceMock.Object,
-            resolver.Object, TaxonomyRegistry, CancellationToken.None);
+            resolver.Object, TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         if (expectForbidden)

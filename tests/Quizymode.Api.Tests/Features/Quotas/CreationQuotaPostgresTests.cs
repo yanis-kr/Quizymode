@@ -44,6 +44,7 @@ public sealed class CreationQuotaPostgresTests(PostgresContainerFixture fixture)
         List<Result<AddCollection.Response>> results = await RunConcurrentlyAsync(async (db, i) =>
             await AddCollection.HandleAsync(
                 new AddCollection.Request($"New {i}"), db, Member(userId), NullLogger<AddCollection.Endpoint>.Instance,
+                FakeTextModeration.Instance,
                 CancellationToken.None, Limits));
 
         results.Count(r => r.IsSuccess).Should().Be(1);
@@ -73,7 +74,7 @@ public sealed class CreationQuotaPostgresTests(PostgresContainerFixture fixture)
 
         List<Result<AddComment.Response>> results = await RunConcurrentlyAsync(async (db, i) =>
             await AddComment.HandleAsync(
-                new AddComment.Request(itemId, $"New {i}"), db, Member(userId), Mock.Of<IAuditService>(), CancellationToken.None, Limits));
+                new AddComment.Request(itemId, $"New {i}"), db, Member(userId), Mock.Of<IAuditService>(), FakeTextModeration.Instance, CancellationToken.None, Limits));
 
         results.Count(r => r.IsSuccess).Should().Be(1);
         results.Where(r => r.IsFailure).Should().OnlyContain(r => r.Error.Code == "Quota.CommentsPerDay");

@@ -60,6 +60,7 @@ public static class AddComment
             IUserContext userContext,
             IAuditService auditService,
             IOptions<QuotaSettings> quotaOptions,
+            ITextModerationService moderation,
             CancellationToken cancellationToken)
         {
             if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
@@ -73,7 +74,7 @@ public static class AddComment
                 return Results.BadRequest(validationResult.Errors);
             }
 
-            Result<Response> result = await HandleAsync(request, db, userContext, auditService, cancellationToken, quotaOptions.Value);
+            Result<Response> result = await HandleAsync(request, db, userContext, auditService, moderation, cancellationToken, quotaOptions.Value);
 
             return result.Match(
                 value => Results.Created($"/api/comments/{value.Id}", value),
@@ -88,6 +89,7 @@ public static class AddComment
         ApplicationDbContext db,
         IUserContext userContext,
         IAuditService auditService,
+        ITextModerationService moderation,
         CancellationToken cancellationToken,
         QuotaSettings? quotas = null)
     {
@@ -96,6 +98,7 @@ public static class AddComment
             db,
             userContext,
             auditService,
+            moderation,
             cancellationToken,
             quotas);
     }

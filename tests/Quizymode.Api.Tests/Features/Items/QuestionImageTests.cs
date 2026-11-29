@@ -158,10 +158,10 @@ public sealed class QuestionImageTests : ItemTestFixture
 
         Result<UpdateItem.Response> edited = await UpdateItem.HandleAsync(
             item.Id.ToString(), Request("Edited"), DbContext, SimHashService, User().Object, new Mock<IAuditService>().Object,
-            TaxonomyItemCategoryResolver, TaxonomyRegistry, CancellationToken.None);
+            TaxonomyItemCategoryResolver, TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
         Result<UpdateItem.Response> emptied = await UpdateItem.HandleAsync(
             item.Id.ToString(), Request(" "), DbContext, SimHashService, User().Object, new Mock<IAuditService>().Object,
-            TaxonomyItemCategoryResolver, TaxonomyRegistry, CancellationToken.None);
+            TaxonomyItemCategoryResolver, TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
 
         edited.IsSuccess.Should().BeTrue();
         emptied.IsSuccess.Should().BeTrue();
@@ -187,7 +187,7 @@ public sealed class QuestionImageTests : ItemTestFixture
 
         Result<UpdateItem.Response> result = await UpdateItem.HandleAsync(
             item.Id.ToString(), request, DbContext, SimHashService, User().Object, new Mock<IAuditService>().Object,
-            TaxonomyItemCategoryResolver, TaxonomyRegistry, CancellationToken.None);
+            TaxonomyItemCategoryResolver, TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         Item stored = await DbContext.Items.AsNoTracking().SingleAsync(i => i.Id == item.Id);

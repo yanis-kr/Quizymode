@@ -41,7 +41,10 @@ public static class CustomResults
             title: GetTitle(result.Error),
             detail: GetDetail(result.Error),
             type: statusCode == 429 ? "https://tools.ietf.org/html/rfc6585#section-4" : GetType(result.Error.Type),
-            statusCode: statusCode);
+            statusCode: statusCode,
+            extensions: result.Error is BlockedContentError blocked
+                ? new Dictionary<string, object?> { ["blockedContent"] = blocked.Items }
+                : null);
 
         if (isCreationQuota)
         {

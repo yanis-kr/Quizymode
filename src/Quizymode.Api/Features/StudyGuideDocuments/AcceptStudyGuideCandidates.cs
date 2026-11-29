@@ -327,6 +327,11 @@ public static class AcceptStudyGuideCandidates
         HashSet<string> seenQuestions = new(StringComparer.OrdinalIgnoreCase);
         List<string> invalid = [];
         AddItemsBulk.ItemRequestValidator itemValidator = new();
+        List<BlockedContent> blocked = [];
+
+        // Questions added to a collection others can already read get all their visible text checked (#944).
+        bool targetIsPublic = document.CollectionId is Guid targetId
+            && await db.Collections.AnyAsync(c => c.Id == targetId && c.CreatedBy == userId && c.IsPublic, cancellationToken);
 
         // Unedited, not-skipped, not-yet-saved candidates that match a public item are linked instead of created (#241).
         List<GenerationCandidate> linkable = candidates
@@ -356,18 +361,18 @@ public static class AcceptStudyGuideCandidates
                 .ToList();
             string baseExplanation = (edit.Explanation ?? candidate.Explanation).Trim();
 
-            List<string?> moderated = [question, correctAnswer, baseExplanation];
-            moderated.AddRange(incorrectAnswers);
-            if (moderation.Evaluate(moderated.ToArray()).Outcome == TextModerationOutcome.Blocked)
+            List<ModeratedText> moderated =
+            [
+                new("question", question),
+                new("correctAnswer", correctAnswer),
+                new("explanation", baseExplanation),
+                .. incorrectAnswers.Select((answer, index) => new ModeratedText($"incorrectAnswers[{index}]", answer))
+            ];
+            List<BlockedContent> blockedFields = PublicTextModeration.FindBlocked(moderation, moderated, candidateId: candidate.Id);
+            if (blockedFields.Count > 0)
             {
-                if (lenient)
-                {
-                    continue;
-                }
-
-                return Result.Failure<Response?>(Error.Validation(
-                    StudyGuideDocumentErrors.ProfanityBlocked.Code,
-                    "One or more questions contain blocked language. Edit them and try again."));
+                blocked.AddRange(blockedFields);
+                continue;
             }
 
             // Published items must not carry the private document title, so the "From <title>" suffix is omitted.
@@ -394,6 +399,21 @@ public static class AcceptStudyGuideCandidates
 
             if (publicLinks.TryGetValue(candidate.Id, out Guid linkedItemId))
             {
+                if (targetIsPublic)
+                {
+                    // Only the owner's own question, and only when this request would add it to the collection.
+                    List<BlockedContent> inLinked = await PublicTextModeration.FindBlockedItemsAsync(
+                        moderation,
+                        db.Items.Where(i => i.Id == linkedItemId && i.CreatedBy == userId
+                            && !db.CollectionItems.Any(ci => ci.CollectionId == document.CollectionId && ci.ItemId == i.Id)),
+                        cancellationToken);
+                    if (inLinked.Count > 0)
+                    {
+                        blocked.AddRange(inLinked.Select(entry => entry with { CandidateId = candidate.Id }));
+                        continue;
+                    }
+                }
+
                 linked.Add((candidate, linkedItemId));
                 continue;
             }
@@ -404,7 +424,27 @@ public static class AcceptStudyGuideCandidates
                 continue;
             }
 
+            if (targetIsPublic)
+            {
+                List<BlockedContent> inNewItem = PublicTextModeration.FindBlocked(
+                    moderation, NewItemText(item, document, taxonomyRegistry).Values, candidateId: candidate.Id);
+                if (inNewItem.Count > 0)
+                {
+                    blocked.AddRange(inNewItem);
+                    continue;
+                }
+            }
+
             pending.Add((candidate, item));
+        }
+
+        // Nothing is written yet. The auto-save call skips the blocked candidates and saves the rest.
+        if (blocked.Count > 0 && !lenient)
+        {
+            return Result.Failure<Response?>(new BlockedContentError(
+                blocked,
+                StudyGuideDocumentErrors.ProfanityBlocked.Code,
+                "One or more questions contain blocked language. Edit them and try again."));
         }
 
         if (invalid.Count > 0)
@@ -552,6 +592,24 @@ public static class AcceptStudyGuideCandidates
             createdIds.Select(itemId => itemId.ToString()).ToList(),
             skippedCount,
             linked.Count));
+    }
+
+    /// <summary>The visible text of the question this accept would create (#944); the document's private keywords are left out.</summary>
+    private static ItemText NewItemText(AddItemsBulk.ItemRequest item, StudyGuideDocument document, ITaxonomyRegistry taxonomyRegistry)
+    {
+        Item proposed = new()
+        {
+            Question = item.Question,
+            CorrectAnswer = item.CorrectAnswer,
+            IncorrectAnswers = item.IncorrectAnswers,
+            Explanation = item.Explanation,
+            IncorrectAnswerRationale = IncorrectAnswerRationaleHelper.Normalize(item.IncorrectAnswerRationale, item.IncorrectAnswers.Count)
+        };
+        IEnumerable<string> publicKeywordNames = GetStudyGuideDocument.ReadKeywords(document)
+            .Select(KeywordHelper.NormalizeKeywordName)
+            .Where(name => taxonomyRegistry.IsTaxonomyKeywordInCategory(document.CategoryName, name))
+            .Concat(new[] { document.NavigationKeyword1, document.NavigationKeyword2 }.OfType<string>());
+        return ItemText.From(proposed, document.CategoryName, publicKeywordNames);
     }
 
     private sealed record PublicLinkRow(long Idx, Guid ItemId, float Similarity);
