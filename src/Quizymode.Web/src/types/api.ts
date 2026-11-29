@@ -326,6 +326,15 @@ export interface CreateFeedbackSubmissionRequest {
   sessionId?: string | null;
 }
 
+/** A report about a public collection (#945); it goes through the feedback endpoint. */
+export interface CreateCollectionReportRequest {
+  type: "reportCollection";
+  collectionId: string;
+  currentUrl: string;
+  details: string;
+  sessionId?: string | null;
+}
+
 export interface FeedbackSubmissionResponse {
   id: string;
   type: FeedbackType;

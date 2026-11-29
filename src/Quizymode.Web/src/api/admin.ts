@@ -572,6 +572,9 @@ export interface AdminFeedbackItem {
   userAgent: string | null;
   sessionId: string | null;
   createdAt: string;
+  /** Reported collection, for collection reports (#945). Kept after the collection is deleted. */
+  collectionId?: string | null;
+  userId?: string | null;
 }
 
 export interface AdminFeedbackListResponse {

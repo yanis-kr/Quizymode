@@ -12,6 +12,7 @@ const TYPE_LABELS: Record<string, string> = {
   reportIssue: "Report an issue",
   requestItems: "Request items",
   generalFeedback: "General feedback",
+  reportCollection: "Collection report",
 };
 
 const STATUSES: FeedbackStatus[] = ["New", "Reviewed", "Archived"];
@@ -230,6 +231,8 @@ const FeedbackCard = ({ item, busy, onStatus }: FeedbackCardProps) => {
     .filter((value, index, all): value is string => !!value && all.indexOf(value) === index)
     .join(" / ");
 
+  const isCollectionReport = item.type === "reportCollection";
+
   return (
     <li className="rounded-lg bg-surface p-4 shadow" data-testid="feedback-item">
       <div className="flex flex-wrap items-center gap-2">
@@ -244,12 +247,42 @@ const FeedbackCard = ({ item, busy, onStatus }: FeedbackCardProps) => {
         <span className="text-xs text-gray-500">{formatDateTime(item.createdAt)}</span>
       </div>
 
-      <p className="mt-3 whitespace-pre-wrap break-words text-sm text-gray-900">{item.details}</p>
+      {isCollectionReport && <p className="mt-3 text-xs font-medium text-gray-600">Reason</p>}
+      <p
+        className={`${isCollectionReport ? "mt-1" : "mt-3"} whitespace-pre-wrap break-words text-sm text-gray-900`}
+      >
+        {item.details}
+      </p>
       {item.additionalKeywords && (
         <p className="mt-1 text-xs text-gray-600">Keywords: {item.additionalKeywords}</p>
       )}
 
       <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-xs text-gray-600 sm:grid-cols-2">
+        {isCollectionReport && (
+          <>
+            <div className="min-w-0">
+              <dt className="inline font-medium">Collection id: </dt>
+              <dd className="inline break-all">
+                {item.collectionId ?? "unknown"}
+                {item.collectionId && (
+                  <>
+                    {" "}
+                    <Link
+                      to={`/collections/${item.collectionId}`}
+                      className="font-medium text-indigo-ink underline"
+                    >
+                      Open collection
+                    </Link>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div className="min-w-0">
+              <dt className="inline font-medium">Reporter: </dt>
+              <dd className="inline break-all">{item.userEmail ?? item.userId ?? "anonymous"}</dd>
+            </div>
+          </>
+        )}
         <div className="min-w-0">
           <dt className="inline font-medium">Page: </dt>
           <dd className="inline break-all">{item.pageUrl}</dd>
