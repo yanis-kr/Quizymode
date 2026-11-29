@@ -59,6 +59,7 @@ public static class UpdateItemCategories
             ApplicationDbContext db,
             IUserContext userContext,
             ICategoryResolver categoryResolver,
+            ITextModerationService moderation,
             CancellationToken cancellationToken)
         {
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
@@ -73,6 +74,7 @@ public static class UpdateItemCategories
                 db,
                 userContext,
                 categoryResolver,
+                moderation,
                 cancellationToken);
 
             return result.Match(

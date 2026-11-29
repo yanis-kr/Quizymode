@@ -76,6 +76,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.AddRequest(item.Id),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -91,8 +92,8 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
         Collection col = await CreateCollectionAsync(userId);
         Item item = await CreateItemAsync();
 
-        await CollectionItems.HandleAddAsync(col.Id, new CollectionItems.AddRequest(item.Id), DbContext, UserContext(userId).Object, CancellationToken.None);
-        var result = await CollectionItems.HandleAddAsync(col.Id, new CollectionItems.AddRequest(item.Id), DbContext, UserContext(userId).Object, CancellationToken.None);
+        await CollectionItems.HandleAddAsync(col.Id, new CollectionItems.AddRequest(item.Id), DbContext, UserContext(userId).Object, FakeTextModeration.Instance, CancellationToken.None);
+        var result = await CollectionItems.HandleAddAsync(col.Id, new CollectionItems.AddRequest(item.Id), DbContext, UserContext(userId).Object, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         DbContext.CollectionItems.Should().ContainSingle(ci => ci.CollectionId == col.Id && ci.ItemId == item.Id);
@@ -106,6 +107,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.AddRequest(Guid.NewGuid()),
             DbContext,
             UserContext(Guid.NewGuid().ToString()).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -126,6 +128,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.AddRequest(item.Id),
             DbContext,
             UserContext(Guid.NewGuid().ToString()).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -145,6 +148,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.BulkAddRequest([Guid.NewGuid()]),
             DbContext,
             UserContext(Guid.NewGuid().ToString()).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -184,6 +188,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.AddRequest(Guid.NewGuid()),
             DbContext,
             ctx.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -201,6 +206,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.AddRequest(Guid.NewGuid()),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -222,6 +228,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.BulkAddRequest([item1.Id, item2.Id]),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -241,6 +248,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.BulkAddRequest([item.Id, Guid.NewGuid()]),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -269,6 +277,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.BulkAddRequest([item.Id]),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -284,6 +293,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
             new CollectionItems.BulkAddRequest([Guid.NewGuid()]),
             DbContext,
             UserContext(Guid.NewGuid().ToString()).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -365,7 +375,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
     public async Task HandleAddAsync_UnexpectedException_ReturnsGenericDescription()
     {
         var result = await CollectionItems.HandleAddAsync(
-            Guid.NewGuid(), new CollectionItems.AddRequest(Guid.NewGuid()), DbContext, ThrowingUserContext(), CancellationToken.None);
+            Guid.NewGuid(), new CollectionItems.AddRequest(Guid.NewGuid()), DbContext, ThrowingUserContext(), FakeTextModeration.Instance, CancellationToken.None);
 
         AssertGeneric(result.Error, "CollectionItems.AddFailed", "Failed to add item to collection.");
     }
@@ -374,7 +384,7 @@ public sealed class CollectionItemsTests : DatabaseTestFixture
     public async Task HandleBulkAddAsync_UnexpectedException_ReturnsGenericDescription()
     {
         var result = await CollectionItems.HandleBulkAddAsync(
-            Guid.NewGuid(), new CollectionItems.BulkAddRequest([Guid.NewGuid()]), DbContext, ThrowingUserContext(), CancellationToken.None);
+            Guid.NewGuid(), new CollectionItems.BulkAddRequest([Guid.NewGuid()]), DbContext, ThrowingUserContext(), FakeTextModeration.Instance, CancellationToken.None);
 
         AssertGeneric(result.Error, "CollectionItems.BulkAddFailed", "Failed to add items to collection.");
     }

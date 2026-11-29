@@ -85,6 +85,8 @@ internal sealed class JwtHttpTestHost : IAsyncDisposable
         builder.Services.AddScoped(_ => createDbContext());
         builder.Services.AddScoped<IUserContext, UserContext>();
         builder.Services.AddScoped<IAuditService, AuditService>();
+        // A test that needs another moderation service registers it in configureServices (the last registration wins).
+        builder.Services.AddSingleton<ITextModerationService>(FakeTextModeration.Instance);
         configureServices(builder.Services);
 
         WebApplication app = builder.Build();

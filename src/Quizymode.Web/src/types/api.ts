@@ -1,5 +1,12 @@
 // API Response Types
 
+/** One field a save was refused for because of blocked language; ids name the failing question. */
+export interface BlockedContent {
+  field: string;
+  itemId?: string;
+  candidateId?: string;
+}
+
 export interface CategoryResponse {
   category: string;
   description: string | null;
@@ -316,6 +323,15 @@ export interface CreateFeedbackSubmissionRequest {
   email?: string | null;
   additionalKeywords?: string | null;
   /** Current analytics session id so admins can see the journey behind a report. */
+  sessionId?: string | null;
+}
+
+/** A report about a public collection (#945); it goes through the feedback endpoint. */
+export interface CreateCollectionReportRequest {
+  type: "reportCollection";
+  collectionId: string;
+  currentUrl: string;
+  details: string;
   sessionId?: string | null;
 }
 

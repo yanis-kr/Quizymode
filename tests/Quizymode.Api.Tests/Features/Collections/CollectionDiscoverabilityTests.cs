@@ -29,6 +29,7 @@ public sealed class CollectionDiscoverabilityTests : DatabaseTestFixture
             DbContext,
             Owner(),
             NullLogger<AddCollection.Endpoint>.Instance,
+            FakeTextModeration.Instance,
             CancellationToken.None)).Value;
 
     [Theory]
@@ -51,7 +52,7 @@ public sealed class CollectionDiscoverabilityTests : DatabaseTestFixture
     {
         AddCollection.Response created = await AddAsync(true, true);
 
-        var result = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, IsPublic: false), DbContext, Owner(), CancellationToken.None);
+        var result = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, IsPublic: false), DbContext, Owner(), FakeTextModeration.Instance, CancellationToken.None);
 
         result.Value.IsPublic.Should().BeFalse();
         result.Value.IsDiscoverable.Should().BeFalse();
@@ -62,10 +63,10 @@ public sealed class CollectionDiscoverabilityTests : DatabaseTestFixture
     {
         AddCollection.Response created = await AddAsync(false, null);
 
-        var ignored = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, null, IsDiscoverable: true), DbContext, Owner(), CancellationToken.None);
-        var both = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, true, IsDiscoverable: true), DbContext, Owner(), CancellationToken.None);
-        var unlisted = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, null, IsDiscoverable: false), DbContext, Owner(), CancellationToken.None);
-        var omitted = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request("Renamed", null, null), DbContext, Owner(), CancellationToken.None);
+        var ignored = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, null, IsDiscoverable: true), DbContext, Owner(), FakeTextModeration.Instance, CancellationToken.None);
+        var both = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, true, IsDiscoverable: true), DbContext, Owner(), FakeTextModeration.Instance, CancellationToken.None);
+        var unlisted = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request(null, null, null, IsDiscoverable: false), DbContext, Owner(), FakeTextModeration.Instance, CancellationToken.None);
+        var omitted = await UpdateCollection.HandleAsync(created.Id, new UpdateCollection.Request("Renamed", null, null), DbContext, Owner(), FakeTextModeration.Instance, CancellationToken.None);
 
         ignored.Value.IsDiscoverable.Should().BeFalse();
         both.Value.IsDiscoverable.Should().BeTrue();

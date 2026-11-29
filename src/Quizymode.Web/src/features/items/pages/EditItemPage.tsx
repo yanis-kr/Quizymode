@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { itemsApi } from "@/api/items";
 import { QuestionImage } from "@/components/study/QuestionImage";
@@ -36,6 +36,8 @@ const EditItemPage = () => {
   const { isAuthenticated, isAdmin } = useAuth();
   const { userId: currentUserId, isLoading: isLoadingUserId } = useCurrentUserIdState();
   const navigate = useNavigate();
+  // Set by the create page when the saved question could not join the active collection.
+  const notice = (useLocation().state as { notice?: string } | null)?.notice;
   const queryClient = useQueryClient();
   const [formData, setFormData] = useState<ItemFormValues>({
     category: "",
@@ -310,6 +312,12 @@ const EditItemPage = () => {
         <p className="text-gray-600 text-sm mb-6">
           Update the question details. You can edit your own questions; admins can edit any question.
         </p>
+
+        {notice && (
+          <div role="alert" className="mb-4 break-words rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+            {notice}
+          </div>
+        )}
 
         {willBecomePrivate && (
           <div

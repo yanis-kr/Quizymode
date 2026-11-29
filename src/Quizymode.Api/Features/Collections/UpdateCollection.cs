@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Helpers;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Kernel;
@@ -62,6 +63,7 @@ public static class UpdateCollection
             IValidator<Request> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            ITextModerationService moderation,
             CancellationToken cancellationToken)
         {
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
@@ -70,7 +72,7 @@ public static class UpdateCollection
                 return Results.BadRequest(validationResult.Errors);
             }
 
-            Result<Response> result = await HandleAsync(id, request, db, userContext, cancellationToken);
+            Result<Response> result = await HandleAsync(id, request, db, userContext, moderation, cancellationToken);
 
             return result.Match(
                 value => Results.Ok(value),
@@ -87,6 +89,7 @@ public static class UpdateCollection
         Request request,
         ApplicationDbContext db,
         IUserContext userContext,
+        ITextModerationService moderation,
         CancellationToken cancellationToken)
     {
         try
@@ -113,10 +116,20 @@ public static class UpdateCollection
                 return Result.Failure<Response>(accessError);
             }
 
-            if (request.Name != null)
-                collection.Name = request.Name;
-            if (request.Description != null)
-                collection.Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description;
+            string name = request.Name ?? collection.Name;
+            string? description = request.Description is null
+                ? collection.Description
+                : string.IsNullOrWhiteSpace(request.Description) ? null : request.Description;
+
+            BlockedContentError? blocked = await CheckPublicTextAsync(
+                db, moderation, collection, name, description, request.IsPublic ?? collection.IsPublic, cancellationToken);
+            if (blocked is not null)
+            {
+                return Result.Failure<Response>(blocked);
+            }
+
+            collection.Name = name;
+            collection.Description = description;
             if (request.IsPublic.HasValue)
             {
                 collection.IsPublic = request.IsPublic.Value;
@@ -152,6 +165,48 @@ public static class UpdateCollection
             return Result.Failure<Response>(
                 Error.Problem("Collections.UpdateFailed", "Failed to update collection.", ex));
         }
+    }
+
+    /// <summary>
+    /// A collection that becomes public has its resulting name, description and every direct member question of its owner
+    /// checked; one that already is public only has the fields this request changes checked. A private one is not checked.
+    /// </summary>
+    private static async Task<BlockedContentError?> CheckPublicTextAsync(
+        ApplicationDbContext db,
+        ITextModerationService moderation,
+        Collection collection,
+        string name,
+        string? description,
+        bool willBePublic,
+        CancellationToken cancellationToken)
+    {
+        if (!willBePublic)
+        {
+            return null;
+        }
+
+        bool publishing = !collection.IsPublic;
+        List<ModeratedText> values = [];
+        if (publishing || name != collection.Name)
+        {
+            values.Add(new ModeratedText("name", name));
+        }
+
+        if (publishing || description != collection.Description)
+        {
+            values.Add(new ModeratedText("description", description));
+        }
+
+        List<BlockedContent> blocked = PublicTextModeration.FindBlocked(moderation, values);
+        if (publishing)
+        {
+            IQueryable<Item> ownMembers = db.Items.Where(item =>
+                item.CreatedBy == collection.CreatedBy
+                && db.CollectionItems.Any(ci => ci.CollectionId == collection.Id && ci.ItemId == item.Id));
+            blocked.AddRange(await PublicTextModeration.FindBlockedItemsAsync(moderation, ownMembers, cancellationToken));
+        }
+
+        return PublicTextModeration.ToError(blocked);
     }
 
     public sealed class FeatureRegistration : IFeatureRegistration

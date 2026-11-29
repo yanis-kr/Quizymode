@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
+using Quizymode.Api.Features.Feedback;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Models;
 
@@ -535,8 +536,11 @@ internal static partial class DailySummaryBuilder
             .GroupBy(submission => submission.Type)
             .Select(group => new { Type = group.Key, Count = group.Count() })
             .ToList();
-        int problemReports = feedback.Where(row => row.Type == "reportIssue").Sum(row => row.Count);
-        int otherFeedback = feedback.Where(row => row.Type != "reportIssue").Sum(row => row.Count);
+        // Issue and collection reports are both problem reports; the rest is other feedback, so nothing counts twice.
+        int problemReports = feedback
+            .Where(row => row.Type is CreateFeedbackSubmission.ReportIssueType or CreateFeedbackSubmission.ReportCollectionType)
+            .Sum(row => row.Count);
+        int otherFeedback = feedback.Sum(row => row.Count) - problemReports;
 
         // Unclassified (older) picture reports count as audience; maintainer, automated and bot reports do not.
         int pictureReports = await db.MediaReports.AsNoTracking()

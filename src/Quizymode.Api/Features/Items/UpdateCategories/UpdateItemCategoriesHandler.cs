@@ -15,6 +15,7 @@ internal static class UpdateItemCategoriesHandler
         ApplicationDbContext db,
         IUserContext userContext,
         ICategoryResolver categoryResolver,
+        ITextModerationService moderation,
         CancellationToken cancellationToken)
     {
         try
@@ -45,6 +46,9 @@ internal static class UpdateItemCategoriesHandler
 
             // Resolve category
             Category? category = null;
+            // Only a question others can read has its new category name checked (#944).
+            bool exposed = !item.IsPrivate
+                || await PublicTextModeration.IsExposedByCreatorAsync(db, item.Id, item.CreatedBy, cancellationToken);
 
             if (request.CategoryId.HasValue)
             {
@@ -66,9 +70,30 @@ internal static class UpdateItemCategoriesHandler
                     return Result.Failure<UpdateItemCategories.Response>(
                         Error.Validation("Category.AccessDenied", $"Category {request.CategoryId.Value} is private and does not belong to current user"));
                 }
+
+                if (exposed && category.Id != item.CategoryId
+                    && PublicTextModeration.Check(moderation, new ModeratedText("category", category.Name)) is { } blocked)
+                {
+                    return Result.Failure<UpdateItemCategories.Response>(blocked);
+                }
             }
             else if (!string.IsNullOrWhiteSpace(request.CategoryName))
             {
+                // Before the resolver, which creates and saves a missing category.
+                if (exposed)
+                {
+                    string name = request.CategoryName.Trim();
+                    Guid? existingId = await db.Categories
+                        .Where(c => c.Name.ToLower() == name.ToLower())
+                        .Select(c => (Guid?)c.Id)
+                        .FirstOrDefaultAsync(cancellationToken);
+                    if ((existingId is null || existingId != item.CategoryId)
+                        && PublicTextModeration.Check(moderation, new ModeratedText("category", name)) is { } blocked)
+                    {
+                        return Result.Failure<UpdateItemCategories.Response>(blocked);
+                    }
+                }
+
                 // Resolve by name via CategoryResolver
                 Result<Category> resolveResult = await categoryResolver.ResolveOrCreateAsync(
                     request.CategoryName,

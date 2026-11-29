@@ -42,6 +42,7 @@ public sealed class AddCommentTests : DatabaseTestFixture
             DbContext,
             _userContextMock.Object,
             _auditServiceMock.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -79,6 +80,7 @@ public sealed class AddCommentTests : DatabaseTestFixture
             DbContext,
             _userContextMock.Object,
             _auditServiceMock.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -107,6 +109,7 @@ public sealed class AddCommentTests : DatabaseTestFixture
             DbContext,
             userContextWithoutUserId.Object,
             _auditServiceMock.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert

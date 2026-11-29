@@ -5,6 +5,7 @@ import { collectionsApi } from "@/api/collections";
 import { categoriesApi } from "@/api/categories";
 import { keywordsApi } from "@/api/keywords";
 import { searchApi } from "@/api/search";
+import SaveError from "@/components/SaveError";
 import { getApiErrorMessage } from "@/utils/apiError";
 import { categoryDisplayName } from "@/utils/categorySlug";
 
@@ -173,6 +174,7 @@ function QuestionsPanel({ collectionId }: { collectionId: string }) {
       {query.length >= 2 && !isFetching && items.length === 0 && (
         <p className="mt-2 text-sm text-slate-500">No questions match.</p>
       )}
+      <SaveError error={add.error} fallback="Could not add the question. Please try again." />
       <ul className="mt-2 space-y-2">
         {items.map((item) => (
           <li key={item.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-md border border-slate-200 p-2">

@@ -16,6 +16,7 @@ internal static class AddCommentHandler
         ApplicationDbContext db,
         IUserContext userContext,
         IAuditService auditService,
+        ITextModerationService moderation,
         CancellationToken cancellationToken,
         QuotaSettings? quotas = null)
     {
@@ -32,6 +33,12 @@ internal static class AddCommentHandler
             {
                 return Result.Failure<AddComment.Response>(
                     Error.NotFound("Comment.ItemNotFound", $"Item with id {request.ItemId} not found"));
+            }
+
+            BlockedContentError? blocked = PublicTextModeration.Check(moderation, new ModeratedText("text", request.Text));
+            if (blocked is not null)
+            {
+                return Result.Failure<AddComment.Response>(blocked);
             }
 
             Comment entity = new()

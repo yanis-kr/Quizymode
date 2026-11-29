@@ -1,5 +1,6 @@
 import { isAxiosError, type AxiosError } from "axios";
 import { readApiError } from "@/features/studyGuide/studyGuideApiErrors";
+import type { BlockedContent } from "@/types/api";
 
 /** RFC 7807 / ASP.NET Problem Details shape from the API */
 interface ProblemDetails {
@@ -15,6 +16,16 @@ interface ProblemDetails {
  */
 export function getServerErrorMessage(error: unknown, fallback: string): string {
   return isAxiosError(error) ? readApiError(error, fallback).message : fallback;
+}
+
+/**
+ * The fields a save was refused for because of blocked language (`blockedContent` of the ProblemDetails body), or an
+ * empty list for any other error.
+ */
+export function getBlockedContent(error: unknown): BlockedContent[] {
+  if (!isAxiosError<{ blockedContent?: unknown }>(error)) return [];
+  const entries = error.response?.data?.blockedContent;
+  return Array.isArray(entries) ? (entries as BlockedContent[]) : [];
 }
 
 /**

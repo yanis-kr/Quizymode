@@ -29,6 +29,7 @@ public sealed class AddCollectionTests : DatabaseTestFixture
             DbContext,
             AuthenticatedUser(userId).Object,
             NullLogger<AddCollection.Endpoint>.Instance,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -50,6 +51,7 @@ public sealed class AddCollectionTests : DatabaseTestFixture
             DbContext,
             AuthenticatedUser(userId).Object,
             NullLogger<AddCollection.Endpoint>.Instance,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -67,6 +69,7 @@ public sealed class AddCollectionTests : DatabaseTestFixture
             DbContext,
             AuthenticatedUser(userId).Object,
             NullLogger<AddCollection.Endpoint>.Instance,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -84,6 +87,7 @@ public sealed class AddCollectionTests : DatabaseTestFixture
             DbContext,
             ctx.Object,
             NullLogger<AddCollection.Endpoint>.Instance,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();

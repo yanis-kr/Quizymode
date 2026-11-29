@@ -1,8 +1,10 @@
+import { useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FolderIcon, PlusIcon, MinusIcon } from "@heroicons/react/24/outline";
 import { useAuth } from "@/contexts/AuthContext";
 import { useActiveCollection } from "@/hooks/useActiveCollection";
 import { collectionsApi } from "@/api/collections";
+import SaveError from "./SaveError";
 
 export interface CollectionUpdatePayload {
   added?: { id: string; name: string };
@@ -90,6 +92,12 @@ export const ItemCollectionControls = ({
     },
   });
 
+  // A refused add belongs to this question and collection; the controls are reused when either changes.
+  const resetAdd = addMutation.reset;
+  useEffect(() => {
+    resetAdd();
+  }, [itemId, activeCollectionId, resetAdd]);
+
   if (!isAuthenticated) return null;
 
   return (
@@ -157,6 +165,11 @@ export const ItemCollectionControls = ({
       >
         <MinusIcon className={isCompactMobile ? "h-4 w-4 sm:h-5 sm:w-5" : "h-5 w-5"} />
       </button>
+      <SaveError
+        error={addMutation.error}
+        fallback="Could not add the question to the collection. Please try again."
+        className="w-full text-sm text-red-600"
+      />
     </div>
   );
 };

@@ -49,6 +49,7 @@ public sealed class UpdateCommentTests : DatabaseTestFixture
             request,
             DbContext,
             _userContextMock.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -77,6 +78,7 @@ public sealed class UpdateCommentTests : DatabaseTestFixture
             request,
             DbContext,
             _userContextMock.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -97,6 +99,7 @@ public sealed class UpdateCommentTests : DatabaseTestFixture
             request,
             DbContext,
             _userContextMock.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
@@ -133,6 +136,7 @@ public sealed class UpdateCommentTests : DatabaseTestFixture
             request,
             DbContext,
             _userContextMock.Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         // Assert
