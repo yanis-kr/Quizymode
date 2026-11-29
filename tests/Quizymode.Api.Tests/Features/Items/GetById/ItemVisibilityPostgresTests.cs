@@ -80,11 +80,11 @@ public sealed class ItemVisibilityPostgresTests(PostgresContainerFixture fixture
         await db.SaveChangesAsync();
         FakeUserContext user = FakeUserContext.User(caller);
 
-        (await CollectionItems.HandleAddAsync(target.Id, new CollectionItems.AddRequest(hidden.Id), db, user, CancellationToken.None))
+        (await CollectionItems.HandleAddAsync(target.Id, new CollectionItems.AddRequest(hidden.Id), db, user, FakeTextModeration.Instance, CancellationToken.None))
             .Error.Type.Should().Be(ErrorType.NotFound);
-        (await CollectionItems.HandleAddAsync(target.Id, new CollectionItems.AddRequest(publishedByThird.Id), db, user, CancellationToken.None))
+        (await CollectionItems.HandleAddAsync(target.Id, new CollectionItems.AddRequest(publishedByThird.Id), db, user, FakeTextModeration.Instance, CancellationToken.None))
             .Error.Type.Should().Be(ErrorType.NotFound);
-        (await CollectionItems.HandleAddAsync(target.Id, new CollectionItems.AddRequest(publishedByCreator.Id), db, user, CancellationToken.None))
+        (await CollectionItems.HandleAddAsync(target.Id, new CollectionItems.AddRequest(publishedByCreator.Id), db, user, FakeTextModeration.Instance, CancellationToken.None))
             .IsSuccess.Should().BeTrue();
 
         Collection bulkTarget = VisibilitySeed.AddCollection(db, caller, false);
@@ -94,6 +94,7 @@ public sealed class ItemVisibilityPostgresTests(PostgresContainerFixture fixture
             new CollectionItems.BulkAddRequest([hidden.Id, publishedByThird.Id, publishedByCreator.Id]),
             db,
             user,
+            FakeTextModeration.Instance,
             CancellationToken.None);
         bulk.IsSuccess.Should().BeTrue();
         bulk.Value.AddedCount.Should().Be(1);

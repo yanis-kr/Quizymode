@@ -35,7 +35,7 @@ public sealed class ItemDuplicateConsistencyTests : ItemTestFixture
     private Task<Result<UpdateItem.Response>> Update(Item item, UpdateItem.Request request, string? editor = null) =>
         UpdateItem.HandleAsync(item.Id.ToString(), request, DbContext, SimHashService,
             CreateUserContextMock(editor ?? _owner).Object, _audit.Object, TaxonomyItemCategoryResolver,
-            TaxonomyRegistry, CancellationToken.None);
+            TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
 
     private Task<Result<AddItem.Response>> Add(string question, string? owner = null) => AddItemHandler.HandleAsync(
         new("geography", "capitals", "europe", true, question, "Different answer", ["Other answer"], "Different explanation"),
@@ -69,7 +69,7 @@ public sealed class ItemDuplicateConsistencyTests : ItemTestFixture
         editor.Setup(x => x.IsAdmin).Returns(admin);
         Result<UpdateItem.Response> result = await UpdateItem.HandleAsync(
             edited.Id.ToString(), Edit("  WHAT IS THE CAPITAL OF FRANCE?  "), DbContext, SimHashService,
-            editor.Object, _audit.Object, TaxonomyItemCategoryResolver, TaxonomyRegistry, CancellationToken.None);
+            editor.Object, _audit.Object, TaxonomyItemCategoryResolver, TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error.Should().Be(ItemDuplicateRules.Duplicate("geography"));
@@ -254,7 +254,7 @@ public sealed class ItemDuplicateConsistencyTests : ItemTestFixture
         outsider.Setup(x => x.IsAdmin).Returns(false);
         Result<UpdateItem.Response> result = await UpdateItem.HandleAsync(edited.Id.ToString(), Edit(peer.Question),
             DbContext, SimHashService, outsider.Object, _audit.Object, TaxonomyItemCategoryResolver,
-            TaxonomyRegistry, CancellationToken.None);
+            TaxonomyRegistry, FakeTextModeration.Instance, CancellationToken.None);
         result.Error!.Code.Should().Be(ItemWriteAccess.ForbiddenCode);
         edited.Question.Should().Be("Original question?");
         _audit.Invocations.Should().BeEmpty();

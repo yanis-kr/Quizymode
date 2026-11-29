@@ -1,5 +1,12 @@
 // API Response Types
 
+/** One field a save was refused for because of blocked language; ids name the failing question. */
+export interface BlockedContent {
+  field: string;
+  itemId?: string;
+  candidateId?: string;
+}
+
 export interface CategoryResponse {
   category: string;
   description: string | null;

@@ -57,6 +57,18 @@ function LocationDisplay() {
   return <div data-testid="location">{`${location.pathname}${location.search}`}</div>;
 }
 
+/** The API's refusal for blocked language (#944). */
+const blockedRefusal = () => {
+  const error = refusal("Blocked language found. Edit and try again: 1 question (Question).", 400, "Content.Blocked");
+  Object.assign(error.response!.data as object, { blockedContent: [{ field: "question", itemId: "item-123" }] });
+  return error;
+};
+
+function EditRoute() {
+  const location = useLocation();
+  return <div data-testid="notice">{(location.state as { notice?: string } | null)?.notice}</div>;
+}
+
 function getFieldControl(labelText: string) {
   const label = screen.getByText(labelText);
   const control = label.nextElementSibling;
@@ -102,6 +114,15 @@ function renderPage(initialEntry: string) {
             element={
               <>
                 <div>Collection Study</div>
+                <LocationDisplay />
+              </>
+            }
+          />
+          <Route
+            path="/items/:id/edit"
+            element={
+              <>
+                <EditRoute />
                 <LocationDisplay />
               </>
             }
@@ -393,6 +414,49 @@ describe("CreateItemPage", () => {
     await user.type(getFieldControl("Correct Answer *"), "Motor neurons");
     await user.type(screen.getByPlaceholderText("Incorrect answer 1"), "Tendons");
   }
+
+  it("Save and study opens the edit page with the reason when the add is refused for blocked language (#944)", async () => {
+    activeCollection.id = "col-1";
+    vi.mocked(collectionsApi.addItem).mockRejectedValueOnce(blockedRefusal());
+    const user = userEvent.setup({ delay: null });
+    await fillValidQuestion(user);
+
+    await user.click(screen.getByRole("button", { name: /save and study/i }));
+
+    expect(await screen.findByTestId("notice")).toHaveTextContent(
+      "Question saved, but not added to the collection: Blocked language found. Edit and try again: 1 question (Question)."
+    );
+    expect(screen.getByTestId("location")).toHaveTextContent("/items/item-123/edit");
+  });
+
+  it("Save and add another shows the reason with an Edit link instead of Saved when the add is refused (#944)", async () => {
+    activeCollection.id = "col-1";
+    vi.mocked(collectionsApi.addItem).mockRejectedValueOnce(blockedRefusal());
+    const user = userEvent.setup({ delay: null });
+    await fillValidQuestion(user);
+
+    await user.click(screen.getByRole("button", { name: /save and add another/i }));
+
+    expect(await screen.findByText(/question saved, but not added to the collection/i)).toHaveAttribute("role", "alert");
+    expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", "/items/item-123/edit");
+    expect(screen.queryByText("Saved. Add the next question.")).not.toBeInTheDocument();
+    expect(getFieldControl("Question *")).toHaveValue("");
+  });
+
+  it.each([
+    [/save and study/i, "Collection Study"],
+    [/save and add another/i, "Saved. Add the next question."],
+  ])("keeps any other failure to add silent for %s (#944)", async (button, outcome) => {
+    activeCollection.id = "col-1";
+    vi.mocked(collectionsApi.addItem).mockRejectedValueOnce(refusal("Server failure", 500, "Server failure"));
+    const user = userEvent.setup({ delay: null });
+    await fillValidQuestion(user);
+
+    await user.click(screen.getByRole("button", { name: button }));
+
+    expect(await screen.findByText(outcome)).toBeInTheDocument();
+    expect(screen.queryByText(/not added to the collection/i)).not.toBeInTheDocument();
+  });
 
   it.each(["Correct Answer", "Incorrect answer 1"])(
     "Enter in %s saves once and opens the question like Save and study (#927)",

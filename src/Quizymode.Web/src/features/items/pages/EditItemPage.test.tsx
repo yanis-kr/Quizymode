@@ -89,7 +89,7 @@ function LocationDisplay() {
   return <div data-testid="location">{`${location.pathname}${location.search}`}</div>;
 }
 
-function renderPage(initialEntry: string) {
+function renderPage(initialEntry: string | { pathname: string; state: unknown }) {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
@@ -151,6 +151,16 @@ describe("EditItemPage", () => {
       extraKeywordAutocompleteSource: [],
       itemTagKeywordsLoading: false,
     });
+  });
+
+  it("shows why a just saved question was not added to the collection (#944)", async () => {
+    renderPage({
+      pathname: "/items/item-1/edit",
+      state: { notice: "Question saved, but not added to the collection: Blocked language found." },
+    });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Question saved, but not added to the collection");
+    expect(screen.getByRole("button", { name: /^save$/i })).toBeInTheDocument();
   });
 
   it("shows a read-only picture preview for picture items (#407)", async () => {

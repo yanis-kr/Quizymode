@@ -144,13 +144,23 @@ const ItemCollectionsModal = ({
       }
       queryClient.invalidateQueries({ queryKey: ["collections"] });
     },
+    onError: (_error, collectionId) => {
+      // Take back the optimistic tick of bulk mode: nothing was added.
+      setBulkSelectedCollections((prev) => {
+        const next = new Set(prev);
+        next.delete(collectionId);
+        return next;
+      });
+    },
   });
 
   // The modal can stay mounted while closed, so a refusal is cleared on close and when the item changes.
   const resetCreate = createCollectionMutation.reset;
+  const resetAdd = addToCollectionMutation.reset;
   useEffect(() => {
     resetCreate();
-  }, [isOpen, singleItemId, resetCreate]);
+    resetAdd();
+  }, [isOpen, singleItemId, resetCreate, resetAdd]);
 
   const handleCreateCollection = () => {
     if (newCollectionName.trim()) {
@@ -327,6 +337,10 @@ const ItemCollectionsModal = ({
                   No collections available
                 </p>
               )}
+              <SaveError
+                error={addToCollectionMutation.error}
+                fallback="Could not add to the collection. Please try again."
+              />
             </div>
           </div>
         )}

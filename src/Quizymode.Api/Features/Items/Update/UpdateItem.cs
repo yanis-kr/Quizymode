@@ -166,6 +166,7 @@ public static class UpdateItem
             IAuditService auditService,
             ITaxonomyItemCategoryResolver itemCategoryResolver,
             ITaxonomyRegistry taxonomyRegistry,
+            ITextModerationService moderation,
             CancellationToken cancellationToken)
         {
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
@@ -183,6 +184,7 @@ public static class UpdateItem
                 auditService,
                 itemCategoryResolver,
                 taxonomyRegistry,
+                moderation,
                 cancellationToken);
 
             return result.Match(
@@ -204,6 +206,7 @@ public static class UpdateItem
         IAuditService auditService,
         ITaxonomyItemCategoryResolver itemCategoryResolver,
         ITaxonomyRegistry taxonomyRegistry,
+        ITextModerationService moderation,
         CancellationToken cancellationToken)
     {
         IDbContextTransaction? transaction = null;
@@ -316,6 +319,19 @@ public static class UpdateItem
             if (explanationPictureError is not null)
             {
                 return Result.Failure<Response>(explanationPictureError);
+            }
+
+            // Before anything is written (#944): a question others can read, now or after this save, has its changed text checked.
+            if (!item.IsPrivate || !effectiveIsPrivate
+                || await PublicTextModeration.IsExposedByCreatorAsync(db, item.Id, item.CreatedBy, cancellationToken))
+            {
+                BlockedContentError? blocked = await CheckChangedTextAsync(
+                    db, moderation, taxonomyRegistry, item, request, category, navK1, navK2,
+                    questionPicture, explanationPicture, cancellationToken);
+                if (blocked is not null)
+                {
+                    return Result.Failure<Response>(blocked);
+                }
             }
 
             // Include all creator/category peers: older edits may have answer-derived buckets.
@@ -548,6 +564,64 @@ public static class UpdateItem
                 await transaction.DisposeAsync();
             }
         }
+    }
+
+    /// <summary>Compares the values this request would store with the stored ones; unchanged text is not re-checked.</summary>
+    private static async Task<BlockedContentError?> CheckChangedTextAsync(
+        ApplicationDbContext db,
+        ITextModerationService moderation,
+        ITaxonomyRegistry taxonomyRegistry,
+        Item item,
+        Request request,
+        Category category,
+        Keyword navigationKeyword1,
+        Keyword navigationKeyword2,
+        PictureSlot? questionPicture,
+        PictureSlot? explanationPicture,
+        CancellationToken cancellationToken)
+    {
+        string? oldCategoryName = await db.Categories
+            .Where(c => c.Id == item.CategoryId)
+            .Select(c => c.Name)
+            .FirstOrDefaultAsync(cancellationToken);
+        List<string> attachedNames = await db.Keywords
+            .Where(k => k.Id == item.NavigationKeywordId1
+                || k.Id == item.NavigationKeywordId2
+                || db.ItemKeywords.Any(ik => ik.ItemId == item.Id && ik.KeywordId == k.Id))
+            .Select(k => k.Name)
+            .ToListAsync(cancellationToken);
+
+        // Any other extra becomes a private keyword of the creator, which other users cannot see.
+        IEnumerable<string> publicExtras = (request.Keywords ?? [])
+            .Select(keyword => KeywordHelper.NormalizeKeywordName(keyword.Name))
+            .Where(name => !string.IsNullOrEmpty(name) && taxonomyRegistry.IsTaxonomyKeywordInCategory(category.Name, name));
+
+        // A curated slot takes no input and keeps its stored values.
+        bool curatedQuestion = ItemImageSubmission.IsCurated(item.QuestionImageKey, item.QuestionImageAssetId);
+        bool curatedExplanation = ItemImageSubmission.IsCurated(item.ExplanationImageKey, item.ExplanationImageAssetId);
+        Item proposed = new()
+        {
+            Question = request.Question,
+            CorrectAnswer = request.CorrectAnswer,
+            IncorrectAnswers = request.IncorrectAnswers,
+            IncorrectAnswerRationale = IncorrectAnswerRationaleHelper.Normalize(request.IncorrectAnswerRationale, request.IncorrectAnswers.Count),
+            Explanation = request.Explanation,
+            Source = request.Source is null ? item.Source : request.Source.Trim(),
+            QuestionSpeech = ItemSpeechSupportHelper.Normalize(request.QuestionSpeech, 1000),
+            CorrectAnswerSpeech = ItemSpeechSupportHelper.Normalize(request.CorrectAnswerSpeech, 500),
+            IncorrectAnswerSpeech = ItemSpeechSupportHelper.NormalizeDictionary(request.IncorrectAnswerSpeech, request.IncorrectAnswers.Count, 500),
+            QuestionImageAlt = curatedQuestion ? item.QuestionImageAlt : questionPicture?.AltText,
+            QuestionImageAttribution = curatedQuestion ? item.QuestionImageAttribution : questionPicture?.Attribution,
+            QuestionImageLongDescription = curatedQuestion ? item.QuestionImageLongDescription : questionPicture?.LongDescription,
+            ExplanationImageAlt = curatedExplanation ? item.ExplanationImageAlt : explanationPicture?.AltText,
+            ExplanationImageAttribution = curatedExplanation ? item.ExplanationImageAttribution : explanationPicture?.Attribution,
+            ExplanationImageLongDescription = curatedExplanation ? item.ExplanationImageLongDescription : explanationPicture?.LongDescription
+        };
+
+        ItemText before = ItemText.From(item, oldCategoryName, attachedNames);
+        ItemText after = ItemText.From(
+            proposed, category.Name, publicExtras.Prepend(navigationKeyword2.Name).Prepend(navigationKeyword1.Name));
+        return PublicTextModeration.ToError(PublicTextModeration.FindBlocked(moderation, after.ChangedSince(before)));
     }
 
     public sealed class FeatureRegistration : IFeatureRegistration

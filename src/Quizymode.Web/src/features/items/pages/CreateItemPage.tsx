@@ -20,6 +20,7 @@ import { parseKeywordsParam } from "@/utils/addItemsScopeUrl";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ContentComplianceNotice from "@/features/legal/components/ContentComplianceNotice";
 import { ActiveCollectionNotice } from "@/components/items/ActiveCollectionNotice";
+import { getBlockedContent, getServerErrorMessage } from "@/utils/apiError";
 import {
   normalizeSpeechSupportInput,
   compactIncorrectAnswersWithSpeech,
@@ -41,6 +42,10 @@ type CreateItemErrorResponse = ApiValidationError[] | string | ApiProblemDetails
 type SaveAction = "study" | "another";
 
 const SAVED_ADD_NEXT_MESSAGE = "Saved. Add the next question.";
+
+/** The message when the question was saved but blocked language kept it out of the active collection. */
+const notAddedMessage = (error: unknown) =>
+  `Question saved, but not added to the collection: ${getServerErrorMessage(error, "Blocked language found.")}`;
 
 function buildInitialFormData(
   category: string,
@@ -107,6 +112,7 @@ function CreateItemEditor({
   const [validationError, setValidationError] = useState("");
   const [topicBlocked, setTopicBlocked] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
+  const [notAdded, setNotAdded] = useState<{ itemId: string; message: string } | null>(null);
   const topicScopeRef = useRef<TopicScopeFieldsHandle>(null);
   const questionRef = useRef<HTMLTextAreaElement>(null);
   useEffect(() => { if (formSession > 0) questionRef.current?.focus(); }, [formSession]);
@@ -148,16 +154,18 @@ function CreateItemEditor({
         isPrivate: variables.isPrivate !== false,
       });
       const createdItemId = typeof data?.id === "string" ? data.id : "";
-      // A failure to add to the active collection never blocks the save or the navigation.
-      const addToCollection =
+      // A failure to add to the active collection never blocks the save. Only a refusal for blocked language is shown.
+      const addToCollection: Promise<unknown> =
         activeCollectionId && createdItemId
-          ? collectionsApi.addItem(activeCollectionId, { itemId: createdItemId }).catch(() => {})
-          : Promise.resolve();
+          ? collectionsApi.addItem(activeCollectionId, { itemId: createdItemId }).then(
+              () => null,
+              (error: unknown) => (getBlockedContent(error).length > 0 ? error : null)
+            )
+          : Promise.resolve(null);
 
       if (action === "another") {
         saveIdentity.current = { signature: "", id: crypto.randomUUID() };
         setFormSession(value => value + 1);
-        setStatusMessage(SAVED_ADD_NEXT_MESSAGE);
         setFormData((current) => ({
           ...current,
           question: "",
@@ -171,11 +179,22 @@ function CreateItemEditor({
           explanationImage: undefined,
         }));
         questionRef.current?.focus();
+        // The save buttons stay disabled until the add is answered, so a later save cannot receive this result.
+        const refusal = await addToCollection;
+        if (refusal) {
+          setNotAdded({ itemId: createdItemId, message: notAddedMessage(refusal) });
+        } else {
+          setStatusMessage(SAVED_ADD_NEXT_MESSAGE);
+        }
         return;
       }
 
       // Study opens the collection route, so wait until the item has been added to it.
-      await addToCollection;
+      const refusal = await addToCollection;
+      if (refusal) {
+        navigate(`/items/${createdItemId}/edit`, { state: { notice: notAddedMessage(refusal) } });
+        return;
+      }
       if (activeCollectionId && createdItemId) {
         navigate(`/explore/collections/${activeCollectionId}/item/${createdItemId}`);
         return;
@@ -194,6 +213,7 @@ function CreateItemEditor({
     if (createMutation.isPending) return;
     setValidationError("");
     setStatusMessage("");
+    setNotAdded(null);
     setTopicBlocked(false);
 
     const compacted = compactIncorrectAnswersWithSpeech(
@@ -273,36 +293,47 @@ function CreateItemEditor({
   };
 
   return (
-    <ItemForm
-      key={formSession}
-      mode="create"
-      values={formData}
-      onChange={setFormData}
-      onSubmit={handleSubmit}
-      statusMessage={statusMessage}
-      questionRef={questionRef}
-      onCancel={() => navigate("/categories")}
-      isAdmin={isAdmin}
-      isPending={createMutation.isPending}
-      validationError={validationError}
-      submitError={createMutation.isError ? getSubmitErrorMessage(createMutation.error) : undefined}
-      onDismissSubmitError={() => createMutation.reset()}
-      extraKeywordAutocompleteSource={extraKeywordAutocompleteSource}
-      extraKeywordAutocompleteLoading={itemTagKeywordsLoading}
-      taxonomyPublicSlugs={selectedCategory?.allKeywordSlugs ?? []}
-      topicError={
-        topicBlocked &&
-        !isTopicComplete({
-          category: formData.category,
-          rank1: formData.navigationRank1,
-          rank2: formData.navigationRank2,
-        })
-          ? TOPIC_REQUIRED_MESSAGE
-          : undefined
-      }
-      topicScopeRef={topicScopeRef}
-      onTopicSuggestionsShown={topicAnalytics.onSuggestionsShown}
-    />
+    <>
+      {notAdded && (
+        <div role="alert" className="mb-4 break-words rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+          {notAdded.message}{" "}
+          {/* A new tab, so the next question being typed is kept. */}
+          <Link to={`/items/${notAdded.itemId}/edit`} target="_blank" rel="noopener noreferrer" className="font-medium underline">
+            Edit
+          </Link>
+        </div>
+      )}
+      <ItemForm
+        key={formSession}
+        mode="create"
+        values={formData}
+        onChange={setFormData}
+        onSubmit={handleSubmit}
+        statusMessage={statusMessage}
+        questionRef={questionRef}
+        onCancel={() => navigate("/categories")}
+        isAdmin={isAdmin}
+        isPending={createMutation.isPending}
+        validationError={validationError}
+        submitError={createMutation.isError ? getSubmitErrorMessage(createMutation.error) : undefined}
+        onDismissSubmitError={() => createMutation.reset()}
+        extraKeywordAutocompleteSource={extraKeywordAutocompleteSource}
+        extraKeywordAutocompleteLoading={itemTagKeywordsLoading}
+        taxonomyPublicSlugs={selectedCategory?.allKeywordSlugs ?? []}
+        topicError={
+          topicBlocked &&
+          !isTopicComplete({
+            category: formData.category,
+            rank1: formData.navigationRank1,
+            rank2: formData.navigationRank2,
+          })
+            ? TOPIC_REQUIRED_MESSAGE
+            : undefined
+        }
+        topicScopeRef={topicScopeRef}
+        onTopicSuggestionsShown={topicAnalytics.onSuggestionsShown}
+      />
+    </>
   );
 }
 

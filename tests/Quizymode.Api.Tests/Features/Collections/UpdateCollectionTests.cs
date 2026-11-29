@@ -46,6 +46,7 @@ public sealed class UpdateCollectionTests : DatabaseTestFixture
             new UpdateCollection.Request("New Name", null, null),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -63,6 +64,7 @@ public sealed class UpdateCollectionTests : DatabaseTestFixture
             new UpdateCollection.Request(null, null, IsPublic: true),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -80,6 +82,7 @@ public sealed class UpdateCollectionTests : DatabaseTestFixture
             new UpdateCollection.Request(null, "   ", null),
             DbContext,
             UserContext(userId).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
@@ -94,6 +97,7 @@ public sealed class UpdateCollectionTests : DatabaseTestFixture
             new UpdateCollection.Request("Name", null, null),
             DbContext,
             UserContext(Guid.NewGuid().ToString()).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -113,6 +117,7 @@ public sealed class UpdateCollectionTests : DatabaseTestFixture
             new UpdateCollection.Request("Hijacked Name", null, null),
             DbContext,
             UserContext(Guid.NewGuid().ToString()).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
@@ -134,7 +139,7 @@ public sealed class UpdateCollectionTests : DatabaseTestFixture
         ctx.SetupGet(x => x.IsAuthenticated).Returns(true);
 
         var result = await UpdateCollection.HandleAsync(
-            col.Id.ToString(), new UpdateCollection.Request("Hijacked Name", null, null), DbContext, ctx.Object, CancellationToken.None);
+            col.Id.ToString(), new UpdateCollection.Request("Hijacked Name", null, null), DbContext, ctx.Object, FakeTextModeration.Instance, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be(code);
@@ -148,6 +153,7 @@ public sealed class UpdateCollectionTests : DatabaseTestFixture
             new UpdateCollection.Request("Name", null, null),
             DbContext,
             UserContext(Guid.NewGuid().ToString()).Object,
+            FakeTextModeration.Instance,
             CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();

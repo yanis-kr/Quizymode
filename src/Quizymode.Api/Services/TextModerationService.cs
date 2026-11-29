@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Options;
@@ -28,6 +29,9 @@ internal sealed partial class TextModerationService(
         "whatsapp",
         "casino"
     ];
+
+    // One compiled expression per term: publishing checks many values in one request (#944).
+    private static readonly ConcurrentDictionary<string, Regex> TermRegexes = new(StringComparer.Ordinal);
 
     private readonly string _contentRootPath = environment.ContentRootPath;
     private readonly TextModerationOptions _options = options.Value;
@@ -144,8 +148,10 @@ internal sealed partial class TextModerationService(
     [GeneratedRegex(@"\s+", RegexOptions.Compiled)]
     private static partial Regex MultiWhitespaceRegex();
 
-    private static Regex WordBoundaryRegex(string value) =>
-        new($@"\b{Regex.Escape(value)}\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    internal static Regex WordBoundaryRegex(string value) =>
+        TermRegexes.GetOrAdd(
+            value,
+            static term => new Regex($@"\b{Regex.Escape(term)}\b", RegexOptions.Compiled | RegexOptions.CultureInvariant));
 
     private sealed record ModerationTerms(
         string[] BlockedTerms,

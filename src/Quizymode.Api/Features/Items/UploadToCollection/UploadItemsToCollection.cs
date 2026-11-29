@@ -252,6 +252,7 @@ public static class UploadItemsToCollection
             new CollectionItems.BulkAddRequest(createdIds),
             db,
             userContext,
+            moderation,
             cancellationToken);
 
         if (addResult.IsFailure)
