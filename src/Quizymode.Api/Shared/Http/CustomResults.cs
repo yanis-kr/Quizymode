@@ -17,6 +17,11 @@ public static class CustomResults
             throw new InvalidOperationException();
         }
 
+        if (result.Error is RequestFailureError failure)
+        {
+            return failure.ToResult();
+        }
+
         bool isCreationQuota = CreationQuota.IsQuotaError(result.Error);
         int statusCode = isCreationQuota || result.Error.Code == "Media.PendingReviewQuota"
             ? StatusCodes.Status429TooManyRequests

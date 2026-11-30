@@ -33,7 +33,9 @@ public static class DiscoverCollections
                 .WithDescription(
                     "Returns public, discoverable collections matching optional text (name/description), and/or items in the collection matching category, navigation keywords (L1/L2), and item tags.")
                 .Produces<Response>(StatusCodes.Status200OK)
-                .Produces(StatusCodes.Status400BadRequest);
+                .Produces(StatusCodes.Status400BadRequest)
+                .ProducesProblem(StatusCodes.Status500InternalServerError)
+                .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
         }
 
         private static async Task<IResult> Handler(
@@ -204,10 +206,14 @@ public static class DiscoverCollections
 
             return Result.Success(new Response(items, totalCount));
         }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
         catch (Exception ex)
         {
             return Result.Failure<Response>(
-                Error.Problem("Collections.DiscoverFailed", "Failed to discover collections.", ex));
+                RequestFailureError.FromException("Collections.DiscoverFailed", "Failed to discover collections.", ex, "collections.discover"));
         }
     }
 
