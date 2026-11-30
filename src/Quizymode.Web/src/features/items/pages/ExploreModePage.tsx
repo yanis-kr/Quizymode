@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { sanitizeInAppPath } from "@/utils/safeInAppPath";
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { itemsApi } from "@/api/items";
 import { collectionsApi } from "@/api/collections";
@@ -35,7 +35,6 @@ import {
   shuffleWithAnchor,
   summaryCounts,
   type FlashcardGrade,
-  type FlashcardGrades,
 } from "@/features/items/flashcards/flashcardDeck";
 import {
   getFlashcardsShufflePreference,
@@ -60,20 +59,7 @@ import {
 } from "@/features/items/quiz/quizAnalytics";
 import { questionCountLabel } from "@/utils/questionCountLabel";
 
-/** State of one Flashcards run (a pass through the deck); grades and the pile are per round and never persisted. */
-interface FlashcardRun {
-  scopeKey: string;
-  /** Bumps when Restart or Shuffle starts a new run (new analytics run id). */
-  nonce: number;
-  /** Bumps on every transition so the card remounts on its front face. */
-  roundKey: number;
-  /** The run's card order (ids); null means the natural order. Survivors keep their place when the list refetches. */
-  order: string[] | null;
-  grades: FlashcardGrades;
-  /** Ids of the still-learning round being studied, or null in the full deck. */
-  loopIds: string[] | null;
-  isFinished: boolean;
-}
+import { rememberExploreVisit, restoredExploreVisit, forgetExploreVisit, type FlashcardRun } from "@/components/study/ExploreReturn";
 
 const newFlashcardRun = (scopeKey: string, nonce: number): FlashcardRun => ({
   scopeKey,
@@ -93,6 +79,8 @@ const ExploreModePage = () => {
   const { category: categorySlug, collectionId, itemId } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [restoredVisit] = useState(() => restoredExploreVisit(location.key, `${location.pathname}${location.search}`));
   const { isAuthenticated } = useAuth();
   const returnUrl = sanitizeInAppPath(searchParams.get("return"));
   const hasCategoryScope = !!categorySlug && !collectionId;
@@ -131,7 +119,7 @@ const ExploreModePage = () => {
   ]);
   /** Flashcards mode loads all available items (backend max 1000) into memory */
   const EXPLORE_MAX_ITEMS = 1000;
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(restoredVisit?.currentIndex ?? 0);
   const [selectedItemForCollections, setSelectedItemForCollections] = useState<
     string | null
   >(null);
@@ -164,12 +152,12 @@ const ExploreModePage = () => {
   // Track whether we're still resolving the category name from slug
   const isCategoryResolving = !!categorySlug && !categoriesData?.categories;
 
-  const runScopeKey = `${collectionId ?? ""}|${category ?? ""}|${keywords.join(",")}`;
-  const [run, setRun] = useState<FlashcardRun>(() => newFlashcardRun(runScopeKey, 0));
+  const runScopeKey = `${collectionId ?? ""}|${category ?? restoredVisit?.category ?? ""}|${keywords.join(",")}`;
+  const [run, setRun] = useState<FlashcardRun>(() => restoredVisit?.run ?? newFlashcardRun(runScopeKey, 0));
   const [isFlipped, setIsFlipped] = useState(false);
   const [shuffleOn, setShuffleOn] = useState<boolean>(getFlashcardsShufflePreference);
   const [enqueueStatus, setEnqueueStatus] = useState<EnqueueStatus | null>(null);
-  const enqueuedIds = useRef<Set<string>>(new Set());
+  const enqueuedIds = useRef<Set<string>>(new Set(restoredVisit?.enqueuedIds));
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const currentIdRef = useRef<string | undefined>(undefined);
   // The card named by the link when the page was opened; the deck keeps it while Prev/Next move the URL (#288).
@@ -236,9 +224,9 @@ const ExploreModePage = () => {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [storedItems, setStoredItems] = useState<any[] | null>(
-    getStoredItems()
+    restoredVisit && !collectionId ? restoredVisit.items : getStoredItems()
   );
-  const [hasRestoredItems, setHasRestoredItems] = useState(false);
+  const [hasRestoredItems, setHasRestoredItems] = useState(!!restoredVisit);
 
   const { data: singleItemData, isLoading: singleItemLoading } = useQuery({
     queryKey: ["item", itemId],
@@ -402,7 +390,7 @@ const ExploreModePage = () => {
 
   // Study telemetry (AC 5.5.4): one Flashcards run per page visit and scope; the first reveal of each card is reported.
   const flashcardsScopeKey = `${runScopeKey}|${shuffleActive ? "shuffle" : "ordered"}|${run.nonce}`;
-  const flashcardsRun = useRef<{ scopeKey: string; runId: string } | null>(null);
+  const flashcardsRun = useRef<{ scopeKey: string; runId: string } | null>(restoredVisit?.telemetry ?? null);
   useEffect(() => {
     if (isLoadingItems || sourceDeck.length === 0) return;
     if (flashcardsRun.current?.scopeKey === flashcardsScopeKey) return;
@@ -552,6 +540,17 @@ const ExploreModePage = () => {
   const currentItem = (itemId && singleItemData && singleItemData.id === itemId)
     ? singleItemData
     : (currentItemData?.id === currentListItem?.id ? currentItemData : currentListItem);
+
+  const restoredScroll = useRef(false);
+  useEffect(() => {
+    if (!restoredVisit || restoredScroll.current || isLoadingItems || !currentItem) return;
+    const frame = requestAnimationFrame(() => {
+      window.scrollTo(0, restoredVisit.scrollY);
+      restoredScroll.current = true;
+      forgetExploreVisit(restoredVisit.key);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [restoredVisit, isLoadingItems, currentItem]);
 
   const currentItemIdForStatus = currentItem?.id;
   useEffect(() => {
@@ -1003,6 +1002,20 @@ const ExploreModePage = () => {
         isNextDisabled={false}
         currentItem={currentItem ?? undefined}
         navigationContext={navigationContext}
+        onOpenItemDetails={() => {
+          if (!currentItem) return;
+          rememberExploreVisit({
+            key: location.key,
+            url: `${location.pathname}${location.search}`,
+            detailItemId: currentItem.id,
+            items: baseItems,
+            currentIndex,
+            category,
+            run,
+            telemetry: flashcardsRun.current,
+            enqueuedIds: [...enqueuedIds.current],
+          });
+        }}
         onOpenComments={(id) => setCommentsDrawerItemId(id)}
         onOpenManageCollections={(id) => setSelectedItemForCollections(id)}
         isAuthenticated={isAuthenticated}
