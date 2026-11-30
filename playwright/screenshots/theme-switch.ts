@@ -18,6 +18,19 @@ export async function setAppTheme(page: Page, theme: GuideTheme, timeoutMs = 5_0
     [APP_THEME_STORAGE_KEY, theme]
   );
 
+  await waitForThemePaint(page, theme, timeoutMs);
+}
+
+/** Anonymous guide screenshots preview both palettes after readiness while the guest preference stays default. */
+export async function setAnonymousCaptureTheme(page: Page, theme: GuideTheme, timeoutMs = 5_000): Promise<void> {
+  await page.evaluate(
+    ([attribute, value]) => document.documentElement.setAttribute(attribute, value),
+    [APP_THEME_ATTRIBUTE, theme]
+  );
+  await waitForThemePaint(page, theme, timeoutMs);
+}
+
+async function waitForThemePaint(page: Page, theme: GuideTheme, timeoutMs: number): Promise<void> {
   await page.waitForFunction(
     ([attribute, value]) => document.documentElement.getAttribute(attribute) === value,
     [APP_THEME_ATTRIBUTE, theme],
