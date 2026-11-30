@@ -262,6 +262,41 @@ describe("owned speech lifecycle", () => {
     expect(createSpeechUtterances(input)[0].text).toBe("hello");
   });
 
+  it("AC 9.3.4 submits the selected iOS default voice on the first tap", () => {
+    vi.spyOn(window.navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)");
+    const synth = vi.mocked(window.speechSynthesis);
+    const defaultVoice = { lang: "en-US", default: true } as SpeechSynthesisVoice;
+    synth.getVoices.mockReturnValue([{ lang: "fr-FR" } as SpeechSynthesisVoice, defaultVoice]);
+
+    const session = beginSpeechSession();
+    session.speak("Read this question", vi.fn(), vi.fn());
+
+    expect(synth.speak).toHaveBeenCalledOnce();
+    expect(synth.speak.mock.calls[0][0]).toMatchObject({ voice: defaultVoice, lang: "en-US" });
+    expect(synth.cancel).not.toHaveBeenCalled();
+  });
+
+  it("AC 9.3.4 uses the iPad locale without a marked default and still submits with no voices", () => {
+    vi.spyOn(window.navigator, "platform", "get").mockReturnValue("MacIntel");
+    const original = Object.getOwnPropertyDescriptor(window.navigator, "maxTouchPoints");
+    Object.defineProperty(window.navigator, "maxTouchPoints", { configurable: true, value: 5 });
+    try {
+      vi.spyOn(window.navigator, "language", "get").mockReturnValue("en-CA");
+      const synth = vi.mocked(window.speechSynthesis);
+      const voice = { lang: "en-US" } as SpeechSynthesisVoice;
+      synth.getVoices.mockReturnValue([{ lang: "fr-FR" } as SpeechSynthesisVoice, voice]);
+      expect(createSpeechUtterances("Read this question")[0].voice).toBe(voice);
+
+      synth.getVoices.mockReturnValue([]);
+      beginSpeechSession().speak("Read this question", vi.fn(), vi.fn());
+      expect(synth.speak).toHaveBeenCalledOnce();
+      expect(synth.speak.mock.calls[0][0].voice).toBeUndefined();
+    } finally {
+      if (original) Object.defineProperty(window.navigator, "maxTouchPoints", original);
+      else Reflect.deleteProperty(window.navigator, "maxTouchPoints");
+    }
+  });
+
   it("AC 9.3.6 matches compatible locales and keeps mixed surrounding text English", () => {
     vi.mocked(window.speechSynthesis.getVoices).mockReturnValue([{ lang: "fr-FR" }, { lang: "en-GB" }] as SpeechSynthesisVoice[]);
     const queue = createSpeechUtterances("Say {{fr-CA|bonjour|hello}} please");

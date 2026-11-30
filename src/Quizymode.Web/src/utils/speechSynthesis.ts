@@ -111,7 +111,14 @@ export function createSpeechUtterance(input: string | SpeakableText): SpeechSynt
   }
 
   const voices = getAvailableVoices();
-  const resolvedVoice = findVoiceForLanguage(voices, requestedLanguage);
+  const { userAgent, platform, maxTouchPoints, language } = window.navigator;
+  const isIos = /iPhone|iPad|iPod/.test(userAgent) || (platform === "MacIntel" && maxTouchPoints > 1);
+  // Some iOS voice configurations do not speak when the utterance leaves its voice unset.
+  const resolvedVoice = requestedLanguage
+    ? findVoiceForLanguage(voices, requestedLanguage)
+    : isIos
+      ? voices.find((voice) => voice.default) ?? findVoiceForLanguage(voices, language) ?? voices[0]
+      : null;
 
   if (resolvedVoice) {
     utterance.voice = resolvedVoice;
