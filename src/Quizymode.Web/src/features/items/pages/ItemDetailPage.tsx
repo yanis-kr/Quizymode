@@ -1,4 +1,4 @@
-import { useParams, useNavigate, useSearchParams } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { itemsApi } from "@/api/items";
@@ -23,9 +23,12 @@ import { QuestionImage } from "@/components/study/QuestionImage";
 import { getIndexedSpeech } from "@/utils/itemSpeech";
 import { sanitizeInAppPath } from "@/utils/safeInAppPath";
 
+import { canReturnToExploreVisit, validExploreReturn } from "@/components/study/ExploreReturn";
+
 const ItemDetailPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [commentsDrawerItemId, setCommentsDrawerItemId] = useState<string | null>(null);
@@ -34,16 +37,23 @@ const ItemDetailPage = () => {
   const currentUserId = useCurrentUserId();
   const returnUrl = sanitizeInAppPath(searchParams.get("return"));
   const returnMode = searchParams.get("returnMode");
-  const inferredReturnMode =
-    returnMode ??
-    (returnUrl?.startsWith("/quiz") ? "quiz" : undefined) ??
-    (returnUrl?.startsWith("/explore") ? "explore" : undefined);
-  const returnLabel =
-    inferredReturnMode === "quiz"
-      ? "Back to Quiz"
-      : inferredReturnMode === "explore"
-        ? "Back to Explore"
-        : "Back";
+  const exploreReturn = validExploreReturn(returnUrl);
+  const inferredReturnMode = exploreReturn
+    ? "explore"
+    : returnMode === "quiz" || returnUrl?.startsWith("/quiz/") || returnUrl === "/quiz"
+      ? "quiz"
+      : undefined;
+  const returnLabel = inferredReturnMode === "quiz" ? "Back to Quiz"
+    : inferredReturnMode === "explore" ? "Back to Explore" : "Back";
+  const handleReturn = () => {
+    if (!returnUrl) return;
+    if (exploreReturn && id && canReturnToExploreVisit(location.state, exploreReturn, id)) {
+      navigate(-1);
+    } else {
+      navigate(returnUrl);
+    }
+  };
+  const returnButtonClass = "inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-gray-600 hover:text-indigo-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600";
 
   const {
     data: item,
@@ -94,7 +104,7 @@ const ItemDetailPage = () => {
         {returnUrl ? (
           <button
             type="button"
-            onClick={() => navigate(returnUrl)}
+            onClick={handleReturn}
             className="mt-4 inline-flex items-center text-indigo-ink hover:text-indigo-ink"
           >
             <ArrowLeftIcon className="h-4 w-4 mr-1" />
@@ -129,8 +139,8 @@ const ItemDetailPage = () => {
           {returnUrl ? (
             <button
               type="button"
-              onClick={() => navigate(returnUrl)}
-              className="inline-flex items-center text-sm font-medium text-gray-600 hover:text-indigo-ink"
+              onClick={handleReturn}
+              className={returnButtonClass}
             >
               <ArrowLeftIcon className="h-4 w-4 mr-1" />
               {returnLabel}
@@ -343,6 +353,14 @@ const ItemDetailPage = () => {
             )}
           </div>
         </div>
+        {exploreReturn && (
+          <div className="mt-6">
+            <button type="button" onClick={handleReturn} className={returnButtonClass}>
+              <ArrowLeftIcon className="h-4 w-4 mr-1" aria-hidden="true" />
+              Back to Explore
+            </button>
+          </div>
+        )}
       </div>
 
       <CommentsDrawer

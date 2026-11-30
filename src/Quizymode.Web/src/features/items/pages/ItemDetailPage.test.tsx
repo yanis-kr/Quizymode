@@ -174,9 +174,9 @@ describe("ItemDetailPage", () => {
       "/items/item-1?return=%2Fexplore%2Fcollections%2Fcollection-1%2Fsample%2Bcollection%2Fitem%2Fitem-1%3Fkeywords%3Dspace"
     );
 
-    expect(await screen.findByRole("button", { name: /back to explore/i })).toBeInTheDocument();
+    expect(await screen.findAllByRole("button", { name: /back to explore/i })).toHaveLength(2);
 
-    await user.click(screen.getByRole("button", { name: /back to explore/i }));
+    await user.click(screen.getAllByRole("button", { name: /back to explore/i })[1]);
 
     await waitFor(() =>
       expect(screen.getByTestId("location")).toHaveTextContent(
@@ -198,6 +198,43 @@ describe("ItemDetailPage", () => {
       expect(screen.queryByRole("button", { name: /^back/i })).not.toBeInTheDocument();
     }
   );
+
+  it.each(["/explorer", "/explore-evil/item/x", "/explore/science/extra", "/categories/science", "https://evil.test/explore"])(
+    "AC 3.6.53 rejects a spoofed Explore return %s", async (target) => {
+      vi.mocked(itemsApi.getById).mockResolvedValue(item as never);
+      renderPage(`/items/item-1?return=${encodeURIComponent(target)}&returnMode=explore`);
+      await screen.findByText("Question details");
+      expect(screen.queryByRole("button", { name: "Back to Explore" })).not.toBeInTheDocument();
+    }
+  );
+
+  it.each(["/explore", "/explore/science?keywords=space", "/explore/item/item-1", "/explore/science/item/item-1?nav=space", "/explore/collections/c/item/item-1"])(
+    "AC 3.6.53 offers two returns for loaded details from %s", async (target) => {
+      vi.mocked(itemsApi.getById).mockResolvedValue(item as never);
+      renderPage(`/items/item-1?return=${encodeURIComponent(target)}`);
+      const controls = await screen.findAllByRole("button", { name: "Back to Explore" });
+      expect(controls).toHaveLength(2);
+      expect(controls[1].compareDocumentPosition(screen.getByRole("heading", { name: "Explanation" }))).toBe(Node.DOCUMENT_POSITION_PRECEDING);
+      expect(controls[0]).toHaveClass("focus-visible:outline-2");
+    }
+  );
+
+  it("AC 3.6.53 keeps standalone and Quiz actions without a lower Explore return", async () => {
+    vi.mocked(itemsApi.getById).mockResolvedValue(item as never);
+    renderPage("/items/item-1");
+    expect(await screen.findByRole("link", { name: "Back to Categories" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Back to Explore" })).not.toBeInTheDocument();
+  });
+
+  it("AC 3.6.53 keeps the loading and missing-item fallback with one return", async () => {
+    let reject!: (error: Error) => void;
+    vi.mocked(itemsApi.getById).mockReturnValue(new Promise((_, failed) => { reject = failed; }));
+    renderPage("/items/item-1?return=%2Fexplore%2Fscience");
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Back to Explore" })).not.toBeInTheDocument();
+    reject(new Error("missing"));
+    expect(await screen.findByRole("button", { name: "Back to Explore" })).toBeInTheDocument();
+  });
 
   describe("delete failures (#286)", () => {
     afterEach(() => {
