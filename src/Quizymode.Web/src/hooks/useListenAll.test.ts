@@ -140,4 +140,47 @@ describe("useListenAll", () => {
     expect(spoken.map((u) => u.text)).toEqual(["Q1"]);
   });
 
+  it("AC 9.4.7 replacing a paused list resets to its new first question", () => {
+    const { result, rerender } = renderHook(({ list }) => useListenAll(list, () => false), {
+      initialProps: { list: items },
+    });
+    act(() => result.current.handleButton());
+    finishLastUtterance();
+    act(() => vi.advanceTimersByTime(800));
+    expect(result.current.currentIndex).toBe(1);
+    act(() => result.current.handleButton());
+    expect(result.current.listenState).toBe("paused");
+
+    const updated = [
+      { id: "new-a", question: "New first", correctAnswer: "New A1" },
+      { id: "new-b", question: "New second", correctAnswer: "New A2" },
+    ];
+    rerender({ list: updated });
+    expect(result.current.listenState).toBe("idle");
+    expect(result.current.currentIndex).toBe(0);
+    act(() => result.current.handleButton());
+    expect(spoken.at(-1)?.text).toBe("New first");
+  });
+
+  it("AC 9.4.7 changing a paused navigation scope resets without canceling a newer owner", () => {
+    const { result, rerender } = renderHook(({ scope }) => useListenAll(items, () => false, scope), {
+      initialProps: { scope: "old" },
+    });
+    act(() => result.current.handleButton());
+    finishLastUtterance();
+    act(() => vi.advanceTimersByTime(800));
+    act(() => result.current.handleButton());
+    act(() => speakText("Newer speaker"));
+    const cancel = vi.mocked(window.speechSynthesis.cancel);
+    cancel.mockClear();
+
+    rerender({ scope: "new" });
+    expect(result.current.listenState).toBe("idle");
+    expect(result.current.currentIndex).toBe(0);
+    expect(cancel).not.toHaveBeenCalled();
+    expect(spoken.at(-1)?.text).toBe("Newer speaker");
+    act(() => result.current.handleButton());
+    expect(spoken.at(-1)?.text).toBe("Q1");
+  });
+
 });

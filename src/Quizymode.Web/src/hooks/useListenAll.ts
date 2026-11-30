@@ -102,10 +102,7 @@ export function useListenAll<T extends ListenItem>(items: T[], isAnswerAudible?:
     } else play(state.current === "idle");
   }, [clearTimer, play]);
   const scope = JSON.stringify(items.map((item) => [item.id, item.question, item.questionSpeech, item.correctAnswer, item.correctAnswerSpeech]));
-  useEffect(() => () => {
-    clearTimer();
-    session.current?.stop();
-  }, [scope, scopeKey, clearTimer]);
+  useEffect(() => stop, [scope, scopeKey, stop]);
 
   return { listenState, currentIndex, handleButton, stop, error, isSupported: isSpeechSynthesisSupported() };
 }
