@@ -5,7 +5,7 @@ import fs from "fs";
 import { slugToFilename } from "../../scripts/generate-user-guide.js";
 import { screenshotRoot, writeViewportRecords } from "../../scripts/user-guide-capture-report.js";
 import { THEMES, shotDir } from "../../scripts/user-guide-themes.js";
-import { setAppTheme, type GuideTheme } from "./theme-switch";
+import { setAnonymousCaptureTheme, setAppTheme, type GuideTheme } from "./theme-switch";
 import { preparePublicCapture, publicCaptureTest, publicShotSlugs, saveGuideVariant } from "./public-capture";
 import {
   STARTER_COLLECTION_IDS,
@@ -385,11 +385,12 @@ async function captureCurrentPage(page: Page, testInfo: TestInfo, slug: string) 
   await waitForUiToSettle(page);
   await assertPageReady(page);
   await openMobileMenuIfNeeded(page, testInfo, slug);
+  const switchTheme = publicShotSlugs.has(slug) ? setAnonymousCaptureTheme : setAppTheme;
 
   try {
     for (const theme of THEMES as GuideTheme[]) {
       try {
-        await setAppTheme(page, theme);
+        await switchTheme(page, theme);
         if (theme !== "dark") {
           await waitForUiToSettle(page);
           await assertPageReady(page);
@@ -405,7 +406,7 @@ async function captureCurrentPage(page: Page, testInfo: TestInfo, slug: string) 
     }
   } finally {
     // Leave the app in Dark for the next shot, even when Light failed.
-    await setAppTheme(page, "dark").catch(() => {});
+    await switchTheme(page, "dark").catch(() => {});
   }
 }
 
