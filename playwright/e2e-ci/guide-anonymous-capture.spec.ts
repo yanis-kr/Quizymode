@@ -45,7 +45,7 @@ async function serveCaptureFixture(page: Page) {
 }
 
 for (const slug of ["nav-geography-capitals-world", "keyword-filter"]) {
-  test(`AC 7.1.10 ${slug} isolates account membership and captures both themes`, async ({ page, browser, baseURL }, testInfo) => {
+  test(`AC 7.1.4 AC 7.1.10 ${slug} isolates account membership and captures both themes`, async ({ page, browser, baseURL }, testInfo) => {
     const origin = new URL(baseURL!).origin;
     const signedContext = await browser.newContext({
       baseURL,
