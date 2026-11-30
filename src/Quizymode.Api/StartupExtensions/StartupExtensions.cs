@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.OpenApi;
+using Quizymode.Api.Shared.Http;
 using Serilog;
 using Serilog.Events;
 
@@ -65,6 +66,11 @@ internal static partial class StartupExtensions
                     return LogEventLevel.Verbose;
                 }
 
+                if (RequestFailureLogging.IsRequestAborted(httpContext))
+                {
+                    return LogEventLevel.Information;
+                }
+
                 if (exception is not null || httpContext.Response.StatusCode >= StatusCodes.Status500InternalServerError)
                 {
                     return LogEventLevel.Error;
@@ -81,14 +87,7 @@ internal static partial class StartupExtensions
         {
             // Enable detailed exception pages in development for better debugging experience
             app.UseDeveloperExceptionPage();
-            // Must be registered AFTER UseDeveloperExceptionPage so it sits inner (catches first).
-            // Silently absorbs client-disconnect cancellations before DeveloperExceptionPage logs them.
-            app.Use(async (ctx, next) =>
-            {
-                try { await next(ctx); }
-                catch (OperationCanceledException) when (ctx.RequestAborted.IsCancellationRequested)
-                { ctx.Response.StatusCode = 499; }
-            });
+            app.UseRequestAbortHandling();
             
             app.MapOpenApi("/openapi/{documentName}.json");
             app.MapOpenApi("/openapi/{documentName}.yaml");
@@ -102,13 +101,7 @@ internal static partial class StartupExtensions
         }
         else
         {
-            // Silently absorb client-disconnect cancellations in production.
-            app.Use(async (ctx, next) =>
-            {
-                try { await next(ctx); }
-                catch (OperationCanceledException) when (ctx.RequestAborted.IsCancellationRequested)
-                { ctx.Response.StatusCode = 499; }
-            });
+            app.UseRequestAbortHandling();
         }
 
         app.UseHttpsRedirection();

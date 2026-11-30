@@ -43,6 +43,7 @@ describe("SaveError for blocked content (#944)", () => {
         { field: "incorrectAnswers[0]", itemId: "a" },
         { field: "incorrectAnswers[1]", itemId: "a" },
         { field: "explanation", itemId: "a" },
+        { field: "groupLabel", itemId: "a" },
       ])
     );
 
@@ -50,7 +51,7 @@ describe("SaveError for blocked content (#944)", () => {
     expect(link).toHaveAttribute("href", "/items/a/edit");
     expect(link).toHaveAttribute("target", "_blank");
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
-    expect(screen.getByRole("listitem")).toHaveTextContent("Text of a: Incorrect answers, Explanation");
+    expect(screen.getByRole("listitem")).toHaveTextContent("Text of a: Incorrect answers, Explanation, Group label");
   });
 
   it("names ten questions and counts the rest", async () => {

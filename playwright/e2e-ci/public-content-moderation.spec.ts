@@ -47,13 +47,14 @@ async function pickScope(request: APIRequestContext): Promise<Scope> {
   throw new Error("The seeded taxonomy has no category with a topic and a subtopic.");
 }
 
-async function createItem(request: APIRequestContext, seed: Seed, question: string): Promise<string> {
+async function createItem(request: APIRequestContext, seed: Seed, question: string, groupLabel?: string): Promise<string> {
   const response = await request.post("/api/items", {
     headers: HEADERS,
     timeout: 30_000,
     data: {
       ...(await pickScope(request)),
       question,
+      groupLabel,
       correctAnswer: `Right ${token()}`,
       incorrectAnswers: ["Wrong one", "Wrong two"],
       explanation: "Because it is.",
@@ -161,6 +162,24 @@ test.describe("AC 1.7.7 @e2e blocked language in content others can see", () => 
     });
   });
 
+  test("AC 1.7.7 @e2e turning link access on while a question is blocked in its group label", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const question = `Clean question ${token()}?`;
+      const itemId = await createItem(request, seed, question, BLOCKED_TERM);
+      const id = await createCollection(request, seed, `Private set ${token()}`, false);
+      await addItem(request, id, itemId);
+
+      await page.goto(`/collections/${id}`, { timeout: 30_000 });
+      const access = page.getByRole("switch", { name: "Anyone with the link can view" });
+      await access.click({ timeout: 30_000 });
+
+      await expect(refusal(page)).toContainText("Group label", { timeout: 15_000 });
+      await expect(refusal(page).getByRole("link", { name: question })).toHaveAttribute("href", `/items/${itemId}/edit`);
+      await expect(access).toHaveAttribute("aria-checked", "false");
+      expect((await read<{ isPublic: boolean }>(request, `/api/collections/${id}`)).isPublic).toBe(false);
+    });
+  });
+
   test("AC 1.7.7 @e2e adding a blocked question to a public collection from both dialogs", async ({ page, request }) => {
     await seeded(request, async (seed) => {
       const search = token();
@@ -191,6 +210,36 @@ test.describe("AC 1.7.7 @e2e blocked language in content others can see", () => 
     });
   });
 
+  test("AC 1.7.7 @e2e adding a blocked question to a public collection from both dialogs in its group label", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const search = token();
+      const question = `Clean question ${search}?`;
+      const itemId = await createItem(request, seed, question, BLOCKED_TERM);
+      const name = `Public set ${token()}`;
+      const id = await createCollection(request, seed, name, true);
+
+      await page.goto(`/collections/${id}`, { timeout: 30_000 });
+      await page.getByRole("button", { name: "Add to collection" }).click({ timeout: 30_000 });
+      const picker = page.getByRole("dialog", { name: "Add to collection" });
+      await picker.getByLabel("Find your question").fill(search);
+      await picker.getByRole("button", { name: "Add", exact: true }).click({ timeout: 15_000 });
+
+      await expect(refusal(page)).toContainText("Group label", { timeout: 15_000 });
+      await expect(picker.getByLabel("Find your question")).toHaveValue(search);
+      expect(await itemIdsOf(request, id)).toEqual([]);
+
+      await page.goto(`/explore/item/${itemId}`, { timeout: 30_000 });
+      await page.getByTitle("Manage collections").filter({ visible: true }).first().click({ timeout: 30_000 });
+      const manage = page.getByRole("dialog", { name: "Manage Collections" });
+      const box = manage.getByRole("checkbox", { name, exact: true });
+      await box.click({ timeout: 15_000 });
+
+      await expect(refusal(page)).toContainText("Group label", { timeout: 15_000 });
+      await expect(box).not.toBeChecked();
+      expect(await itemIdsOf(request, id)).toEqual([]);
+    });
+  });
+
   test("AC 1.7.7 @e2e editing a question in a public collection", async ({ page, request }) => {
     await seeded(request, async (seed) => {
       const question = `Clean question ${token()}?`;
@@ -210,6 +259,95 @@ test.describe("AC 1.7.7 @e2e blocked language in content others can see", () => 
       expect(page.url()).toContain(`/items/${itemId}/edit`);
       expect((await read<{ question: string }>(request, `/api/items/${itemId}`)).question).toBe(question);
     });
+  });
+
+  test("AC 1.7.7 @e2e editing a group label in a public collection", async ({ page, request }) => {
+    await seeded(request, async (seed) => {
+      const question = `Clean question ${token()}?`;
+      const blockedQuestion = BLOCKED_TERM;
+      const itemId = await createItem(request, seed, question);
+      const id = await createCollection(request, seed, `Public set ${token()}`, true);
+      await addItem(request, id, itemId);
+
+      await page.goto(`/items/${itemId}/edit`, { timeout: 30_000 });
+      const options = page.getByRole("button", { name: "More options", exact: true });
+      await expect(options).toHaveAttribute("aria-expanded", "true");
+      const field = page.getByLabel("Group label");
+      await expect(field).toHaveValue("", { timeout: 30_000 });
+      await field.fill(blockedQuestion);
+      await options.click();
+      await page.getByRole("button", { name: "Save", exact: true }).click();
+
+      await expect(page.getByText(REFUSAL)).toContainText("Group label", { timeout: 15_000 });
+      await expect(field).toHaveValue(blockedQuestion);
+      await expect(page.getByRole("button", { name: "More options", exact: true })).toHaveAttribute("aria-expanded", "true");
+      expect(page.url()).toContain(`/items/${itemId}/edit`);
+      expect((await read<{ question: string }>(request, `/api/items/${itemId}`)).question).toBe(question);
+    });
+  });
+
+  for (const action of ["Save and study", "Save and add another"]) {
+    test(`AC 1.7.7 @e2e ${action} reports the saved question whose group label blocks collection sharing`, async ({ page, request }) => {
+      await seeded(request, async (seed) => {
+        const id = await createCollection(request, seed, `Active ${token()}`, true);
+        await page.route("**/api/users/settings", async (route) => {
+          if (route.request().method() !== "GET") return route.fallback();
+          const response = await route.fetch();
+          const body = await response.json();
+          await route.fulfill({ response, json: { ...body, settings: { ...body.settings, ActiveCollectionId: id } } });
+        });
+        const scope = await pickScope(request);
+        await page.goto(`/create/question?category=${scope.category}&keywords=${scope.navigationKeyword1},${scope.navigationKeyword2}`, { timeout: 30_000 });
+        const question = `Saved privately ${token()}?`;
+        await page.getByLabel("Question *", { exact: true }).fill(question, { timeout: 30_000 });
+        await page.getByLabel("Correct Answer *", { exact: true }).fill("Paris");
+        await page.getByLabel("Incorrect answer 1", { exact: true }).fill("London");
+        await page.getByRole("button", { name: "More options", exact: true }).click();
+        await page.getByLabel("Group label").fill(BLOCKED_TERM);
+        const created = page.waitForResponse((response) => response.url().endsWith("/api/items") && response.request().method() === "POST");
+        await page.getByRole("button", { name: action, exact: true }).click();
+        const response = await created;
+        expect(response.status()).toBe(201);
+        const { id: itemId } = await response.json();
+        seed.items.push(itemId);
+        const alert = page.getByRole("alert").filter({ hasText: "Question saved, but not added to the collection" });
+        await expect(alert).toContainText("Group label", { timeout: 15_000 });
+        expect(await itemIdsOf(request, id)).toEqual([]);
+        expect((await read<{ groupLabel: string }>(request, `/api/items/${itemId}`)).groupLabel).toBe(BLOCKED_TERM);
+        if (action === "Save and add another") {
+          await expect(alert.getByRole("link", { name: "Edit", exact: true })).toHaveAttribute("href", `/items/${itemId}/edit`);
+          await expect(page.getByRole("status").filter({ hasText: "Saved. Add the next question." })).toHaveCount(0);
+        } else {
+          await expect(page).toHaveURL(new RegExp(`/items/${itemId}/edit`));
+        }
+      });
+    });
+  }
+
+  test("AC 1.7.7 @e2e a blocked public group label opens More options and preserves the create form", async ({ page, request }) => {
+    const module = [
+      "export const parseDevTestUser = () => ({ userId: 'ci-admin', isAdmin: true });",
+      "export const devTestIdentity = parseDevTestUser;",
+      "export const devTestAuthorization = () => 'DevTest ci-admin admin';",
+    ].join("\n");
+    await page.route(/\/src\/api\/devTestAuth\.ts(\?.*)?$/, (route) => route.fulfill({ status: 200, contentType: "text/javascript", body: module }));
+    const scope = await pickScope(request);
+    await page.goto(`/create/question?category=${scope.category}&keywords=${scope.navigationKeyword1},${scope.navigationKeyword2}`, { timeout: 30_000 });
+    const question = `Refused public ${token()}?`;
+    await page.getByLabel("Question *", { exact: true }).fill(question, { timeout: 30_000 });
+    await page.getByLabel("Correct Answer *", { exact: true }).fill("Paris");
+    await page.getByLabel("Incorrect answer 1", { exact: true }).fill("London");
+    await page.getByLabel("Private question").uncheck();
+    const options = page.getByRole("button", { name: "More options", exact: true });
+    await options.click();
+    await page.getByLabel("Group label").fill(BLOCKED_TERM);
+    await options.click();
+    await page.getByRole("button", { name: "Save and study", exact: true }).click();
+    await expect(page.getByText(REFUSAL)).toContainText("Group label", { timeout: 15_000 });
+    await expect(options).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByLabel("Group label")).toHaveValue(BLOCKED_TERM);
+    await expect(page.getByLabel("Question *", { exact: true })).toHaveValue(question);
+    await expect(page).toHaveURL(/\/create\/question/);
   });
 
   test("AC 1.7.7 @e2e adding and editing a blocked comment", async ({ page, request }) => {

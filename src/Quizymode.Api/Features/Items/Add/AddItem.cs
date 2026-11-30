@@ -165,6 +165,7 @@ public static class AddItem
             ISimHashService simHashService,
             IUserContext userContext,
             IAuditService auditService,
+            ITextModerationService moderation,
             ITaxonomyItemCategoryResolver itemCategoryResolver,
             ITaxonomyRegistry taxonomyRegistry,
             IOptions<QuotaSettings> quotaOptions,
@@ -174,6 +175,12 @@ public static class AddItem
             if (!validationResult.IsValid)
             {
                 return Results.BadRequest(validationResult.Errors);
+            }
+
+            if (userContext.IsAdmin && !request.IsPrivate
+                && PublicTextModeration.CheckGroupLabels(moderation, [request.GroupLabel]) is { } blocked)
+            {
+                return CustomResults.Problem(Result.Failure<Response>(blocked));
             }
 
             Result<Response> result = await AddItemHandler.HandleAsync(

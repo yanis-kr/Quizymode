@@ -59,6 +59,7 @@ internal sealed record BlockedContentError : Error
         "incorrectAnswerRationale" => "Why an answer is wrong",
         "explanation" => "Explanation",
         "source" => "Source",
+        "groupLabel" => "Group label",
         "questionSpeech" or "correctAnswerSpeech" or "incorrectAnswerSpeech" => "Pronunciation",
         "questionImage.altText" => "Question picture description",
         "questionImage.attribution" => "Question picture attribution",
@@ -73,7 +74,7 @@ internal sealed record BlockedContentError : Error
     };
 }
 
-/// <summary>Everything on a question that other users can read. Group labels are not moderated.</summary>
+/// <summary>Everything on a question that other users can read.</summary>
 internal sealed record ItemText(IReadOnlyList<ModeratedText> Values)
 {
     /// <summary>Takes only the keyword names other users can see.</summary>
@@ -85,6 +86,7 @@ internal sealed record ItemText(IReadOnlyList<ModeratedText> Values)
             new("correctAnswer", item.CorrectAnswer),
             new("explanation", item.Explanation),
             new("source", item.Source),
+            new("groupLabel", ItemGroupLabelHelper.Normalize(item.GroupLabel)),
             new("questionSpeech", item.QuestionSpeech?.Pronunciation),
             new("correctAnswerSpeech", item.CorrectAnswerSpeech?.Pronunciation),
             new("questionImage.altText", item.QuestionImageAlt),
@@ -149,6 +151,10 @@ internal static class PublicTextModeration
 
     public static BlockedContentError? Check(ITextModerationService moderation, params ModeratedText[] values) =>
         ToError(FindBlocked(moderation, values));
+
+    public static BlockedContentError? CheckGroupLabels(ITextModerationService moderation, IEnumerable<string?> labels) =>
+        ToError(labels.SelectMany(label => FindBlocked(moderation,
+            [new ModeratedText("groupLabel", ItemGroupLabelHelper.Normalize(label))])).Distinct().ToList());
 
     public static BlockedContentError? ToError(IReadOnlyList<BlockedContent> items) =>
         items.Count == 0 ? null : new BlockedContentError(items);

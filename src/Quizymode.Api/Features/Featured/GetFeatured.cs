@@ -39,7 +39,9 @@ public static class GetFeatured
             app.MapGet("featured", Handler)
                 .WithTags("Featured")
                 .WithSummary("Get featured sets and collections")
-                .Produces<Response>(StatusCodes.Status200OK);
+                .Produces<Response>(StatusCodes.Status200OK)
+                .ProducesProblem(StatusCodes.Status500InternalServerError)
+                .ProducesProblem(StatusCodes.Status503ServiceUnavailable);
         }
 
         private static async Task<IResult> Handler(
@@ -173,10 +175,14 @@ public static class GetFeatured
 
             return Result.Success(new Response(sets, collections));
         }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
         catch (Exception ex)
         {
             return Result.Failure<Response>(
-                Error.Problem("Featured.GetFailed", "Failed to retrieve featured items.", ex));
+                RequestFailureError.FromException("Featured.GetFailed", "Failed to retrieve featured items.", ex, "featured.read"));
         }
     }
 
