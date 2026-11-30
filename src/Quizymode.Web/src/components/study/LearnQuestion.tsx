@@ -48,6 +48,7 @@ export function LearnQuestion({
             Question
           </h3>
           <SpeakButton
+            key={item.id}
             text={item.question}
             speech={item.questionSpeech}
             isSupported={isSupported}

@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import type { ItemResponse } from "@/types/api";
 import { AnswerFeedbackCard } from "./AnswerFeedbackCard";
 
-vi.mock("@/hooks/useSpeech", () => ({ useSpeech: () => ({ isSupported: true }) }));
+vi.mock("@/hooks/useSpeech", () => ({ useSpeech: () => ({ isSupported: true, speak: vi.fn(), stop: vi.fn(), isSpeaking: false, error: null }) }));
 
 function makeItem(overrides: Partial<ItemResponse> = {}): ItemResponse {
   return {

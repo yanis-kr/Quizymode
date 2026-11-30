@@ -110,6 +110,7 @@ export function AnswerFeedbackCard({
           Answer: <ForeignPhraseText text={item.correctAnswer} />
         </p>
         <SpeakButton
+          key={item.id}
           text={item.correctAnswer}
           speech={item.correctAnswerSpeech}
           isSupported={isSupported}

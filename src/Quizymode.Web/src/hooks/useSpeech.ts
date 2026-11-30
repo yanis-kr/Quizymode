@@ -1,23 +1,24 @@
-import { useEffect } from "react";
-import {
-  isSpeechSynthesisSupported,
-  speakText,
-  stopSpeaking,
-} from "@/utils/speechSynthesis";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { beginSpeechSession, isSpeechSynthesisSupported, type SpeechSession } from "@/utils/speechSynthesis";
+import type { SpeakableText } from "@/utils/itemSpeech";
 
-/**
- * Provides browser TTS helpers and cancels any in-progress speech on unmount.
- */
 export function useSpeech() {
-  useEffect(() => {
-    return () => {
-      stopSpeaking();
-    };
+  const session = useRef<SpeechSession | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const stop = useCallback(() => session.current?.stop(), []);
+  const speak = useCallback((input: string | SpeakableText) => {
+    if (!isSpeechSynthesisSupported()) return;
+    if (session.current?.isCurrent()) {
+      session.current.stop();
+      return;
+    }
+    setError(null);
+    const owned = beginSpeechSession(() => setIsSpeaking(false));
+    session.current = owned;
+    setIsSpeaking(true);
+    owned.speak(input, owned.stop, () => setError("Speech could not play. Try again."));
   }, []);
-
-  return {
-    speak: speakText,
-    stop: stopSpeaking,
-    isSupported: isSpeechSynthesisSupported(),
-  };
+  useEffect(() => () => session.current?.stop(), []);
+  return { speak, stop, isSpeaking, error, isSupported: isSpeechSynthesisSupported() };
 }

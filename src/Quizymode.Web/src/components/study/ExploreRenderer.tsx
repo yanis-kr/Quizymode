@@ -107,9 +107,10 @@ export function ExploreRenderer({
           <div className="flex items-center justify-between px-6 pt-6 pb-0">
             <p className="text-sm font-medium text-gray-500">Question</p>
             <SpeakButton
+              key={`${item.id}-question`}
               text={item.question}
               speech={item.questionSpeech}
-              isSupported={isSupported}
+              isSupported={isSupported && !isFlipped}
               label="Read question aloud"
             />
           </div>
@@ -145,9 +146,10 @@ export function ExploreRenderer({
           <div className="flex items-center justify-between px-6 pt-6 pb-0">
             <p className="text-sm font-medium text-gray-500">Answer</p>
             <SpeakButton
+              key={`${item.id}-answer`}
               text={item.correctAnswer}
               speech={item.correctAnswerSpeech}
-              isSupported={isSupported}
+              isSupported={isSupported && isFlipped}
               label="Read answer aloud"
             />
           </div>

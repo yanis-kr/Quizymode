@@ -1,8 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  beginSpeechSession,
   createSpeechUtterances,
   isSpeechSynthesisSupported,
   speakText,
+  speakPhrases,
   stopSpeaking,
 } from "./speechSynthesis";
 
@@ -18,6 +20,7 @@ const makeSpeechMock = () => ({
 
 describe("isSpeechSynthesisSupported", () => {
   afterEach(() => {
+    stopSpeaking();
     vi.restoreAllMocks();
   });
 
@@ -76,6 +79,7 @@ describe("createSpeechUtterances", () => {
   });
 
   afterEach(() => {
+    stopSpeaking();
     vi.restoreAllMocks();
   });
 
@@ -118,12 +122,13 @@ describe("speakText", () => {
   });
 
   afterEach(() => {
+    stopSpeaking();
     vi.restoreAllMocks();
   });
 
-  it("cancels existing speech then speaks", () => {
+  it("submits first speech synchronously without idle cancellation", () => {
     speakText("Hello world");
-    expect(cancelMock).toHaveBeenCalledOnce();
+    expect(cancelMock).not.toHaveBeenCalled();
     expect(speakMock).toHaveBeenCalledOnce();
   });
 
@@ -135,7 +140,7 @@ describe("speakText", () => {
 
     speakText("Hello world");
 
-    expect(cancelMock).toHaveBeenCalledTimes(2);
+    expect(cancelMock).toHaveBeenCalledTimes(1);
     expect(speakMock).toHaveBeenCalledOnce();
   });
 
@@ -181,6 +186,7 @@ describe("stopSpeaking", () => {
   });
 
   afterEach(() => {
+    stopSpeaking();
     vi.restoreAllMocks();
   });
 
@@ -194,5 +200,72 @@ describe("stopSpeaking", () => {
     delete win.speechSynthesis;
     expect(() => stopSpeaking()).not.toThrow();
     expect(cancelMock).not.toHaveBeenCalled();
+  });
+});
+
+
+describe("owned speech lifecycle", () => {
+  beforeEach(() => {
+    vi.stubGlobal("SpeechSynthesisUtterance", class {
+      text: string;
+      lang = "";
+      constructor(text: string) { this.text = text; }
+    });
+    vi.stubGlobal("speechSynthesis", makeSpeechMock());
+  });
+  afterEach(() => { stopSpeaking(); vi.unstubAllGlobals(); });
+
+  it("AC 9.3.5 segmented completion releases the right session and permits replay", () => {
+    const synth = vi.mocked(window.speechSynthesis);
+    speakText("English {{fr|bonjour|bon-ZHOOR}} after");
+    const last = synth.speak.mock.calls[2][0];
+    last.onend?.({} as SpeechSynthesisEvent);
+    speakText("English {{fr|bonjour|bon-ZHOOR}} after");
+    expect(synth.speak).toHaveBeenCalledTimes(6);
+  });
+
+  it("AC 9.3.5 parsed phrase calls preserve literal text, stop and replay", () => {
+    const synth = vi.mocked(window.speechSynthesis);
+    const segments = [{ type: "plain" as const, text: "A | B" }];
+    speakPhrases(segments, "same-control");
+    expect(synth.speak.mock.calls[0][0].text).toBe("A | B");
+    speakPhrases(segments, "same-control");
+    expect(synth.speak).toHaveBeenCalledTimes(1);
+    speakPhrases(segments, "same-control");
+    expect(synth.speak).toHaveBeenCalledTimes(2);
+  });
+
+  it("AC 9.3.5 late events and old owner cleanup cannot change the active session", () => {
+    const first = beginSpeechSession();
+    const end = vi.fn();
+    const error = vi.fn();
+    first.speak("old", end, error);
+    const old = vi.mocked(window.speechSynthesis.speak).mock.calls[0][0];
+    const current = beginSpeechSession();
+    current.speak("new", vi.fn(), vi.fn());
+    old.onend?.({} as SpeechSynthesisEvent);
+    old.onerror?.({} as SpeechSynthesisErrorEvent);
+    first.stop();
+    expect(current.isCurrent()).toBe(true);
+    expect(end).not.toHaveBeenCalled();
+    expect(error).not.toHaveBeenCalled();
+  });
+
+  it("AC 9.3.4 discovers late and changed voices without waiting for an event", () => {
+    const synth = vi.mocked(window.speechSynthesis);
+    const input = { text: "native", languageCode: "ja-JP", pronunciation: "hello" };
+    expect(createSpeechUtterances(input)[0].text).toBe("hello");
+    const ja = { lang: "ja-JP" } as SpeechSynthesisVoice;
+    synth.getVoices.mockReturnValue([ja]);
+    expect(createSpeechUtterances(input)[0].voice).toBe(ja);
+    synth.getVoices.mockReturnValue([]);
+    expect(createSpeechUtterances(input)[0].text).toBe("hello");
+  });
+
+  it("AC 9.3.6 matches compatible locales and keeps mixed surrounding text English", () => {
+    vi.mocked(window.speechSynthesis.getVoices).mockReturnValue([{ lang: "fr-FR" }, { lang: "en-GB" }] as SpeechSynthesisVoice[]);
+    const queue = createSpeechUtterances("Say {{fr-CA|bonjour|hello}} please");
+    expect(queue.map((u) => u.lang)).toEqual(["en-GB", "fr-FR", "en-GB"]);
+    expect(queue[1].text).toBe("bonjour");
   });
 });
