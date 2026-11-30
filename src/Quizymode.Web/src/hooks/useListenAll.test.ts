@@ -1,15 +1,12 @@
 import { cleanup, renderHook, act } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useListenAll } from "./useListenAll";
+import { speakText, stopSpeaking } from "@/utils/speechSynthesis";
 
 type FakeUtterance = { text: string; onend?: () => void; onerror?: () => void };
 
 const spoken: FakeUtterance[] = [];
 
-vi.mock("@/utils/speechSynthesis", () => ({
-  isSpeechSynthesisSupported: () => true,
-  createSpeechUtterances: ({ text }: { text: string }) => [{ text } as FakeUtterance],
-}));
 
 const items = [
   { id: "a", question: "Q1", correctAnswer: "A1" },
@@ -27,6 +24,7 @@ describe("useListenAll", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     spoken.length = 0;
+    vi.stubGlobal("SpeechSynthesisUtterance", class { text: string; constructor(text: string) { this.text = text; } });
     vi.stubGlobal("speechSynthesis", {
       speak: (u: FakeUtterance) => spoken.push(u),
       cancel: vi.fn(),
@@ -34,6 +32,7 @@ describe("useListenAll", () => {
   });
   afterEach(() => {
     cleanup();
+    stopSpeaking();
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
@@ -85,4 +84,60 @@ describe("useListenAll", () => {
     });
     expect(spoken.map((u) => u.text)).toEqual(["Q1", "Q2"]);
   });
+  it("AC 9.4.7 pause and resume ignore the old completion and restart the item", () => {
+    const { result } = renderHook(() => useListenAll(items));
+    act(() => result.current.handleButton());
+    const old = spoken[0];
+    act(() => result.current.handleButton());
+    expect(result.current.listenState).toBe("paused");
+    act(() => result.current.handleButton());
+    act(() => { old.onend?.(); vi.advanceTimersByTime(3000); });
+    expect(spoken.map((u) => u.text)).toEqual(["Q1", "Q1"]);
+  });
+
+  it("AC 9.4.7 another speaker interrupts the answer timer", () => {
+    const { result } = renderHook(() => useListenAll(items));
+    act(() => result.current.handleButton());
+    finishLastUtterance();
+    act(() => { speakText("other"); vi.advanceTimersByTime(3000); });
+    expect(result.current.listenState).toBe("idle");
+    expect(spoken.map((u) => u.text)).toEqual(["Q1", "other"]);
+  });
+
+  it("AC 9.4.7 an error stops advancement and leaves a usable retry", () => {
+    const { result } = renderHook(() => useListenAll(items));
+    act(() => result.current.handleButton());
+    act(() => { spoken[0].onerror?.(); vi.advanceTimersByTime(5000); });
+    expect(result.current.listenState).toBe("idle");
+    expect(result.current.error).toMatch(/Try Listen All/);
+    act(() => result.current.handleButton());
+    expect(spoken.map((u) => u.text)).toEqual(["Q1", "Q1"]);
+    expect(result.current.error).toBeNull();
+  });
+
+  it("AC 9.4.7 scope changes and unmount cancel timers without canceling a newer speaker", () => {
+    const { result, rerender, unmount } = renderHook(({ list }) => useListenAll(list), { initialProps: { list: items } });
+    act(() => result.current.handleButton());
+    finishLastUtterance();
+    rerender({ list: [items[1]] });
+    expect(result.current.listenState).toBe("idle");
+    act(() => speakText("newer"));
+    const cancel = vi.mocked(window.speechSynthesis.cancel);
+    cancel.mockClear();
+    unmount();
+    act(() => vi.advanceTimersByTime(4000));
+    expect(cancel).not.toHaveBeenCalled();
+    expect(spoken.map((u) => u.text)).toEqual(["Q1", "newer"]);
+  });
+
+  it("AC 9.4.7 navigation changes cancel even when the displayed questions are unchanged", () => {
+    const { result, rerender } = renderHook(({ scope }) => useListenAll(items, undefined, scope), { initialProps: { scope: "list" } });
+    act(() => result.current.handleButton());
+    finishLastUtterance();
+    rerender({ scope: "topics" });
+    act(() => vi.advanceTimersByTime(4000));
+    expect(result.current.listenState).toBe("idle");
+    expect(spoken.map((u) => u.text)).toEqual(["Q1"]);
+  });
+
 });

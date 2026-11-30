@@ -10,33 +10,74 @@ import {
   type Segment,
 } from "@/utils/foreignPhrase";
 
-let activeUtterance: SpeechSynthesisUtterance | null = null;
-let activeTextKey: string | null = null;
-
-// Voice list is populated asynchronously on most browsers.
-// Cache it once and refresh when voiceschanged fires.
-let cachedVoices: SpeechSynthesisVoice[] = [];
-let voicesListenerAttached = false;
-
-function getAvailableVoices(): SpeechSynthesisVoice[] {
-  if (!isSpeechSynthesisSupported()) return [];
-  if (!voicesListenerAttached) {
-    voicesListenerAttached = true;
-    cachedVoices = window.speechSynthesis.getVoices();
-    window.speechSynthesis.addEventListener("voiceschanged", () => {
-      cachedVoices = window.speechSynthesis.getVoices();
-    });
-  }
-  return cachedVoices;
+export interface SpeechSession {
+  speak: (input: string | SpeakableText | Segment[], onEnd: () => void, onError: () => void) => void;
+  stop: () => void;
+  isCurrent: () => boolean;
 }
 
-function clearActiveSpeech(expectedUtterance?: SpeechSynthesisUtterance): void {
-  if (expectedUtterance && activeUtterance !== expectedUtterance) {
-    return;
-  }
+let activeSession: SpeechSession | null = null;
+let activeTextKey: string | null = null;
 
-  activeUtterance = null;
-  activeTextKey = null;
+function getAvailableVoices(): SpeechSynthesisVoice[] {
+  return window.speechSynthesis.getVoices?.() ?? [];
+}
+
+/** Ownership survives gaps between utterances so switching controls cancels queued work. */
+export function beginSpeechSession(onInterrupt: () => void = () => {}): SpeechSession {
+  activeSession?.stop();
+  let utterances: SpeechSynthesisUtterance[] = [];
+  let generation = 0;
+  const session: SpeechSession = {
+    isCurrent: () => activeSession === session,
+    stop: () => {
+      if (activeSession !== session) return;
+      activeSession = null;
+      activeTextKey = null;
+      generation += 1;
+      utterances = [];
+      if (isSpeechSynthesisSupported()) window.speechSynthesis.cancel();
+      onInterrupt();
+    },
+    speak: (input, onEnd, onError) => {
+      if (activeSession !== session || !isSpeechSynthesisSupported()) return;
+      const currentGeneration = ++generation;
+      utterances = Array.isArray(input)
+        ? createSpeechUtterancesFromSegments(input)
+        : createSpeechUtterances(input);
+      if (utterances.length === 0) {
+        onEnd();
+        return;
+      }
+      const current = () => activeSession === session && generation === currentGeneration;
+      for (const utterance of utterances) {
+        utterance.onerror = () => {
+          if (!current()) return;
+          session.stop();
+          onError();
+        };
+      }
+      utterances[utterances.length - 1].onend = () => {
+        if (!current()) return;
+        generation += 1;
+        utterances = [];
+        onEnd();
+      };
+      try {
+        // The first speak stays in the explicit click/resume call stack.
+        for (const utterance of utterances) {
+          if (!current()) break;
+          window.speechSynthesis.speak(utterance);
+        }
+      } catch {
+        if (!current()) return;
+        session.stop();
+        onError();
+      }
+    },
+  };
+  activeSession = session;
+  return session;
 }
 
 export function isSpeechSynthesisSupported(): boolean {
@@ -101,7 +142,7 @@ function createSpeechUtterancesFromSegments(segments: Segment[]): SpeechSynthesi
             languageCode: segment.lang,
             pronunciation: segment.pronunciation ?? segment.translit,
           })
-        : createSpeechUtterance(segment.text);
+        : createSpeechUtterance({ text: segment.text, languageCode: "en" });
 
     return utterance ? [utterance] : [];
   });
@@ -127,89 +168,32 @@ export function createSpeechUtterances(input: string | SpeakableText): SpeechSyn
 
 export function speakText(input: string | SpeakableText): void {
   if (!isSpeechSynthesisSupported()) return;
-
-  const resolvedInput =
-    typeof input === "string"
-      ? { text: input }
-      : input;
-  const trimmedText = resolvedInput.text.trim();
-  if (!trimmedText) return;
-
-  const speechSynthesis = window.speechSynthesis;
-  const activeKey = `${trimmedText}|${resolvedInput.languageCode ?? ""}|${resolvedInput.pronunciation ?? ""}`;
-  const isSameTextActive =
-    activeTextKey === activeKey &&
-    (speechSynthesis.speaking || speechSynthesis.pending || speechSynthesis.paused);
-
-  if (isSameTextActive) {
-    speechSynthesis.cancel();
-    clearActiveSpeech();
+  const resolved = typeof input === "string" ? { text: input } : input;
+  if (!resolved.text.trim()) return;
+  const key = `${resolved.text.trim()}|${resolved.languageCode ?? ""}|${resolved.pronunciation ?? ""}`;
+  if (activeTextKey === key && activeSession) {
+    activeSession.stop();
     return;
   }
-
-  speechSynthesis.cancel();
-
-  const utterances = createSpeechUtterances(resolvedInput);
-  if (utterances.length === 0) {
-    return;
-  }
-
-  activeUtterance = utterances[0];
-  activeTextKey = activeKey;
-  const lastUtterance = utterances[utterances.length - 1];
-  lastUtterance.onend = () => clearActiveSpeech(lastUtterance);
-  lastUtterance.onerror = () => clearActiveSpeech(lastUtterance);
-
-  for (const utterance of utterances) {
-    speechSynthesis.speak(utterance);
-  }
+  const session = beginSpeechSession();
+  activeTextKey = key;
+  session.speak(input, session.stop, session.stop);
 }
 
-/**
- * Cancels any in-progress speech.
- * If the API is not available, this is a no-op.
- */
 export function stopSpeaking(): void {
-  if (!isSpeechSynthesisSupported()) return;
-  window.speechSynthesis.cancel();
-  clearActiveSpeech();
+  if (activeSession) activeSession.stop();
+  else if (isSpeechSynthesisSupported()) window.speechSynthesis.cancel();
 }
 
-/**
- * Speaks an array of parsed segments in sequence, giving each plain segment an
- * English voice and each foreign segment its target language voice (falling back
- * to the pronunciation hint if no matching voice is available).
- *
- * Clicking the same button again while speaking cancels playback (toggle behaviour).
- * `toggleKey` should be the original raw text string so the same button always
- * toggles the same speech session.
- */
 export function speakPhrases(segments: Segment[], toggleKey: string): void {
-  if (!isSpeechSynthesisSupported()) return;
-
-  const synthesis = window.speechSynthesis;
-  const isSameActive =
-    activeTextKey === toggleKey &&
-    (synthesis.speaking || synthesis.pending || synthesis.paused);
-
-  synthesis.cancel();
-  clearActiveSpeech();
-
-  if (isSameActive) return;
-
-  const utterances = createSpeechUtterancesFromSegments(segments);
-
-  if (utterances.length === 0) return;
-
-  activeTextKey = toggleKey;
-  activeUtterance = utterances[0];
-  const last = utterances[utterances.length - 1];
-  last.onend = () => clearActiveSpeech(last);
-  last.onerror = () => clearActiveSpeech(last);
-
-  for (const u of utterances) {
-    synthesis.speak(u);
+  if (!isSpeechSynthesisSupported() || !segments.some((segment) => segment.text.trim())) return;
+  if (activeTextKey === toggleKey && activeSession) {
+    activeSession.stop();
+    return;
   }
+  const session = beginSpeechSession();
+  activeTextKey = toggleKey;
+  session.speak(segments, session.stop, session.stop);
 }
 
 function findVoiceForLanguage(

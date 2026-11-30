@@ -190,6 +190,7 @@ export function QuizRenderer({
             Question
           </h3>
           <SpeakButton
+            key={`${item.id}-${showAnswer}`}
             text={item.question}
             speech={item.questionSpeech}
             isSupported={isSupported}

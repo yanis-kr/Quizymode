@@ -583,7 +583,7 @@ const CategoriesPage = () => {
     ? Math.ceil(scopeFilteredItems.length / pageSize) || 1
     : itemsData?.totalPages ?? 1;
 
-  const { listenState: listenAllState, handleButton: handleListenAll, isSupported: ttsSupported } = useListenAll(scopeFilteredItems, (item) => isAnswerVisible(item.id));
+  const { listenState: listenAllState, handleButton: handleListenAll, stop: stopListening, error: listenError, isSupported: ttsSupported } = useListenAll(scopeDisplayItems, (item) => isAnswerVisible(item.id), `${categorySlugParam}/${kw1Param}/${kw2Param}?${searchParams}`);
 
   const showLanding = !!categoryName && !isAllCategoriesSlug(categorySlugParam);
   const landing = useScopeLanding({
@@ -1090,6 +1090,8 @@ const CategoriesPage = () => {
               showAnswersDisabled={!answersReady}
               listenAllState={ttsSupported ? listenAllState : undefined}
               onListenAll={ttsSupported ? handleListenAll : undefined}
+              onStopListening={stopListening}
+              listenError={listenError}
               middleSlot={
                 isAuthenticated && categoryName ? (
                   <div className="inline-flex items-center gap-2 sm:hidden">
