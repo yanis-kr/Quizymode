@@ -1,6 +1,9 @@
 import { test, expect } from "../../fixtures";
 import { exerciseList, prepareSpeech, recordSpeechDiagnostics } from "../speech-playback.fixtures";
 
+// Linux WebKit can need more than the default 3s to establish touch-target stability.
+test.use({ actionTimeout: 15_000 });
+
 test.afterEach(async ({ page }, testInfo) => recordSpeechDiagnostics(page, testInfo));
 
 test("AC 9.3.7 touch speech controls fit 320px and supported engines run a desktop viewport", async ({ page }) => {
