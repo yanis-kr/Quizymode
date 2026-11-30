@@ -30,7 +30,10 @@ MAX_ITEMS_PER_FILE = 100
 QUESTION_TYPES = ("scenario", "definition")
 MIN_SCENARIO_SHARE = 0.6
 BANNED_OPTION = re.compile(r"\b(all|none|both|neither) of (the )?(above|these)\b", re.IGNORECASE)
-SENTENCE_BREAK = re.compile(r"(?<=[.!?])[\"')]*\s+(?=[\"'(]*[A-Z0-9])")
+SENTENCE_BREAK = re.compile(
+    r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<=[.!?])[\"')]*\s+(?=[\"'(]*[A-Z0-9])",
+    re.IGNORECASE,
+)
 
 # original_ids: the items present before the exam's first slice, in file order.
 EXAMS: dict[str, dict[str, object]] = {
@@ -723,6 +726,30 @@ def is_iso_date(value: object) -> bool:
     except ValueError:
         return False
     return True
+
+
+class SentenceCountTests(unittest.TestCase):
+    def test_lowercase_sentence_start_exceeds_explanation_limit(self) -> None:
+        explanation = "The first step is ready. npm runs the checks. The report is saved. Review the result."
+        count = sentence_count(explanation)
+
+        self.assertEqual(count, 4)
+        with self.assertRaises(AssertionError):
+            self.assertIn(count, (1, 2, 3))
+
+    def test_abbreviation_stays_within_its_sentence(self) -> None:
+        for abbreviation in ("e.g.", "i.e.", "E.g."):
+            with self.subTest(abbreviation=abbreviation):
+                self.assertEqual(sentence_count(f"Use a package manager, {abbreviation} npm. Review the result."), 2)
+
+    def test_sentence_starts_keep_existing_quote_and_parenthesis_support(self) -> None:
+        for explanation, expected in (
+            ("The check passed. 'npm' runs next.", 2),
+            ("The check passed. (npm runs next.)", 2),
+            ("The check passed! npm runs next? Review the result.", 3),
+        ):
+            with self.subTest(explanation=explanation):
+                self.assertEqual(sentence_count(explanation), expected)
 
 
 class ExamBankTests(unittest.TestCase):
