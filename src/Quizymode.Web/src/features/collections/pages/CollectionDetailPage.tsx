@@ -154,7 +154,6 @@ const CollectionDetailPage = () => {
     enabled: !!id && isOwner,
   });
   const allItems = itemsData?.items || [];
-  const { listenState: listenAllState, handleButton: handleListenAll, isSupported: ttsSupported } = useListenAll(allItems, (item) => isAnswerVisible(item.id));
 
   // In-collection search (#555, AC 1.5.12) filters the loaded roster only; the header count stays unfiltered.
   const [searchTerm, setSearchTerm] = useState("");
@@ -167,6 +166,7 @@ const CollectionDetailPage = () => {
     const start = (itemsPage - 1) * pageSize;
     return filteredItems.slice(start, start + pageSize);
   }, [filteredItems, itemsPage, pageSize]);
+  const { listenState: listenAllState, handleButton: handleListenAll, stop: stopListening, error: listenError, isSupported: ttsSupported } = useListenAll(paginatedItems, (item) => isAnswerVisible(item.id), `${id}:${view}`);
 
   useEffect(() => {
     if (itemsPage > totalPages && totalPages >= 1) {
@@ -550,7 +550,7 @@ const CollectionDetailPage = () => {
                     ? "Pause"
                     : "Resume"
                 }
-                className={`inline-flex min-h-[44px] items-center gap-1 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition ${
+                className={`inline-flex min-h-[44px] min-w-[44px] justify-center focus-visible:ring-2 focus-visible:ring-indigo-500 items-center gap-1 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition ${
                   listenAllState !== "idle"
                     ? "border-indigo-300 bg-indigo-50 text-indigo-ink hover:bg-indigo-100"
                     : "border-gray-200 bg-surface text-gray-500 hover:bg-gray-50"
@@ -571,6 +571,8 @@ const CollectionDetailPage = () => {
               </button>
             )}
           </div>
+          {listenAllState !== "idle" && ttsSupported && <button type="button" onClick={stopListening} className="min-h-[44px] min-w-[44px] rounded-lg border px-2 focus-visible:ring-2 focus-visible:ring-indigo-500">Stop</button>}
+          {listenError && <p role="alert" className="text-sm text-red-700">{listenError}</p>}
           <div className="mb-2 space-y-1">
             <label htmlFor="collection-item-search" className="sr-only">Search questions in this collection</label>
             <input

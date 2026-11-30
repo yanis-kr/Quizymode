@@ -30,6 +30,8 @@ interface FilterControlBarProps {
   /** When provided, renders a "Listen All / Pause / Resume" TTS button. */
   listenAllState?: ListenAllState;
   onListenAll?: () => void;
+  onStopListening?: () => void;
+  listenError?: string | null;
 }
 
 export function FilterControlBar({
@@ -46,6 +48,8 @@ export function FilterControlBar({
   showAnswersDisabled,
   listenAllState,
   onListenAll,
+  onStopListening,
+  listenError,
 }: FilterControlBarProps) {
   const showSort = sortBy != null && onSortChange != null && sortOptions != null && sortOptions.length > 0;
 
@@ -91,7 +95,7 @@ export function FilterControlBar({
               ? "Pause"
               : "Resume"
           }
-          className={`inline-flex min-h-[44px] items-center gap-1 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition ${
+          className={`inline-flex min-h-[44px] min-w-[44px] justify-center focus-visible:ring-2 focus-visible:ring-indigo-500 items-center gap-1 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition ${
             listenAllState !== "idle"
               ? "border-indigo-300 bg-indigo-50 text-indigo-ink hover:bg-indigo-100"
               : "border-gray-200 bg-surface text-gray-500 hover:bg-gray-50"
@@ -112,6 +116,10 @@ export function FilterControlBar({
         </button>
       )}
 
+      {listenAllState !== "idle" && onStopListening && (
+        <button type="button" onClick={onStopListening} className="min-h-[44px] min-w-[44px] rounded-lg border px-2 focus-visible:ring-2 focus-visible:ring-indigo-500">Stop</button>
+      )}
+      {listenError && <span role="alert" className="text-sm text-red-700">{listenError}</span>}
       {middleSlot}
 
       {/* Right-side controls */}

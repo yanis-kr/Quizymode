@@ -39,6 +39,7 @@ export interface StudyShellProps {
     currentIndex: number;
     itemIds: string[];
   };
+  onOpenItemDetails?: () => void;
   onOpenComments: (itemId: string) => void;
   onOpenManageCollections: (itemId: string) => void;
   /** Called after add/remove so parent can update item in cache (e.g. quiz mode). */
@@ -79,6 +80,7 @@ export function StudyShell({
   currentItem,
   children,
   navigationContext,
+  onOpenItemDetails,
   onOpenComments,
   onOpenManageCollections,
   onCollectionChange,
@@ -159,6 +161,12 @@ export function StudyShell({
               {currentItem && !hideItemDetailsLink ? (
                 <Link
                   to={itemDetailHref ?? `/items/${currentItem.id}`}
+                  state={navigationContext?.mode === "explore" ? { exploreReturnKey: location.key } : undefined}
+                  onClick={(event) => {
+                    if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                      onOpenItemDetails?.();
+                    }
+                  }}
                   className="p-1.5 text-indigo-ink hover:bg-indigo-50 rounded-md"
                   title="View question details"
                 >

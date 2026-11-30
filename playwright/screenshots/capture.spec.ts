@@ -6,6 +6,7 @@ import { slugToFilename } from "../../scripts/generate-user-guide.js";
 import { screenshotRoot, writeViewportRecords } from "../../scripts/user-guide-capture-report.js";
 import { THEMES, shotDir } from "../../scripts/user-guide-themes.js";
 import { setAppTheme, type GuideTheme } from "./theme-switch";
+import { preparePublicCapture, publicCaptureTest, publicShotSlugs, saveGuideVariant } from "./public-capture";
 import {
   STARTER_COLLECTION_IDS,
   STARTER_QUESTION_STEM_BY_ID,
@@ -395,11 +396,7 @@ async function captureCurrentPage(page: Page, testInfo: TestInfo, slug: string) 
         }
         const screenshotDir = getScreenshotDir(testInfo, theme);
         fs.mkdirSync(screenshotDir, { recursive: true });
-        await page.screenshot({
-          path: path.join(screenshotDir, slugToFilename(slug)),
-          fullPage: true,
-          scale: "css",
-        });
+        await saveGuideVariant(page, path.join(screenshotDir, slugToFilename(slug)), slug, theme);
         attemptThemes[theme] = { status: "captured" };
       } catch (error) {
         attemptThemes[theme] = { status: "failed", error: describeError(error) };
@@ -751,37 +748,10 @@ async function openScopedAddItemsPage(page: Page) {
   await waitForAnyVisible(page, ["[data-testid=\"topic-pill\"]"]);
 }
 
-async function applyKeywordFilterWithResults(page: Page) {
-  await safeGoto(page, withShowAnswers("/categories/geography/capitals/world"));
-  await ensureListMode(page);
-  await waitForCategoryItemsLoaded(page);
-
-  const preferredKeywords = ["western-europe", "oceania", "belgium", "switzerland", "australia"];
-  for (const keyword of preferredKeywords) {
-    const button = page.locator(`button[title*='click to filter']:has-text('${keyword}')`).first();
-    if (!(await button.isVisible().catch(() => false))) {
-      continue;
-    }
-
-    await button.click().catch(() => {});
-    await waitForUiToSettle(page);
-    await waitForAnyVisible(page, [
-      "h3.text-lg",
-      `button.bg-indigo-600:has-text('${keyword}')`,
-      `button.text-white:has-text('${keyword}')`,
-    ]);
-
-    const itemCards = await page.locator("h3.text-lg").count().catch(() => 0);
-    const noItems = await page.getByText(/no questions found/i).isVisible().catch(() => false);
-    if (itemCards > 0 && !noItems) {
-      return;
-    }
-  }
-}
-
 /** Declares one shot as a serial test. The body runs inside runShot, so a failed shot is recorded and never fails the test. */
 function shotTest(slug: string, body: (page: Page, testInfo: TestInfo) => Promise<void>) {
-  test(slug, async ({ page }, testInfo) => {
+  const shot = publicShotSlugs.has(slug) ? publicCaptureTest : test;
+  shot(slug, async ({ page }, testInfo) => {
     await runShot(page, testInfo, slug, () => body(page, testInfo));
   });
 }
@@ -855,12 +825,8 @@ test.describe("User guide screenshots", () => {
   });
 
   shotTest("nav-geography-capitals-world", async (page, testInfo) => {
-    await capture(
-      page,
-      testInfo,
-      "nav-geography-capitals-world",
-      "/categories/geography/capitals/world"
-    );
+    await preparePublicCapture(page, "nav-geography-capitals-world", () => waitForUiToSettle(page));
+    await captureCurrentPage(page, testInfo, "nav-geography-capitals-world");
   });
 
   shotTest("mode-flashcards", async (page, testInfo) => {
@@ -934,7 +900,7 @@ test.describe("User guide screenshots", () => {
   });
 
   shotTest("keyword-filter", async (page, testInfo) => {
-    await applyKeywordFilterWithResults(page);
+    await preparePublicCapture(page, "keyword-filter", () => waitForUiToSettle(page));
     await captureCurrentPage(page, testInfo, "keyword-filter");
   });
 
