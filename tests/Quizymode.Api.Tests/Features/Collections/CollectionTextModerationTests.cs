@@ -196,6 +196,7 @@ public sealed class CollectionTextModerationTests : ItemTestFixture
     [InlineData("incorrectAnswerRationale[0]")]
     [InlineData("explanation")]
     [InlineData("source")]
+    [InlineData("groupLabel")]
     [InlineData("questionSpeech")]
     [InlineData("correctAnswerSpeech")]
     [InlineData("incorrectAnswerSpeech[0]")]
@@ -229,16 +230,18 @@ public sealed class CollectionTextModerationTests : ItemTestFixture
         (await UpdateAsync(hidden, new(Bad, Bad, null))).IsSuccess.Should().BeTrue();
     }
 
-    [Fact]
-    public async Task Add_OwnBlockedQuestionToPublicCollection_IsRejectedAndNamed()
+    [Theory]
+    [InlineData("explanation", "Explanation")]
+    [InlineData("groupLabel", "Group label")]
+    public async Task Add_OwnBlockedQuestionToPublicCollection_IsRejectedAndNamed(string field, string label)
     {
-        Item item = await BlockedItemAsync("explanation");
+        Item item = await BlockedItemAsync(field);
         Collection collection = await CollectionAsync(true);
 
         Result<CollectionItems.CollectionItemResponse> result = await AddAsync(collection, item);
 
-        Blocked(result).Should().Equal(new BlockedContent("explanation", item.Id));
-        result.Error.Description.Should().Be("Blocked language found. Edit and try again: 1 question (Explanation).");
+        Blocked(result).Should().Equal(new BlockedContent(field, item.Id));
+        result.Error.Description.Should().Be($"Blocked language found. Edit and try again: 1 question ({label}).");
         (await DbContext.CollectionItems.CountAsync()).Should().Be(0);
     }
 
@@ -260,7 +263,7 @@ public sealed class CollectionTextModerationTests : ItemTestFixture
     [Fact]
     public async Task Add_AlreadyMember_StaysIdempotentAndRemoveIsAllowed()
     {
-        Item item = await BlockedItemAsync();
+        Item item = await BlockedItemAsync("groupLabel");
         Collection collection = await CollectionAsync(true, members: item);
 
         (await AddAsync(collection, item)).IsSuccess.Should().BeTrue();
@@ -269,10 +272,12 @@ public sealed class CollectionTextModerationTests : ItemTestFixture
         removed.IsSuccess.Should().BeTrue();
     }
 
-    [Fact]
-    public async Task BulkAdd_AnyOwnBlockedQuestion_RejectsTheWholeRequestAndNamesEach()
+    [Theory]
+    [InlineData("question")]
+    [InlineData("groupLabel")]
+    public async Task BulkAdd_AnyOwnBlockedQuestion_RejectsTheWholeRequestAndNamesEach(string field)
     {
-        Item first = await BlockedItemAsync("question");
+        Item first = await BlockedItemAsync(field);
         Item clean = await ItemAsync();
         Item second = await BlockedItemAsync("correctAnswer");
         Collection collection = await CollectionAsync(true);
@@ -281,7 +286,7 @@ public sealed class CollectionTextModerationTests : ItemTestFixture
 
         Blocked(result).Should().BeEquivalentTo(
         [
-            new BlockedContent("question", first.Id),
+            new BlockedContent(field, first.Id),
             new BlockedContent("correctAnswer", second.Id)
         ]);
         (await DbContext.CollectionItems.CountAsync()).Should().Be(0);

@@ -170,6 +170,12 @@ public static class UploadItemsToCollection
                 Error.Validation("Upload.CollectionNameBlocked", "The collection name contains blocked language. Edit it and try again."));
         }
 
+        if (userContext.IsAdmin
+            && PublicTextModeration.CheckGroupLabels(moderation, request.Items.Select(item => item.GroupLabel)) is { } blocked)
+        {
+            return Result.Failure<Response>(blocked);
+        }
+
         await using var mediaTransaction = await ItemImageSubmission.BeginAsync(db, cancellationToken);
         Error? mediaError = await ItemImageImport.ValidateAsync(db, userContext.UserId, request.Items, cancellationToken);
         if (mediaError is not null) return Result.Failure<Response>(mediaError);

@@ -18,6 +18,7 @@ internal static class ModeratedItemFields
             case "incorrectAnswerRationale[0]": item.IncorrectAnswerRationale = new() { [0] = Bad }; break;
             case "explanation": item.Explanation = Bad; break;
             case "source": item.Source = Bad; break;
+            case "groupLabel": item.GroupLabel = Bad; break;
             case "questionSpeech": item.QuestionSpeech = new() { Pronunciation = Bad }; break;
             case "correctAnswerSpeech": item.CorrectAnswerSpeech = new() { Pronunciation = Bad }; break;
             case "incorrectAnswerSpeech[0]": item.IncorrectAnswerSpeech = new() { [0] = new() { Pronunciation = Bad } }; break;

@@ -327,7 +327,7 @@ public static class UpdateItem
             {
                 BlockedContentError? blocked = await CheckChangedTextAsync(
                     db, moderation, taxonomyRegistry, item, request, category, navK1, navK2,
-                    questionPicture, explanationPicture, cancellationToken);
+                    questionPicture, explanationPicture, item.IsPrivate && !effectiveIsPrivate, cancellationToken);
                 if (blocked is not null)
                 {
                     return Result.Failure<Response>(blocked);
@@ -578,6 +578,7 @@ public static class UpdateItem
         Keyword navigationKeyword2,
         PictureSlot? questionPicture,
         PictureSlot? explanationPicture,
+        bool publishing,
         CancellationToken cancellationToken)
     {
         string? oldCategoryName = await db.Categories
@@ -607,6 +608,7 @@ public static class UpdateItem
             IncorrectAnswerRationale = IncorrectAnswerRationaleHelper.Normalize(request.IncorrectAnswerRationale, request.IncorrectAnswers.Count),
             Explanation = request.Explanation,
             Source = request.Source is null ? item.Source : request.Source.Trim(),
+            GroupLabel = request.GroupLabel is null ? item.GroupLabel : ItemGroupLabelHelper.Normalize(request.GroupLabel),
             QuestionSpeech = ItemSpeechSupportHelper.Normalize(request.QuestionSpeech, 1000),
             CorrectAnswerSpeech = ItemSpeechSupportHelper.Normalize(request.CorrectAnswerSpeech, 500),
             IncorrectAnswerSpeech = ItemSpeechSupportHelper.NormalizeDictionary(request.IncorrectAnswerSpeech, request.IncorrectAnswers.Count, 500),
@@ -621,7 +623,12 @@ public static class UpdateItem
         ItemText before = ItemText.From(item, oldCategoryName, attachedNames);
         ItemText after = ItemText.From(
             proposed, category.Name, publicExtras.Prepend(navigationKeyword2.Name).Prepend(navigationKeyword1.Name));
-        return PublicTextModeration.ToError(PublicTextModeration.FindBlocked(moderation, after.ChangedSince(before)));
+        List<ModeratedText> changed = after.ChangedSince(before).ToList();
+        if (publishing)
+        {
+            changed.Add(new ModeratedText("groupLabel", proposed.GroupLabel));
+        }
+        return PublicTextModeration.ToError(PublicTextModeration.FindBlocked(moderation, changed));
     }
 
     public sealed class FeatureRegistration : IFeatureRegistration
