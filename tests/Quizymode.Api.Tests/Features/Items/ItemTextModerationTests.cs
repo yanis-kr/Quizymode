@@ -113,6 +113,7 @@ public sealed class ItemTextModerationTests : ItemTestFixture
         "incorrectAnswerRationale[0]" => request with { IncorrectAnswerRationale = new() { [0] = Bad } },
         "explanation" => request with { Explanation = Bad },
         "source" => request with { Source = Bad },
+        "groupLabel" => request with { GroupLabel = Bad },
         "questionSpeech" => request with { QuestionSpeech = new() { Pronunciation = Bad } },
         "correctAnswerSpeech" => request with { CorrectAnswerSpeech = new() { Pronunciation = Bad } },
         "incorrectAnswerSpeech[0]" => request with { IncorrectAnswerSpeech = new() { [0] = new() { Pronunciation = Bad } } },
@@ -129,7 +130,7 @@ public sealed class ItemTextModerationTests : ItemTestFixture
     {
         string[] fields =
         [
-            "question", "correctAnswer", "incorrectAnswers[1]", "incorrectAnswerRationale[0]", "explanation", "source",
+            "question", "correctAnswer", "incorrectAnswers[1]", "incorrectAnswerRationale[0]", "explanation", "source", "groupLabel",
             "questionSpeech", "correctAnswerSpeech", "incorrectAnswerSpeech[0]",
             "questionImage.altText", "questionImage.attribution", "questionImage.longDescription",
             "explanationImage.altText", "explanationImage.attribution", "explanationImage.longDescription"
@@ -164,6 +165,36 @@ public sealed class ItemTextModerationTests : ItemTestFixture
         (stored.Question, stored.CorrectAnswer, stored.Explanation, stored.Source, stored.IsPrivate, stored.UpdatedAt, stored.ImageRevision)
             .Should().Be((item.Question, "Paris", "Because", (string?)null, exposure != Exposure.PublicItem, (DateTime?)null, 0));
         stored.IncorrectAnswers.Should().Equal("Lyon", "Nice");
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData(Bad)]
+    [InlineData("  " + Bad + "  ")]
+    public async Task Update_Publishing_ChecksRetainedOrNormalizedGroupLabel(string? label)
+    {
+        Item item = await ItemAsync(Exposure.None);
+        item.GroupLabel = Bad;
+        await DbContext.SaveChangesAsync();
+        Result<UpdateItem.Response> result = await UpdateAsync(item,
+            Unchanged(item) with { IsPrivate = false, GroupLabel = label }, asAdmin: true);
+        BlockedFields(result).Should().Equal("groupLabel");
+        (await StoredAsync(item)).IsPrivate.Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData(Exposure.PublicItem)]
+    [InlineData(Exposure.PublicCollectionMember)]
+    [InlineData(Exposure.None)]
+    public async Task Update_UnchangedLegacyGroupLabel_IsNotRechecked(Exposure exposure)
+    {
+        Item item = await ItemAsync(exposure);
+        item.GroupLabel = Bad;
+        await DbContext.SaveChangesAsync();
+        Result<UpdateItem.Response> result = await UpdateAsync(item,
+            Unchanged(item) with { Question = "A changed question?", GroupLabel = "  " + Bad + "  " });
+        result.IsSuccess.Should().BeTrue(result.IsFailure ? result.Error.Description : null);
+        (await StoredAsync(item)).GroupLabel.Should().Be(Bad);
     }
 
     [Theory]

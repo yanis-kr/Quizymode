@@ -197,6 +197,7 @@ public static class AddItemsBulk
             ITaxonomyItemCategoryResolver itemCategoryResolver,
             ITaxonomyRegistry taxonomyRegistry,
             IAuditService auditService,
+            ITextModerationService moderation,
             ILogger<Endpoint> logger,
             IOptions<QuotaSettings> quotaOptions,
             CancellationToken cancellationToken)
@@ -210,6 +211,12 @@ public static class AddItemsBulk
             if (!validationResult.IsValid)
             {
                 return Results.BadRequest(validationResult.Errors);
+            }
+
+            if (userContext.IsAdmin && !request.IsPrivate
+                && PublicTextModeration.CheckGroupLabels(moderation, request.Items.Select(item => item.GroupLabel)) is { } blocked)
+            {
+                return CustomResults.Problem(Result.Failure<Response>(blocked));
             }
 
             Result<Response> result = await AddItemsBulkHandler.HandleAsync(

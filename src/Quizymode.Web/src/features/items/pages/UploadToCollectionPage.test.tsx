@@ -314,6 +314,25 @@ describe("UploadToCollectionPage", () => {
     expect(input).toHaveValue(json);
     expect(itemsApi.uploadToCollection).toHaveBeenCalledTimes(1);
   });
+  it("AC 2.6.4 names Group label on refused admin upload and preserves the JSON", async () => {
+    vi.mocked(itemsApi.uploadToCollection).mockRejectedValue(refusal("Blocked language found. Edit and try again: Group label."));
+    const user = userEvent.setup({ delay: null });
+    renderPage("/items/upload-to-collection?category=science&keywords=anatomy,muscular");
+    await screen.findByLabelText(/^category \*$/i);
+    await waitFor(() => expect(screen.getByLabelText(/primary topic/i)).toHaveValue("anatomy"));
+    const json = JSON.stringify([{ question: "Q", correctAnswer: "A", incorrectAnswers: ["W1"] }]);
+    const input = screen.getByLabelText(/json array of questions/i);
+    await user.click(input);
+    await user.paste(json);
+
+    await user.click(screen.getByRole("button", { name: /upload and open collection/i }));
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Blocked language found. Edit and try again: Group label.");
+    expect(alert).not.toHaveTextContent("status code");
+    expect(input).toHaveValue(json);
+    expect(itemsApi.uploadToCollection).toHaveBeenCalledTimes(1);
+  });
   it("blocks submit with a row-numbered error when a row has no non-blank incorrect answer", async () => {
     // AC 2.6.8
     const user = userEvent.setup({ delay: null });

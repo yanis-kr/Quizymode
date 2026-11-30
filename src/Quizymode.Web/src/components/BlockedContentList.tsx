@@ -12,6 +12,7 @@ const FIELD_LABELS: Record<string, string> = {
   incorrectAnswerRationale: "Why an answer is wrong",
   explanation: "Explanation",
   source: "Source",
+  groupLabel: "Group label",
   questionSpeech: "Pronunciation",
   correctAnswerSpeech: "Pronunciation",
   incorrectAnswerSpeech: "Pronunciation",
