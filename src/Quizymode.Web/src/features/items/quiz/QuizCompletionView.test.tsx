@@ -271,6 +271,44 @@ describe("QuizCompletionView unavailable pictures (#403)", () => {
   });
 });
 
+describe("QuizCompletionView starter skips (#965, AC 3.21.10)", () => {
+  it.each([0, 1, 2, 5])("uses the completed run totals and neutral wording for %i skips after restoring it", (skipped) => {
+    let run = createQuizRun(
+      { kind: "global", category: null, navigationKeywords: [], filterKeywords: [], quizSize: 5 },
+      items.map((item) => item.id),
+      "anon"
+    );
+    items.forEach((item, index) => {
+      run = reduceQuizRun(run, index < skipped
+        ? { type: "skip-unavailable", itemId: item.id, completedAt: "2026-01-01T00:00:00Z" }
+        : { type: "answer", itemId: item.id, selectedAnswer: "r", isCorrect: true, completedAt: "2026-01-01T00:00:00Z" });
+    });
+    const restoredRun = JSON.parse(JSON.stringify({ ...run, view: "summary" })) as QuizRunState;
+    render(
+      <MemoryRouter>
+        <QuizCompletionView
+          run={restoredRun}
+          items={items}
+          browsePath="/categories"
+          browseLabel="Browse categories"
+          variant="starter"
+          onReviewMistakes={() => {}}
+          onBackToResults={() => {}}
+          onPlayAgain={() => {}}
+        />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByText(skipped === 5 ? "No questions were scored" : `You got ${5 - skipped} of ${5 - skipped}.`)).toBeInTheDocument();
+    if (skipped > 0) {
+      expect(screen.getByText(`${skipped} ${skipped === 1 ? "question" : "questions"} skipped. Not scored.`)).toBeInTheDocument();
+    } else {
+      expect(screen.queryByText(/skipped/)).not.toBeInTheDocument();
+    }
+    expect(screen.queryByText(/picture was unavailable/)).not.toBeInTheDocument();
+  });
+});
+
 describe("QuizCompletionView daily variant (#649)", () => {
   beforeEach(() => {
     confetti.mockReset();
