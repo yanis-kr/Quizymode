@@ -72,6 +72,7 @@ export function QuizCompletionView({
   const isDaily = variant === "daily";
   const headingRef = useRef<HTMLHeadingElement>(null);
   const summary = summarizeQuizRun(run);
+  const skippedDescription = isStarter ? "skipped." : "skipped because the picture was unavailable.";
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -299,8 +300,8 @@ export function QuizCompletionView({
       {summary.skipped > 0 && (
         <p className="mt-1 text-sm text-gray-600">
           {summary.skipped === 1
-            ? "1 question skipped because the picture was unavailable. Not scored."
-            : `${summary.skipped} questions skipped because the picture was unavailable. Not scored.`}
+            ? `1 question ${skippedDescription} Not scored.`
+            : `${summary.skipped} questions ${skippedDescription} Not scored.`}
         </p>
       )}
       {isTest && elapsedSec !== null && (

@@ -330,6 +330,25 @@ describe("StarterQuizPage", () => {
     expect(screen.queryByRole("button", { name: "Skip question" })).not.toBeInTheDocument();
   });
 
+  it("allows a loaded picture to be skipped and gives neutral starter results (AC 3.21.10)", async () => {
+    const picturedPool = fullPool(3);
+    vi.mocked(starterApi.getPool).mockResolvedValue({ version: "v1", items: picturedPool });
+    renderPage();
+    await screen.findByText("Question 1 of 5");
+    fireEvent.load(await screen.findByAltText("flag"));
+    expect(await screen.findByRole("button", { name: /Right flags/ })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Skip question" }));
+
+    for (let question = 2; question <= 5; question += 1) {
+      const picture = screen.queryByAltText("flag");
+      if (picture) fireEvent.load(picture);
+      await answer(true);
+      fireEvent.click(await screen.findByRole("button", { name: question === 5 ? "See my score" : "Next" }));
+    }
+    expect(await screen.findByText("You got 4 of 4.")).toBeInTheDocument();
+    expect(screen.getByText("1 question skipped. Not scored.")).toBeInTheDocument();
+  });
+
   async function playRun(missQuestion: number | null) {
     await screen.findByText("Question 1 of 5");
     for (let question = 1; question <= 5; question += 1) {
