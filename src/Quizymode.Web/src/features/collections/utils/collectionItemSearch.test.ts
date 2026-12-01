@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ItemResponse } from "@/types/api";
-import { filterCollectionItems } from "./collectionItemSearch";
+import { collectionSearchTerm, filterCollectionItems, withCollectionSearch } from "./collectionItemSearch";
 
 const base: Partial<ItemResponse> = {
   category: "tech",
@@ -17,6 +17,16 @@ const items: ItemResponse[] = [
 ];
 
 describe("filterCollectionItems (#555, AC 1.5.12)", () => {
+  it("keeps the entered term in collection-bound history state and preserves other route state (#966)", () => {
+    const state = withCollectionSearch({ trail: ["parent"] }, "c1", "  PaRiS  ");
+    expect(collectionSearchTerm(state, "c1")).toBe("  PaRiS  ");
+    expect(collectionSearchTerm(state, "c2")).toBe("");
+    expect(state).toMatchObject({ trail: ["parent"] });
+    for (const invalid of [null, "text", {}, { collectionSearch: null }, { collectionSearch: { collectionId: "c1", term: 2 } }]) {
+      expect(collectionSearchTerm(invalid, "c1")).toBe("");
+    }
+    expect(collectionSearchTerm({ collectionSearch: { term: "text" } }, undefined)).toBe("");
+  });
   it("returns every item for a blank or whitespace-only term", () => {
     expect(filterCollectionItems(items, "")).toHaveLength(3);
     expect(filterCollectionItems(items, "   ")).toHaveLength(3);
