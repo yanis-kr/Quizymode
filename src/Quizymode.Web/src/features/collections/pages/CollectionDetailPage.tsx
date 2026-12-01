@@ -34,7 +34,7 @@ import { ReportCollectionButton } from "../components/ReportCollectionButton";
 import { CollectionExportControls } from "../components/CollectionExportControls";
 import { CollectionPrintView } from "../components/CollectionPrintView";
 import { PlanForTestButton } from "@/features/studyPlans/PlanForTestButton";
-import { filterCollectionItems } from "../utils/collectionItemSearch";
+import { collectionSearchTerm, filterCollectionItems, withCollectionSearch } from "../utils/collectionItemSearch";
 import { withQuizSize } from "@/utils/scopeStudyHref";
 import { SEO } from "@/components/SEO";
 
@@ -93,12 +93,12 @@ const CollectionDetailPage = () => {
     if ((view === "explore" || view === "quiz") && !collectionData?.name) return;
     if (view === "explore") {
       const path = buildCollectionStudyPath("explore", id, collectionData?.name, itemId);
-      navigate(path, { replace: true });
+      navigate(path, { replace: true, state: location.state });
     } else if (view === "quiz") {
       const path = buildCollectionStudyPath("quiz", id, collectionData?.name, itemId);
       navigate(path, { replace: true });
     }
-  }, [id, view, itemId, navigate, collectionData?.name]);
+  }, [id, view, itemId, navigate, collectionData?.name, location.state]);
 
   const removeItemMutation = useMutation({
     mutationFn: (itemId: string) => collectionsApi.removeItem(id!, itemId),
@@ -156,7 +156,7 @@ const CollectionDetailPage = () => {
   const allItems = itemsData?.items || [];
 
   // In-collection search (#555, AC 1.5.12) filters the loaded roster only; the header count stays unfiltered.
-  const [searchTerm, setSearchTerm] = useState("");
+  const searchTerm = collectionSearchTerm(location.state, id);
   const searchActive = searchTerm.trim() !== "";
   const filteredItems = useMemo(() => filterCollectionItems(allItems, searchTerm), [allItems, searchTerm]);
 
@@ -272,6 +272,7 @@ const CollectionDetailPage = () => {
             return size === undefined ? href : withQuizSize(href, size);
           }}
           flashcardsHref={buildCollectionStudyPath("explore", id, collectionData.name)}
+          flashcardsState={location.state}
           gamesHref={buildCollectionStudyPath("games", id, collectionData.name)}
         />
       )}
@@ -284,7 +285,7 @@ const CollectionDetailPage = () => {
           availableModes={["list", "explore", "quiz", "learn", "games"]}
           onModeChange={(mode) => {
             if (!id) return;
-            if (mode === "explore") navigate(`${buildCollectionPath(id, collectionData?.name)}?view=explore`);
+            if (mode === "explore") navigate(buildCollectionStudyPath("explore", id, collectionData?.name), { state: location.state });
             else if (mode === "quiz") navigate(`${buildCollectionPath(id, collectionData?.name)}?view=quiz`);
             else if (mode === "learn") navigate(buildCollectionStudyPath("learn", id, collectionData?.name));
             else if (mode === "games") navigate(buildCollectionStudyPath("games", id, collectionData?.name));
@@ -580,7 +581,7 @@ const CollectionDetailPage = () => {
               type="search"
               value={searchTerm}
               onChange={(e) => {
-                setSearchTerm(e.target.value);
+                if (id) navigate(`${location.pathname}${location.search}${location.hash}`, { replace: true, state: withCollectionSearch(location.state, id, e.target.value) });
                 setItemsPage(1);
               }}
               placeholder="Search questions, answers and explanations"

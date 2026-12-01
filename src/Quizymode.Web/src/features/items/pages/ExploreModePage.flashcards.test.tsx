@@ -66,11 +66,11 @@ function LocationDisplay() {
   return <div data-testid="location">{location.pathname}</div>;
 }
 
-function renderCollection(entry = "/explore/collections/col-1") {
+function renderCollection(entry = "/explore/collections/col-1", state: unknown = null) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return { queryClient, ...render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={[entry]}>
+      <MemoryRouter initialEntries={[{ pathname: entry, state }]}>
         <Routes>
           <Route
             path="/explore/collections/:collectionId/item/:itemId"
@@ -141,6 +141,49 @@ describe("ExploreModePage flashcards", () => {
     await screen.findByText("Question a");
     await waitFor(() => expect(currentCard()).toBe("a"));
   }
+
+  it("filters collection cards before navigation and Shuffle and retains search state (#966)", async () => {
+    renderCollection("/explore/collections/col-1", { collectionSearch: { collectionId: "col-1", term: "  B  " } });
+    await screen.findByText("Question b");
+    expect(screen.getByText("Search: B")).toBeInTheDocument();
+    expect(screen.getByText("1 of 1")).toBeInTheDocument();
+    expect(screen.queryByText("Question a")).toBeNull();
+    fireEvent.click(screen.getByRole("switch", { name: "Shuffle" }));
+    await waitFor(() => expect(currentCard()).toBe("b"));
+    expect(screen.getByText("Search: B")).toBeInTheDocument();
+    expect(analytics.trackFlashcardsStarted).toHaveBeenCalledWith(expect.any(String), 1, expect.anything());
+  });
+
+  it("waits for a filtered roster and rejects a direct item outside the matching deck (#966)", async () => {
+    let resolve!: (value: never) => void;
+    vi.mocked(collectionsApi.getItems).mockReturnValue(new Promise((done) => { resolve = done; }));
+    renderCollection("/explore/collections/col-1/item/a", { collectionSearch: { collectionId: "col-1", term: "b" } });
+    await waitFor(() => expect(itemsApi.getById).toHaveBeenCalledWith("a"));
+    expect(screen.queryByText("Question a")).toBeNull();
+    await act(async () => resolve({ items: IDS.map(makeItem) } as never));
+    expect(await screen.findByText("Question b")).toBeInTheDocument();
+    expect(screen.queryByText("Question a")).toBeNull();
+  });
+
+  it("keeps fresh item hydration for a matching collection card (#966)", async () => {
+    vi.mocked(itemsApi.getById).mockResolvedValue({ ...makeItem("b"), correctAnswer: "Updated answer" } as never);
+    renderCollection("/explore/collections/col-1/item/b", { collectionSearch: { collectionId: "col-1", term: "Question b" } });
+    await screen.findByText("Question b");
+    flip();
+    expect(await screen.findByText("Updated answer")).toBeInTheDocument();
+    expect(screen.getByText("1 of 1")).toBeInTheDocument();
+  });
+
+  it("shows the active zero-match search and a List return and ignores a different collection's state (#966)", async () => {
+    const view = renderCollection("/explore/collections/col-1/item/a", { collectionSearch: { collectionId: "col-1", term: "absent" } });
+    expect(await screen.findByText("No questions match “absent”.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to List" })).toHaveAttribute("href", "/collections/col-1/deck");
+    expect(screen.queryByText("Question a")).toBeNull();
+    view.unmount();
+    renderCollection("/explore/collections/col-1", { collectionSearch: { collectionId: "other", term: "absent" } });
+    expect(await screen.findByText("Question a")).toBeInTheDocument();
+    expect(screen.getByText("1 of 4")).toBeInTheDocument();
+  });
 
   it("reports a 1000-card deck and a position past 500 unclamped (AC 5.5.1, 5.5.16)", async () => {
     const ids = Array.from({ length: 1000 }, (_, index) => `card-${index + 1}`);

@@ -4,6 +4,7 @@ import { useParams, useNavigate, useSearchParams, useLocation } from "react-rout
 import { useQuery } from "@tanstack/react-query";
 import { itemsApi } from "@/api/items";
 import { collectionsApi } from "@/api/collections";
+import { collectionSearchTerm, filterCollectionItems } from "@/features/collections/utils/collectionItemSearch";
 import { categoriesApi } from "@/api/categories";
 import { keywordsApi } from "@/api/keywords";
 import { useAuth } from "@/contexts/AuthContext";
@@ -80,6 +81,8 @@ const ExploreModePage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const collectionSearch = collectionSearchTerm(location.state, collectionId).trim();
+  const collectionSearchKey = collectionSearch.toLowerCase();
   const [restoredVisit] = useState(() => restoredExploreVisit(location.key, `${location.pathname}${location.search}`));
   const { isAuthenticated } = useAuth();
   const returnUrl = sanitizeInAppPath(searchParams.get("return"));
@@ -152,7 +155,7 @@ const ExploreModePage = () => {
   // Track whether we're still resolving the category name from slug
   const isCategoryResolving = !!categorySlug && !categoriesData?.categories;
 
-  const runScopeKey = `${collectionId ?? ""}|${category ?? restoredVisit?.category ?? ""}|${keywords.join(",")}`;
+  const runScopeKey = `${collectionId ?? ""}|${category ?? restoredVisit?.category ?? ""}|${keywords.join(",")}|${collectionSearchKey}`;
   const [run, setRun] = useState<FlashcardRun>(() => restoredVisit?.run ?? newFlashcardRun(runScopeKey, 0));
   const [isFlipped, setIsFlipped] = useState(false);
   const [shuffleOn, setShuffleOn] = useState<boolean>(getFlashcardsShufflePreference);
@@ -162,7 +165,7 @@ const ExploreModePage = () => {
   const currentIdRef = useRef<string | undefined>(undefined);
   // The card named by the link when the page was opened; the deck keeps it while Prev/Next move the URL (#288).
   // It is tied to the URL scope (not the resolved category name, which settles after load), so a new scope drops it.
-  const entryScopeKey = `${collectionId ?? ""}|${categorySlug ?? ""}|${keywords.join(",")}`;
+  const entryScopeKey = `${collectionId ?? ""}|${categorySlug ?? ""}|${keywords.join(",")}|${collectionSearchKey}`;
   const [entry] = useState(() => ({ itemId, scopeKey: entryScopeKey }));
   const entryItemId = entry.scopeKey === entryScopeKey ? entry.itemId : undefined;
   if (run.scopeKey !== runScopeKey) {
@@ -344,7 +347,7 @@ const ExploreModePage = () => {
   const baseItems: ItemResponse[] = useMemo(
     () =>
       collectionId
-        ? collectionData?.items || (singleItemData ? [singleItemData] : [])
+        ? filterCollectionItems(collectionData?.items ?? [], collectionSearch)
         : storedItems ||
           (data?.items
             ? seedFlashcardDeck(data.items, entryItemData, {
@@ -356,7 +359,7 @@ const ExploreModePage = () => {
             : singleItemData
               ? [singleItemData]
               : []),
-    [collectionId, collectionData, storedItems, data, singleItemData, entryItemData, hasCategoryScope, categorySlug, navigationKeywords, filterKeywords]
+    [collectionId, collectionData, collectionSearch, storedItems, data, singleItemData, entryItemData, hasCategoryScope, categorySlug, navigationKeywords, filterKeywords]
   );
 
   // The run's order is fixed when the run starts (first load, Restart, Shuffle); a deep-linked card stays first.
@@ -506,7 +509,7 @@ const ExploreModePage = () => {
       if (collectionId) {
         navigate(
           `${buildCollectionStudyPath("explore", collectionId, collectionInfo?.name, firstId)}${exploreItemSearch}`,
-          { replace: true }
+          { replace: true, state: location.state }
         );
       } else if (category) {
         navigate(
@@ -524,9 +527,11 @@ const ExploreModePage = () => {
     items,
     currentIndex,
     collectionId,
+    collectionInfo?.name,
     category,
     exploreItemSearch,
     navigate,
+    location.state,
   ]);
 
   // In List Items view (no itemId in URL), subscribe to current item so +/− invalidation triggers re-render and UI updates
@@ -537,9 +542,13 @@ const ExploreModePage = () => {
     queryFn: () => itemsApi.getById(currentItemIdForQuery!),
     enabled: !!currentItemIdForQuery && !itemId && items.length > 0,
   });
-  const currentItem = (itemId && singleItemData && singleItemData.id === itemId)
+  const hydratedItem = (itemId && singleItemData && singleItemData.id === itemId)
     ? singleItemData
     : (currentItemData?.id === currentListItem?.id ? currentItemData : currentListItem);
+  const hydrationInScope = !collectionId || (hydratedItem
+    && items.some((item) => item.id === hydratedItem.id)
+    && filterCollectionItems([hydratedItem], collectionSearch).length > 0);
+  const currentItem = hydrationInScope ? hydratedItem : currentListItem;
 
   const restoredScroll = useRef(false);
   useEffect(() => {
@@ -614,7 +623,7 @@ const ExploreModePage = () => {
     if (currentIndex > 0) {
       const newIndex = currentIndex - 1;
       setCurrentIndex(newIndex);
-      if (items[newIndex]) navigate(buildExploreItemPath(items[newIndex].id), { replace: true });
+      if (items[newIndex]) navigate(buildExploreItemPath(items[newIndex].id), { replace: true, state: collectionId ? location.state : undefined });
     }
   };
 
@@ -624,7 +633,7 @@ const ExploreModePage = () => {
     if (!isLastCard) {
       const newIndex = currentIndex + 1;
       setCurrentIndex(newIndex);
-      if (items[newIndex]) navigate(buildExploreItemPath(items[newIndex].id), { replace: true });
+      if (items[newIndex]) navigate(buildExploreItemPath(items[newIndex].id), { replace: true, state: collectionId ? location.state : undefined });
     } else {
       // Finish: the URL stays on the last card.
       setRun((previous) => ({ ...previous, isFinished: true }));
@@ -645,7 +654,7 @@ const ExploreModePage = () => {
       nonce: previous.nonce + (isNewRun ? 1 : 0),
     }));
     setCurrentIndex(0);
-    if (firstId) navigate(buildExploreItemPath(firstId), { replace: true });
+    if (firstId) navigate(buildExploreItemPath(firstId), { replace: true, state: collectionId ? location.state : undefined });
   };
 
   const handleStudyPile = () => {
@@ -698,12 +707,13 @@ const ExploreModePage = () => {
     return (
       <div className="py-4 sm:py-6">
         <div className="text-center py-12">
-          <p className="text-gray-500 mb-4">No questions found.</p>
+          <p className="text-gray-500 mb-4">{collectionSearch ? `No questions match “${collectionSearch}”.` : "No questions found."}</p>
           <Link
-            to="/categories"
+            to={collectionSearch && collectionId ? buildCollectionPath(collectionId, collectionInfo?.name) : "/categories"}
+            state={collectionSearch ? location.state : undefined}
             className="text-indigo-ink hover:text-indigo-ink"
           >
-            Go back to categories
+            {collectionSearch ? "Back to List" : "Go back to categories"}
           </Link>
         </div>
       </div>
@@ -742,7 +752,7 @@ const ExploreModePage = () => {
 
   const backFooter = collectionId ? (
     <button
-      onClick={() => collectionListPath && navigate(collectionListPath)}
+      onClick={() => collectionListPath && navigate(collectionListPath, { state: location.state })}
       className="text-indigo-ink hover:text-indigo-ink"
       type="button"
     >
@@ -774,7 +784,7 @@ const ExploreModePage = () => {
             if (category) navigate(categoryScopePath);
             else navigate("/categories");
           } else if (mode === "list") {
-            if (collectionId && collectionListPath) navigate(collectionListPath);
+            if (collectionId && collectionListPath) navigate(collectionListPath, { state: location.state });
             else if (category)
               navigate(`${categoryScopePath}${categoryListSearch}`);
             else navigate("/categories");
@@ -815,6 +825,7 @@ const ExploreModePage = () => {
           }
         }}
       />
+      {collectionSearch && <p className="mt-4 text-sm text-gray-700">Search: {collectionSearch}</p>}
       {collectionId && collectionInfo && (
         <div className="flex flex-wrap items-center justify-between gap-4 mt-4 mb-4">
           <div className="min-w-0">
