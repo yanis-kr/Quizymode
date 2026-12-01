@@ -119,7 +119,7 @@ describe("CollectionDetailPage in-collection search (#555, AC 1.5.12)", () => {
     expect(screen.getByText("3 questions")).toBeInTheDocument();
     await user.clear(input);
     await user.type(input, "mito");
-    await user.click(screen.getByRole("link", { name: "Flashcards", exact: true }));
+    await user.click(screen.getByRole("link", { name: "Flashcards" }));
     expect(await screen.findByTestId("destination")).toHaveTextContent('"collectionId":"c1","term":"mito"');
   });
 
