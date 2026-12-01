@@ -18,6 +18,7 @@ export interface ScopeLandingHeaderProps {
   quizHref: (size?: number) => string;
   /** Collection variant only. */
   flashcardsHref?: string;
+  flashcardsState?: unknown;
   /** Collection variant only. */
   gamesHref?: string;
   /** Collection variant only. */
@@ -136,7 +137,7 @@ export function ScopeLandingHeader(props: ScopeLandingHeaderProps) {
               return <div key={action.key} aria-hidden="true" className={`h-11 animate-pulse rounded-md bg-gray-100 sm:w-28 ${span}`} />;
             }
             return (
-              <Link key={action.key} to={action.href} className={`${action.primary ? PRIMARY_LINK : OUTLINE_LINK} ${span}`}>
+              <Link key={action.key} to={action.href} state={action.key === "flashcards" ? props.flashcardsState : undefined} className={`${action.primary ? PRIMARY_LINK : OUTLINE_LINK} ${span}`}>
                 {action.label}
               </Link>
             );

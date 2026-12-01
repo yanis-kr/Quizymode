@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import CollectionDetailPage from "./CollectionDetailPage";
 import { collectionsApi } from "@/api/collections";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
@@ -51,13 +51,19 @@ const makeItem = (id: string, question: string, correctAnswer: string) =>
     keywords: [],
   }) as never;
 
-function renderPage() {
+function SearchDestination() {
+  const location = useLocation();
+  return <div data-testid="destination">{JSON.stringify(location.state)}</div>;
+}
+
+function renderPage(state: unknown = null) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={["/collections/c1"]}>
+      <MemoryRouter initialEntries={[{ pathname: "/collections/c1", state }]}>
         <Routes>
           <Route path="/collections/:id" element={<CollectionDetailPage />} />
+          <Route path="/explore/collections/:id/:slug" element={<SearchDestination />} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>
@@ -102,6 +108,26 @@ describe("CollectionDetailPage in-collection search (#555, AC 1.5.12)", () => {
     expect(screen.getByText("Plant pigment")).toBeInTheDocument();
     expect(screen.queryByText("Cell powerhouse")).not.toBeInTheDocument();
     expect(screen.queryByText("Gas we breathe")).not.toBeInTheDocument();
+  });
+
+  it("restores the collection search and passes edited history state to the Flashcards link (#966)", async () => {
+    const user = userEvent.setup({ delay: null });
+    renderPage({ collectionSearch: { collectionId: "c1", term: "chloro" } });
+    const input = await screen.findByRole("searchbox");
+    expect(input).toHaveValue("chloro");
+    expect(screen.getByText("Plant pigment")).toBeInTheDocument();
+    expect(screen.getByText("3 questions")).toBeInTheDocument();
+    await user.clear(input);
+    await user.type(input, "mito");
+    await user.click(screen.getByRole("link", { name: "Flashcards", exact: true }));
+    expect(await screen.findByTestId("destination")).toHaveTextContent('"collectionId":"c1","term":"mito"');
+  });
+
+  it("ignores a search restored for a different collection (#966)", async () => {
+    renderPage({ collectionSearch: { collectionId: "other", term: "chloro" } });
+    expect(await screen.findByRole("searchbox")).toHaveValue("");
+    expect(screen.getByText("Cell powerhouse")).toBeInTheDocument();
+    expect(screen.getByText("Gas we breathe")).toBeInTheDocument();
   });
 
   it("shows a no-match state when nothing matches and keeps the header count unfiltered", async () => {
