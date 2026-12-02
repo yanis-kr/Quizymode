@@ -1,7 +1,7 @@
 {
   "name": "quizymode-web",
   "private": true,
-  "version": "3.225.3",
+  "version": "3.226.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

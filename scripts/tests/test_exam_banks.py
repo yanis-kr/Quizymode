@@ -23,7 +23,7 @@ sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(SCRIPTS / "content_quality"))
 
 from lint_seed_source import near_duplicates, norm  # noqa: E402
-from quality_lib import QUALITY_ROOT, content_hash  # noqa: E402
+from quality_lib import QUALITY_ROOT, content_hash, ledger_path, read_rows  # noqa: E402
 from seed_source_common import SOURCE_ITEMS_ROOT, SourceItem, load_source_items  # noqa: E402
 
 MAX_ITEMS_PER_FILE = 100
@@ -37,6 +37,21 @@ SENTENCE_BREAK = re.compile(
 
 # original_ids: the items present before the exam's first slice, in file order.
 EXAMS: dict[str, dict[str, object]] = {
+    "ai-fluency": {
+        "file_stem": "exams.anthropic.ai-fluency",
+        "min_items": 50,
+        "whole_set": True,
+        "weights": {
+            "delegation": 18,
+            "description": 18,
+            "discernment": 18,
+            "diligence": 18,
+            "genai-fundamentals": 16,
+            "ai-interaction-modes": 12,
+        },
+        "hosts": ("academy.claude.com", "platform.claude.com", "docs.cloud.google.com", "learn.microsoft.com"),
+        "original_ids": [],
+    },
     "aif-c01": {
         "file_stem": "exams.aws.aif-c01",
         "min_items": 130,
@@ -129,6 +144,20 @@ EXAMS: dict[str, dict[str, object]] = {
 
 # One entry per slice, in issue order. domain_targets: expected added items per domain, within tolerance.
 SLICES: tuple[dict[str, object], ...] = (
+    {
+        "issue": 986,
+        "exam": "ai-fluency",
+        "added": 50,
+        "domain_targets": {
+            "delegation": 9,
+            "description": 9,
+            "discernment": 9,
+            "diligence": 9,
+            "genai-fundamentals": 8,
+            "ai-interaction-modes": 6,
+        },
+        "tolerance": 0,
+    },
     {
         "issue": 937,
         "exam": "aif-c01",
@@ -918,6 +947,28 @@ class ExamBankTests(unittest.TestCase):
                 self.assertEqual(row["contentHash"], content_hash(item))
                 self.assertEqual([row["domain"]], domain_keywords(item, exams_by_id[item_id]))
 
+    def test_ai_fluency_review_covers_every_seed_item_and_source(self) -> None:
+        rows = self.reviews[986]["items"]
+        items = self.exam_items(EXAMS["ai-fluency"])
+        self.assertEqual({row["itemId"] for row in rows}, {item.item_id for item in items})
+        self.assertGreaterEqual(len({urlparse(item.source or "").hostname for item in items}), 2)
+        ledger = {(row["itemId"], row["level"], row["callId"]): row for row in read_rows(ledger_path("exams")) if row.get("callId")}
+        for row in rows:
+            with self.subTest(item=row["itemId"]):
+                self.assertIn(row["difficulty"], ("easy", "medium", "challenging"))
+                self.assertIn(row["reviewerDifficulty"], ("easy", "medium", "hard"))
+                self.assertRegex(row["finalSourceUrl"], r"^https://\S+$")
+                self.assertIs(row["multipleDefensibleAnswers"], False)
+                blind = ledger[(row["itemId"], "L1", row["blindReviewCallId"])]
+                grounded = ledger[(row["itemId"], "L2", row["sourceReviewCallId"])]
+                self.assertEqual(blind["status"], "blind-agree")
+                self.assertEqual(blind["answer"], row["reviewerAnswer"])
+                self.assertEqual(blind["contentHash"], row["contentHash"])
+                self.assertEqual(grounded["status"], "source-verified")
+                self.assertEqual(grounded["contentHash"], row["contentHash"])
+                self.assertEqual(grounded["sourceUrl"], row["sourceUrl"])
+                self.assertTrue(grounded["quote"] and grounded["sourceTextHash"])
+
     def test_reviewer_answer_recorded(self) -> None:
         missing = [i for i, r in self.latest_rows.items() if not str(r.get("reviewerAnswer") or "").strip()]
         self.assertEqual(missing, [], f"{len(missing)} item(s) have no independent reviewerAnswer")
@@ -950,10 +1001,15 @@ class ExamBankTests(unittest.TestCase):
     # AC6
     def test_added_questions_are_not_near_duplicates(self) -> None:
         exam_items = [item for item in self.items.values() if item.category == "exams"]
+        related_tech = [
+            item for item in self.items.values()
+            if item.category == "tech" and item.navigation_keyword1 in ("ai-ml", "genai-for-devs")
+        ]
         found: set[tuple[str, str]] = set()
         for entry in SLICES:
+            candidates = [*exam_items, *related_tech] if entry["exam"] == "ai-fluency" else exam_items
             for added in self.added_items(entry):
-                for other in exam_items:
+                for other in candidates:
                     if other.item_id == added.item_id:
                         continue
                     # One pair per call: the shared tokenizing and threshold, without the report's 200-pair cap.
