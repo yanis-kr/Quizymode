@@ -60,12 +60,12 @@ export const baseDescriptions = {
   featured: `The **Featured** page at \`/featured\` showcases hand-picked topics and collections curated by the Quizymode team. Use the **Topics / Collections** tab switcher to move between the two types, and use the **Sort** control to order cards by **Last Modified** (newest first, the default) or **Name** (A-Z). Each Topic card shows the category and keyword path that scopes it, plus the date the content in that topic was last updated. Each Collection card shows the collection description, question count, and last-modified date. Clicking a card navigates directly into that topic's study view or the collection's study page; a **← Back to Featured** link appears at the top of the destination so you can return without using the browser back button.`,
   home: `The home page is the main entry point for Quizymode. Its primary action starts a five-question quiz of quick questions from flags to space to AI, with no account or intermediate page; after each answer a short "Did you know?" card appears, and at the end you can pick what to explore next. Category cards remain available immediately, while featured topics and recently added public collections add more ways to browse when those services are available. The footer provides access to the User Guide, Feedback, Categories Map, and About from anywhere in the app.`,
   categories: `The Categories page lists all public subject areas available in Quizymode. You can search categories by name and sort by name, number of questions, or average rating. Clicking a category opens its Topics view, where you can drill down through topics and subtopics to find exactly the questions you want to study.`,
-  "nav-geography": `Clicking a category card (here: Geography) opens the Topics view for that subject area. Each card represents a primary topic (rank-1 keyword) such as Capitals, Physical Geography, or Flags. The breadcrumb at the top shows your current position in the hierarchy and lets you navigate back at any time.`,
-  "nav-geography-capitals": `Selecting a primary topic (here: Capitals) shows the available subtopics (rank-2 keywords) for that scope such as World, Europe, or Americas. These are the deepest navigable buckets in the hierarchy.`,
-  "nav-geography-capitals-world": `Selecting a subtopic (here: World) reaches the leaf level and shows the actual quiz questions. At this level the view automatically switches from Topics to **List** mode, showing each question, correct answer, and available actions. You can switch between List, Flashcards, and Quiz modes using the mode buttons at the top.`,
-  "mode-flashcards": `**Flashcards mode** shows one question at a time as a card. The correct answer is shown first; clicking the card flips it to reveal the question and explanation. Use the arrow controls to move to the next or previous card. This mode is ideal for self-testing with spaced repetition.`,
+  "nav-geography": `Open a subject to see its primary topics. The breadcrumb shows the subject and lets you return to Categories.`,
+  "nav-geography-capitals": `Open a topic within the subject to see its subtopics. The breadcrumb now shows both the subject and the topic.`,
+  "nav-geography-capitals-world": `Open a subtopic to see its questions in **List** mode. Turn on **Show answers** to reveal the answers. The tabs take you to other study modes for the same subtopic.`,
+  "mode-flashcards": `**Flashcards mode** shows one question at a time. Click the card to reveal the answer and any explanation, and use the arrows to move between cards.`,
   "mode-quiz": `**Quiz mode** presents each question as multiple choice with the correct answer shuffled among the incorrect options. Your first submitted answer is locked for that run, and revisiting a question restores its answer and feedback. After every question is answered, **View results** shows your score and offers mistake review or a replay of the same quiz.`,
-  "items-add-to-collection": `Each question in study views includes collection controls. The folder button shows your current active collection, and the **+** button adds that question to it immediately with no confirmation. On list cards the controls sit to the right; in other study modes they appear beneath the question content.`,
+  "items-add-to-collection": `In **List** mode, the folder button opens collection controls for the question. The **+** button adds it to your active collection.`,
   "items-collection-badges": `After adding questions to your active collection, those questions show a filled collection badge so you can see at a glance what is already included. While a question is already in the active collection, its **+** button is disabled until you remove it or switch to a different active collection.`,
   "items-collection-removed": `Clicking the **minus icon** removes a question from your active collection immediately. The filled collection badge disappears and the **+** button becomes available again, so you can add the question back later if needed.`,
   "active-collection-selector": `Your **active collection** is the collection that receives questions when you click **+**. From any question, click the folder button or the active collection name beside it to open **Manage Collections**. There you can create another collection, mark it active with the radio button, and then continue adding questions into that newly active collection.`,
@@ -92,8 +92,8 @@ export const mobileDescriptionOverrides = {
   featured: `On mobile, the **Featured** page keeps the same Topics / Collections tab switcher and Sort control, but both controls and the card grid stack into a single-column layout. Each card fills the full screen width, making the category path, question count, and last-modified date easy to read at a glance without horizontal scrolling.`,
   home: `On mobile, the five-question quick quiz remains the primary home action and states that no account is needed. It starts a mixed five-question quiz directly, while the category carousel stays immediately below it for browsing. The primary navigation moves behind the hamburger menu and the hero content wraps for a narrow screen.`,
   categories: `The Categories page keeps the same search and sort tools on mobile, but the controls stack vertically and the results fill the screen one card at a time. This makes category browsing feel more like a feed, with each tap moving deeper into the taxonomy.`,
-  "nav-geography": `On mobile, opening Geography keeps the breadcrumb trail but the topic cards stack and wrap to fit the narrow screen. The focus shifts to one tap target at a time, which makes drilling into the taxonomy easier with a thumb.`,
-  "nav-geography-capitals": `At the subtopic level, mobile keeps the same hierarchy but presents the choices in a tighter stacked grid. You still navigate by tapping a subtopic card, but the layout is optimized for narrow-width browsing.`,
+  "nav-geography": `Tap a subject to see its topics. The breadcrumb stays above the topic cards so you can return to Categories.`,
+  "nav-geography-capitals": `Tap a topic to see its subtopic cards. The breadcrumb shows the subject and topic.`,
   "nav-geography-capitals-world": `At the leaf level, the question view switches into the same **List** mode as desktop, but the mode controls and action buttons may wrap across multiple lines. The narrow layout keeps the question content readable while still exposing the study-mode switcher.`,
   "mode-flashcards": `On mobile, flashcards stay focused on one question at a time, with the card taking most of the viewport. Navigation controls sit close to the card so you can flip and advance without leaving the screen.`,
   "mode-quiz": `Quiz mode on mobile keeps the same multiple-choice flow, with the question, answers, and progress stacked vertically for easier thumb interaction. The first answer remains locked, and the completion screen provides touch-friendly mistake review and replay actions.`,
@@ -204,7 +204,14 @@ export function parseArgs(argv) {
 /** Slugs are screenshot file names and keep their words; headings say what the app says (#924). */
 const LABEL_WORDS = { item: "question", items: "questions" };
 
+const walkthroughLabels = {
+  "nav-geography": "Open a subject",
+  "nav-geography-capitals": "Open a topic",
+  "nav-geography-capitals-world": "Study a subtopic",
+};
+
 export function label(slug) {
+  if (walkthroughLabels[slug]) return walkthroughLabels[slug];
   return slug
     .split("-")
     .map((word) => LABEL_WORDS[word] ?? word)

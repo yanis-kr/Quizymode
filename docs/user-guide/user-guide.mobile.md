@@ -40,23 +40,23 @@ The Categories page keeps the same search and sort tools on mobile, but the cont
 
 ![Categories](https://yanis-kr.github.io/Quizymode/assets/dark/mobile/03.categories.png "Categories")
 
-### Nav Geography
+### Open a subject
 
-On mobile, opening Geography keeps the breadcrumb trail but the topic cards stack and wrap to fit the narrow screen. The focus shifts to one tap target at a time, which makes drilling into the taxonomy easier with a thumb.
+Tap a subject to see its topics. The breadcrumb stays above the topic cards so you can return to Categories.
 
-![Nav Geography](https://yanis-kr.github.io/Quizymode/assets/dark/mobile/04.nav-geography.png "Nav Geography")
+![Open a subject](https://yanis-kr.github.io/Quizymode/assets/dark/mobile/04.nav-geography.png "Open a subject")
 
-### Nav Geography Capitals
+### Open a topic
 
-At the subtopic level, mobile keeps the same hierarchy but presents the choices in a tighter stacked grid. You still navigate by tapping a subtopic card, but the layout is optimized for narrow-width browsing.
+Tap a topic to see its subtopic cards. The breadcrumb shows the subject and topic.
 
-![Nav Geography Capitals](https://yanis-kr.github.io/Quizymode/assets/dark/mobile/05.nav-geography-capitals.png "Nav Geography Capitals")
+![Open a topic](https://yanis-kr.github.io/Quizymode/assets/dark/mobile/05.nav-geography-capitals.png "Open a topic")
 
-### Nav Geography Capitals World
+### Study a subtopic
 
 At the leaf level, the question view switches into the same **List** mode as desktop, but the mode controls and action buttons may wrap across multiple lines. The narrow layout keeps the question content readable while still exposing the study-mode switcher.
 
-![Nav Geography Capitals World](https://yanis-kr.github.io/Quizymode/assets/dark/mobile/06.nav-geography-capitals-world.png "Nav Geography Capitals World")
+![Study a subtopic](https://yanis-kr.github.io/Quizymode/assets/dark/mobile/06.nav-geography-capitals-world.png "Study a subtopic")
 
 ### Mode Flashcards
 

@@ -120,9 +120,18 @@ export default defineConfig({
       },
     },
     {
+      name: "guide-plan",
+      testMatch: "**/screenshots/guide-plan.setup.ts",
+      timeout: 180_000,
+      use: {
+        userAgent: e2eUserAgent(devices["Desktop Chrome"]),
+        storageState: { cookies: [], origins: [] },
+      },
+    },
+    {
       name: "screenshots",
       testMatch: "**/capture.spec.ts",
-      dependencies: ["auth-setup"],
+      dependencies: ["auth-setup", "guide-plan"],
       use: {
         ...devices["Desktop Chrome"],
         userAgent: e2eUserAgent(devices["Desktop Chrome"]),
@@ -133,7 +142,7 @@ export default defineConfig({
     {
       name: "screenshots-mobile",
       testMatch: "**/capture.spec.ts",
-      dependencies: ["auth-setup"],
+      dependencies: ["auth-setup", "guide-plan"],
       use: {
         ...devices["Pixel 5"],
         userAgent: e2eUserAgent(devices["Pixel 5"]),

@@ -45,11 +45,12 @@ export function readCaptureReport(root = screenshotRoot()) {
  * @param {{slug: string, status: "captured"|"failed", attempts: number, error?: string, path?: string,
  *   themes?: Record<string, {status: "captured"|"failed", error?: string}>}[]} records
  */
-export function writeViewportRecords(root, viewport, records) {
+export function writeViewportRecords(root, viewport, records, selectionBasis) {
   fs.mkdirSync(root, { recursive: true });
   const current = readCaptureReport(root);
   const report = {
     generatedAt: new Date().toISOString(),
+    selectionBasis: selectionBasis ?? current?.selectionBasis,
     viewports: { ...(current?.viewports ?? {}), [viewport]: records },
   };
   fs.writeFileSync(reportPath(root), `${JSON.stringify(report, null, 2)}\n`, "utf8");

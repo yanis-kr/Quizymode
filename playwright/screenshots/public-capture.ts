@@ -1,10 +1,14 @@
 import type { Page } from "@playwright/test";
 import fs from "node:fs";
 import { expect, test } from "../fixtures";
+import { FIXED_KEYWORD_FILTER_SCOPE } from "../../scripts/user-guide-plan.js";
 import type { GuideTheme } from "./theme-switch";
 
 export const publicCaptureTest = test.extend({ storageState: { cookies: [], origins: [] } });
-export const publicShotSlugs = new Set(["nav-geography-capitals-world", "keyword-filter"]);
+export const publicShotSlugs = new Set([
+  "nav-geography", "nav-geography-capitals", "nav-geography-capitals-world",
+  "mode-flashcards", "mode-quiz", "keyword-filter",
+]);
 
 /** Public shots keep the project context options and internal-browser fixture, with no saved account state. */
 export async function preparePublicCapture(page: Page, slug: string, settle: () => Promise<void>) {
@@ -15,8 +19,7 @@ export async function preparePublicCapture(page: Page, slug: string, settle: () 
   await expect(page.locator("h3.text-lg").first()).toBeVisible();
 
   if (slug === "keyword-filter") {
-    const preferredKeywords = ["western-europe", "oceania", "belgium", "switzerland", "australia"];
-    for (const keyword of preferredKeywords) {
+    for (const keyword of FIXED_KEYWORD_FILTER_SCOPE.keywords) {
       const chip = page.locator("button[title*='click to filter']").filter({ hasText: keyword }).first();
       if (!(await chip.isVisible())) continue;
       await chip.click();
