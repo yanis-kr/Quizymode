@@ -1,6 +1,8 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
+using Quizymode.Api.Features.ClientErrors;
 using Quizymode.Api.Features.Feedback;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Models;
@@ -40,7 +42,8 @@ internal static partial class DailySummaryBuilder
         List<VisitorCohortReport.CohortRow>? cohortRows,
         bool includeSources,
         ILogger logger,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool includeFeedback = false)
     {
         Dictionary<string, string?> visitorBySession = (cohortRows ?? [])
             .GroupBy(row => row.SessionId, StringComparer.Ordinal)
@@ -68,7 +71,7 @@ internal static partial class DailySummaryBuilder
             : await Section("sources", logger, () => BuildSourcesAsync(db, sessions, runs, startUtc, endExclusiveUtc, cancellationToken));
 
         ProblemsSection? problems = await Section("problems", logger, () =>
-            BuildProblemsAsync(db, startUtc, endExclusiveUtc, cancellationToken));
+            BuildProblemsAsync(db, startUtc, endExclusiveUtc, includeFeedback, cancellationToken));
 
         LocationsSection? locations = !includeSources || sessions is null
             ? null
@@ -489,6 +492,7 @@ internal static partial class DailySummaryBuilder
         ApplicationDbContext db,
         DateTime startUtc,
         DateTime endExclusiveUtc,
+        bool includeFeedback,
         CancellationToken cancellationToken)
     {
         GetClientErrors.WindowCounts errors = await GetClientErrors.CountForWindowAsync(db, startUtc, endExclusiveUtc, cancellationToken);
@@ -496,7 +500,15 @@ internal static partial class DailySummaryBuilder
         // Feedback is filtered by session class as well as by the user flag (#573): maintainer, automated and bot sessions are excluded.
         var submissions = await db.FeedbackSubmissions.AsNoTracking()
             .Where(submission => submission.CreatedAt >= startUtc && submission.CreatedAt < endExclusiveUtc)
-            .Select(submission => new { submission.Type, submission.UserId, submission.SessionId })
+            .OrderByDescending(submission => submission.CreatedAt)
+            .ThenBy(submission => submission.Id)
+            .Select(submission => new
+            {
+                submission.Type,
+                submission.UserId,
+                submission.SessionId,
+                Details = includeFeedback ? submission.Details : null
+            })
             .ToListAsync(cancellationToken);
 
         List<string> feedbackSessionIds = submissions
@@ -533,20 +545,39 @@ internal static partial class DailySummaryBuilder
         var feedback = submissions
             .Where(submission => (submission.UserId is null || !internalUsers.Contains(submission.UserId.Value))
                 && (submission.SessionId is null || !excludedSessions.Contains(submission.SessionId)))
-            .GroupBy(submission => submission.Type)
-            .Select(group => new { Type = group.Key, Count = group.Count() })
             .ToList();
         // Issue and collection reports are both problem reports; the rest is other feedback, so nothing counts twice.
-        int problemReports = feedback
-            .Where(row => row.Type is CreateFeedbackSubmission.ReportIssueType or CreateFeedbackSubmission.ReportCollectionType)
-            .Sum(row => row.Count);
-        int otherFeedback = feedback.Sum(row => row.Count) - problemReports;
+        int problemReports = feedback.Count(row => row.Type is CreateFeedbackSubmission.ReportIssueType or CreateFeedbackSubmission.ReportCollectionType);
+        int otherFeedback = feedback.Count - problemReports;
+        List<FeedbackExcerpt>? excerpts = includeFeedback && feedback.Count > 0
+            ? feedback.Select(row => new FeedbackExcerpt(FeedbackTypeLabel(row.Type), FeedbackMessageExcerpt(row.Details!))).ToList()
+            : null;
 
         // Unclassified (older) picture reports count as audience; maintainer, automated and bot reports do not.
         int pictureReports = await db.MediaReports.AsNoTracking()
             .CountAsync(report => report.CreatedAt >= startUtc && report.CreatedAt < endExclusiveUtc
                 && (report.TrafficClass == null || report.TrafficClass == TrafficClassifier.Audience), cancellationToken);
 
-        return new ProblemsSection(errors.Reports, errors.Sessions, errors.SignedInUsers, errors.NewGroups, problemReports, otherFeedback, pictureReports);
+        return new ProblemsSection(errors.Reports, errors.Sessions, errors.SignedInUsers, errors.NewGroups, problemReports, otherFeedback, pictureReports, excerpts);
+    }
+
+    private static string FeedbackTypeLabel(string type) => type switch
+    {
+        CreateFeedbackSubmission.ReportIssueType => "Report issue",
+        CreateFeedbackSubmission.ReportCollectionType => "Collection report",
+        CreateFeedbackSubmission.RequestItemsType => "Request items",
+        _ => "General feedback"
+    };
+
+    [GeneratedRegex(@"\b[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}\b")]
+    private static partial Regex FeedbackGuidPattern();
+
+    internal static string FeedbackMessageExcerpt(string message)
+    {
+        const int maxCharacters = 80;
+        string sanitized = FeedbackGuidPattern().Replace(ReportClientError.Sanitize(message), "[id]");
+        string singleLine = string.Join(' ', sanitized.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+        int[] boundaries = StringInfo.ParseCombiningCharacters(singleLine);
+        return boundaries.Length <= maxCharacters ? singleLine : singleLine[..boundaries[maxCharacters - 1]] + "…";
     }
 }

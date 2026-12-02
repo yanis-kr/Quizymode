@@ -7,7 +7,7 @@ namespace Quizymode.Api.Features.Admin.DailyDigest;
 /// <summary>
 /// Renders a persisted <see cref="DigestReport"/> as an email (#509, #573): a plain-text body and an HTML body built from the
 /// same <see cref="Document"/>, so both always have the same sections in the same order. The output is a pure function of the
-/// report, so a retry sends the same body. Only aggregates are printed; free text (collection names, regions, sources)
+/// report, so a retry sends the same body. Free text, including feedback excerpts,
 /// never reaches the HTML unescaped.
 /// </summary>
 internal static class DailyDigestRenderer
@@ -27,6 +27,8 @@ internal static class DailyDigestRenderer
 
     /// <summary>The first column is left-aligned text, every other column is a right-aligned number.</summary>
     internal sealed record Table(string[] Header, List<string[]> Rows) : Block;
+
+    internal sealed record FeedbackList(List<FeedbackExcerpt> Items) : Block;
 
     internal sealed record Links(List<(string Label, string Url)> Items) : Block;
 
@@ -73,18 +75,29 @@ internal static class DailyDigestRenderer
             ? $"Quizymode daily | {report.ReportDate.ToString("ddd MMM d, yyyy", CultureInfo.InvariantCulture)} ({report.TimeZone})"
             : $"Quizymode digest | {Local(report.StartUtc, zone, "yyyy-MM-dd HH:mm")} to {Local(report.EndUtc, zone, "yyyy-MM-dd HH:mm")} ({report.TimeZone})";
 
-        return new Document(
-            heading,
-            [
-                SummarySection(report),
-                AudienceSection(report),
-                LearningSection(report),
-                SourcesSectionOf(report),
-                LocationsSectionOf(report),
-                AttentionSection(report, adminBaseUrl),
-                ReliabilitySection(report),
-                FooterSection(report)
-            ]);
+        List<Section> sections =
+        [
+            SummarySection(report),
+            AudienceSection(report),
+            LearningSection(report),
+            SourcesSectionOf(report),
+            LocationsSectionOf(report),
+            AttentionSection(report, adminBaseUrl),
+            ReliabilitySection(report),
+            FooterSection(report)
+        ];
+        if (report.Current.Problems?.Feedback is { Count: > 0 } feedback)
+        {
+            List<Block> blocks = [new FeedbackList(feedback)];
+            if (ValidBaseUrl(adminBaseUrl) is { } baseUrl)
+            {
+                blocks.Add(new Links([("View all feedback", $"{baseUrl}/admin/feedback")]));
+            }
+
+            sections.Add(new Section($"User Feedback ({feedback.Count} new)", blocks));
+        }
+
+        return new Document(heading, sections);
     }
 
     private static Section SummarySection(DigestReport report)
@@ -478,6 +491,16 @@ internal static class DailyDigestRenderer
                         }
 
                         break;
+                    case FeedbackList feedback:
+                        foreach (FeedbackExcerpt item in feedback.Items)
+                        {
+                            foreach (string line in Wrap($"- {item.Type}: {item.Message}", TextWidth - 2, splitLongWords: true))
+                            {
+                                text.AppendLine("  " + line);
+                            }
+                        }
+
+                        break;
                     case Links links:
                         foreach ((string label, string url) in links.Items)
                         {
@@ -529,7 +552,7 @@ internal static class DailyDigestRenderer
     private static string Truncate(string value, int width) =>
         value.Length <= width ? value : value[..Math.Max(1, width - 3)] + "...";
 
-    private static List<string> Wrap(string text, int width)
+    private static List<string> Wrap(string text, int width, bool splitLongWords = false)
     {
         List<string> lines = [];
         StringBuilder current = new();
@@ -546,7 +569,25 @@ internal static class DailyDigestRenderer
                 current.Append(' ');
             }
 
-            current.Append(word);
+            if (splitLongWords && word.Length > width)
+            {
+                TextElementEnumerator elements = StringInfo.GetTextElementEnumerator(word);
+                while (elements.MoveNext())
+                {
+                    string element = elements.GetTextElement();
+                    if (current.Length > 0 && current.Length + element.Length > width)
+                    {
+                        lines.Add(current.ToString());
+                        current.Clear();
+                    }
+
+                    current.Append(element);
+                }
+            }
+            else
+            {
+                current.Append(word);
+            }
         }
 
         if (current.Length > 0)
@@ -587,6 +628,16 @@ internal static class DailyDigestRenderer
                         break;
                     case Table table:
                         HtmlTable(html, table);
+                        break;
+                    case FeedbackList feedback:
+                        html.Append("<ul style=\"padding-left:20px;font-size:14px;line-height:1.45;overflow-wrap:anywhere;\">");
+                        foreach (FeedbackExcerpt item in feedback.Items)
+                        {
+                            html.Append("<li><strong>").Append(Encode(item.Type)).Append(":</strong> ")
+                                .Append(Encode(item.Message)).Append("</li>");
+                        }
+
+                        html.Append("</ul>");
                         break;
                     case Links links:
                         html.Append("<p style=\"margin:8px 0;font-size:15px;line-height:1.6;\">");
