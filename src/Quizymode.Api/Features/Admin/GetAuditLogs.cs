@@ -105,13 +105,17 @@ public static class GetAuditLogs
             // Resolve excluded user IDs from config and apply exclusion filter
             if (options.ExcludedEmails.Count > 0)
             {
-                List<string> normalizedExcluded = options.ExcludedEmails
-                    .Select(e => e.Trim().ToLowerInvariant())
-                    .ToList();
-                List<Guid> excludedUserIds = await db.Users
-                    .Where(u => u.Email != null && normalizedExcluded.Contains(u.Email.ToLower()))
-                    .Select(u => u.Id)
-                    .ToListAsync(cancellationToken);
+                // Database case folding depends on the provider and collation. Use the configured ordinal comparer.
+                List<Guid> excludedUserIds = [];
+                await foreach (var user in db.Users.Where(u => u.Email != null).Select(u => new { u.Id, Email = u.Email! })
+                    .AsAsyncEnumerable().WithCancellation(cancellationToken))
+                {
+                    if (options.ExcludedEmails.Contains(user.Email))
+                    {
+                        excludedUserIds.Add(user.Id);
+                    }
+                }
+
                 if (excludedUserIds.Count > 0)
                 {
                     query = query.Where(a => !a.UserId.HasValue || !excludedUserIds.Contains(a.UserId.Value));

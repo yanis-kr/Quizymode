@@ -58,7 +58,23 @@ test("the parameter table matches the secret options the API reads", () => {
   const grafana = sources.GrafanaCloud.match(/public string (ApiKey)\s*\{/);
   assert.ok(grafana, "GrafanaCloud ApiKey property expected");
   expected.add("GrafanaCloud/ApiKey");
+  const audit = read("src/Quizymode.Api/Shared/Options/AuditLogsOptions.cs").match(/ExcludedEmailsKey = "([^"]+)"/);
+  assert.ok(audit, "the audit exclusion configuration key is defined");
+  expected.add(audit[1].replaceAll(":", "/"));
   assert.deepEqual([...new Set(table)].sort(), [...expected].sort());
+});
+
+test("audit exclusion read-back uses exact-name metadata and the runtime key name (#977)", () => {
+  const auditSection = doc.match(/^## Audit log exclusions.*\n([\s\S]+?)^## /m)?.[1];
+  assert.ok(auditSection);
+  const metadata = auditSection.split("\n").find((line) => line.startsWith("aws ssm"));
+  assert.equal(metadata, "aws ssm describe-parameters --region us-east-1 --parameter-filters 'Key=Name,Option=Equals,Values=/quizymode/prod/AuditLogs/ExcludedEmails' --query 'Parameters[0].{Name:Name,Type:Type,Version:Version}' --output json");
+  assert.match(auditSection, /\bSecureString\b/);
+  assert.match(auditSection, /Configuration loaded from SSM/);
+  assert.match(auditSection, /AuditLogs:ExcludedEmails/);
+  assert.match(auditSection, /obsolete/);
+  const appsettings = JSON.parse(read("src/Quizymode.Api/appsettings.json"));
+  assert.equal(appsettings.AuditLogs?.ExcludedEmails, undefined);
 });
 
 test("LIGHTSAIL.md links to the runbook", () => {
