@@ -11,6 +11,7 @@ import {
   sections,
 } from "./generate-user-guide.js";
 import { readCaptureReport, screenshotRoot, shotStatus } from "./user-guide-capture-report.js";
+import { faqEntries } from "./user-guide-faq.js";
 import { DEFAULT_THEME, THEMES, pickShot, publishedAssetPath } from "./user-guide-themes.js";
 
 const VIEWPORT_KEYS = ["desktop", "mobile"];
@@ -278,6 +279,10 @@ function buildIndexHtml(manifest, options) {
     })
     .join("\n");
 
+  const faqHtml = faqEntries
+    .map(({ question, answer }) => `<h3>${escapeHtml(question)}</h3>\n<p>${escapeHtml(answer)}</p>`)
+    .join("\n");
+
   return `<!doctype html>
 <html lang="en">
   <head>
@@ -322,11 +327,18 @@ function buildIndexHtml(manifest, options) {
         <h2>Sections</h2>
         <ul>
           ${toc}
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
 
       <main class="guide-content">
         ${sectionsHtml}
+        <section class="guide-section guide-faq" aria-labelledby="faq">
+          <div class="guide-section__heading">
+            <h2 id="faq">FAQ</h2>
+          </div>
+          ${faqHtml}
+        </section>
       </main>
     </div>
 
@@ -579,7 +591,8 @@ a {
   text-transform: uppercase;
 }
 
-.guide-step h3 {
+.guide-step h3,
+.guide-faq h3 {
   font-size: 1.05rem;
   color: var(--text);
 }
@@ -588,6 +601,12 @@ a {
   margin: 6px 0 0;
   line-height: 1.65;
   font-size: 0.92rem;
+}
+
+.guide-faq p {
+  max-width: 68ch;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .guide-step__figure {
