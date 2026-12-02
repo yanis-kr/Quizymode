@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Services;
 using Quizymode.Api.Services.Taxonomy;
@@ -23,7 +24,7 @@ internal static partial class StartupExtensions
         builder.Services.Configure<TaxonomyOptions>(builder.Configuration.GetSection(TaxonomyOptions.SectionName));
         builder.Services.Configure<GitHubSeedSyncOptions>(builder.Configuration.GetSection(GitHubSeedSyncOptions.SectionName));
         builder.Services.Configure<TextModerationOptions>(builder.Configuration.GetSection(TextModerationOptions.SectionName));
-        builder.Services.Configure<AuditLogsOptions>(builder.Configuration.GetSection(AuditLogsOptions.SectionName));
+        builder.Services.AddSingleton(Options.Create(AuditLogsOptions.FromConfiguration(builder.Configuration)));
         builder.Services.AddSingleton<ITaxonomyRegistry, TaxonomyRegistry>();
         // Global search (#319): in-memory topic index plus lazily refreshed public item counts.
         builder.Services.AddSingleton<ITaxonomySearchIndex, TaxonomySearchIndex>();

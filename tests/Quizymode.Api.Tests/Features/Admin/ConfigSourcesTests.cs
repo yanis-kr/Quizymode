@@ -3,10 +3,15 @@ using System.Text.Json;
 using Amazon.SimpleSystemsManagement;
 using Amazon.SimpleSystemsManagement.Model;
 using FluentAssertions;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Moq;
 using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Shared.Configuration;
+using Quizymode.Api.Shared.Options;
+using Quizymode.Api.StartupExtensions;
 using Quizymode.Api.Tests.TestFixtures;
 using Serilog;
 using Serilog.Core;
@@ -21,7 +26,7 @@ public sealed class ConfigSourcesTests : DatabaseTestFixture
     private const string Canary = "CANARY-sk-not-a-real-secret-123";
     private const string Prefix = "/quizymode/prod/";
 
-    private static Parameter P(string name, string value) => new() { Name = Prefix + name, Value = value };
+    private static Parameter P(string name, string value) => new() { Name = Prefix + name, Type = ParameterType.SecureString, Value = value };
 
     private static IConfigurationRoot Build(Mock<IAmazonSimpleSystemsManagement> client, Dictionary<string, string?>? env = null)
     {
@@ -54,16 +59,100 @@ public sealed class ConfigSourcesTests : DatabaseTestFixture
         client.Verify(c => c.GetParametersByPathAsync(It.Is<GetParametersByPathRequest>(r => r.Recursive == true && r.WithDecryption == true && r.Path == Prefix), default), Times.Exactly(2));
     }
 
+
     [Fact]
-    public void ClientFailure_FailsFast_WithTypeAndPrefixOnly()
+    public void AuditExclusions_ReadsOneSecureStringAtStartupAndUsesChangesOnFreshStartup()
     {
+        const string original = "  one@example.test, TWO@example.test, one@EXAMPLE.test, , ";
+        const string updated = "three@example.test";
+        string scalar = original;
         Mock<IAmazonSimpleSystemsManagement> client = new();
         client.Setup(c => c.GetParametersByPathAsync(It.IsAny<GetParametersByPathRequest>(), default))
-            .ThrowsAsync(new AmazonSimpleSystemsManagementException($"denied {Canary}"));
+            .ReturnsAsync(() => new GetParametersByPathResponse
+            {
+                Parameters = [P("AuditLogs/ExcludedEmails", scalar), P("AuditLogs/ExcludedEmails/0", "old@example.test")],
+            });
+
+        IConfigurationRoot initialConfig = Build(client, new() { [AuditLogsOptions.ExcludedEmailsKey] = "from-environment@example.test" });
+        initialConfig[AuditLogsOptions.ExcludedEmailsKey].Should().Be(original);
+        AuditLogsOptions firstStartup = StartupAuditOptions(initialConfig);
+        firstStartup.ExcludedEmails.Should().HaveCount(2);
+        firstStartup.ExcludedEmails.Contains("ONE@example.test").Should().BeTrue();
+        firstStartup.ExcludedEmails.Contains("two@example.test").Should().BeTrue();
+        firstStartup.ExcludedEmails.Contains("old@example.test").Should().BeFalse();
+
+        IReadOnlyList<string> keyNames = ConfigSourceReport.SsmKeys(initialConfig);
+        keyNames.Should().Contain(AuditLogsOptions.ExcludedEmailsKey);
+        JsonSerializer.Serialize(keyNames).Should().NotContain("example.test");
+        JsonSerializer.Serialize(ConfigSourceReport.Build(initialConfig)).Should().NotContain("example.test");
+
+        scalar = updated;
+        firstStartup.ExcludedEmails.Contains("three@example.test").Should().BeFalse();
+        StartupAuditOptions(Build(client)).ExcludedEmails.Should().Equal(updated);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData(" , ,, ")]
+    public void AuditExclusions_MissingOrEmptyScalarIgnoresIndexedChildren(string? scalar)
+    {
+        Mock<IAmazonSimpleSystemsManagement> client = new();
+        List<Parameter> parameters = [P("Gemini/ApiKey", Canary), P("AuditLogs/ExcludedEmails/0", "old@example.test")];
+        if (scalar is not null)
+        {
+            parameters.Add(P("AuditLogs/ExcludedEmails", scalar));
+        }
+
+        client.Setup(c => c.GetParametersByPathAsync(It.IsAny<GetParametersByPathRequest>(), default))
+            .ReturnsAsync(new GetParametersByPathResponse { Parameters = parameters });
+
+        IConfigurationRoot config = Build(client);
+        config["Gemini:ApiKey"].Should().Be(Canary);
+        StartupAuditOptions(config).ExcludedEmails.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void AuditExclusions_ParsesManyEntriesWithinTheStandardParameterSize()
+    {
+        string[] entries = Enumerable.Range(0, 300).Select(i => $"u{i}@e.test").ToArray();
+        string scalar = string.Join(',', entries);
+        scalar.Length.Should().BeLessThanOrEqualTo(4096);
+
+        new AuditLogsOptions(scalar).ExcludedEmails.Should().BeEquivalentTo(entries);
+    }
+
+    private static AuditLogsOptions StartupAuditOptions(IConfiguration configuration)
+    {
+        WebApplicationBuilder builder = WebApplication.CreateBuilder();
+        builder.Configuration.Sources.Clear();
+        builder.Configuration.AddConfiguration(configuration);
+        builder.AddCustomServices();
+        using ServiceProvider provider = builder.Services.BuildServiceProvider();
+        return provider.GetRequiredService<IOptions<AuditLogsOptions>>().Value;
+    }
+
+    [Theory]
+    [InlineData("iam")]
+    [InlineData("kms")]
+    [InlineData("network")]
+    public void ClientFailure_FailsFast_WithTypeAndPrefixOnly(string failure)
+    {
+        Exception error = failure switch
+        {
+            "iam" => new AmazonSimpleSystemsManagementException($"permission denied {Canary}"),
+            "kms" => new InvalidKeyIdException($"invalid key {Canary}"),
+            _ => new HttpRequestException($"network failure {Canary}"),
+        };
+
+        Mock<IAmazonSimpleSystemsManagement> client = new();
+        client.Setup(c => c.GetParametersByPathAsync(It.IsAny<GetParametersByPathRequest>(), default))
+            .ThrowsAsync(error);
 
         Action act = () => Build(client);
 
-        act.Should().Throw<InvalidOperationException>().Where(e => e.Message.Contains(Prefix) && e.Message.Contains(nameof(AmazonSimpleSystemsManagementException)) && !e.Message.Contains(Canary));
+        act.Should().Throw<InvalidOperationException>().Where(e => e.Message.Contains(Prefix) && e.Message.Contains(error.GetType().Name) && !e.Message.Contains(Canary));
     }
 
     [Fact]
