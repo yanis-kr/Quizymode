@@ -74,6 +74,24 @@ function studyRoute(mode, leaf, itemId) {
   return `/${mode}/${encodeURIComponent(leaf.subject)}/item/${encodeURIComponent(itemId)}?${query}`;
 }
 
+/** Reserve checks across subjects in ranked order before probing any leaves. */
+function leafCheckBudgets(leaves) {
+  const counts = new Map();
+  for (const leaf of leaves) counts.set(leaf.subject, (counts.get(leaf.subject) ?? 0) + 1);
+  const remainingChecks = new Map();
+  let budget = Math.min(MAX_CHECKED_LEAVES, leaves.length);
+  while (budget > 0) {
+    for (const [subject, count] of counts) {
+      const allotted = remainingChecks.get(subject) ?? 0;
+      if (allotted === count) continue;
+      remainingChecks.set(subject, allotted + 1);
+      budget -= 1;
+      if (budget === 0) break;
+    }
+  }
+  return remainingChecks;
+}
+
 /** Resolve steps in display allocation order against public, deterministically paged catalog results. */
 export async function buildGuidePlan({ taxonomy, popularity, reservedQuestions = [], taxonomyError, getItems }) {
   const leaves = leavesOf(taxonomy);
@@ -95,6 +113,7 @@ export async function buildGuidePlan({ taxonomy, popularity, reservedQuestions =
   const reservedIds = new Set(reservedQuestions.map((item) => item.id));
   const reservedStems = new Set(reservedQuestions.map((item) => questionStem(item.question)));
   const checkedLeaves = new Map();
+  const remainingChecks = leafCheckBudgets(leaves);
   const steps = {};
 
   async function select(quiz) {
@@ -102,7 +121,9 @@ export async function buildGuidePlan({ taxonomy, popularity, reservedQuestions =
       for (const leaf of leaves) {
         if (diversity(leaf, usedSubjects, usedLeaves) !== tier) continue;
         if (!checkedLeaves.has(leaf.path)) {
-          if (checkedLeaves.size >= MAX_CHECKED_LEAVES) continue;
+          const remaining = remainingChecks.get(leaf.subject);
+          if (!remaining) continue;
+          remainingChecks.set(leaf.subject, remaining - 1);
           checkedLeaves.set(leaf.path, await getItems(leaf).catch(() => null));
         }
         const items = checkedLeaves.get(leaf.path);
@@ -130,8 +151,8 @@ export async function buildGuidePlan({ taxonomy, popularity, reservedQuestions =
   }
 
   function unavailable() {
-    const reason = taxonomyError ?? (checkedLeaves.size >= MAX_CHECKED_LEAVES
-      ? `No usable distinct public question among the first ${MAX_CHECKED_LEAVES} checked leaves`
+    const reason = taxonomyError ?? (checkedLeaves.size < leaves.length
+      ? "No usable distinct public question within the catalog check budget"
       : "No usable distinct public question was available");
     return { status: "unavailable", reason };
   }

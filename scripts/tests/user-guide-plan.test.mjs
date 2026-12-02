@@ -125,6 +125,28 @@ test("#949 falls back to ordinal path for equal unranked counts when rankings ar
   }
 });
 
+test("#949 reserves candidate checks for other subjects when the highest-ranked subject has many stale leaves", async () => {
+  const viable = ["alpha", "bravo", "charlie", "delta"];
+  const fixture = taxonomy(
+    ...Array.from({ length: 48 }, (_, index) => ["stale-first", "topic", `stale-${index}`, 20]),
+    ...viable.flatMap((name) => [[name, "topic", "missing", 10], [name, "topic", "usable", 5]]),
+  );
+  const seen = [];
+  const plan = await buildGuidePlan({
+    taxonomy: fixture,
+    popularity: ["stale-first", ...viable],
+    getItems: async (leaf) => {
+      seen.push(leaf.path);
+      return leaf.subtopic === "usable" ? [question(leaf.subject)] : [];
+    },
+  });
+  for (const [index, slug] of [subtopic, list, flashcards, quiz].entries()) {
+    assert.equal(plan.steps[slug].leafPath, `/categories/${viable[index]}/topic/usable`);
+  }
+  assert.equal(seen.length, 48);
+  assert.equal(new Set(seen).size, seen.length);
+});
+
 test("#949 empty catalog reports failed themes and hits the existing key-page gate", async () => {
   const plan = await buildGuidePlan({ taxonomy: taxonomy(), popularity: ["stale"], getItems });
   for (const slug of PLANNED_GUIDE_SLUGS) assert.equal(plan.steps[slug].status, "unavailable");

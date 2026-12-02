@@ -31,6 +31,10 @@ async function serveCaptureFixture(page: Page) {
       };
       applyPreference();
       if (membership) {
+        const add = document.createElement('button');
+        add.title = 'Add to Guide collection';
+        add.textContent = '+';
+        document.querySelector('#membership').append(add);
         const badge = document.createElement('button');
         badge.title = 'Collection: ' + membership + ' (click to view)';
         badge.textContent = membership;
@@ -138,4 +142,32 @@ test("AC 7.1.11 public badge rejection removes stale variants and retains authen
   await saveGuideVariant(page, authenticatedFilename, "items-collection-badges", "light");
   expect(fs.existsSync(authenticatedFilename)).toBe(true);
   await testInfo.attach("authenticated-collection-badge", { path: authenticatedFilename, contentType: "image/png" });
+});
+
+test("#949 signed-in List capture retains Add and rejects account membership badges", async ({ page }, testInfo) => {
+  const slug = "items-add-to-collection";
+  await serveCaptureFixture(page);
+  await page.goto("/categories/geography/capitals/world");
+  await page.evaluate(({ key, collection }) => localStorage.setItem(key, collection), { key: accountKey, collection: unrelatedCollection });
+  await page.reload();
+  const add = page.getByTitle("Add to Guide collection");
+  const badge = page.getByTitle(`Collection: ${unrelatedCollection} (click to view)`);
+  await expect(add).toBeEnabled();
+  await expect(badge).toBeVisible();
+
+  for (const theme of ["dark", "light"] as const) {
+    await setAppTheme(page, theme);
+    const filename = testInfo.outputPath(`${slug}-${theme}.png`);
+    fs.writeFileSync(filename, "stale previous variant");
+    const error = await saveGuideVariant(page, filename, slug, theme).then(() => "", (failure: Error) => failure.message);
+    expect(error).toBe(`${slug}/${theme}: question collection badge is visible`);
+    expect(error).not.toContain(unrelatedCollection);
+    expect(fs.existsSync(filename)).toBe(false);
+  }
+
+  await badge.evaluate((element) => element.remove());
+  await expect(add).toBeEnabled();
+  const filename = testInfo.outputPath(`${slug}-without-membership.png`);
+  await saveGuideVariant(page, filename, slug, "light");
+  expect(fs.existsSync(filename)).toBe(true);
 });
