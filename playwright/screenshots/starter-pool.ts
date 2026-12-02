@@ -130,3 +130,12 @@ export const STARTER_QUESTION_STEM_BY_ID: Readonly<Record<string, string>> = {
   "9c536e25-e9e7-4356-b675-52d729469441": "What is Scotland's national animal?",
   "365b5b12-6803-48e9-b907-2b40c1d487f5": "Which of these keeps for years in a sealed jar without going bad?",
 };
+
+export const FIXED_GUIDE_QUESTION_IDS: Record<string, readonly string[]> = {
+  "item-detail": [STARTER_WORLD_ITEM_IDS.places[0]],
+  "item-rating-five-stars": [STARTER_WORLD_ITEM_IDS.places[1]],
+  "item-comment-added": [STARTER_WORLD_ITEM_IDS.places[2]],
+  "collection-detail": STARTER_WORLD_ITEM_IDS.animals,
+  "collection-detail-flashcards": STARTER_WORLD_ITEM_IDS.time,
+  "collection-detail-quiz": STARTER_WORLD_ITEM_IDS.body,
+};
