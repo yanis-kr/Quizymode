@@ -38,7 +38,7 @@ export async function preparePublicCapture(page: Page, slug: string, settle: () 
 
 /** Remove a previous variant before checking so a rejected shot cannot publish an older PNG. */
 export async function saveGuideVariant(page: Page, filename: string, slug: string, theme: GuideTheme) {
-  if (publicShotSlugs.has(slug)) {
+  if (publicShotSlugs.has(slug) || slug === "items-add-to-collection") {
     fs.rmSync(filename, { force: true });
     const badges = page.locator("button[title^='Collection: '][title$=' (click to view)']");
     for (const badge of await badges.all()) {
