@@ -14,6 +14,7 @@ _Screenshots are captured from the live site and published to [GitHub Pages](htt
 - [Collections](#collections)
 - [Adding Questions](#adding-questions)
 - [Other Pages](#other-pages)
+- [FAQ](#faq)
 
 ## Home
 
@@ -211,3 +212,16 @@ The Create Question form lets you write a single quiz question from scratch. Fil
 
 ![Feedback](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/31.feedback.png "Feedback")
 
+## FAQ
+
+### Why can’t I hear questions read aloud on my phone?
+
+If you’re using an iPhone, turn off Silent Mode and tap the speaker icon again.
+
+### Why can’t I see my saved collections on another device?
+
+If you bookmarked collections while signed out, they’re saved in that browser. Sign in there to add them to your account.
+
+### Why does my starter quiz score show fewer questions than I saw?
+
+Skipped questions don’t count toward your score. If you skip one of five and get the other four right, your score is 4 out of 4.
