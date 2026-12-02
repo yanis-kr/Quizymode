@@ -260,6 +260,30 @@ describe("CollectionsPage", () => {
     });
   });
 
+  it("reports a refused browser bookmark without confirming a save (#967)", async () => {
+    window.localStorage.clear();
+    mockUseAuth.mockReturnValue({ isAuthenticated: false, userId: null, isAdmin: false });
+    mockDiscover.mockResolvedValue({
+      items: [{ id: "00000000-0000-4000-8000-00000000000d", name: "Public Set", itemCount: 4, createdBy: "someone", createdAt: "2024-01-01T00:00:00Z", isBookmarked: false }],
+      total: 1, page: 1, pageSize: 10,
+    });
+    renderPage();
+    const bookmark = await screen.findByTitle("Bookmark collection");
+    const original = Storage.prototype.setItem;
+    const save = vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (this: Storage, key, value) {
+      if (key === "quizymode.bookmarks.v1") throw new DOMException("Storage is unavailable", "QuotaExceededError");
+      original.call(this, key, value);
+    });
+    try {
+      fireEvent.click(bookmark);
+      expect(await screen.findByText("Could not save this bookmark in this browser.")).toBeVisible();
+      expect(screen.queryByText("Bookmarks saved in this browser")).toBeNull();
+      expect(screen.getByTitle("Bookmark collection")).toBeVisible();
+    } finally {
+      save.mockRestore();
+    }
+  });
+
   it("lets a guest bookmark a public collection in this browser and see it under Bookmarked (AC 1.15.2, 1.15.3)", async () => {
     window.localStorage.clear();
     mockUseAuth.mockReturnValue({ isAuthenticated: false, userId: null, isAdmin: false });
