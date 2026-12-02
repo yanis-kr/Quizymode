@@ -9735,7 +9735,22 @@
             "$ref": "#/components/schemas/System.Boolean"
           }
         },
-        "description": "Aggregate-only digest numbers (#509). A null section means \"unavailable\" (the query failed), which is different from zero.\nThe whole report is persisted as JSON so every send attempt renders identical text."
+        "description": "Digest metrics and feedback excerpts (#509). A null section means \"unavailable\" (the query failed), which is different from zero.\nThe whole report is persisted as JSON so every send attempt renders identical text."
+      },
+      "Quizymode.Api.Features.Admin.DailyDigest.FeedbackExcerpt": {
+        "required": [
+          "type",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "message": {
+            "$ref": "#/components/schemas/System.String"
+          }
+        }
       },
       "Quizymode.Api.Features.Admin.DailyDigest.LocationBreakdown": {
         "required": [
@@ -9819,6 +9834,16 @@
           },
           "pictureReports": {
             "$ref": "#/components/schemas/System.Int32"
+          },
+          "feedback": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.DailyDigest.FeedbackExcerpt"
+              }
+            ]
           }
         }
       },
@@ -21370,6 +21395,12 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.DailyDigest.DailyDigestAdmin.RunResponse"
+        }
+      },
+      "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.DailyDigest.FeedbackExcerpt": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.DailyDigest.FeedbackExcerpt"
         }
       },
       "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.DailyDigest.LocationRow": {
