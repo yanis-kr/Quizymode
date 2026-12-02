@@ -73,6 +73,14 @@ test("#949 plans coherent routes and ranks subjects before count and ordinal lea
   assert.equal(changedCatalog.steps[topic].route, "/categories/science/new-branch");
 });
 
+test("#949 plans a quiz cold entry that preserves the chosen public question outside the random draw", async () => {
+  const plan = await buildGuidePlan({ taxonomy: examples, popularity: ["science", "music"], getItems });
+  assert.equal(plan.steps[quiz].route, "/quiz/history/item/rome");
+  assert.equal(plan.steps[quiz].leafPath, "/categories/history/places/rome");
+  assert.deepEqual(plan.steps[quiz].questionIds, ["rome"]);
+  assert.equal(new URL(plan.steps[flashcards].route, "https://example.test").searchParams.get("nav"), "color,green");
+});
+
 test("#949 skips zero-count, broken, private, incomplete and reserved questions and reuses cached reads", async () => {
   const seen = new Map();
   const fixture = taxonomy(

@@ -70,8 +70,12 @@ function listRoute(path, position, signedIn) {
 }
 
 function studyRoute(mode, leaf, itemId) {
+  const route = `/${mode}/${encodeURIComponent(leaf.subject)}/item/${encodeURIComponent(itemId)}`;
+  // The quiz cold-entry contract seeds a linked item for the category scope only (AC 3.6.17).
+  // A nav filter can replace it with a random question. Keep the leaf in the plan's metadata.
+  if (mode === "quiz") return route;
   const query = new URLSearchParams({ nav: `${leaf.topic},${leaf.subtopic}` });
-  return `/${mode}/${encodeURIComponent(leaf.subject)}/item/${encodeURIComponent(itemId)}?${query}`;
+  return `${route}?${query}`;
 }
 
 /** Reserve checks across subjects in ranked order before probing any leaves. */
