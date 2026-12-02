@@ -138,15 +138,19 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
     public async Task Retry_AfterAFailure_SendsTheSameBodyAsTheFirstAttempt()
     {
         await SeedActivityAsync();
+        const string email = "å@example.test";
+        const string compactId = "0123456789ab4def8123456789abcdef";
         FeedbackSubmission feedback = new()
         {
-            Id = Guid.NewGuid(), Type = "reportIssue", PageUrl = "/", Details = "Original feedback", CreatedAt = Start.AddHours(10)
+            Id = Guid.NewGuid(), Type = "reportIssue", PageUrl = "/",
+            Details = $"Original feedback {email} {compactId}", CreatedAt = Start.AddHours(10)
         };
         DbContext.FeedbackSubmissions.Add(feedback);
         await DbContext.SaveChangesAsync();
         _email.Succeed = false;
         await TickAsync(Due);
         string persisted = (await ScheduledRowAsync(ReportDay)).SummaryJson!;
+        persisted.Should().Contain("Original feedback [email] [id]").And.NotContainAny(email, compactId);
         DbContext.PageViews.Add(Hit("late", Start.AddHours(12)));
         feedback.Details = "Edited feedback";
         await DbContext.SaveChangesAsync();
@@ -157,8 +161,10 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
         _email.Sent.Should().HaveCount(1);
         DailyDigestService service = Service();
         DailyDigestService.Rendered original = service.Render(DailyDigestService.Deserialize(persisted));
-        _email.Sent[0].Body.Should().Be(original.Body).And.Contain("Original feedback").And.NotContain("Edited feedback");
-        _email.SentHtml[0].Should().Be(original.Html).And.Contain("Original feedback").And.NotContain("Edited feedback");
+        _email.Sent[0].Body.Should().Be(original.Body).And.Contain("Original feedback [email] [id]")
+            .And.NotContainAny("Edited feedback", email, compactId);
+        _email.SentHtml[0].Should().Be(original.Html).And.Contain("Original feedback [email] [id]")
+            .And.NotContainAny("Edited feedback", email, compactId);
         (await ScheduledRowAsync(ReportDay)).Status.Should().Be(DailyDigestRunStatus.Sent);
     }
 

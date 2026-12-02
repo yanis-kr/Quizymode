@@ -569,13 +569,28 @@ internal static partial class DailySummaryBuilder
         _ => "General feedback"
     };
 
-    [GeneratedRegex(@"\b[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}\b")]
+    // .NET regex categories work on UTF-16 units. Treat supplementary Unicode characters as whole email units.
+    private const string SupplementaryEmailUnit = @"[\uD800-\uDBFF][\uDC00-\uDFFF]";
+    private const string EmailDomainUnit = @"(?:[\p{L}\p{M}\p{N}-]|" + SupplementaryEmailUnit + ")";
+
+    [GeneratedRegex(
+        @"(?:(?:[\p{L}\p{M}\p{N}.!#$%&'*+/=?^_`{|}~-]|" + SupplementaryEmailUnit + @")+|""(?:[^""\r\n\\]|\\[^\r\n])*"")@(?:" +
+        EmailDomainUnit + @"+(?:\." + EmailDomainUnit + @"+)+|\[(?:IPv6:)?[0-9A-F:.]+\])",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking)]
+    private static partial Regex FeedbackEmailPattern();
+
+    [GeneratedRegex(
+        @"(?<![0-9a-f])(?:[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}|[0-9a-f]{32})(?![0-9a-f])" +
+        @"|\{\s*0x[0-9a-f]{8}\s*,\s*0x[0-9a-f]{4}\s*,\s*0x[0-9a-f]{4}\s*,\s*" +
+        @"\{\s*(?:0x[0-9a-f]{2}\s*,\s*){7}0x[0-9a-f]{2}\s*\}\s*\}",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex FeedbackGuidPattern();
 
     internal static string FeedbackMessageExcerpt(string message)
     {
         const int maxCharacters = 80;
-        string sanitized = FeedbackGuidPattern().Replace(ReportClientError.Sanitize(message), "[id]");
+        string withoutEmails = FeedbackEmailPattern().Replace(message, "[email]");
+        string sanitized = FeedbackGuidPattern().Replace(ReportClientError.Sanitize(withoutEmails), "[id]");
         string singleLine = string.Join(' ', sanitized.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
         int[] boundaries = StringInfo.ParseCombiningCharacters(singleLine);
         return boundaries.Length <= maxCharacters ? singleLine : singleLine[..boundaries[maxCharacters - 1]] + "…";

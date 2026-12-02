@@ -92,6 +92,37 @@ public sealed class DailyDigestRendererTests
         DailySummaryBuilder.FeedbackMessageExcerpt(exactlyEighty + "x").Should().Be(prefix + element + "\u2026");
     }
 
+    [Theory]
+    [InlineData("å@example.test")]
+    [InlineData("user@bücher.de")]
+    [InlineData("𠮷@example.test")]
+    [InlineData("user@𠮷.example")]
+    [InlineData("\"first last\"@example.test")]
+    [InlineData("user@[127.0.0.1]")]
+    public void FeedbackExcerpt_RedactsRecognizableEmail(string address)
+    {
+        DailySummaryBuilder.FeedbackMessageExcerpt($"See {address}.").Should().Be("See [email].");
+    }
+
+    [Theory]
+    [InlineData("D")]
+    [InlineData("N")]
+    [InlineData("B")]
+    [InlineData("P")]
+    [InlineData("X")]
+    public void FeedbackExcerpt_RedactsStandardGuidFormats(string format)
+    {
+        string id = Guid.Parse("01234567-89ab-4def-8123-456789abcdef").ToString(format);
+        DailySummaryBuilder.FeedbackMessageExcerpt($"Reference {id}.").Should().Contain("[id]").And.NotContain(id);
+    }
+
+    [Fact]
+    public void FeedbackExcerpt_RedactsGuidAfterAnIdentifierPrefix()
+    {
+        const string id = "01234567-89ab-4def-8123-456789abcdef";
+        DailySummaryBuilder.FeedbackMessageExcerpt($"Use session_{id}.").Should().Be("Use session_[id].");
+    }
+
     [Fact]
     public void Feedback_IsLastInBothBodies_AndHtmlEncodesTheMessage()
     {
