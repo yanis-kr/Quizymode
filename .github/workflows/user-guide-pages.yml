@@ -72,6 +72,7 @@ jobs:
             'scripts/evaluate-user-guide-capture.js'
             'scripts/generate-user-guide.js'
             'scripts/user-guide-capture-report.js'
+            'scripts/user-guide-faq.js'
             'scripts/wait-for-production-ready.js'
             '.github/workflows/user-guide-pages.yml'
           )

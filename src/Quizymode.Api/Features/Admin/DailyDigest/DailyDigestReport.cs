@@ -3,7 +3,7 @@ using Quizymode.Api.Services;
 namespace Quizymode.Api.Features.Admin.DailyDigest;
 
 /// <summary>
-/// Aggregate-only digest numbers (#509). A null section means "unavailable" (the query failed), which is different from zero.
+/// Digest metrics and feedback excerpts (#509). A null section means "unavailable" (the query failed), which is different from zero.
 /// The whole report is persisted as JSON so every send attempt renders identical text.
 /// </summary>
 internal sealed record DigestReport(
@@ -76,7 +76,10 @@ internal sealed record ProblemsSection(
     int NewErrorGroups,
     int ProblemReports,
     int OtherFeedback,
-    int PictureReports);
+    int PictureReports,
+    List<FeedbackExcerpt>? Feedback = null);
+
+internal sealed record FeedbackExcerpt(string Type, string Message);
 
 internal sealed record WaitingSection(
     int ItemsToReview,

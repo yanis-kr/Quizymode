@@ -250,12 +250,20 @@ public sealed class TrafficClassDigestTests : DatabaseTestFixture
         DbContext.PageViews.AddRange(
             Hit("fb-aud", Mid, trafficClass: TrafficClassifier.Audience),
             Hit("fb-auto", Mid, isInternal: true, trafficClass: TrafficClassifier.Automated),
-            Hit("fb-bot", Mid, isBot: true, trafficClass: TrafficClassifier.KnownBot));
+            Hit("fb-bot", Mid, isBot: true, trafficClass: TrafficClassifier.KnownBot),
+            Hit("fb-maintainer", Mid, isInternal: true, trafficClass: TrafficClassifier.Maintainer));
+        Guid internalUserId = Guid.NewGuid();
+        DbContext.Users.Add(new User { Id = internalUserId, Subject = "internal-feedback-test", IsInternal = true, CreatedAt = Mid });
+        await DbContext.SaveChangesAsync();
         DbContext.FeedbackSubmissions.AddRange(
-            Feedback("fb-aud", "reportIssue"),
+            new FeedbackSubmission { Id = Guid.NewGuid(), SessionId = "fb-aud", Type = "reportIssue", Details = "At start", PageUrl = "/", CreatedAt = Start },
             Feedback("fb-auto", "reportIssue"),
             Feedback("fb-bot", "generalFeedback"),
-            Feedback(null, "generalFeedback"));
+            Feedback("fb-maintainer", "generalFeedback"),
+            new FeedbackSubmission { Id = Guid.NewGuid(), UserId = internalUserId, Type = "reportIssue", PageUrl = "/", CreatedAt = Mid },
+            new FeedbackSubmission { Id = Guid.NewGuid(), Type = "generalFeedback", Details = "Newer and reviewed", PageUrl = "/", CreatedAt = Mid, Status = FeedbackStatus.Reviewed },
+            new FeedbackSubmission { Id = Guid.NewGuid(), Type = "generalFeedback", PageUrl = "/", CreatedAt = End },
+            new FeedbackSubmission { Id = Guid.NewGuid(), Type = "generalFeedback", PageUrl = "/", CreatedAt = Start.AddSeconds(-1) });
         await DbContext.SaveChangesAsync();
 
         DaySummary day = await BuildAsync();
@@ -265,7 +273,14 @@ public sealed class TrafficClassDigestTests : DatabaseTestFixture
 
         DailyDigestComposer composer = new(DbContext, new FakeClock(End.AddHours(2)), NullLogger<DailyDigestComposer>.Instance);
         DigestReport report = await composer.ComposeDailyAsync(new DateOnly(2026, 11, 6), TimeZoneInfo.FindSystemTimeZoneById("America/Chicago"), CancellationToken.None);
-        report.Waiting!.NewFeedback.Should().Be(4);
+        report.Waiting!.NewFeedback.Should().Be(7);
+        FeedbackExcerpt[] expected = [new("General feedback", "Newer and reviewed"), new("Report issue", "At start")];
+        report.Current.Problems!.Feedback.Should().Equal(expected);
+
+        DigestReport adHoc = await composer.ComposeWindowAsync(Start, End, TimeZoneInfo.Utc, CancellationToken.None);
+        adHoc.Current.Problems!.Feedback.Should().Equal(expected);
+        DigestReport empty = await composer.ComposeWindowAsync(End.AddHours(1), End.AddHours(2), TimeZoneInfo.Utc, CancellationToken.None);
+        empty.Current.Problems!.Feedback.Should().BeNull();
     }
 
     [Fact]

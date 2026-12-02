@@ -17,6 +17,7 @@ Names only, taken from the options classes and `LlmVendors`. All are secret. The
 | Parameter | Configuration key |
 |---|---|
 | `/quizymode/prod/ConnectionStrings/PostgreSQL` | `ConnectionStrings:PostgreSQL` |
+| `/quizymode/prod/AuditLogs/ExcludedEmails` | `AuditLogs:ExcludedEmails` (optional) |
 | `/quizymode/prod/Media/S3/AccessKeyId` | `Media:S3:AccessKeyId` |
 | `/quizymode/prod/Media/S3/SecretAccessKey` | `Media:S3:SecretAccessKey` |
 | `/quizymode/prod/Email/Smtp/Password` | `Email:Smtp:Password` |
@@ -55,6 +56,20 @@ It prints the name and the new version, deletes nothing, and refuses a name outs
 ```
 
 Both print `Name`, `Type`, `Version` and nothing else.
+
+## Audit log exclusions (#977)
+
+Use the single optional Standard-tier `SecureString` named `/quizymode/prod/AuditLogs/ExcludedEmails`. Its value is one comma-separated list of email addresses. The API trims the entries, ignores empty entries, and compares whole addresses case-insensitively. A missing or empty scalar applies no exclusions. The indexed `/AuditLogs/ExcludedEmails/<index>` approach in older #907 notes is obsolete.
+
+Edit the list through the existing hidden-prompt or private-file process. Restart the API or redeploy the same image to pick up the edited value. The provider reads SSM at startup.
+
+Use this exact-name metadata check and confirm the type is `SecureString`:
+
+```powershell
+aws ssm describe-parameters --region us-east-1 --parameter-filters 'Key=Name,Option=Equals,Values=/quizymode/prod/AuditLogs/ExcludedEmails' --query 'Parameters[0].{Name:Name,Type:Type,Version:Version}' --output json
+```
+
+For runtime evidence, confirm the deployed version and successful `/health` response. Find the startup diagnostic `Configuration loaded from SSM` for that release and record only the presence of the key name `AuditLogs:ExcludedEmails`. Keep the list and production audit entries out of release evidence. If the application rolls back, retain the parameter for the next deploy. Removal of any obsolete indexed parameter is a separate operation.
 
 ## IAM user `quizymode-api-config` (the API's reader)
 
@@ -97,7 +112,7 @@ If this succeeds, no KMS statement is needed. If it fails with `AccessDeniedExce
 
 ## Cut-over and rollback
 
-1. Store every parameter in the table above (the rotation tool in `docs/infra/ROTATION.md` can create new values straight into SSM later).
+1. Store the required parameters in the table above (the rotation tool in `docs/infra/ROTATION.md` can create new values straight into SSM later).
 2. Store the bootstrap pair under `/quizymode/deploy/`.
 3. Set `APP_Config__Ssm__Enabled=true`, `APP_Config__Ssm__Region`, `APP_Config__Ssm__AccessKeyId`, `APP_Config__Ssm__SecretAccessKey` on the container and deploy. Check the startup log line `Configuration loaded from SSM` and `GET /admin/config-sources` (names and sources, no values).
 4. Keep the old environment values until the API has run on SSM for a while.

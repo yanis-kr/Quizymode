@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
@@ -27,30 +27,29 @@ vi.mock("@/features/feedback/components/FeedbackDialog", () => ({ default: () =>
 
 const DONATION_URL = "https://ko-fi.com/example";
 
-function renderShell(): void {
-  renderShellWithUnmount();
-}
-
-function renderShellWithUnmount(): { unmount: () => void } {
+function renderShell(route = "/about"): HTMLElement {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
+  const { container } = render(
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={["/about"]}>
+        <MemoryRouter initialEntries={[route]}>
           <Layout>
-            <AboutPage />
+            {route === "/about" ? <AboutPage /> : <h1>Regular page</h1>}
           </Layout>
         </MemoryRouter>
       </QueryClientProvider>
     </HelmetProvider>
   );
+  return container;
 }
 
-function donationLinks(): HTMLElement[] {
-  return screen.queryAllByRole("link", { name: /support Quizymode/i });
+function linksWithHref(root: HTMLElement, href: string): HTMLAnchorElement[] {
+  return Array.from(root.querySelectorAll<HTMLAnchorElement>("a[href]")).filter(
+    (link) => link.getAttribute("href") === href,
+  );
 }
 
-describe("donation link rendering (#497)", () => {
+describe("donation link rendering (#971)", () => {
   beforeEach(() => {
     installMemoryLocalStorage();
     vi.stubGlobal("__ABOUT_HTML__", "<p>About body</p>");
@@ -64,65 +63,38 @@ describe("donation link rendering (#497)", () => {
     vi.unstubAllGlobals();
   });
 
-  it("A1: renders no donation link in the footer or About when VITE_DONATION_URL is unset", () => {
-    vi.stubEnv("VITE_DONATION_URL", "");
-    renderShell();
-    expect(donationLinks()).toHaveLength(0);
-    expect(screen.queryByText(/not tax-deductible/)).not.toBeInTheDocument();
-  });
-
-  it("A2: renders footer and About links with href, target, rel and aria-label when set to https", () => {
+  it.each(["/featured", "/about"])("keeps the only donation link in the footer on %s, including with the menu open", (route) => {
     vi.stubEnv("VITE_DONATION_URL", DONATION_URL);
-    renderShell();
-    const links = donationLinks();
-    expect(links).toHaveLength(2);
-    for (const link of links) {
-      expect(link).toHaveAttribute("href", DONATION_URL);
-      expect(link).toHaveAttribute("target", "_blank");
-      expect(link).toHaveAttribute("rel", "noopener noreferrer");
-      // The About link shows the host as its text, so its name starts with it (AC 3.0.42); the footer link does not.
-      expect(link).toHaveAttribute(
-        "aria-label",
-        link.textContent === "ko-fi.com"
-          ? "ko-fi.com: support Quizymode (opens in a new tab)"
-          : "Support Quizymode (opens ko-fi.com in a new tab)",
-      );
-    }
+    const container = renderShell(route);
+    const nav = screen.getByRole("navigation");
+    expect(linksWithHref(nav, "/games")).toHaveLength(1);
+    expect(linksWithHref(nav, DONATION_URL)).toHaveLength(0);
+
+    const menu = within(nav).getByRole("button", { name: "Open main menu" });
+    fireEvent.click(menu);
+    expect(menu).toHaveAttribute("aria-expanded", "true");
+    expect(linksWithHref(nav, "/games")).toHaveLength(2);
+    expect(linksWithHref(nav, DONATION_URL)).toHaveLength(0);
+    expect(within(nav).queryByRole("link", { name: /Ideas/ })).not.toBeInTheDocument();
+
+    const footer = screen.getByRole("contentinfo");
+    const link = within(footer).getByRole("link", { name: "Support Quizymode (opens ko-fi.com in a new tab)" });
+    expect(linksWithHref(container, DONATION_URL)).toEqual([link]);
+    expect(link).toHaveTextContent(/^Support Quizymode$/);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
 
-  it("A5: the top navigation shows an external Support link naming the host when set, and omits it when unset (#497 AC-10)", () => {
-    vi.stubEnv("VITE_DONATION_URL", DONATION_URL);
-    const { unmount } = renderShellWithUnmount();
-    const navLink = screen.getByRole("link", { name: "Support on ko-fi.com (opens in a new tab)" });
-    expect(navLink).toHaveTextContent("Support");
-    expect(navLink).toHaveAttribute("href", DONATION_URL);
-    expect(navLink).toHaveAttribute("target", "_blank");
-    expect(navLink).toHaveAttribute("rel", "noopener noreferrer");
-    expect(screen.queryByRole("link", { name: /Ideas/ })).not.toBeInTheDocument();
-    unmount();
-    vi.stubEnv("VITE_DONATION_URL", "");
-    renderShell();
-    expect(screen.queryByRole("link", { name: /^Support on / })).not.toBeInTheDocument();
-  });
-
-  it.each(["http://ko-fi.com/example", "javascript:alert(1)", "not a url"])(
-    "A3: hides the link for invalid value %s",
+  it.each(["", "   ", "http://ko-fi.com/example", "javascript:alert(1)", "not a url"])(
+    "hides the footer link and About disclosure for blank or invalid value %j",
     (value) => {
       vi.stubEnv("VITE_DONATION_URL", value);
-      renderShell();
-      expect(donationLinks()).toHaveLength(0);
-    }
+      const container = renderShell();
+      expect(linksWithHref(container, value)).toHaveLength(0);
+      expect(screen.queryByRole("link", { name: /support Quizymode/i })).not.toBeInTheDocument();
+      expect(screen.queryByText(/not tax-deductible/)).not.toBeInTheDocument();
+    },
   );
-
-  it("A4: About copy says donations are voluntary once, non-refundable and not tax-deductible", () => {
-    vi.stubEnv("VITE_DONATION_URL", DONATION_URL);
-    renderShell();
-    const paragraph = screen.getByText(/Quizymode is free to use/).closest("p");
-    const text = paragraph?.textContent ?? "";
-    expect(text).toContain("Donations are not tax-deductible.");
-    expect(text.match(/voluntary/g)).toHaveLength(1);
-    expect(text).not.toMatch(/Placeholder copy/);
-  });
 });
 
 describe("resolveDonationUrl", () => {
