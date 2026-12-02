@@ -5,7 +5,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { apply, catalog, normalizePlan, preview, search } from '../feedback/triage.mjs';
+import { apply, catalog, normalizePlan, preview, resolveAdminToken, search } from '../feedback/triage.mjs';
 
 const id = '12345678-1234-1234-1234-123456789012';
 const url = 'https://github.com/yanis-kr/Quizymode/issues/20';
@@ -144,4 +144,31 @@ test('rejects forged approval fields and public text with active rendering synta
   }
   assert.throws(() => normalizePlan({ ...create, approvedBy: 'owner' }), /Unexpected field/);
   assert.throws(() => normalizePlan({ id, action: 'resume' }), /issue number/);
+});
+test('operator refresh exchanges the secret only at production Cognito and returns only the ID token', async () => {
+  const env = { QM_FEEDBACK_REFRESH_TOKEN: 'synthetic-refresh' };
+  let calls = 0;
+  const fetchImpl = async (url, options) => {
+    calls++;
+    assert.equal(url, 'https://cognito-idp.us-east-1.amazonaws.com/');
+    assert.equal(options.redirect, 'error');
+    assert.equal(options.headers['X-Amz-Target'], 'AWSCognitoIdentityProviderService.InitiateAuth');
+    assert.deepEqual(JSON.parse(options.body), {
+      AuthFlow: 'REFRESH_TOKEN_AUTH',
+      ClientId: '7id0gib9kq5h0dqbmah1c7716g',
+      AuthParameters: { REFRESH_TOKEN: 'synthetic-refresh' },
+    });
+    return { ok: true, json: async () => ({ AuthenticationResult: { IdToken: 'synthetic-id', AccessToken: 'other' } }) };
+  };
+  assert.equal(await resolveAdminToken(env, fetchImpl), 'synthetic-id');
+  assert.equal(await resolveAdminToken({ ...env, QM_FEEDBACK_ADMIN_TOKEN: 'manual' }, fetchImpl), 'manual');
+  assert.equal(calls, 1);
+});
+
+test('failed refresh never prints a Cognito error body or reads its token', async () => {
+  await assert.rejects(resolveAdminToken({ QM_FEEDBACK_REFRESH_TOKEN: 'private' }, async () => ({
+    ok: false,
+    status: 400,
+    json: async () => assert.fail('Cognito error body must not be read'),
+  })), /Cognito refresh failed \(HTTP 400\)/);
 });

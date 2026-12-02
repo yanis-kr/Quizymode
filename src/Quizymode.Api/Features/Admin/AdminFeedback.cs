@@ -4,6 +4,7 @@ using Quizymode.Api.Data;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
+using Quizymode.Api.StartupExtensions;
 
 namespace Quizymode.Api.Features.Admin;
 
@@ -72,21 +73,21 @@ public static class AdminFeedback
                 .WithTags("Admin")
                 .WithSummary("List feedback submissions, newest first (Admin only)")
                 .WithDescription("Paged (pageSize max 100). Filters: type (reportIssue, requestItems, generalFeedback, reportCollection), status (New, Reviewed, Archived), from/to (UTC dates, inclusive), and search over details, page URL, and emails. Also returns the count of New submissions.")
-                .RequireAuthorization("Admin")
+                .RequireAuthorization(Quizymode.Api.StartupExtensions.StartupExtensions.AdminFeedbackPolicy)
                 .Produces<ListResponse>(StatusCodes.Status200OK)
                 .ProducesProblem(StatusCodes.Status400BadRequest);
 
             app.MapGet("admin/feedback/{id:guid}", GetHandler)
                 .WithTags("Admin")
                 .WithSummary("Get one feedback submission (Admin only)")
-                .RequireAuthorization("Admin")
+                .RequireAuthorization(Quizymode.Api.StartupExtensions.StartupExtensions.AdminFeedbackPolicy)
                 .Produces<FeedbackResponse>(StatusCodes.Status200OK)
                 .ProducesProblem(StatusCodes.Status404NotFound);
 
             app.MapPut("admin/feedback/{id:guid}/status", UpdateStatusHandler)
                 .WithTags("Admin")
                 .WithSummary("Set a feedback submission's status to New, Reviewed, or Archived (Admin only)")
-                .RequireAuthorization("Admin")
+                .RequireAuthorization(Quizymode.Api.StartupExtensions.StartupExtensions.AdminFeedbackPolicy)
                 .Produces<FeedbackResponse>(StatusCodes.Status200OK)
                 .ProducesProblem(StatusCodes.Status400BadRequest)
                 .ProducesProblem(StatusCodes.Status404NotFound);

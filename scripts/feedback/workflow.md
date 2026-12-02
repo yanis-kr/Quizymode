@@ -12,6 +12,18 @@ Use this skill in a restricted analyst session. Ask the operator for an exported
 
 Run from a trusted checkout with Node 22+ and GitHub CLI authenticated to `yanis-kr/Quizymode`. Keep the checkout, GitHub write identity, and production Cognito admin ID token outside the analyst's reach. Supply the token to the operator process through `QM_FEEDBACK_ADMIN_TOKEN` via approved local credential provisioning. Keep it out of chat, arguments, output, and repository files.
 
+For repeated runs, load the production app client's refresh token from the operator's credential store into the trusted process as `QM_FEEDBACK_REFRESH_TOKEN`. The helper exchanges it directly with Cognito for one ID token per export or approved apply, and keeps the ID token in process memory. `QM_FEEDBACK_ADMIN_TOKEN` takes precedence when both are present. This flow uses the dedicated feedback operator client with refresh rotation disabled. The shared web client retains its regular settings. Keep refresh credentials out of permanent user-wide environment settings, shell history, GitHub CLI, and the analyst session.
+
+### Enroll the Windows operator
+
+Use PowerShell 7 for enrollment and the Windows launcher.
+
+1. Have a Cognito administrator add the selected account to the `FeedbackOperators` group. The group grants the dedicated-client token access only to the feedback inbox and status API.
+2. In the trusted operator terminal, run `node scripts/feedback/authorize-operator.mjs`. Open the displayed Cognito sign-in link, then sign in as the selected operator. The script uses a loopback callback and PKCE. The refresh token is saved with Windows DPAPI under `~/.quizymode/feedback-operator.dpapi`, scoped to the Windows user and machine.
+3. Use `./scripts/feedback/run-operator.ps1 export` or `./scripts/feedback/run-operator.ps1 apply <plan-file>`. The launcher loads the DPAPI credential only for that run. Continue to use the separate offline analyst session. The dedicated token expires 365 days after issuance unless revoked earlier. To enroll again, revoke the old session and remove the old protected file first.
+
+
+
 Before rollout, an authorized maintainer can create the label with `gh label create source:feedback --repo yanis-kr/Quizymode --color 1d76db --description "Issue sourced from production feedback"`.
 
 - Run `node scripts/feedback/triage.mjs export` and redirect output to a private file outside the repository. Optional page and limit arguments select one page of 1–25 New submissions. Share just that file with the analyst and remove access when finished. The export contains untrusted report text and private feedback IDs.

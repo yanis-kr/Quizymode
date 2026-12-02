@@ -5,6 +5,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
+import { operatorClientId } from './operator-client.mjs';
 
 const repo = 'yanis-kr/Quizymode';
 const api = 'https://container-service-1.g3tzw2psg9dm4.us-east-1.cs.amazonlightsail.com';
@@ -12,9 +13,39 @@ const label = 'source:feedback';
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const unsafe = /[@<>]|(?:https?|mailto|file):|[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|dev)\b|\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b|\b(?:bearer|password|secret|token)\s*[:=]/i;
 
-async function feedback(method, path, data) {
-  const token = process.env.QM_FEEDBACK_ADMIN_TOKEN;
-  if (!token) throw new Error('Set QM_FEEDBACK_ADMIN_TOKEN in the local environment.');
+export async function resolveAdminToken(env, fetchImpl = fetch) {
+  if (env.QM_FEEDBACK_ADMIN_TOKEN) return env.QM_FEEDBACK_ADMIN_TOKEN;
+  if (!env.QM_FEEDBACK_REFRESH_TOKEN) {
+    throw new Error('Set QM_FEEDBACK_ADMIN_TOKEN or QM_FEEDBACK_REFRESH_TOKEN in the operator process.');
+  }
+
+  // This production public client allows REFRESH_TOKEN_AUTH. The operation
+  // rejects rotating clients without consuming their refresh token.
+  const response = await fetchImpl('https://cognito-idp.us-east-1.amazonaws.com/', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-amz-json-1.1',
+      'X-Amz-Target': 'AWSCognitoIdentityProviderService.InitiateAuth',
+    },
+    body: JSON.stringify({
+      AuthFlow: 'REFRESH_TOKEN_AUTH',
+      ClientId: operatorClientId,
+      AuthParameters: { REFRESH_TOKEN: env.QM_FEEDBACK_REFRESH_TOKEN },
+    }),
+    redirect: 'error',
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) {
+    throw new Error(`Cognito refresh failed (HTTP ${response.status}). Sign in again or supply a fresh ID token.`);
+  }
+
+  const result = await response.json();
+  const token = result?.AuthenticationResult?.IdToken;
+  if (typeof token !== 'string' || !token) throw new Error('Cognito did not return an ID token.');
+  return token;
+}
+
+async function feedback(token, method, path, data) {
   const response = await fetch(api + path, {
     method,
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -29,6 +60,7 @@ async function feedback(method, path, data) {
 function gh(args, input) {
   const env = { ...process.env };
   delete env.QM_FEEDBACK_ADMIN_TOKEN;
+  delete env.QM_FEEDBACK_REFRESH_TOKEN;
   const command = args[0] === 'api' ? ['api', '--hostname', 'github.com', ...args.slice(1)] : args;
   const result = spawnSync('gh', command, { input, env, encoding: 'utf8', timeout: 45_000, maxBuffer: 32 * 1024 * 1024 });
   if (result.status !== 0) throw new Error('GitHub CLI request failed or timed out.');
@@ -225,7 +257,12 @@ export async function apply(deps, plan) {
 }
 
 async function main() {
-  const deps = { feedback, gh, state: join(homedir(), '.quizymode', 'feedback-triage') };
+  let adminToken;
+  const operatorFeedback = async (method, path, data) => {
+    adminToken ??= await resolveAdminToken(process.env);
+    return feedback(adminToken, method, path, data);
+  };
+  const deps = { feedback: operatorFeedback, gh, state: join(homedir(), '.quizymode', 'feedback-triage') };
   const [mode, ...args] = process.argv.slice(2);
   let result;
   if (mode === 'export' && args.length <= 2) result = await preview(deps, ...args.map(Number));
