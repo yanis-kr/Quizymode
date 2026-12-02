@@ -1,4 +1,4 @@
-// Tests for #723: the CloudFront SPA rewrite Function serves the promoted scopes from their static pages. No AWS calls.
+// Exercise the viewer-request Function locally without AWS calls.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -8,7 +8,8 @@ import { loadPromotedScopes } from "../../src/Quizymode.Web/scripts/seo-data.mjs
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const code = fs.readFileSync(path.join(root, "scripts", "infra", "cloudfront", "spa-rewrite.js"), "utf8");
-const run = (uri) => new Function("event", `${code}; return handler(event);`)({ request: { uri } }).uri;
+const handle = new Function("event", `${code}; return handler(event);`);
+const run = (uri) => handle({ request: { uri } }).uri;
 const scopes = loadPromotedScopes(path.join(root, "src", "Quizymode.Web")).map((entry) => entry.scope);
 
 test("#723 AC4: each promoted path, with and without a trailing slash, maps to its own index.html", () => {
@@ -45,4 +46,33 @@ test("#723 AC4: every other extensionless path maps to /index.html and file path
 test("#723 AC4: the Function's promoted list equals the data file", () => {
   const promoted = new Function(`${code}; return PROMOTED;`)();
   assert.deepEqual(Object.keys(promoted).sort(), scopes.map((scope) => `/categories/${scope}`).sort());
+});
+
+const legacyCategories = [
+  ["/categories/french", "/categories/languages/french"],
+  ["/categories/spanish", "/categories/languages/spanish"],
+  ["/categories/us-history", "/categories/history/us-history"],
+];
+
+test("#976 A1: retired category URLs redirect permanently to their canonical paths", () => {
+  for (const [legacy, canonical] of legacyCategories) {
+    for (const uri of [legacy, `${legacy}/`]) {
+      for (const querystring of [{}, { ref: { value: "legacy" } }]) {
+        const response = handle({ request: { uri, querystring } });
+        assert.equal(response.statusCode, 301, uri);
+        assert.equal(response.headers.location.value, `https://www.quizymode.com${canonical}`, uri);
+      }
+    }
+  }
+});
+
+test("#976 A1: redirects preserve routing for other category paths, promoted pages and assets", () => {
+  for (const [legacy, canonical] of legacyCategories) {
+    for (const uri of [`${legacy}/child`, `${legacy}-extra`, `${legacy}//`, canonical, `${canonical}/`]) {
+      assert.equal(run(uri), "/index.html", uri);
+    }
+  }
+
+  assert.equal(run("/categories/exams/aws/aif-c01"), "/categories/exams/aws/aif-c01/index.html");
+  assert.equal(run("/assets/app-abc123.js"), "/assets/app-abc123.js");
 });
