@@ -40,27 +40,27 @@ The Categories page lists all public subject areas available in Quizymode. You c
 
 ![Categories](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/03.categories.png "Categories")
 
-### Nav Geography
+### Open a subject
 
-Clicking a category card (here: Geography) opens the Topics view for that subject area. Each card represents a primary topic (rank-1 keyword) such as Capitals, Physical Geography, or Flags. The breadcrumb at the top shows your current position in the hierarchy and lets you navigate back at any time.
+Open a subject to see its primary topics. The breadcrumb shows the subject and lets you return to Categories.
 
-![Nav Geography](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/04.nav-geography.png "Nav Geography")
+![Open a subject](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/04.nav-geography.png "Open a subject")
 
-### Nav Geography Capitals
+### Open a topic
 
-Selecting a primary topic (here: Capitals) shows the available subtopics (rank-2 keywords) for that scope such as World, Europe, or Americas. These are the deepest navigable buckets in the hierarchy.
+Open a topic within the subject to see its subtopics. The breadcrumb now shows both the subject and the topic.
 
-![Nav Geography Capitals](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/05.nav-geography-capitals.png "Nav Geography Capitals")
+![Open a topic](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/05.nav-geography-capitals.png "Open a topic")
 
-### Nav Geography Capitals World
+### Study a subtopic
 
-Selecting a subtopic (here: World) reaches the leaf level and shows the actual quiz questions. At this level the view automatically switches from Topics to **List** mode, showing each question, correct answer, and available actions. You can switch between List, Flashcards, and Quiz modes using the mode buttons at the top.
+Open a subtopic to see its questions in **List** mode. Turn on **Show answers** to reveal the answers. The tabs take you to other study modes for the same subtopic.
 
-![Nav Geography Capitals World](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/06.nav-geography-capitals-world.png "Nav Geography Capitals World")
+![Study a subtopic](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/06.nav-geography-capitals-world.png "Study a subtopic")
 
 ### Mode Flashcards
 
-**Flashcards mode** shows one question at a time as a card. The correct answer is shown first; clicking the card flips it to reveal the question and explanation. Use the arrow controls to move to the next or previous card. This mode is ideal for self-testing with spaced repetition.
+**Flashcards mode** shows one question at a time. Click the card to reveal the answer and any explanation, and use the arrows to move between cards.
 
 ![Mode Flashcards](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/07.mode-flashcards.png "Mode Flashcards")
 
@@ -74,7 +74,7 @@ Selecting a subtopic (here: World) reaches the leaf level and shows the actual q
 
 ### Questions Add To Collection
 
-Each question in study views includes collection controls. The folder button shows your current active collection, and the **+** button adds that question to it immediately with no confirmation. On list cards the controls sit to the right; in other study modes they appear beneath the question content.
+In **List** mode, the folder button opens collection controls for the question. The **+** button adds it to your active collection.
 
 ![Questions Add To Collection](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/09.items-add-to-collection.png "Questions Add To Collection")
 
