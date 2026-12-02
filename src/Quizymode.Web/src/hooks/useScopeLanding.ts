@@ -6,6 +6,9 @@ import { promotedScopeDescription, promotedScopePage } from "@/utils/promotedSco
 
 export type LandingLoadState = "loading" | "ready" | "error";
 
+const AI_FLUENCY_SCOPE = "exams/anthropic/ai-fluency";
+const AI_FLUENCY_TITLE = "Anthropic AI Fluency: Framework and foundations";
+
 export interface ScopeLandingInput {
   categoryName: string | null;
   categorySlug: string | undefined;
@@ -84,6 +87,7 @@ export function useScopeLanding(input: ScopeLandingInput): ScopeLanding {
   const page = scopePath ? promotedScopePage(scopePath) : null;
   const title =
     page?.h1 ??
+    (scopePath === AI_FLUENCY_SCOPE ? AI_FLUENCY_TITLE : undefined) ??
     featuredSet?.displayName ??
     (nav.length > 0 && deepestName
       ? keywordDisplayName(deepestName)

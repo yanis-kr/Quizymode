@@ -811,6 +811,56 @@ a87740b4-d356-4897-ad10-395270a7b226,exams,act,math,Solve: x^2 = 9.,data/seed-so
 94035c79-7a32-416c-a02e-80a1bca2d80e,exams,act,math,"What is the mean of 4, 6, and 8?",data/seed-source/items/exams/exams.act.math.json
 e7891c82-02f1-4ee7-924a-b6da2d780114,exams,act,math,What is the probability of heads on one fair coin ,data/seed-source/items/exams/exams.act.math.json
 a75eafc5-d31d-4859-9bbb-4ef00f29b2ac,exams,act,math,"What is the slope between (1, 2) and (3, 6)?",data/seed-source/items/exams/exams.act.math.json
+f54ab2bd-ef45-4569-bec2-f820d500047b,exams,anthropic,ai-fluency,A bicycle shop wants to reduce repeat repair visit,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+f31cc3b3-fd31-458f-a9e4-d58f248a16df,exams,anthropic,ai-fluency,A choreographer wants AI to help compare rehearsal,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+ba6678ee-b25a-4ec4-9710-58bd1369bb7e,exams,anthropic,ai-fluency,A club wants to summarize member feedback with AI.,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+02662f0e-8018-4161-a67e-7d9d496cdb58,exams,anthropic,ai-fluency,A committee uses AI to synthesize proposals for a ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+097d1998-ea38-4c0a-83e4-90e3f789acd1,exams,anthropic,ai-fluency,A design team likes the AI brief's structure and c,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+9d9da6d2-7b88-43ec-8ee5-c3b78090b674,exams,anthropic,ai-fluency,A designer asks AI to draft one slogan and sends i,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+d635c49c-ee6b-4976-b53e-e710e94635d1,exams,anthropic,ai-fluency,A farm publishes AI-assisted instructions for a se,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+da672c52-6941-4910-8538-5d3a6c020908,exams,anthropic,ai-fluency,A food pantry asks AI to summarize usage totals. T,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+9d27beae-d0bb-4088-a8ed-7c690ae6b163,exams,anthropic,ai-fluency,A handout must be legible outdoors. Which instruct,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+57c149a8-0958-464b-b391-2f1ebc72806f,exams,anthropic,ai-fluency,A history club supplies a long set of minutes to a,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+9c2b64bb-b9b0-4f8a-9c1a-238a01126015,exams,anthropic,ai-fluency,A language learner asks AI to wait for her attempt,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+4006f433-945e-4fd5-ab00-b3a979cea8ec,exams,anthropic,ai-fluency,A library wants AI to cut queues. What should it i,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+110cd30e-91bb-4a0e-abf3-51ba877f6a28,exams,anthropic,ai-fluency,A mailroom pilot uses AI to draft replies. Editing,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+da9878ef-d063-4698-9d62-e80dbae58955,exams,anthropic,ai-fluency,A museum wants AI help drafting exhibit labels. Th,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+edee6630-535f-4d9b-9d82-2efa3c72ab61,exams,anthropic,ai-fluency,A new assistant cannot browse or access outside to,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+78831633-cb69-4e93-b098-f5ec8852d12d,exams,anthropic,ai-fluency,A nonprofit will distribute AI-assisted orientatio,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+8cad9f6c-ccc6-4274-8bd2-ae865ad49c0c,exams,anthropic,ai-fluency,A park planner sees that an AI grouped nearby trai,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+46f64d68-6e0e-43a0-9830-e36a399f27ea,exams,anthropic,ai-fluency,A poster must be readable across a room. What chec,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+294cb363-4829-4ae1-b8b9-bdb62633e593,exams,anthropic,ai-fluency,A radio producer asks for a station announcement a,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+2dc8dcc3-fa02-427c-8e58-25154464653b,exams,anthropic,ai-fluency,A reading tutor is preparing a lesson. She wants s,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+7eae430f-3cd4-4915-9b5e-12a62ba073b5,exams,anthropic,ai-fluency,A repair guide omitted a step that assumes readers,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+e1ea00c9-c4f6-435a-8ab8-c66bc696afec,exams,anthropic,ai-fluency,A shop posts AI-drafted hours. Who is accountable ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+98633d53-3bd0-46aa-a1b2-24b950287359,exams,anthropic,ai-fluency,A small gallery can compare caption drafts immedia,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+54c8e166-c836-42de-966c-a68713e6d4a7,exams,anthropic,ai-fluency,A student used AI to brainstorm research angles an,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+5c392b41-4409-45ce-bb5f-d21dd5be128c,exams,anthropic,ai-fluency,A teacher asks AI to make a fable that combines a ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+c882cf5a-295a-4145-b14f-de4e7ad29b2e,exams,anthropic,ai-fluency,A team wants an AI to independently help new membe,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+8a01375e-3169-425c-a446-d80ee1881bb0,exams,anthropic,ai-fluency,A text-only assistant is asked to compare two phot,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+4b722aa4-41b5-49bc-841a-2d888c7732ee,exams,anthropic,ai-fluency,A theater uses AI to apply the same written triage,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+18f4b381-66b3-47b9-9d47-9daafc29ab18,exams,anthropic,ai-fluency,A ticket office supplies a policy and a sample rep,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+2031e1fb-7979-4d2c-8ed1-15a2d68da696,exams,anthropic,ai-fluency,A travel desk first tags messages with a destinati,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+2f4a77e0-42ba-40c7-bb7d-d103a86f0b9d,exams,anthropic,ai-fluency,A volunteer coordinator uses AI to plan a communit,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+c90f6a7f-4a74-44fc-b939-340f8f0031c4,exams,anthropic,ai-fluency,A volunteer gives AI caption examples from one cam,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+a72104bc-aaeb-44de-94d0-34e9cbfcca8b,exams,anthropic,ai-fluency,A volunteer needs to record a one-line correction ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+9f91d472-22cd-4ce1-baf1-8b279103da7c,exams,anthropic,ai-fluency,A volunteer pastes the current house rules into a ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+4d41f6b0-a49d-4207-9a6c-801bd3ca7efa,exams,anthropic,ai-fluency,A workplace asks staff to disclose substantive AI ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+f358d822-776b-435b-b735-ccc805ee8e49,exams,anthropic,ai-fluency,AI finds every entry in a compact practice log but,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+d377caa4-af78-4739-bde6-6c7b3b7ee47e,exams,anthropic,ai-fluency,AI proposes visitor information for a venue. A sta,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+05e811f4-ed36-4a95-916b-43e400f4d276,exams,anthropic,ai-fluency,AI sends a set reply for each survey outcome. Whic,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+cd146b42-4220-4082-a63a-d7225fbde7db,exams,anthropic,ai-fluency,An AI briefing accurately cites three transcripts ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+58043a7d-a23b-4ce3-82ff-7241629e9a30,exams,anthropic,ai-fluency,An AI summary includes a quote attributed to the m,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+f8aea631-0b96-44a8-80f3-fe1db9f0de13,exams,anthropic,ai-fluency,An AI writes a visitor FAQ for people who have nev,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+0336369e-cd53-41d4-99a4-65dc00e89e9f,exams,anthropic,ai-fluency,An AI's inventory total matches a known example. T,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+015b939d-f3ac-405b-9abd-63c6dcf55ce6,exams,anthropic,ai-fluency,An assistant independently coordinates room-bookin,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+85cc40c6-1e42-49b5-bab3-8e3ba7f0e67a,exams,anthropic,ai-fluency,An assistant used a shared scoring rubric to sort ,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+2a073045-aa3f-4ed2-a402-936f98e9a15f,exams,anthropic,ai-fluency,An audio club wants searchable transcripts of nois,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+f7ed6448-c12f-414c-ad50-e0ac74200cda,exams,anthropic,ai-fluency,An editor needs alternate headlines for a finished,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+69b1d845-7197-4e76-9d65-9a45d82aae66,exams,anthropic,ai-fluency,An office assistant wants AI to screen meeting tim,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+e3a1c40b-91fb-473c-907e-1014d37e2d5f,exams,anthropic,ai-fluency,An organization uses AI to convert applications to,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+65301bf3-9ead-4f39-8727-4a54c60490a8,exams,anthropic,ai-fluency,The music club asked its AI partner to push back o,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
+0b3d9d58-8664-4a94-b03d-9bf9bd6e8e58,exams,anthropic,ai-fluency,Two tools can summarize board minutes equally well,data/seed-source/items/exams/exams.anthropic.ai-fluency.json
 43499943-b9c6-468d-b8bd-ebec05b3fa55,exams,anthropic,ccar-f,A CI job reviews pull requests with claude --bare ,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
 6c307354-df0d-5027-8a4f-362375506746,exams,anthropic,ccar-f,A CI job saves an Agent SDK session ID. A follow-u,data/seed-source/items/exams/exams.anthropic.ccar-f.001.json
 fb27ed63-e6dd-527a-9a72-8b1d2d6ab07a,exams,anthropic,ccar-f,A Messages API agent sends over a hundred tool def,data/seed-source/items/exams/exams.anthropic.ccar-f.002.json
