@@ -4,11 +4,15 @@ import path from "path";
 import fs from "fs";
 import { slugToFilename } from "../../scripts/generate-user-guide.js";
 import { screenshotRoot, writeViewportRecords } from "../../scripts/user-guide-capture-report.js";
+import { guideSelection, PLANNED_GUIDE_SLUGS, questionStem, unavailableGuideShot } from "../../scripts/user-guide-plan.js";
 import { THEMES, shotDir } from "../../scripts/user-guide-themes.js";
+import { readSharedGuidePlan, type GuidePlan } from "./guide-plan";
+import { verifyFixedKeywordFilter, verifyPlannedCapture } from "./planned-capture";
 import { setAnonymousCaptureTheme, setAppTheme, type GuideTheme } from "./theme-switch";
 import { preparePublicCapture, publicCaptureTest, publicShotSlugs, saveGuideVariant } from "./public-capture";
 import {
   STARTER_COLLECTION_IDS,
+  FIXED_GUIDE_QUESTION_IDS,
   STARTER_QUESTION_STEM_BY_ID,
   STARTER_WORLD_ITEM_IDS,
 } from "./starter-pool";
@@ -18,9 +22,9 @@ const HOME_SAMPLE_COLLECTION_SLUG = "fun+trivia+facts";
 const HOME_SAMPLE_COLLECTION_DETAIL_PATH = `/collections/${HOME_SAMPLE_COLLECTION_ID}/${HOME_SAMPLE_COLLECTION_SLUG}`;
 const USER_GUIDE_COMMENT_TEXT = "Study tip: picture each tiny country on a map before you answer, then say its name out loud.";
 // Starter questions used by the single-question screens (#563). Each one is used by exactly one scenario.
-const ITEM_DETAIL_ITEM_ID = STARTER_WORLD_ITEM_IDS.places[0];
-const RATING_ITEM_ID = STARTER_WORLD_ITEM_IDS.places[1];
-const COMMENT_ITEM_ID = STARTER_WORLD_ITEM_IDS.places[2];
+const [ITEM_DETAIL_ITEM_ID] = FIXED_GUIDE_QUESTION_IDS["item-detail"];
+const [RATING_ITEM_ID] = FIXED_GUIDE_QUESTION_IDS["item-rating-five-stars"];
+const [COMMENT_ITEM_ID] = FIXED_GUIDE_QUESTION_IDS["item-comment-added"];
 // Flag starter questions for the list screens (the flags list is allowed to repeat its stem).
 const FLAG_BADGE_ITEM_IDS = STARTER_WORLD_ITEM_IDS.flags.slice(0, 3);
 const FLAG_ACTIVE_COLLECTION_ITEM_IDS = STARTER_WORLD_ITEM_IDS.flags.slice(3, 5);
@@ -127,6 +131,7 @@ type ShotRecord = {
   attempts: number;
   error?: string;
   path?: string;
+  selection?: ReturnType<typeof guideSelection>;
   themes: Record<GuideTheme, ThemeOutcome>;
 };
 
@@ -138,15 +143,25 @@ let attemptThemes: Partial<Record<GuideTheme, ThemeOutcome>> = {};
 // Every shot's outcome, per viewport, for failures.json. Rewritten after each shot so a later crash keeps earlier results.
 const shotRecords: Record<Viewport, ShotRecord[]> = { desktop: [], mobile: [] };
 let retryTimeSpentMs = 0;
+let guidePlan: GuidePlan | undefined;
+
+function sharedGuidePlan(): GuidePlan {
+  guidePlan ??= readSharedGuidePlan();
+  return guidePlan;
+}
 
 function viewportOf(testInfo: TestInfo): Viewport {
   return testInfo.project.name === "screenshots-mobile" ? "mobile" : "desktop";
 }
 
 function recordShot(viewport: Viewport, record: ShotRecord) {
+  if (guidePlan) record.selection = guideSelection(guidePlan, record.slug);
   shotRecords[viewport] = shotRecords[viewport].filter((existing) => existing.slug !== record.slug).concat(record);
   try {
-    writeViewportRecords(screenshotRoot(), viewport, shotRecords[viewport]);
+    writeViewportRecords(screenshotRoot(), viewport, shotRecords[viewport], guidePlan && {
+      coverageOrder: guidePlan.coverageOrder,
+      popularityFallback: guidePlan.popularityFallback,
+    });
   } catch (error) {
     console.warn(`Could not write the user-guide capture report: ${String(error)}`);
   }
@@ -203,6 +218,17 @@ async function assertPageReady(page: Page) {
  */
 async function runShot(page: Page, testInfo: TestInfo, slug: string, shoot: () => Promise<void>) {
   const viewport = viewportOf(testInfo);
+  if (PLANNED_GUIDE_SLUGS.includes(slug)) {
+    const step = sharedGuidePlan().steps[slug];
+    for (const theme of THEMES as GuideTheme[]) {
+      fs.rmSync(path.join(getScreenshotDir(testInfo, theme), slugToFilename(slug)), { force: true });
+    }
+    if (step.status === "unavailable") {
+      recordShot(viewport, unavailableGuideShot(slug, step) as ShotRecord);
+      console.warn(`User-guide shot failed: ${viewport}/${slug}: ${step.reason}`);
+      return;
+    }
+  }
   const startedAt = Date.now();
   let attempts = 0;
   let lastError: unknown = null;
@@ -381,7 +407,7 @@ async function capture(
  * Takes the Dark shot, switches to Light in place, takes the Light shot, and restores Dark, all from one navigation
  * (AC 7.1.4). A theme that fails is recorded in `attemptThemes` and the error is rethrown so runShot retries.
  */
-async function captureCurrentPage(page: Page, testInfo: TestInfo, slug: string) {
+async function captureCurrentPage(page: Page, testInfo: TestInfo, slug: string, verify?: () => Promise<void>) {
   await waitForUiToSettle(page);
   await assertPageReady(page);
   await openMobileMenuIfNeeded(page, testInfo, slug);
@@ -395,6 +421,7 @@ async function captureCurrentPage(page: Page, testInfo: TestInfo, slug: string) 
           await waitForUiToSettle(page);
           await assertPageReady(page);
         }
+          if (verify) await verify();
         const screenshotDir = getScreenshotDir(testInfo, theme);
         fs.mkdirSync(screenshotDir, { recursive: true });
         await saveGuideVariant(page, path.join(screenshotDir, slugToFilename(slug)), slug, theme);
@@ -630,7 +657,8 @@ function findRepeatedGuideQuestion(): string | null {
       }
       slugByItem.set(itemId, slug);
 
-      const stem = STARTER_QUESTION_STEM_BY_ID[itemId];
+      const step = guidePlan?.steps[slug];
+      const stem = questionStem(step?.status === "planned" ? step.question : STARTER_QUESTION_STEM_BY_ID[itemId]);
       const otherStem = stem ? slugByStem.get(stem) : undefined;
       if (stem && otherStem && otherStem !== slug) {
         return `Question stem "${stem}" is shown in both ${otherStem} and ${slug}`;
@@ -757,6 +785,17 @@ function shotTest(slug: string, body: (page: Page, testInfo: TestInfo) => Promis
   });
 }
 
+function plannedShotTest(slug: string) {
+  shotTest(slug, async (page, testInfo) => {
+    const step = sharedGuidePlan().steps[slug];
+    if (step.status !== "planned") throw new Error(step.reason);
+    if (!publicShotSlugs.has(slug)) await ensureSignedIn(page);
+    await safeGoto(page, step.route);
+    await captureCurrentPage(page, testInfo, slug, () => verifyPlannedCapture(page, slug, step));
+    recordGuideQuestions(slug, step.questionIds);
+  });
+}
+
 test.describe("User guide screenshots", () => {
   test.describe.configure({ mode: "serial" });
   // Per-test limit (AC 7.1.5): a shot's attempts are bounded inside runShot, so 150 s is never reached by one shot.
@@ -804,7 +843,7 @@ test.describe("User guide screenshots", () => {
   });
 
   shotTest("collection-detail", async (page, testInfo) => {
-    recordGuideQuestions("collection-detail", STARTER_WORLD_ITEM_IDS.animals);
+    recordGuideQuestions("collection-detail", FIXED_GUIDE_QUESTION_IDS["collection-detail"]);
     await openStarterCollection(page, "animals");
     await captureCurrentPage(page, testInfo, "collection-detail");
   });
@@ -817,37 +856,10 @@ test.describe("User guide screenshots", () => {
     await capture(page, testInfo, "feedback", "/feedback");
   });
 
-  shotTest("nav-geography", async (page, testInfo) => {
-    await capture(page, testInfo, "nav-geography", "/categories/geography");
-  });
-
-  shotTest("nav-geography-capitals", async (page, testInfo) => {
-    await capture(page, testInfo, "nav-geography-capitals", "/categories/geography/capitals");
-  });
-
-  shotTest("nav-geography-capitals-world", async (page, testInfo) => {
-    await preparePublicCapture(page, "nav-geography-capitals-world", () => waitForUiToSettle(page));
-    await captureCurrentPage(page, testInfo, "nav-geography-capitals-world");
-  });
-
-  shotTest("mode-flashcards", async (page, testInfo) => {
-    recordGuideQuestions("mode-flashcards", STARTER_WORLD_ITEM_IDS.space);
-    await openStarterCollection(page, "space");
-    await clickMode(page, "flashcards");
-    await captureCurrentPage(page, testInfo, "mode-flashcards");
-  });
-
-  shotTest("mode-quiz", async (page, testInfo) => {
-    recordGuideQuestions("mode-quiz", STARTER_WORLD_ITEM_IDS.genai);
-    await openStarterCollection(page, "genai");
-    await clickMode(page, "quiz");
-    await captureCurrentPage(page, testInfo, "mode-quiz");
-  });
-
-  shotTest("items-add-to-collection", async (page, testInfo) => {
-    await openFlagsList(page);
-    await captureCurrentPage(page, testInfo, "items-add-to-collection");
-  });
+  for (const slug of ["nav-geography", "nav-geography-capitals", "nav-geography-capitals-world",
+    "mode-flashcards", "mode-quiz", "items-add-to-collection"]) {
+    plannedShotTest(slug);
+  }
 
   shotTest("items-collection-badges", async (page, testInfo) => {
     await openFlagsList(page);
@@ -902,7 +914,7 @@ test.describe("User guide screenshots", () => {
 
   shotTest("keyword-filter", async (page, testInfo) => {
     await preparePublicCapture(page, "keyword-filter", () => waitForUiToSettle(page));
-    await captureCurrentPage(page, testInfo, "keyword-filter");
+    await captureCurrentPage(page, testInfo, "keyword-filter", () => verifyFixedKeywordFilter(page, sharedGuidePlan()));
   });
 
   shotTest("item-detail", async (page, testInfo) => {
@@ -927,14 +939,14 @@ test.describe("User guide screenshots", () => {
   });
 
   shotTest("collection-detail-flashcards", async (page, testInfo) => {
-    recordGuideQuestions("collection-detail-flashcards", STARTER_WORLD_ITEM_IDS.time);
+    recordGuideQuestions("collection-detail-flashcards", FIXED_GUIDE_QUESTION_IDS["collection-detail-flashcards"]);
     await openStarterCollection(page, "time");
     await clickMode(page, "flashcards");
     await captureCurrentPage(page, testInfo, "collection-detail-flashcards");
   });
 
   shotTest("collection-detail-quiz", async (page, testInfo) => {
-    recordGuideQuestions("collection-detail-quiz", STARTER_WORLD_ITEM_IDS.body);
+    recordGuideQuestions("collection-detail-quiz", FIXED_GUIDE_QUESTION_IDS["collection-detail-quiz"]);
     await openStarterCollection(page, "body");
     await clickMode(page, "quiz");
     await waitForCollectionQuizModeLoaded(page);
