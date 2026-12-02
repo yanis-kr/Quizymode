@@ -4,6 +4,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { faqEntries } from "./user-guide-faq.js";
 import { DEFAULT_THEME, publishedAssetPath, shotDir } from "./user-guide-themes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -289,7 +290,7 @@ export function buildGuide(config) {
       .replace(/(^-|-$)/g, "");
     lines.push(`- [${section.title}](#${anchor})`);
   }
-
+  lines.push("- [FAQ](#faq)");
   lines.push("");
 
   for (const section of sections) {
@@ -313,6 +314,11 @@ export function buildGuide(config) {
       );
       lines.push("");
     }
+  }
+
+  lines.push("## FAQ", "");
+  for (const { question, answer } of faqEntries) {
+    lines.push(`### ${question}`, "", answer, "");
   }
 
   fs.mkdirSync(path.dirname(config.outputFile), { recursive: true });

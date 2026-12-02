@@ -159,31 +159,22 @@ describe("AboutPage (#883)", () => {
     expect(screen.queryByTestId("about-collection-card")).not.toBeInTheDocument();
   });
 
-  it("AC 3.0.42 the donation paragraph shows only for an https URL and keeps its disclosures", () => {
-    vi.stubEnv("VITE_DONATION_URL", "https://ko-fi.com/example");
-    const { unmount } = render(
-      <HelmetProvider>
-        <QueryClientProvider client={new QueryClient()}>
-          <MemoryRouter>
-            <AboutPage />
-          </MemoryRouter>
-        </QueryClientProvider>
-      </HelmetProvider>
+  it("AC 3.0.42 the donation paragraph keeps the host and all disclosures as plain text", () => {
+    const donationUrl = "https://ko-fi.com/example";
+    vi.stubEnv("VITE_DONATION_URL", donationUrl);
+    const container = renderAbout();
+    const paragraph = screen.getByText(/Quizymode is free to use\./);
+    expect(paragraph).toHaveTextContent(
+      "Quizymode is free to use. If it helps you study, you can support its development with a donation on ko-fi.com. " +
+        "Donations are voluntary, non-refundable by Quizymode, and do not grant extra features. Donations are not tax-deductible.",
     );
-    const link = screen.getByRole("link", { name: "ko-fi.com: support Quizymode (opens in a new tab)" });
-    // The accessible name starts with the visible text (WCAG 2.5.3).
-    expect(link.getAttribute("aria-label")?.startsWith(link.textContent ?? "-")).toBe(true);
-    expectExternal(link, "https://ko-fi.com/example");
-    const text = link.closest("p")?.textContent ?? "";
-    expect(text).toContain("Quizymode is free to use.");
-    expect(text).toContain("voluntary");
-    expect(text).toContain("non-refundable by Quizymode");
-    expect(text).toContain("do not grant extra features");
-    expect(text).toContain("Donations are not tax-deductible.");
-    unmount();
-    vi.stubEnv("VITE_DONATION_URL", "http://ko-fi.com/example");
+    expect(paragraph.querySelector("a[href]")).toBeNull();
+    expect(container.querySelector(`a[href="${donationUrl}"]`)).toBeNull();
+  });
+
+  it.each(["", "http://ko-fi.com/example"])("AC 3.0.42 hides the donation paragraph for invalid or blank value %j", (value) => {
+    vi.stubEnv("VITE_DONATION_URL", value);
     renderAbout();
-    expect(screen.queryByRole("link", { name: /Support Quizymode/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/not tax-deductible/)).not.toBeInTheDocument();
   });
 

@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using FluentAssertions;
 using Quizymode.Api.Features.Admin.DailyDigest;
@@ -76,6 +77,85 @@ public sealed class DailyDigestRendererTests
             int[] positions = OrderOf(body);
             positions.Should().OnlyContain(position => position >= 0);
             positions.Should().BeInAscendingOrder();
+        }
+    }
+
+    [Theory]
+    [InlineData("a")]
+    [InlineData("\U0001F469\u200D\U0001F4BB")]
+    [InlineData("e\u0301")]
+    public void FeedbackExcerpt_TruncatesAtUnicodeTextElementBoundaries(string element)
+    {
+        string prefix = new('a', 78);
+        string exactlyEighty = prefix + element + element;
+        DailySummaryBuilder.FeedbackMessageExcerpt(exactlyEighty).Should().Be(exactlyEighty);
+        DailySummaryBuilder.FeedbackMessageExcerpt(exactlyEighty + "x").Should().Be(prefix + element + "\u2026");
+    }
+
+    [Theory]
+    [InlineData("å@example.test")]
+    [InlineData("user@bücher.de")]
+    [InlineData("𠮷@example.test")]
+    [InlineData("user@𠮷.example")]
+    [InlineData("\"first last\"@example.test")]
+    [InlineData("user@[127.0.0.1]")]
+    public void FeedbackExcerpt_RedactsRecognizableEmail(string address)
+    {
+        DailySummaryBuilder.FeedbackMessageExcerpt($"See {address}.").Should().Be("See [email].");
+    }
+
+    [Theory]
+    [InlineData("D")]
+    [InlineData("N")]
+    [InlineData("B")]
+    [InlineData("P")]
+    [InlineData("X")]
+    public void FeedbackExcerpt_RedactsStandardGuidFormats(string format)
+    {
+        string id = Guid.Parse("01234567-89ab-4def-8123-456789abcdef").ToString(format);
+        DailySummaryBuilder.FeedbackMessageExcerpt($"Reference {id}.").Should().Contain("[id]").And.NotContain(id);
+    }
+
+    [Fact]
+    public void FeedbackExcerpt_RedactsGuidAfterAnIdentifierPrefix()
+    {
+        const string id = "01234567-89ab-4def-8123-456789abcdef";
+        DailySummaryBuilder.FeedbackMessageExcerpt($"Use session_{id}.").Should().Be("Use session_[id].");
+    }
+
+    [Fact]
+    public void Feedback_IsLastInBothBodies_AndHtmlEncodesTheMessage()
+    {
+        DigestReport report = Report(current: Day(problems: new ProblemsSection(0, 0, 0, 0, 1, 1, 0,
+            [new("Report issue", "<script>alert(1)</script>"), new("General feedback", "Thanks!")])));
+        string text = DailyDigestRenderer.Body(report, AdminUrl);
+        string html = DailyDigestRenderer.Html(report, AdminUrl);
+
+        DailyDigestRenderer.BuildDocument(report, AdminUrl).Sections.Select(section => section.Title).Should()
+            .Equal(SectionTitles.Append("User Feedback (2 new)"));
+        foreach (string body in new[] { text, html })
+        {
+            body.IndexOf("User Feedback (2 new)", StringComparison.Ordinal).Should().BeGreaterThan(
+                OrderOf(body).Last());
+        }
+        text.Should().Contain("- Report issue: <script>alert(1)</script>").And.Contain("- General feedback: Thanks!");
+        text.TrimEnd().Should().EndWith("https://admin.example.test/admin/feedback");
+        html.Should().Contain("<strong>Report issue:</strong> &lt;script&gt;alert(1)&lt;/script&gt;").And.NotContain("<script>");
+        html.Should().Contain("href=\"https://admin.example.test/admin/feedback\" style=\"color:#1d4ed8;\">View all feedback");
+    }
+
+    [Fact]
+    public void FeedbackSection_IsOmittedForEmptyOrLegacySnapshots()
+    {
+        DigestReport empty = Report(current: Day(problems: new ProblemsSection(0, 0, 0, 0, 0, 0, 0, [])));
+        JsonNode snapshot = JsonNode.Parse(DailyDigestService.Serialize(empty))!;
+        snapshot["current"]!["problems"]!.AsObject().Remove("feedback").Should().BeTrue();
+        DigestReport legacy = DailyDigestService.Deserialize(snapshot.ToJsonString());
+
+        foreach (DigestReport report in new[] { empty, legacy })
+        {
+            DailyDigestRenderer.Body(report, AdminUrl).Should().NotContain("User Feedback");
+            DailyDigestRenderer.Html(report, AdminUrl).Should().NotContain("User Feedback");
         }
     }
 

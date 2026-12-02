@@ -1,8 +1,15 @@
+using System.Collections.Frozen;
+
 namespace Quizymode.Api.Shared.Options;
 
-internal sealed record class AuditLogsOptions
+internal sealed class AuditLogsOptions(string? excludedEmails = null)
 {
-    public const string SectionName = "AuditLogs";
+    public const string ExcludedEmailsKey = "AuditLogs:ExcludedEmails";
 
-    public List<string> ExcludedEmails { get; init; } = [];
+    public FrozenSet<string> ExcludedEmails { get; } =
+        (excludedEmails?.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries) ?? [])
+        .ToFrozenSet(StringComparer.OrdinalIgnoreCase);
+
+    public static AuditLogsOptions FromConfiguration(IConfiguration configuration) =>
+        new(configuration[ExcludedEmailsKey]);
 }

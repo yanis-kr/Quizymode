@@ -1,5 +1,7 @@
 using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 using Moq;
+using Quizymode.Api.Data;
 using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Models;
@@ -11,7 +13,7 @@ namespace Quizymode.Api.Tests.Features.Admin;
 
 public sealed class GetAuditLogsTests : DatabaseTestFixture
 {
-    private static IIpGeolocationService NullGeoService()
+    internal static IIpGeolocationService NullGeoService()
     {
         var mock = new Mock<IIpGeolocationService>();
         mock.Setup(g => g.GetCountryAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
@@ -22,15 +24,15 @@ public sealed class GetAuditLogsTests : DatabaseTestFixture
     private static AuditLogsOptions EmptyOptions() => new();
 
     private static AuditLogsOptions OptionsWithExclusions(params string[] emails) =>
-        new() { ExcludedEmails = [.. emails] };
+        new(string.Join(',', emails));
 
-    private Audit BuildAudit(AuditAction action, Guid? userId = null) => new()
+    private Audit BuildAudit(AuditAction action, Guid? userId = null, DateTime? createdUtc = null) => new()
     {
         Id = Guid.NewGuid(),
         Action = action,
         IpAddress = "127.0.0.1",
         UserId = userId,
-        CreatedUtc = DateTime.UtcNow
+        CreatedUtc = createdUtc ?? DateTime.UtcNow
     };
 
     [Fact]
@@ -128,8 +130,8 @@ public sealed class GetAuditLogsTests : DatabaseTestFixture
     [Fact]
     public async Task HandleAsync_ExcludesConfiguredEmails()
     {
-        User excluded = new() { Id = Guid.NewGuid(), Subject = "sub-excl", Email = "test-user@quizymode.com" };
-        User included = new() { Id = Guid.NewGuid(), Subject = "sub-incl", Email = "real@example.com" };
+        User excluded = new() { Id = Guid.NewGuid(), Subject = "sub-excl", Email = "fixture-user@example.test" };
+        User included = new() { Id = Guid.NewGuid(), Subject = "sub-incl", Email = "visible-user@example.test" };
         DbContext.Users.AddRange(excluded, included);
         DbContext.Audits.AddRange(
             BuildAudit(AuditAction.LoginSuccess, userId: excluded.Id),
@@ -139,18 +141,18 @@ public sealed class GetAuditLogsTests : DatabaseTestFixture
         var request = new GetAuditLogs.QueryRequest();
         var result = await GetAuditLogs.HandleAsync(
             request,
-            OptionsWithExclusions("test-user@quizymode.com"),
+            OptionsWithExclusions("fixture-user@example.test"),
             DbContext, NullGeoService(), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.TotalCount.Should().Be(1);
-        result.Value.Logs.Should().ContainSingle(l => l.UserEmail == "real@example.com");
+        result.Value.Logs.Should().ContainSingle(l => l.UserEmail == "visible-user@example.test");
     }
 
     [Fact]
     public async Task HandleAsync_AnonymousLogsNotExcluded_WhenExclusionConfigured()
     {
-        User excluded = new() { Id = Guid.NewGuid(), Subject = "sub-excl", Email = "test-user@quizymode.com" };
+        User excluded = new() { Id = Guid.NewGuid(), Subject = "sub-excl", Email = "fixture-user@example.test" };
         DbContext.Users.Add(excluded);
         DbContext.Audits.AddRange(
             BuildAudit(AuditAction.LoginFailed, userId: excluded.Id),
@@ -160,12 +162,62 @@ public sealed class GetAuditLogsTests : DatabaseTestFixture
         var request = new GetAuditLogs.QueryRequest();
         var result = await GetAuditLogs.HandleAsync(
             request,
-            OptionsWithExclusions("test-user@quizymode.com"),
+            OptionsWithExclusions("fixture-user@example.test"),
             DbContext, NullGeoService(), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.TotalCount.Should().Be(1);
         result.Value.Logs.Single().UserEmail.Should().BeNull();
+    }
+
+
+    [Fact]
+    public async Task HandleAsync_MatchesOrdinalIgnoreCaseAndAppliesExclusionBeforePaging()
+    {
+        User ascii = new() { Id = Guid.NewGuid(), Subject = "hidden-ascii", Email = "Hidden@example.test" };
+        User unicode = new() { Id = Guid.NewGuid(), Subject = "hidden-unicode", Email = "\u00C5se@example.test" };
+        User substring = new() { Id = Guid.NewGuid(), Subject = "visible-substring", Email = "not-hidden@example.test" };
+        User emailLess = new() { Id = Guid.NewGuid(), Subject = "no-email" };
+        DateTime now = DateTime.UtcNow;
+        DbContext.Users.AddRange(ascii, unicode, substring, emailLess);
+        DbContext.Audits.AddRange(
+            BuildAudit(AuditAction.LoginSuccess, ascii.Id, now),
+            BuildAudit(AuditAction.LoginSuccess, unicode.Id, now.AddMinutes(-1)),
+            BuildAudit(AuditAction.LoginSuccess, substring.Id, now.AddMinutes(-2)),
+            BuildAudit(AuditAction.LoginFailed, createdUtc: now.AddMinutes(-3)),
+            BuildAudit(AuditAction.Logout, emailLess.Id, now.AddMinutes(-4)));
+        await DbContext.SaveChangesAsync();
+
+        AuditLogsOptions options = OptionsWithExclusions("hidden@example.test", "\u00E5se@example.test");
+        var first = await GetAuditLogs.HandleAsync(new GetAuditLogs.QueryRequest(PageSize: 1),
+            options, DbContext, NullGeoService(), CancellationToken.None);
+        var second = await GetAuditLogs.HandleAsync(new GetAuditLogs.QueryRequest(Page: 2, PageSize: 1),
+            options, DbContext, NullGeoService(), CancellationToken.None);
+
+        first.IsSuccess.Should().BeTrue();
+        first.Value!.TotalCount.Should().Be(3);
+        first.Value.TotalPages.Should().Be(3);
+        first.Value.Logs.Should().ContainSingle().Which.UserEmail.Should().Be("not-hidden@example.test");
+        second.IsSuccess.Should().BeTrue();
+        second.Value!.Logs.Should().ContainSingle().Which.UserEmail.Should().BeNull();
+        (await DbContext.Audits.CountAsync()).Should().Be(5);
+    }
+
+    [Fact]
+    public async Task HandleAsync_ExplicitEmailFilterDoesNotRestoreExcludedRows()
+    {
+        User user = new() { Id = Guid.NewGuid(), Subject = "hidden", Email = "hidden@example.test" };
+        DbContext.Users.Add(user);
+        DbContext.Audits.Add(BuildAudit(AuditAction.LoginSuccess, user.Id));
+        await DbContext.SaveChangesAsync();
+
+        var result = await GetAuditLogs.HandleAsync(new GetAuditLogs.QueryRequest(UserEmail: "HIDDEN@example.test"),
+            OptionsWithExclusions("hidden@example.test"), DbContext, NullGeoService(), CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        result.Value!.TotalCount.Should().Be(0);
+        result.Value.TotalPages.Should().Be(0);
+        result.Value.Logs.Should().BeEmpty();
     }
 
     [Fact]
@@ -199,5 +251,35 @@ public sealed class GetAuditLogsTests : DatabaseTestFixture
         result.IsSuccess.Should().BeTrue();
         result.Value!.TotalCount.Should().Be(0);
         result.Value.Logs.Should().BeEmpty();
+    }
+}
+
+[Trait("Category", "Postgres")]
+public sealed class GetAuditLogsTestsPostgres(PostgresContainerFixture fixture) : IClassFixture<PostgresContainerFixture>
+{
+    [SkippableFact]
+    public async Task HandleAsync_FilteredGuidPredicateRetainsAnonymousRowsAndPageCounts()
+    {
+        Skip.If(fixture.UnavailableReason is not null, fixture.UnavailableReason);
+        User hidden = new() { Id = Guid.NewGuid(), Subject = "hidden-audit-pg", Email = "hidden@example.test" };
+        User visible = new() { Id = Guid.NewGuid(), Subject = "visible-audit-pg", Email = "not-hidden@example.test" };
+        await using (ApplicationDbContext setup = fixture.CreateDbContext())
+        {
+            setup.Users.AddRange(hidden, visible);
+            setup.Audits.AddRange(
+                new Audit { Id = Guid.NewGuid(), UserId = hidden.Id, Action = AuditAction.LoginSuccess, IpAddress = "127.0.0.1", CreatedUtc = DateTime.UtcNow },
+                new Audit { Id = Guid.NewGuid(), UserId = visible.Id, Action = AuditAction.LoginSuccess, IpAddress = "127.0.0.1", CreatedUtc = DateTime.UtcNow.AddMinutes(-1) },
+                new Audit { Id = Guid.NewGuid(), Action = AuditAction.LoginFailed, IpAddress = "127.0.0.1", CreatedUtc = DateTime.UtcNow.AddMinutes(-2) });
+            await setup.SaveChangesAsync();
+        }
+
+        await using ApplicationDbContext db = fixture.CreateDbContext();
+        var result = await GetAuditLogs.HandleAsync(new GetAuditLogs.QueryRequest(Page: 2, PageSize: 1),
+            new AuditLogsOptions("HIDDEN@example.test"), db, GetAuditLogsTests.NullGeoService(), CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        result.Value!.TotalCount.Should().Be(2);
+        result.Value.TotalPages.Should().Be(2);
+        result.Value.Logs.Should().ContainSingle().Which.UserEmail.Should().BeNull();
     }
 }

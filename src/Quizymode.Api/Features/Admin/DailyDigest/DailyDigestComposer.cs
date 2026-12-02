@@ -68,7 +68,7 @@ internal sealed partial class DailyDigestComposer(
         List<VisitorCohortReport.CohortRow>? cohortRows = await Section("visitor history", () =>
             VisitorCohortReport.LoadRowsAsync(db, false, false, cancellationToken));
 
-        DaySummary current = await DailySummaryBuilder.BuildDayAsync(db, startUtc, endUtc, cohortRows, true, logger, cancellationToken);
+        DaySummary current = await DailySummaryBuilder.BuildDayAsync(db, startUtc, endUtc, cohortRows, true, logger, cancellationToken, includeFeedback: true);
 
         BaselineSummary? baseline = null;
         if (baselineWindows.Count > 0)

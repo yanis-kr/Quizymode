@@ -138,11 +138,21 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
     public async Task Retry_AfterAFailure_SendsTheSameBodyAsTheFirstAttempt()
     {
         await SeedActivityAsync();
-        List<string> bodies = [];
+        const string email = "å@example.test";
+        const string compactId = "0123456789ab4def8123456789abcdef";
+        FeedbackSubmission feedback = new()
+        {
+            Id = Guid.NewGuid(), Type = "reportIssue", PageUrl = "/",
+            Details = $"Original feedback {email} {compactId}", CreatedAt = Start.AddHours(10)
+        };
+        DbContext.FeedbackSubmissions.Add(feedback);
+        await DbContext.SaveChangesAsync();
         _email.Succeed = false;
         await TickAsync(Due);
         string persisted = (await ScheduledRowAsync(ReportDay)).SummaryJson!;
+        persisted.Should().Contain("Original feedback [email] [id]").And.NotContainAny(email, compactId);
         DbContext.PageViews.Add(Hit("late", Start.AddHours(12)));
+        feedback.Details = "Edited feedback";
         await DbContext.SaveChangesAsync();
         _email.Succeed = true;
 
@@ -150,8 +160,11 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
 
         _email.Sent.Should().HaveCount(1);
         DailyDigestService service = Service();
-        bodies.Add(service.Render(DailyDigestService.Deserialize(persisted)).Body);
-        _email.Sent[0].Body.Should().Be(bodies[0]);
+        DailyDigestService.Rendered original = service.Render(DailyDigestService.Deserialize(persisted));
+        _email.Sent[0].Body.Should().Be(original.Body).And.Contain("Original feedback [email] [id]")
+            .And.NotContainAny("Edited feedback", email, compactId);
+        _email.SentHtml[0].Should().Be(original.Html).And.Contain("Original feedback [email] [id]")
+            .And.NotContainAny("Edited feedback", email, compactId);
         (await ScheduledRowAsync(ReportDay)).Status.Should().Be(DailyDigestRunStatus.Sent);
     }
 
@@ -400,7 +413,7 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
     }
 
     [Fact]
-    public async Task SubjectAndBody_ContainNoPersonalOrFreeTextData()
+    public async Task PreviewAndSubject_ExcludeAccountData_AndRedactFeedbackIdentifiers()
     {
         Guid userId = Guid.NewGuid();
         Guid collectionId = Guid.NewGuid();
@@ -412,7 +425,7 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
         DbContext.AnalyticsSessions.Add(Session("sess-secret-1", mid, "visitor-secret-1", utmSource: "bob@example.com\nBcc: x@example.com", userId: userId, appVersion: "9.9.9<script>"));
         DbContext.PageViews.AddRange(Hit("sess-secret-1", mid, userId: userId), Hit("sess-secret-1", mid.AddMinutes(1), "/search?q=my-search-text"));
         DbContext.AnalyticsEvents.Add(Event(AnalyticsEventCatalog.QuickQuizStarted, "sess-secret-1", "run-secret", mid, "collection", collectionId.ToString()));
-        DbContext.FeedbackSubmissions.Add(new FeedbackSubmission { Id = Guid.NewGuid(), Type = "reportIssue", PageUrl = "/p", Details = "feedback-free-text", Email = "fb@example.com", UserId = userId, CreatedAt = mid });
+        DbContext.FeedbackSubmissions.Add(new FeedbackSubmission { Id = Guid.NewGuid(), Type = "reportIssue", PageUrl = "/p", Details = $"feedback-free-text {userId} inline@example.com", Email = "fb@example.com", UserId = userId, CreatedAt = mid });
         DbContext.ClientErrors.Add(new ClientError { Id = Guid.NewGuid(), Fingerprint = "fp", Source = "window", ErrorName = "TypeError", Message = "error-message-text", Path = "/", SessionId = "sess-secret-1", UserId = userId, DeviceClass = "desktop", OccurredUtc = mid });
         await DbContext.SaveChangesAsync();
         Collection collection = await DbContext.Collections.SingleAsync();
@@ -426,8 +439,9 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
 
         text.Should().NotContainAny(
             "person@example.com", "Pat Person", "sub-secret", userId.ToString(), "198.51.100.10", "sess-secret-1", "visitor-secret-1",
-            "my-search-text", "feedback-free-text", "fb@example.com", "error-message-text", "Formerly Public Name", "bob@example.com", "Bcc", "9.9.9", "<script>", "run-secret");
-        text.Should().Contain("a private collection");
+            "my-search-text", "inline@example.com", "fb@example.com", "error-message-text", "Formerly Public Name", "bob@example.com", "Bcc", "9.9.9", "<script>", "run-secret");
+        text.Should().Contain("a private collection").And.Contain("feedback-free-text [id] [email]");
+        message.Html.Should().Contain("feedback-free-text [id] [email]");
         report.Current.Sources!.Top.Single().Name.Should().Be("other");
     }
 
@@ -435,6 +449,11 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
     public async Task AdHoc_DayWithAScheduledRun_LeavesTheScheduledRowUnchanged_AndRecordsALabelledRow()
     {
         await SeedActivityAsync();
+        DbContext.FeedbackSubmissions.Add(new FeedbackSubmission
+        {
+            Id = Guid.NewGuid(), Type = "generalFeedback", Details = "Window feedback", PageUrl = "/", CreatedAt = Start
+        });
+        await DbContext.SaveChangesAsync();
         await TickAsync(Due);
         DailyDigestRun before = await ScheduledRowAsync(ReportDay);
         Guid admin = Guid.NewGuid();
@@ -454,6 +473,8 @@ public sealed class DailyDigestServiceTests : DatabaseTestFixture
         adHoc.WindowStartUtc.Should().Be(Start);
         adHoc.WindowEndUtc.Should().Be(Start.AddHours(24));
         _email.Sent.Should().HaveCount(2);
+        _email.Sent[1].Body.Should().Contain("- General feedback: Window feedback");
+        _email.SentHtml[1].Should().Contain("<strong>General feedback:</strong> Window feedback");
     }
 
     [Fact]
