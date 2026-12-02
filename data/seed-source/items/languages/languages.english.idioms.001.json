@@ -1,0 +1,1979 @@
+[
+  {
+    "itemId": "1c33dd6e-57d0-4b45-936c-42e6f0c63662",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "If a job is a piece of cake, what is it like?",
+    "correctAnswer": "It takes much less time than expected.",
+    "incorrectAnswers": [
+      "It calls for skills most people already have.",
+      "It is enjoyable even though it takes work.",
+      "It looks simpler than it turns out to be."
+    ],
+    "explanation": "This informal reassurance often comes before or after a task someone worried about. Example: “Once I found a screwdriver that fit, replacing the handle was a piece of cake.”",
+    "keywords": [
+      "english",
+      "piece-of-cake",
+      "easy"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/piece-of-cake"
+  },
+  {
+    "itemId": "474dfcce-390c-44af-8ee4-9b10798d4b3a",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What do you do when you break the ice?",
+    "correctAnswer": "Help people feel comfortable enough to start talking.",
+    "incorrectAnswers": [
+      "Set ground rules before a serious discussion.",
+      "Interrupt a conversation that has become tense.",
+      "Introduce a new subject after everyone has settled in."
+    ],
+    "explanation": "The ice stands for the initial barrier to conversation, especially among people who have just met. Example: “To break the ice at orientation, we traded stories about our first jobs.”",
+    "keywords": [
+      "english",
+      "break-the-ice",
+      "conversation"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/break%20the%20ice"
+  },
+  {
+    "itemId": "04efab10-edc0-46c2-8a6f-ff554885f753",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "How are you feeling if you’re under the weather?",
+    "correctAnswer": "Feel a little unwell.",
+    "incorrectAnswers": [
+      "Feel anxious about a change of plans.",
+      "Feel worn down by gloomy surroundings.",
+      "Feel too distracted to focus on work."
+    ],
+    "explanation": "This informal phrase is a discreet way to mention illness without giving details. Example: “I felt under the weather on Monday and skipped volleyball.”",
+    "keywords": [
+      "english",
+      "under-the-weather",
+      "health"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/under-the-weather"
+  },
+  {
+    "itemId": "c4f45bfd-7a90-45ba-8bb8-2a5a600e5cee",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "How often does something happen if it happens once in a blue moon?",
+    "correctAnswer": "Very rarely.",
+    "incorrectAnswers": [
+      "Only at the last possible moment.",
+      "On a regular but infrequent schedule.",
+      "Whenever the opportunity happens to arise."
+    ],
+    "explanation": "The phrase is a colorful exaggeration, with no fixed interval in ordinary use. Example: “Once in a blue moon, my brother actually answers his phone.”",
+    "keywords": [
+      "english",
+      "once-in-a-blue-moon",
+      "rarely"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/once%20in%20a%20blue%20moon"
+  },
+  {
+    "itemId": "f198947e-aa5c-43b4-b9a6-c748a83fd013",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What did you do if you hit the nail on the head?",
+    "correctAnswer": "Identify the exact point or cause.",
+    "incorrectAnswers": [
+      "Present an argument in a memorable way.",
+      "Solve a problem despite misunderstanding its cause.",
+      "Raise an issue before anyone else mentions it."
+    ],
+    "explanation": "The hammer image is about precision. It often praises an observation that gets directly to the heart of a problem. Example: “You hit the nail on the head when you asked whether the batteries had been installed backward.”",
+    "keywords": [
+      "english",
+      "hit-the-nail-on-the-head",
+      "accuracy"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/hit-the-nail-on-the-head"
+  },
+  {
+    "itemId": "b1407449-778d-4fc6-96cb-27fe41817a92",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "If someone says “The ball is in your court,” what are they telling you?",
+    "correctAnswer": "It's your turn to make the next move.",
+    "incorrectAnswers": [
+      "It's your responsibility to make up for a mistake.",
+      "You have the power to change the rules.",
+      "You have earned a break while others finish."
+    ],
+    "explanation": "The court image suggests a turn in play. Often the speaker has already offered something and is waiting for the other person to respond. Example: “I've sent over both proposals. The ball is in your court.”",
+    "keywords": [
+      "english",
+      "ball-in-your-court",
+      "responsibility"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/the%20ball%20is%20in%20one%27s%20court"
+  },
+  {
+    "itemId": "7a1b134d-2549-4138-becd-c67c0769e348",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What did you do if you spilled the beans?",
+    "correctAnswer": "Reveal information that was supposed to stay secret.",
+    "incorrectAnswers": [
+      "Confirm a detail that was already public.",
+      "Invent a rumor to distract people.",
+      "Pass along an instruction you were asked to relay."
+    ],
+    "explanation": "This informal expression applies to accidental slips as well as deliberate disclosures. Example: “Tessa spilled the beans about the surprise party when she asked what kind of cake I wanted.”",
+    "keywords": [
+      "english",
+      "secrets"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/spill-the-beans"
+  },
+  {
+    "itemId": "3b2f31f9-3396-4d22-ac22-ed089746ae2a",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “don't count your chickens before they hatch” mean?",
+    "correctAnswer": "Don't treat a hoped-for result as certain before it happens.",
+    "incorrectAnswers": [
+      "Don't overlook small gains while aiming for bigger ones.",
+      "Don't attempt several jobs at the same time.",
+      "Don't base your plans on what other people are doing."
+    ],
+    "explanation": "The farm image warns against counting on a future gain too early. People also shorten the saying to Don't count your chickens. Example: “I started shopping for furniture before the lease was signed, and Dad told me not to count my chickens before they hatched.”",
+    "keywords": [
+      "english",
+      "sayings",
+      "planning"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/don-t-count-your-chickens-before-they-hatch"
+  },
+  {
+    "itemId": "05707ceb-4341-4046-9bed-c546a9c16fd1",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "If someone says they’re going to hit the sack, what will they do?",
+    "correctAnswer": "Go to bed.",
+    "incorrectAnswers": [
+      "Take a short break from work.",
+      "Go home earlier than planned.",
+      "Get comfortable after a long trip."
+    ],
+    "explanation": "This informal American phrase is often an announcement that the speaker is done for the night. Example: “I've got a six o'clock flight, so I'm going to hit the sack.”",
+    "keywords": [
+      "english",
+      "hit-the-sack",
+      "sleep"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/hit%20the%20sack"
+  },
+  {
+    "itemId": "9676d17b-2bc1-4a15-9d50-f02c423fbabc",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “bite the bullet” mean?",
+    "correctAnswer": "Face a difficult or unpleasant thing you've been putting off.",
+    "incorrectAnswers": [
+      "Make a risky choice because the reward seems worth it.",
+      "Accept responsibility for a decision that already went wrong.",
+      "Hold your tongue to avoid making an argument worse."
+    ],
+    "explanation": "The phrase emphasizes resolve in the face of something unpleasant. It doesn't imply that the decision will make the problem disappear. Example: “We finally bit the bullet and replaced the furnace.”",
+    "keywords": [
+      "english",
+      "bite-the-bullet",
+      "courage"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/bite%20the%20bullet"
+  },
+  {
+    "itemId": "1a5f2e71-457b-4177-b5e1-0aec2ac61f46",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “let the cat out of the bag” mean?",
+    "correctAnswer": "Reveal something that was meant to stay a secret.",
+    "incorrectAnswers": [
+      "Identify the person responsible for spreading a rumor.",
+      "Withdraw a statement you were pressured to make.",
+      "Share the last detail that clears up a public misunderstanding."
+    ],
+    "explanation": "It often describes an accidental disclosure, especially about a surprise. The image is of a secret escaping its container. Example: “We were keeping the puppy a secret, but Max let the cat out of the bag at dinner.”",
+    "keywords": [
+      "english",
+      "let-the-cat-out-of-the-bag",
+      "secrets"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/let%20the%20cat%20out%20of%20the%20bag"
+  },
+  {
+    "itemId": "72c63653-ada6-47e4-a570-2d4ed513f072",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'cost an arm and a leg' (literally: \"give up an arm and a leg to pay for it\") actually mean?",
+    "correctAnswer": "Be extremely expensive.",
+    "incorrectAnswers": [
+      "Take far more work than anyone expected.",
+      "Come with costly maintenance over time.",
+      "Be worth much less than you originally paid."
+    ],
+    "explanation": "The body parts are comic exaggeration. Speakers often use it to complain about an ordinary purchase with an extraordinary price. Example: “A hotel near the stadium costs an arm and a leg on game day.”",
+    "keywords": [
+      "english",
+      "cost-an-arm-and-a-leg",
+      "expensive",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/cost%20an%20arm%20and%20a%20leg"
+  },
+  {
+    "itemId": "91fd1fa8-ff07-41f2-ac48-a2a46b265d1c",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “on cloud nine” mean?",
+    "correctAnswer": "Feeling extremely happy.",
+    "incorrectAnswers": [
+      "Feeling relieved that a problem is over.",
+      "Feeling confident about an uncertain plan.",
+      "Feeling distracted because you are daydreaming."
+    ],
+    "explanation": "The image suggests being lifted far above ordinary worries. It fits delight after good news or a major success. Example: “Nora was on cloud nine after the choir offered her a solo.”",
+    "keywords": [
+      "english",
+      "on-cloud-nine",
+      "happiness"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/on%20cloud%20nine"
+  },
+  {
+    "itemId": "e3b26b46-3a7a-4d72-a22b-80415f1b4a88",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What is someone doing if they’re pulling your leg?",
+    "correctAnswer": "Joke by getting someone to believe something untrue.",
+    "incorrectAnswers": [
+      "Mock someone's mistake in front of a group.",
+      "Persuade someone to do a favor they dislike.",
+      "Encourage someone who is too nervous to begin."
+    ],
+    "explanation": "The deception is meant as a joke. Asking Are you pulling my leg? checks whether a surprising claim is serious. Example: “A raccoon opened the freezer? You're pulling my leg.”",
+    "keywords": [
+      "english",
+      "pull-someone-s-leg",
+      "joking"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/pull%20someone%27s%20leg"
+  },
+  {
+    "itemId": "9e8d5480-7212-4840-baa6-e430480798ae",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'when pigs fly' (literally: \"when pigs take to the air\") actually mean?",
+    "correctAnswer": "It will never happen, as far as the speaker is concerned.",
+    "incorrectAnswers": [
+      "It will happen only if someone changes the rules.",
+      "It may happen after people stop expecting it.",
+      "It will happen sooner than anyone thinks."
+    ],
+    "explanation": "This sarcastic reply uses an impossible image. It can reject a prediction or show that a promise has no credibility. Example: “Sure, the city will fix that pothole when pigs fly.”",
+    "keywords": [
+      "english",
+      "when-pigs-fly",
+      "unlikely",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/when%20pigs%20fly"
+  },
+  {
+    "itemId": "220c9268-4054-437a-ae20-49df18298a27",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “beat around the bush” mean?",
+    "correctAnswer": "Avoid getting to the main point.",
+    "incorrectAnswers": [
+      "Argue over a detail everyone agrees on.",
+      "Speak too quickly for others to follow.",
+      "Make a point indirectly so only one listener understands it."
+    ],
+    "explanation": "The American wording uses around. The expression often signals impatience with someone delaying an awkward question or announcement. Example: “Quit beating around the bush. Did you dent my car?”",
+    "keywords": [
+      "english",
+      "beat-around-the-bush",
+      "avoidance"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/beat%20around%20the%20bush"
+  },
+  {
+    "itemId": "e3fc8350-254e-459b-9ba1-f3679e34b483",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What is someone suggesting when they say “Let’s call it a day”?",
+    "correctAnswer": "Stop working for now.",
+    "incorrectAnswers": [
+      "Start over with a new plan tomorrow.",
+      "Finish early because the work is ahead of schedule.",
+      "Hand the last part of the work to someone else."
+    ],
+    "explanation": "The phrase can end a work session even while the job itself remains unfinished. Example: “We've painted three walls. Let's call it a day and do the trim tomorrow.”",
+    "keywords": [
+      "english",
+      "call-it-a-day",
+      "work"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/call%20it%20a%20day"
+  },
+  {
+    "itemId": "b8f22132-724d-48bb-b72a-fe909b7237c8",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “cut corners” mean?",
+    "correctAnswer": "Skip important steps to save time, effort, or money.",
+    "incorrectAnswers": [
+      "Change the scope after getting everyone's agreement.",
+      "Reuse materials to avoid paying for new ones.",
+      "Speed up work by putting more people on the job."
+    ],
+    "explanation": "The phrase usually criticizes shortcuts that put quality or care at risk. Example: “The landlord cut corners on the wiring, and the inspector made him redo it.”",
+    "keywords": [
+      "english",
+      "cut-corners",
+      "shortcuts"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/cut%20corners"
+  },
+  {
+    "itemId": "0f7a6f32-c5f0-40cc-9652-b3f2aa8c6f50",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "If you get cold feet just before a decision, what happens?",
+    "correctAnswer": "Lose your nerve just before doing something you planned.",
+    "incorrectAnswers": [
+      "Decide a job is too expensive to continue.",
+      "React calmly when everyone expects you to panic.",
+      "Become impatient after waiting for an answer."
+    ],
+    "explanation": "Cold feet are often temporary second thoughts close to a commitment. A person can still go through with the plan. Example: “I got cold feet right before my first open-mic set.”",
+    "keywords": [
+      "english",
+      "get-cold-feet",
+      "nervous"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/get%20cold%20feet"
+  },
+  {
+    "itemId": "9d650a05-96fe-49b8-87c2-4552ce201d2a",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does it mean if you missed the boat on an opportunity?",
+    "correctAnswer": "Lose an opportunity by acting too late.",
+    "incorrectAnswers": [
+      "Choose an opportunity that turns out to be a poor fit.",
+      "Give someone else the chance you were offered.",
+      "Misunderstand what an opportunity would require."
+    ],
+    "explanation": "The departure image puts the emphasis on timing. People also use it when a market or trend has already moved on. Example: “By the time I asked about the early-bird price, I'd missed the boat.”",
+    "keywords": [
+      "english",
+      "miss-the-boat",
+      "opportunity"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/miss%20the%20boat"
+  },
+  {
+    "itemId": "f3e9d988-60dd-4b1f-b760-45160f4f2696",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “burn the midnight oil” mean?",
+    "correctAnswer": "Stay up late working or studying.",
+    "incorrectAnswers": [
+      "Start work before the rest of the household wakes.",
+      "Work past a deadline without telling anyone.",
+      "Keep working after everyone else has given up."
+    ],
+    "explanation": "The oil recalls lamps used to work after dark. Today it usually suggests a late night spent on a task. Example: “We burned the midnight oil putting captions on the archive photos.”",
+    "keywords": [
+      "english",
+      "burn-the-midnight-oil",
+      "work"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/burn%20the%20midnight%20oil"
+  },
+  {
+    "itemId": "fa483aaa-8308-4a3e-bb89-0ad188e23e9e",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “take it with a grain of salt” mean?",
+    "correctAnswer": "Treat a claim with some skepticism.",
+    "incorrectAnswers": [
+      "Set a claim aside until someone formally retracts it.",
+      "Assume a claim is wrong until someone proves it.",
+      "Accept the main claim but ignore the details."
+    ],
+    "explanation": "A grain suggests a small amount. The American wording is common when cautioning someone about an optimistic or unreliable source. Example: “Take that delivery estimate with a grain of salt during the holidays.”",
+    "keywords": [
+      "english",
+      "take-it-with-a-grain-of-salt",
+      "doubt"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/take%20it%20with%20a%20grain%20of%20salt"
+  },
+  {
+    "itemId": "91341ba0-cffd-4698-b4bb-74ec56375315",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “get out of hand” mean?",
+    "correctAnswer": "Become difficult to control.",
+    "incorrectAnswers": [
+      "Become hard to notice as it happens.",
+      "Become public before anyone is ready.",
+      "Become less important as other problems arise."
+    ],
+    "explanation": "The image suggests something escaping one's grip. It often describes a gathering, dispute, or small problem that escalates. Example: “The neighborhood yard sale got out of hand when someone brought a karaoke machine.”",
+    "keywords": [
+      "english",
+      "get-out-of-hand",
+      "control"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/get%20out%20of%20hand"
+  },
+  {
+    "itemId": "ca115c44-6340-4110-8508-f6f0eac84910",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “go the extra mile” mean?",
+    "correctAnswer": "Make more effort than the situation requires.",
+    "incorrectAnswers": [
+      "Repeat a difficult task until you can do it easily.",
+      "Take a longer route to avoid a risky shortcut.",
+      "Take on a task nobody else has the skills to do."
+    ],
+    "explanation": "This approving expression praises someone for going beyond ordinary expectations, often to help another person. Example: “The librarian went the extra mile and tracked down a map from the year my house was built.”",
+    "keywords": [
+      "english",
+      "go-the-extra-mile",
+      "effort"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/go%20the%20extra%20mile"
+  },
+  {
+    "itemId": "d270e9f1-c355-4681-8b0b-87270481f102",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “the best of both worlds” mean?",
+    "correctAnswer": "The advantages of two situations combined.",
+    "incorrectAnswers": [
+      "A fair compromise that gives each side something.",
+      "The better of two options after careful comparison.",
+      "An opportunity that both sides overlooked at first."
+    ],
+    "explanation": "The two possibilities are often seen as mutually exclusive, which makes enjoying their advantages together noteworthy. Example: “With the park out front and a train stop out back, the apartment gives us the best of both worlds.”",
+    "keywords": [
+      "english",
+      "the-best-of-both-worlds",
+      "advantage"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/the%20best%20of%20both%20worlds"
+  },
+  {
+    "itemId": "0bfcde52-f3c2-4d8f-800a-8ed8627b6d3b",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “in hot water” mean?",
+    "correctAnswer": "In trouble and likely to face consequences.",
+    "incorrectAnswers": [
+      "Under pressure to make a difficult choice.",
+      "In a dispute no one knows how to settle.",
+      "Embarrassed about an error you caught privately."
+    ],
+    "explanation": "This informal expression often implies that someone with authority is unhappy about what happened. Example: “We were in hot water with the building manager for leaving boxes in the hallway.”",
+    "keywords": [
+      "english",
+      "in-hot-water",
+      "trouble"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/in%20hot%20water"
+  },
+  {
+    "itemId": "e389262c-d712-4e31-a15c-7c457e41f780",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “through thick and thin” mean?",
+    "correctAnswer": "In good times and bad alike.",
+    "incorrectAnswers": [
+      "Only when there is something to be gained.",
+      "Whenever there is time left after other commitments.",
+      "With the same method on every job."
+    ],
+    "explanation": "The expression often describes loyalty over a long period. Thick and thin are contrasting circumstances rather than particular events. Example: “Jo stuck by her teammate through thick and thin.”",
+    "keywords": [
+      "english",
+      "through-thick-and-thin",
+      "loyalty"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/through%20thick%20and%20thin"
+  },
+  {
+    "itemId": "dbe4872b-4ec8-4406-b54c-ed2ce8b50858",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'barking up the wrong tree' (literally: \"barking at the base of the wrong tree\") actually mean?",
+    "correctAnswer": "Pursuing the wrong lead or blaming the wrong person.",
+    "incorrectAnswers": [
+      "Calling attention to a problem that others already fixed.",
+      "Pursuing the right lead with the wrong equipment.",
+      "Putting too much effort into a minor task."
+    ],
+    "explanation": "The image is of a hunting dog signaling at the wrong tree. It's often a tactful way to tell someone to redirect their effort. Example: “If you're asking me where the cookies went, you're barking up the wrong tree.”",
+    "keywords": [
+      "english",
+      "barking-up-the-wrong-tree",
+      "mistake",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/barking%20up%20the%20wrong%20tree"
+  },
+  {
+    "itemId": "8a3d72f8-a5e9-4fc2-9e4d-bcd53379f291",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “add insult to injury” mean?",
+    "correctAnswer": "Make a bad situation worse with a further indignity or setback.",
+    "incorrectAnswers": [
+      "Make a small mistake sound like a serious offense.",
+      "Criticize someone for causing a problem and refusing to fix it.",
+      "Remember a past offense during an unrelated disagreement."
+    ],
+    "explanation": "The second blow can be a slight or simply another frustration. It does not have to be a literal insult. Example: “Our flight was canceled and, to add insult to injury, the airline charged us to check our bags again.”",
+    "keywords": [
+      "english",
+      "add-insult-to-injury",
+      "worse"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/add%20insult%20to%20injury"
+  },
+  {
+    "itemId": "4b436942-a0cc-4e00-a0f8-53b355938043",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “back to square one” mean?",
+    "correctAnswer": "Back at the beginning after the earlier effort failed.",
+    "incorrectAnswers": [
+      "Temporarily paused until one missing detail is settled.",
+      "Back at the last point where the plan was working.",
+      "Repeating the easiest part at the end for practice."
+    ],
+    "explanation": "This expression highlights lost progress. It often follows a test or attempt that rules out the whole approach. Example: “When the landlord turned down all three layouts, it was back to square one.”",
+    "keywords": [
+      "english",
+      "back-to-square-one",
+      "restart"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/back%20to%20square%20one"
+  },
+  {
+    "itemId": "1b7f4c38-3360-4646-a6e8-ca4b996127a8",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “bend over backward” mean?",
+    "correctAnswer": "Make an exceptional effort to help or accommodate someone.",
+    "incorrectAnswers": [
+      "Surrender a good position to avoid an argument.",
+      "Make a simple task harder by ignoring instructions.",
+      "Change your opinion when someone makes a better case."
+    ],
+    "explanation": "The acrobatic image calls attention to effort. Depending on the tone, the speaker can praise it or suggest it was excessive. Example: “The staff bent over backward to find a room for us after our reservation disappeared.”",
+    "keywords": [
+      "english",
+      "bend-over-backward",
+      "effort"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/bend%20over%20backward"
+  },
+  {
+    "itemId": "1849662c-457d-4ee7-b568-8dfe74d93c19",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'by the skin of your teeth' (literally: \"with only the skin of your teeth to spare\") actually mean?",
+    "correctAnswer": "Only just, with almost no margin to spare.",
+    "incorrectAnswers": [
+      "After putting in more effort than expected.",
+      "With help you hadn't expected to receive.",
+      "Despite having started at a disadvantage."
+    ],
+    "explanation": "The strange image emphasizes how narrow the margin was. It can describe arriving, escaping, or passing a test. Example: “I caught the bus by the skin of my teeth, just as the doors began to close.”",
+    "keywords": [
+      "english",
+      "by-the-skin-of-your-teeth",
+      "barely",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/by%20the%20skin%20of%20your%20teeth"
+  },
+  {
+    "itemId": "25e34fbe-2020-4ad1-91f0-96253cef2557",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “cry over spilled milk” mean?",
+    "correctAnswer": "Keep regretting something that can't be undone.",
+    "incorrectAnswers": [
+      "Complain because someone hasn't admitted a mistake.",
+      "Worry that a small mistake could become serious.",
+      "Apologize for a mistake before anyone notices."
+    ],
+    "explanation": "This American wording uses spilled. The phrase often comes as advice to move on after a loss is already final. Example: “The tickets are gone, so there's no use crying over spilled milk.”",
+    "keywords": [
+      "english",
+      "cry-over-spilled-milk",
+      "regret"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/cry%20over%20spilled%20milk"
+  },
+  {
+    "itemId": "9a8ec53e-47b5-4c41-a469-e51ca7708bfa",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What do you do when you face the music?",
+    "correctAnswer": "Accept the unpleasant consequences of your actions.",
+    "incorrectAnswers": [
+      "Explain a difficult decision before putting it into effect.",
+      "Wait patiently for someone to give you bad news.",
+      "Speak up when everyone else stays silent."
+    ],
+    "explanation": "This phrase often follows an attempt to avoid accountability. The music is whatever response or consequence must finally be faced. Example: “After breaking the window, we had to face the music and call the owner.”",
+    "keywords": [
+      "english",
+      "face-the-music",
+      "consequences"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/face%20the%20music"
+  },
+  {
+    "itemId": "141be86f-c6ea-4314-b3ea-0095d9f122c5",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “give someone the cold shoulder” mean?",
+    "correctAnswer": "Deliberately act unfriendly or ignore someone.",
+    "incorrectAnswers": [
+      "End a conversation politely before it becomes heated.",
+      "Keep a disagreement private to spare someone's feelings.",
+      "Refuse a request but offer to help in another way."
+    ],
+    "explanation": "The image is of physically turning away. This informal criticism often applies to a conspicuous snub. Example: “My neighbor gave me the cold shoulder after I voted against her fence proposal.”",
+    "keywords": [
+      "english",
+      "give-someone-the-cold-shoulder",
+      "ignore"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/give%20someone%20the%20cold%20shoulder"
+  },
+  {
+    "itemId": "1070fb84-f3d5-4dfa-ab28-85955d5d1bce",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What are you telling someone when you say “Hang in there”?",
+    "correctAnswer": "Keep going even though things are difficult.",
+    "incorrectAnswers": [
+      "Wait nearby until someone calls for you.",
+      "Keep the same approach after it stops working.",
+      "Keep something in reserve until it is needed."
+    ],
+    "explanation": "This informal encouragement acknowledges that the other person is having a rough time. It often stands alone. Example: “Hang in there. You've made it through the hardest week of training.”",
+    "keywords": [
+      "english",
+      "hang-in-there",
+      "perseverance"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/hang%20in%20there"
+  },
+  {
+    "itemId": "ddce5831-0daf-45d1-9536-7f8e3e723749",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “in the same boat” mean?",
+    "correctAnswer": "Dealing with the same difficulty or circumstances.",
+    "incorrectAnswers": [
+      "Working together on two unrelated problems.",
+      "Equally responsible for a mistake you made together.",
+      "Using the same solution for different reasons."
+    ],
+    "explanation": "The shared boat makes the expression especially useful for reassuring someone they aren't alone in a predicament. Example: “If your train was canceled too, we're in the same boat.”",
+    "keywords": [
+      "english",
+      "in-the-same-boat",
+      "shared-situation"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/in%20the%20same%20boat"
+  },
+  {
+    "itemId": "023ed3ee-5331-476b-af4f-17e4e1d57c32",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “jump the gun” mean?",
+    "correctAnswer": "Start before the right time or official signal.",
+    "incorrectAnswers": [
+      "Start on time but rush through an important step.",
+      "Start over after finding a mistake in the plan.",
+      "Start only after another person has shown it will work."
+    ],
+    "explanation": "The image is of a race starting before the signal. In everyday speech it can also describe announcing a decision too early. Example: “The store jumped the gun and advertised the sale a week early.”",
+    "keywords": [
+      "english",
+      "jump-the-gun",
+      "early"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/jump%20the%20gun"
+  },
+  {
+    "itemId": "08de06d1-e96c-4695-b1a0-5ad6c1472d0f",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “leave no stone unturned” mean?",
+    "correctAnswer": "Look everywhere or pursue every reasonable lead.",
+    "incorrectAnswers": [
+      "Review only the most likely explanations first.",
+      "Keep a discovery secret until it is confirmed.",
+      "Return to an inquiry after new information appears."
+    ],
+    "explanation": "The image is of looking even under the stones. It emphasizes thoroughness in a search or investigation. Example: “We left no stone unturned trying to find the original owner of the photograph.”",
+    "keywords": [
+      "english",
+      "leave-no-stone-unturned",
+      "search"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/leave%20no%20stone%20unturned"
+  },
+  {
+    "itemId": "ba1cf525-c6e5-40eb-96d4-a1485c98a83a",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “not my cup of tea” mean?",
+    "correctAnswer": "Not something I personally enjoy.",
+    "incorrectAnswers": [
+      "Not something I'd be allowed to do.",
+      "Not something I'd spend that much money on.",
+      "Not something I have time for right now."
+    ],
+    "explanation": "The expression politely frames a preference as personal. It is established in American English even though the tea image may sound British. Example: “I see why you like horror movies, but they're not my cup of tea.”",
+    "keywords": [
+      "english",
+      "not-my-cup-of-tea",
+      "preference"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/not%20my%20cup%20of%20tea"
+  },
+  {
+    "itemId": "b1dc842f-ffa7-4391-ada3-51a0e0aa457d",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “on thin ice” mean?",
+    "correctAnswer": "In a risky position where another mistake could cause trouble.",
+    "incorrectAnswers": [
+      "In a tense situation that is beginning to improve.",
+      "In a competition that is too close to call.",
+      "In a situation where you must keep a secret."
+    ],
+    "explanation": "The ice can give way at any moment. People often say someone is on thin ice after a warning or earlier misstep. Example: “After missing two rehearsals, I knew I was on thin ice with the director.”",
+    "keywords": [
+      "english",
+      "on-thin-ice",
+      "risk"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/on%20thin%20ice"
+  },
+  {
+    "itemId": "9c012459-7785-47a9-8d99-73e958585bb2",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “out of the blue” mean?",
+    "correctAnswer": "Suddenly and without warning.",
+    "incorrectAnswers": [
+      "From a source you can't identify.",
+      "At a time you had been hoping for.",
+      "By accident while doing something unrelated."
+    ],
+    "explanation": "The image is of something unexpected interrupting a clear scene. It often describes a call, offer, or question for which there was no lead-up. Example: “Out of the blue, my old roommate called to say she was moving back to town.”",
+    "keywords": [
+      "english",
+      "out-of-the-blue",
+      "surprise"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/out%20of%20the%20blue"
+  },
+  {
+    "itemId": "4211935d-4e84-45e3-bba5-e21b771a914c",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “pass with flying colors” mean?",
+    "correctAnswer": "Succeed with an especially strong result.",
+    "incorrectAnswers": [
+      "Finish successfully with almost no time to spare.",
+      "Perform better than before but still fall short.",
+      "Win approval after failing on an earlier attempt."
+    ],
+    "explanation": "Passing is only part of it. With flying colors emphasizes how decisively or impressively someone succeeded. Example: “Dad passed his driving test with flying colors on his first try.”",
+    "keywords": [
+      "english",
+      "pass-with-flying-colors",
+      "success"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/pass%20with%20flying%20colors"
+  },
+  {
+    "itemId": "8fd0be1f-a0a5-4494-835e-9f0218b0ce45",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does someone want when they say “A penny for your thoughts”?",
+    "correctAnswer": "Tell me what's on your mind.",
+    "incorrectAnswers": [
+      "Tell me what you think I should do.",
+      "Tell me whether you heard what I said.",
+      "Tell me what you were about to ask."
+    ],
+    "explanation": "This somewhat old-fashioned invitation often follows a stretch of thoughtful silence. No payment is expected. Example: “You've been staring out that window for ten minutes. A penny for your thoughts?”",
+    "keywords": [
+      "english",
+      "a-penny-for-your-thoughts",
+      "curiosity"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/a%20penny%20for%20your%20thoughts"
+  },
+  {
+    "itemId": "c2022719-1857-439a-bd97-39d90946517d",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “put all your eggs in one basket” mean?",
+    "correctAnswer": "Depend entirely on a single option and risk losing everything if it fails.",
+    "incorrectAnswers": [
+      "Invest extra effort in the option that's already working best.",
+      "Keep several backups even when one solution is reliable.",
+      "Combine several small gains to pay for something larger."
+    ],
+    "explanation": "The image captures concentration of risk. The expression works for job applications and other plans as well as money. Example: “She applied to four schools because she didn't want to put all her eggs in one basket.”",
+    "keywords": [
+      "english",
+      "risk"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/put%20all%20your%20eggs%20in%20one%20basket"
+  },
+  {
+    "itemId": "f9adcfb1-dc63-4aba-817b-a8f9b90877f3",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “put something on the back burner” mean?",
+    "correctAnswer": "Give something lower priority and return to it later if possible.",
+    "incorrectAnswers": [
+      "Cancel something once you see that it won't work.",
+      "Assign something to a different person for immediate attention.",
+      "Finish something quietly without giving it much publicity."
+    ],
+    "explanation": "The stove image puts the less urgent dish farther from the cook. A back-burner project may still be active in a limited way. Example: “We put the patio plans on the back burner when the water heater broke.”",
+    "keywords": [
+      "english",
+      "delay"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/put%20something%20on%20the%20back%20burner"
+  },
+  {
+    "itemId": "cffd7820-0ce6-44c2-a40c-daa32a79dfc6",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “see eye to eye” mean?",
+    "correctAnswer": "Agree on a subject.",
+    "incorrectAnswers": [
+      "Respect each other despite a disagreement.",
+      "Understand each other's reasons without deciding.",
+      "Speak directly rather than going through a third party."
+    ],
+    "explanation": "This expression commonly takes on plus a subject. Two people can see eye to eye on one issue while disagreeing about another. Example: “We don't see eye to eye on the budget, but we agree the roof needs work.”",
+    "keywords": [
+      "english",
+      "see-eye-to-eye",
+      "agreement"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/see%20eye%20to%20eye"
+  },
+  {
+    "itemId": "245d191e-6d46-48e1-a10c-e276565a9ae9",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “sit on the fence” mean?",
+    "correctAnswer": "Avoid choosing between competing sides or options.",
+    "incorrectAnswers": [
+      "Wait for the winner before asking for a reward.",
+      "Argue for a compromise both sides can accept.",
+      "Switch sides after hearing a convincing argument."
+    ],
+    "explanation": "The fence puts someone between positions. The phrase sometimes criticizes a person for avoiding a choice they could make. Example: “The board can't sit on the fence much longer about whether to renew the lease.”",
+    "keywords": [
+      "english",
+      "sit-on-the-fence",
+      "indecision"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/sit%20on%20the%20fence"
+  },
+  {
+    "itemId": "03e96b90-29ba-4268-9e15-5da5b74bc244",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "If someone asks for a rain check on dinner, what do they mean?",
+    "correctAnswer": "Decline for now while leaving open the possibility of doing it later.",
+    "incorrectAnswers": [
+      "Accept an invitation only if someone else comes along.",
+      "Ask for an earlier date because the original one is inconvenient.",
+      "Decline an invitation because it wasn't meant for you."
+    ],
+    "explanation": "The American term recalls tickets honored later when a game is rained out. In conversation it's a friendly way to postpone an invitation. Example: “Can I take a rain check on lunch? My plumber just called.”",
+    "keywords": [
+      "english",
+      "take-a-rain-check",
+      "postpone"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/take%20a%20rain%20check"
+  },
+  {
+    "itemId": "b32b2ca6-14e1-4193-b67f-63e81cb339c2",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “throw in the towel” mean?",
+    "correctAnswer": "Give up and stop trying to win or succeed.",
+    "incorrectAnswers": [
+      "Pause to reconsider a strategy before trying again.",
+      "Give someone else your place in a competition.",
+      "Accept a compromise so both people can move on."
+    ],
+    "explanation": "The boxing image is of a corner signaling that a fight should stop. Figuratively, it marks the end of the attempt. Example: “After three batches burned at the edges, I threw in the towel and bought cookies.”",
+    "keywords": [
+      "english",
+      "throw-in-the-towel",
+      "quit"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/throw%20in%20the%20towel"
+  },
+  {
+    "itemId": "951d6c69-2f50-4fa7-aa8d-729208502ec8",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “twist someone's arm” mean?",
+    "correctAnswer": "Pressure someone to agree to do something.",
+    "incorrectAnswers": [
+      "Encourage someone to make an independent decision.",
+      "Make someone regret volunteering for something.",
+      "Urge someone to keep a promise they already made."
+    ],
+    "explanation": "The image suggests coercion, but the phrase can be teasing when the person was happy to agree. Example: “Nobody had to twist my arm to make me try the peach pie.”",
+    "keywords": [
+      "english",
+      "twist-someone-s-arm",
+      "persuade"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/twist%20someone%27s%20arm"
+  },
+  {
+    "itemId": "a293b50b-87c8-4f3e-8734-7a00eb3da2ca",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “up in the air” mean?",
+    "correctAnswer": "Still undecided or uncertain.",
+    "incorrectAnswers": [
+      "Agreed upon but deliberately kept quiet.",
+      "Announced publicly before work has begun.",
+      "Delayed even though every detail is settled."
+    ],
+    "explanation": "The image suggests that plans haven't landed yet. The uncertainty can be about timing, the outcome, or whether something will happen at all. Example: “Our camping trip is still up in the air because nobody knows when the park will reopen.”",
+    "keywords": [
+      "english",
+      "up-in-the-air",
+      "uncertain"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/up%20in%20the%20air"
+  },
+  {
+    "itemId": "45042332-4d9b-4be9-9729-e6a8b80d1df4",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “zip your lip” mean?",
+    "correctAnswer": "Stop talking or keep the information to yourself.",
+    "incorrectAnswers": [
+      "Explain yourself without going into detail.",
+      "Speak more softly so others won't be disturbed.",
+      "Wait until you've heard the whole story to comment."
+    ],
+    "explanation": "The zipper image makes this an emphatic, informal instruction. It can be playful with friends and rude in other settings. Example: “Zip your lip about the cake until Grandma gets here.”",
+    "keywords": [
+      "english",
+      "zip-your-lip",
+      "silence"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/zip%20your%20lip"
+  },
+  {
+    "itemId": "12553ea2-ed58-4cc7-8c70-4ccbd9bcf6f9",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'the elephant in the room' (literally: \"an elephant standing in the room\") actually mean?",
+    "correctAnswer": "An obvious problem people avoid discussing.",
+    "incorrectAnswers": [
+      "A hidden problem nobody has the evidence to prove.",
+      "A minor dispute that distracts from the main work.",
+      "A major decision that everyone has already accepted."
+    ],
+    "explanation": "The joke is that an enormous presence somehow goes unmentioned. The phrase calls attention to collective avoidance. Example: “Everyone talked about new office chairs, but the unpaid rent was the elephant in the room.”",
+    "keywords": [
+      "english",
+      "the-elephant-in-the-room",
+      "awkward",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/the%20elephant%20in%20the%20room"
+  },
+  {
+    "itemId": "8597ed72-f083-4f00-bf0a-b8f182c25ccc",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “skeletons in the closet” mean?",
+    "correctAnswer": "Embarrassing or damaging secrets from the past.",
+    "incorrectAnswers": [
+      "Old obligations that someone forgot to fulfill.",
+      "Regrets someone discusses openly with friends.",
+      "Unanswered questions about another person's plans."
+    ],
+    "explanation": "The American wording uses closet. The secrets are usually matters someone would rather keep out of public view. Example: “The interview turned up a few skeletons in the company's closet.”",
+    "keywords": [
+      "english",
+      "skeletons-in-the-closet",
+      "secrets"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/skeletons%20in%20the%20closet"
+  },
+  {
+    "itemId": "0e68ad7a-c876-4b95-8b11-2e546e6829d9",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “snowed under” mean?",
+    "correctAnswer": "Overwhelmed by the amount of work or demands.",
+    "incorrectAnswers": [
+      "Temporarily unable to work because equipment failed.",
+      "Waiting on someone else before work can continue.",
+      "Committed to finishing a job that nobody wants to do."
+    ],
+    "explanation": "This informal image suggests being buried under what has piled up. It need not refer to winter weather. Example: “I'm snowed under with orders until the school fundraiser is over.”",
+    "keywords": [
+      "english",
+      "snowed-under",
+      "busy"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/snowed%20under"
+  },
+  {
+    "itemId": "d9e2b72c-be86-499c-b91f-62bca1083c8f",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'break a leg' (literally: \"fracture a leg\") actually mean?",
+    "correctAnswer": "Good luck with your performance.",
+    "incorrectAnswers": [
+      "Take a bow when the performance ends.",
+      "Relax before you make your entrance.",
+      "Keep going if you forget a line."
+    ],
+    "explanation": "Actors and other performers use this familiar backstage wish. Its deliberately unlucky wording makes it sound strange outside that setting. Example: “Break a leg! I'll be sitting in the second row.”",
+    "keywords": [
+      "english",
+      "break-a-leg",
+      "luck",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/break%20a%20leg"
+  },
+  {
+    "itemId": "47036b91-71ec-45df-8c81-235493ecf5c7",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “steal someone's thunder” mean?",
+    "correctAnswer": "Take attention or credit away from someone else's moment.",
+    "incorrectAnswers": [
+      "Share someone's news after they asked you to keep it private.",
+      "Repeat a person's argument louder so the group hears it.",
+      "Point out a flaw in someone else's plan during a meeting."
+    ],
+    "explanation": "Often the speaker announces something first and spoils another person's chance to make a splash. Example: “I was about to reveal the mural design, but someone posted a photo and stole my thunder.”",
+    "keywords": [
+      "english",
+      "steal-someone-s-thunder",
+      "attention"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/steal%20someone%27s%20thunder"
+  },
+  {
+    "itemId": "02247e73-8e70-4639-b016-334b6ca936f1",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “the last straw” mean?",
+    "correctAnswer": "The final small trouble that makes the whole situation intolerable.",
+    "incorrectAnswers": [
+      "The worst single thing that happened in a long dispute.",
+      "The one good chance left after several setbacks.",
+      "The first warning that an otherwise minor problem could grow."
+    ],
+    "explanation": "The image depends on accumulated weight. The final incident can look small on its own. Example: “The third canceled appointment was the last straw, so I switched dentists.”",
+    "keywords": [
+      "english",
+      "the-last-straw",
+      "limit"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/the%20last%20straw"
+  },
+  {
+    "itemId": "574222f2-1119-4696-a863-4036ac783494",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “the tip of the iceberg” mean?",
+    "correctAnswer": "The small part you can see of a much larger issue.",
+    "incorrectAnswers": [
+      "The most important detail in a complete explanation.",
+      "A small problem that's unrelated to the rest.",
+      "The last stage of a difficult job."
+    ],
+    "explanation": "An iceberg hides most of its mass below the surface. The expression warns that the visible evidence is only the beginning. Example: “The missing receipt was just the tip of the iceberg once we checked the books.”",
+    "keywords": [
+      "english",
+      "the-tip-of-the-iceberg",
+      "hidden"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/the%20tip%20of%20the%20iceberg"
+  },
+  {
+    "itemId": "8fe93e49-c1cc-4d41-a813-afa1c248e6bd",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “water under the bridge” mean?",
+    "correctAnswer": "A past trouble that no longer matters.",
+    "incorrectAnswers": [
+      "An old problem that keeps returning under new names.",
+      "A disagreement you have agreed to discuss later.",
+      "A past choice you're waiting for someone to explain."
+    ],
+    "explanation": "The flowing water has already moved on. It's often a reassuring reply to an apology for a settled matter. Example: “Don't worry about losing my umbrella last year. That's water under the bridge.”",
+    "keywords": [
+      "english",
+      "water-under-the-bridge",
+      "past"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/water%20under%20the%20bridge"
+  },
+  {
+    "itemId": "67e7d24e-e049-419f-a2d4-53b426543ae0",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'a wild goose chase' (literally: \"a chase after a wild goose\") actually mean?",
+    "correctAnswer": "A search that leads nowhere.",
+    "incorrectAnswers": [
+      "A hurried search cut short by a deadline.",
+      "A search that succeeds because of a lucky guess.",
+      "A search that turns up something different but valuable."
+    ],
+    "explanation": "The phrase stresses wasted effort. The person who sent you looking may have been mistaken or may have misled you. Example: “The address on the flyer sent us on a wild goose chase through three office parks.”",
+    "keywords": [
+      "english",
+      "a-wild-goose-chase",
+      "search",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/a%20wild%20goose%20chase"
+  },
+  {
+    "itemId": "8737b3b4-0e34-4960-8f8f-06a1569e00e2",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What happens if a contest goes down to the wire?",
+    "correctAnswer": "Unresolved or closely contested until the last possible moment.",
+    "incorrectAnswers": [
+      "Decided early but kept private until the deadline.",
+      "Delayed beyond the time everyone agreed to finish.",
+      "Left unfinished because two people made the same mistake."
+    ],
+    "explanation": "The wire evokes a racing finish line, where the result may remain open to the end. Example: “The vote came down to the wire, with the last precinct breaking the tie.”",
+    "keywords": [
+      "english",
+      "down-to-the-wire",
+      "deadline"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/down%20to%20the%20wire"
+  },
+  {
+    "itemId": "37e9d8da-57a0-4076-a2f5-4b68d7678606",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “smooth sailing” mean?",
+    "correctAnswer": "Progress without significant trouble.",
+    "incorrectAnswers": [
+      "Progress that depends on clever improvisation.",
+      "Progress at a steady but unusually slow pace.",
+      "Progress that goes unnoticed by most people."
+    ],
+    "explanation": "The nautical metaphor often describes a phase of a project after the toughest obstacle has passed. Example: “Once we found a venue, the rest of the planning was smooth sailing.”",
+    "keywords": [
+      "english",
+      "smooth-sailing",
+      "easy"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/smooth%20sailing"
+  },
+  {
+    "itemId": "3a0fa466-0cac-4eda-b592-974f66ec10a2",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a blessing in disguise” mean?",
+    "correctAnswer": "An apparent setback that turns out to be beneficial.",
+    "incorrectAnswers": [
+      "A good opportunity that comes with a hidden cost.",
+      "A small success that helps prevent a worse setback.",
+      "A reward that arrives long after it was earned."
+    ],
+    "explanation": "The change in perspective matters. Something first experienced as bad proves helpful once its consequences are clear. Example: “Missing that flight was a blessing in disguise, because the meeting was canceled anyway.”",
+    "keywords": [
+      "english",
+      "a-blessing-in-disguise",
+      "optimism"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/a%20blessing%20in%20disguise"
+  },
+  {
+    "itemId": "380e7458-cc16-4cf3-b234-1439ba150061",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a loose cannon” mean?",
+    "correctAnswer": "An unpredictable person whose actions can cause trouble.",
+    "incorrectAnswers": [
+      "A blunt person who always follows through on warnings.",
+      "A powerful person who delegates difficult choices.",
+      "An unpopular person who rarely speaks up in public."
+    ],
+    "explanation": "The image is of a heavy object free to roll where it can do damage. It's a critical label, often used at work or in politics. Example: “Nobody wanted to send a loose cannon into the contract talks.”",
+    "keywords": [
+      "english",
+      "loose-cannon",
+      "unpredictable"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/loose%20cannon"
+  },
+  {
+    "itemId": "f9ccf857-3a69-4b09-82b6-ca7a7e6a77de",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a big fish in a small pond” mean?",
+    "correctAnswer": "An important person within a small or limited circle.",
+    "incorrectAnswers": [
+      "A skilled person who is regularly overlooked at work.",
+      "An outsider who dominates a contest on the first try.",
+      "A well-known person who tries to stay out of the spotlight."
+    ],
+    "explanation": "The pond sets the scale of the person's influence. The expression can be admiring or gently deflating. Example: “At his neighborhood league he was a big fish in a small pond, but the state tournament humbled him.”",
+    "keywords": [
+      "english",
+      "big-fish-in-a-small-pond",
+      "status"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/big%20fish%20in%20a%20small%20pond"
+  },
+  {
+    "itemId": "16875a81-888f-485f-a3b0-5cddd8527175",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a fish out of water” mean?",
+    "correctAnswer": "Someone who feels out of place in unfamiliar surroundings.",
+    "incorrectAnswers": [
+      "Someone surprised to find others doing the same job.",
+      "Someone who deliberately withdraws from a familiar group.",
+      "Someone unable to travel because of a last-minute problem."
+    ],
+    "explanation": "The image emphasizes discomfort and unfamiliarity rather than a lack of ability in general. Example: “I felt like a fish out of water at a conference where everyone else knew the jargon.”",
+    "keywords": [
+      "english",
+      "fish-out-of-water",
+      "uncomfortable"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/fish%20out%20of%20water"
+  },
+  {
+    "itemId": "42e8195a-d172-416e-b1f6-e657eb486680",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “the writing on the wall” mean?",
+    "correctAnswer": "A clear warning that something is likely to end badly.",
+    "incorrectAnswers": [
+      "A recommendation that everyone is expected to follow.",
+      "A prediction someone makes only after the event.",
+      "A hidden problem with consequences too small to notice."
+    ],
+    "explanation": "The expression refers to a sign of impending trouble or decline. People often talk about seeing it before everyone else did. Example: “When the last anchor store moved out, tenants could see the writing on the wall for the mall.”",
+    "keywords": [
+      "english",
+      "the-writing-on-the-wall",
+      "warning"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/the%20writing%20on%20the%20wall"
+  },
+  {
+    "itemId": "5334ed30-9176-49d2-b456-c981b7c4c346",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “read between the lines” mean?",
+    "correctAnswer": "Infer what someone implies without saying directly.",
+    "incorrectAnswers": [
+      "Check a statement against what was said earlier.",
+      "Look for factual errors in an otherwise clear message.",
+      "Ignore details and focus only on the literal main point."
+    ],
+    "explanation": "The implied meaning may come from omissions, tone, or wording. You can read between the lines even in a spoken conversation. Example: “The memo praised our old system, but reading between the lines, I could tell they planned to replace it.”",
+    "keywords": [
+      "english",
+      "read-between-the-lines",
+      "subtext"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/read%20between%20the%20lines"
+  },
+  {
+    "itemId": "6f5c866c-4f29-43cf-9ef6-0afc69b72dbf",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'get your ducks in a row' (literally: \"get your ducks into a straight line\") actually mean?",
+    "correctAnswer": "Organize the details before taking action.",
+    "incorrectAnswers": [
+      "Ask a group to choose a common goal.",
+      "Get other people to approve a finished decision.",
+      "Assign a different part of a job to each helper."
+    ],
+    "explanation": "This informal expression often refers to preparation, especially paperwork or arrangements that need to be in order. Example: “We got our ducks in a row before calling the bank about a loan.”",
+    "keywords": [
+      "english",
+      "get-your-ducks-in-a-row",
+      "organization",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/get%20your%20ducks%20in%20a%20row"
+  },
+  {
+    "itemId": "54fe4c8f-a94c-4481-909a-a5d3eda8a450",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'hold your horses' (literally: \"keep your horses from moving\") actually mean?",
+    "correctAnswer": "Wait a moment and don't rush ahead.",
+    "incorrectAnswers": [
+      "Stay with the plan even if others give up.",
+      "Save your energy for the hardest part.",
+      "Put off a decision until everyone can vote."
+    ],
+    "explanation": "This informal command can sound playful. It usually asks for a brief pause while someone catches up or checks something. Example: “Hold your horses. I haven't put the address in yet.”",
+    "keywords": [
+      "english",
+      "hold-your-horses",
+      "patience",
+      "funny"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/hold%20your%20horses"
+  },
+  {
+    "itemId": "add60b9e-ce5e-423b-a788-d906fca34eb2",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “make a mountain out of a molehill” mean?",
+    "correctAnswer": "Treat a minor issue as if it were a major problem.",
+    "incorrectAnswers": [
+      "Turn a difficult job into several manageable steps.",
+      "Make a complicated problem sound easier than it is.",
+      "Let small mistakes accumulate until they cause serious trouble."
+    ],
+    "explanation": "The contrast in scale is the whole point. The phrase often pushes back when someone overreacts to a single small incident. Example: “It was one typo in the program. Don't make a mountain out of a molehill.”",
+    "keywords": [
+      "english",
+      "exaggeration"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/make%20a%20mountain%20out%20of%20a%20molehill"
+  },
+  {
+    "itemId": "8d569426-4a1e-4b7e-9129-b75bf22bb07d",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “under your nose” mean?",
+    "correctAnswer": "Right there in front of you, where you might still miss it.",
+    "incorrectAnswers": [
+      "So close you can see it only by looking carefully.",
+      "Just beyond a boundary you were told not to cross.",
+      "In a place that only someone else would think to check."
+    ],
+    "explanation": "The expression can describe something overlooked in plain sight or something happening right where a person could notice. Example: “I searched everywhere for my keys and they were under my nose the whole time.”",
+    "keywords": [
+      "english",
+      "under-your-nose",
+      "nearby"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/under%20your%20nose"
+  },
+  {
+    "itemId": "b15604bf-d769-5f98-88bf-1aeddf34ca26",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does it mean to have an axe to grind?",
+    "correctAnswer": "Pursue something because of a grievance or personal stake.",
+    "incorrectAnswers": [
+      "Keep arguing after both sides have agreed.",
+      "Take on a dispute as a neutral mediator.",
+      "Make a complaint without asking for a remedy."
+    ],
+    "explanation": "The phrase calls attention to a speaker’s grievance or private agenda. In American writing, both ax and axe are used. Example: “Before you quote that review, remember the writer has an axe to grind with the publisher.”",
+    "keywords": [
+      "english",
+      "have-an-axe-to-grind"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/ax"
+  },
+  {
+    "itemId": "30c0b944-5551-5951-9931-68e5df350958",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “throw someone under the bus” mean?",
+    "correctAnswer": "Sacrifice someone else's interests to protect your own.",
+    "incorrectAnswers": [
+      "Pass an unpopular job to a capable colleague.",
+      "Criticize a mistake directly to the person responsible.",
+      "Cut ties with a colleague after a disagreement."
+    ],
+    "explanation": "The image is of sacrificing an ally. It often describes shifting blame in workplaces or politics. Example: “When the client called, Joel threw his assistant under the bus and said the estimate was all her work.”",
+    "keywords": [
+      "english",
+      "throw-someone-under-the-bus"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/throw%20someone%20under%20the%20bus"
+  },
+  {
+    "itemId": "b9f3327f-4ce3-5be0-a1cf-d35fd5e0f4cf",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “move the goalposts” mean?",
+    "correctAnswer": "Change the criteria while someone is trying to meet them.",
+    "incorrectAnswers": [
+      "Give both sides more time under the same rules.",
+      "Change tactics when the original plan fails.",
+      "Make two teams compete for a single prize."
+    ],
+    "explanation": "The sports metaphor implies unfairness, especially when the new standard blocks a success that was within reach. Example: “Once we'd collected the signatures, the board moved the goalposts and demanded a second petition.”",
+    "keywords": [
+      "english",
+      "move-the-goalposts"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/move-the-goalposts"
+  },
+  {
+    "itemId": "aa2936e3-2dc6-555f-9212-6acd53764a8d",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “the tail wagging the dog” mean?",
+    "correctAnswer": "A smaller part is directing the whole operation.",
+    "incorrectAnswers": [
+      "Two independent groups are copying each other's plans.",
+      "The person in charge is concealing who makes the decisions.",
+      "One small mistake is exposing a much bigger problem."
+    ],
+    "explanation": "The dog-and-tail image reverses the usual relationship between a whole and one of its parts. Example: “If one parking permit determines the entire festival schedule, that's the tail wagging the dog.”",
+    "keywords": [
+      "english",
+      "the-tail-wagging-the-dog"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/tail-wagging-the-dog"
+  },
+  {
+    "itemId": "772406cf-4501-55fa-8d25-0fc8f6a15327",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a fly in the ointment” mean?",
+    "correctAnswer": "A flaw that spoils an otherwise appealing situation.",
+    "incorrectAnswers": [
+      "A warning that a small problem is getting worse.",
+      "A trade-off that makes two competing options equal.",
+      "A nuisance that everyone has quietly agreed to ignore."
+    ],
+    "explanation": "Use it to single out the hitch in an otherwise positive assessment. The unwanted fly makes the whole ointment less desirable. Example: “The cabin was perfect, but the highway behind it was the fly in the ointment.”",
+    "keywords": [
+      "english",
+      "a-fly-in-the-ointment"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/fly-in-the-ointment"
+  },
+  {
+    "itemId": "42e00cf0-07e5-56db-a9e6-40eded8be2fd",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does the English idiom 'throw the baby out with the bathwater' (literally: \"discard a baby along with its bathwater\") actually mean?",
+    "correctAnswer": "Lose something worth keeping while getting rid of something unwanted.",
+    "incorrectAnswers": [
+      "Fix a cosmetic defect while leaving the main problem alone.",
+      "Pass a troublesome job to someone who can handle it.",
+      "Keep a bad system around because replacing it is expensive."
+    ],
+    "explanation": "The absurd image makes the warning memorable. The phrase is useful when a proposed cleanup goes too far. Example: “Let's fix the booking form without throwing the baby out with the bathwater and scrapping online reservations.”",
+    "keywords": [
+      "english",
+      "funny"
+    ],
+    "source": "https://www.dictionary.com/browse/throw"
+  },
+  {
+    "itemId": "8c6cd91e-6c49-5314-98f3-4b4eeacc9ff7",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “have a bone to pick with someone” mean?",
+    "correctAnswer": "Have a complaint you want to discuss with them.",
+    "incorrectAnswers": [
+      "Need their opinion before settling an argument.",
+      "Suspect they are hiding an important fact.",
+      "Want them to back a decision you've already made."
+    ],
+    "explanation": "This informal opener signals friction. Among friends it can introduce a minor, even playful complaint. Example: “I've got a bone to pick with you about who finished the peach cobbler.”",
+    "keywords": [
+      "english"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/have-a-bone-to-pick-with"
+  },
+  {
+    "itemId": "d0196da6-d7d8-5a0f-a02a-0c0145c24604",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "If you put the cart before the horse, what have you done?",
+    "correctAnswer": "Do things in an order that undermines what you're trying to accomplish.",
+    "incorrectAnswers": [
+      "Make a job more complicated by assigning too many people.",
+      "Choose a cheaper method that takes longer to finish.",
+      "Keep using an old tool after a better one becomes available."
+    ],
+    "explanation": "The horse belongs in front so it can pull. The expression often points out a prerequisite someone has skipped. Example: “Ordering the menus before hiring a chef is putting the cart before the horse.”",
+    "keywords": [
+      "english",
+      "put-the-cart-before-the-horse"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/put-the-cart-before-the-horse"
+  },
+  {
+    "itemId": "eea400aa-c85f-5c45-a71e-043c2929a816",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does it mean to have a chip on your shoulder?",
+    "correctAnswer": "Carry resentment that leaves you quick to take offense.",
+    "incorrectAnswers": [
+      "Hide a private worry behind a cheerful manner.",
+      "Feel embarrassed and try to avoid attention.",
+      "Act confident to distract people from a mistake."
+    ],
+    "explanation": "The phrase describes a defensive attitude that persists. It often implies that a person expects another slight. Example: “Milo still has a chip on his shoulder about being left off last year's team.”",
+    "keywords": [
+      "english",
+      "have-a-chip-on-your-shoulder"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/have-a-chip-on-shoulder"
+  },
+  {
+    "itemId": "c3b258af-3105-5f6c-ad05-8cd928cc4962",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a wolf in sheep's clothing” mean?",
+    "correctAnswer": "A dangerous or dishonest person who seems harmless.",
+    "incorrectAnswers": [
+      "A harmless person who puts on an intimidating act.",
+      "A trustworthy person who repeatedly breaks small promises.",
+      "An experienced person who pretends to be a beginner."
+    ],
+    "explanation": "The image of a predator disguised as its prey makes this a warning about deceptive appearances. Example: “The friendly investment coach was a wolf in sheep's clothing who wanted access to retirees' savings.”",
+    "keywords": [
+      "english",
+      "a-wolf-in-sheeps-clothing"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/wolf-in-sheep-s-clothing"
+  },
+  {
+    "itemId": "7b7904eb-dd12-5c73-b718-cf1c38ea7af7",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “the pot calling the kettle black” mean?",
+    "correctAnswer": "Someone criticizes a fault they share with the other person.",
+    "incorrectAnswers": [
+      "Someone corrects a friend privately to save them embarrassment.",
+      "Someone treats two different mistakes as equally serious.",
+      "Someone repeats a criticism after it has been addressed."
+    ],
+    "explanation": "Both vessels in the image can be blackened by soot. The phrase turns the accusation back on the accuser. Example: “Ben called me disorganized, which is the pot calling the kettle black if you've seen his desk.”",
+    "keywords": [
+      "english"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/pot-calling-the-kettle-black"
+  },
+  {
+    "itemId": "ed7426c1-fc28-5fe5-af91-ca58e153bb91",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “open a can of worms” mean?",
+    "correctAnswer": "Set off a tangle of problems by addressing or raising an issue.",
+    "incorrectAnswers": [
+      "Bring several opponents together for a negotiated agreement.",
+      "Reveal the final detail that makes a dispute easy to settle.",
+      "Make a routine inconvenience sound more serious than it is."
+    ],
+    "explanation": "The phrase can be a warning before someone raises a sensitive subject. It suggests that the trouble will be hard to contain. Example: “Changing who owns the alley opened a can of worms about who pays to maintain it.”",
+    "keywords": [
+      "english",
+      "open-a-can-of-worms"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/open-a-can-of-worms"
+  },
+  {
+    "itemId": "77c54e13-1d85-5313-8955-920e0f821b87",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “have bigger fish to fry” mean?",
+    "correctAnswer": "Have more important matters that need your attention.",
+    "incorrectAnswers": [
+      "Have more work than you can finish on your own.",
+      "Have a better opportunity to take the same risk.",
+      "Have a problem only a specialist can deal with."
+    ],
+    "explanation": "It is an informal way to dismiss a lower priority. Said directly to someone, it may sound as if you consider their concern trivial. Example: “We can argue about the logo later. With the website down, we have bigger fish to fry.”",
+    "keywords": [
+      "english",
+      "have-bigger-fish-to-fry"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/have-bigger-other-fish-to-fry"
+  },
+  {
+    "itemId": "bc45e3aa-d6f5-57da-aec7-cff2bf14c0e7",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a red herring” mean?",
+    "correctAnswer": "A detail or argument that diverts attention from the real issue.",
+    "incorrectAnswers": [
+      "A clue that matters only when combined with another one.",
+      "A rumor that is eventually confirmed by evidence.",
+      "A warning the people in charge failed to pass along."
+    ],
+    "explanation": "In a mystery, a red herring can lead the audience to suspect the wrong person. In debate, it leads attention away from the point at issue. Example: “The broken watch was a red herring that kept me from paying attention to the bus schedule.”",
+    "keywords": [
+      "english",
+      "a-red-herring"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/red-herring"
+  },
+  {
+    "itemId": "ef779c4e-36fc-551d-bf08-33409b6687bf",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “keep your powder dry” mean?",
+    "correctAnswer": "Stay prepared while holding back until the time is right.",
+    "incorrectAnswers": [
+      "Keep your intentions secret until everyone has agreed.",
+      "Stop spending money until you have paid off a debt.",
+      "Finish the smallest part of a project before tackling the hardest."
+    ],
+    "explanation": "The image comes from keeping gunpowder usable. Today the expression can describe holding resources in reserve for later action. Example: “The committee will keep its powder dry until it sees the revised proposal.”",
+    "keywords": [
+      "english",
+      "keep-your-powder-dry"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/keep-powder-dry"
+  },
+  {
+    "itemId": "339819c0-efd5-5931-b528-f7eeeab9c854",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “punch above your weight” mean?",
+    "correctAnswer": "Accomplish more than your resources or standing would suggest.",
+    "incorrectAnswers": [
+      "Win by getting an opponent to break the rules.",
+      "Use your reputation to avoid an unfavorable contest.",
+      "Get promoted before mastering the duties of your current role."
+    ],
+    "explanation": "Boxing weight classes supply the image. In American business and sports writing, it often praises a small team with an outsized impact. Example: “That ten-person newsroom punches above its weight on statewide investigations.”",
+    "keywords": [
+      "english",
+      "punch-above-your-weight"
+    ],
+    "source": "https://www.cjr.org/united_states_project/belleville_news-democrat_prioritizes_investigative_reporting.php"
+  },
+  {
+    "itemId": "75d10e34-9c1b-54e2-900b-912ee2018e31",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "If a company has you over a barrel, what position are you in?",
+    "correctAnswer": "Put someone in a position where they have little choice.",
+    "incorrectAnswers": [
+      "Have someone convinced that everything is about to go wrong.",
+      "Be obliged to help someone who once did you a favor.",
+      "Be responsible for a decision someone else made."
+    ],
+    "explanation": "This informal phrase points to leverage. The person over the barrel has few practical ways to refuse. Example: “Once the ferry shut down, the only water taxi had us over a barrel on price.”",
+    "keywords": [
+      "english",
+      "have-someone-over-a-barrel"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/have-over-a-barrel"
+  },
+  {
+    "itemId": "cfaa3a5c-077b-50b1-a88b-04a1528dac69",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “hold someone's feet to the fire” mean?",
+    "correctAnswer": "Pressure someone to follow through or answer for their actions.",
+    "incorrectAnswers": [
+      "Warn someone privately that they might be replaced.",
+      "Spread responsibility so nobody takes all the blame.",
+      "Keep someone busy until a dispute blows over."
+    ],
+    "explanation": "American reporters and politicians use this expression when pressuring somebody to keep a promise or defend a decision. Example: “The tenants' association held the manager's feet to the fire over his promise to fix the heat.”",
+    "keywords": [
+      "english",
+      "hold-someones-feet-to-the-fire"
+    ],
+    "source": "https://grammarist.com/usage/hold-someones-feet-to-the-fire/"
+  },
+  {
+    "itemId": "6bca39c9-f7bc-5baf-aa1f-2d92889f05a7",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does it mean to rob Peter to pay Paul?",
+    "correctAnswer": "Meet one obligation by using resources needed for another.",
+    "incorrectAnswers": [
+      "Pay two bills early to get a better price on both.",
+      "Borrow from a new source to make a profitable investment.",
+      "Ask the person who caused a loss to cover it."
+    ],
+    "explanation": "The phrase originally refers to borrowing from one person to repay another. People also use it for shifting time or resources and leaving another obligation uncovered. Example: “Taking money from the roof fund to cover payroll is robbing Peter to pay Paul.”",
+    "keywords": [
+      "english",
+      "rob-peter-to-pay-paul"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/rob-peter-to-pay-paul"
+  },
+  {
+    "itemId": "985a29b9-ed39-5255-a996-30aea1e185f1",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “shoot from the hip” mean?",
+    "correctAnswer": "Speak or act on impulse with little preparation.",
+    "incorrectAnswers": [
+      "Deliver unwelcome news in a deliberately indirect way.",
+      "Retreat from a position when someone challenges it.",
+      "Carry out a plan without telling the people affected."
+    ],
+    "explanation": "The Western image suggests speed and limited time to aim. In conversation it can imply candor, recklessness, or both. Example: “Ask Selma to read the numbers first, or she'll shoot from the hip at the meeting.”",
+    "keywords": [
+      "english",
+      "shoot-from-the-hip"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/shoot-from-the-hip"
+  },
+  {
+    "itemId": "24869e90-d952-58d0-a2cc-bcc52e671c11",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “come out of left field” mean?",
+    "correctAnswer": "Arrive unexpectedly or from a surprising direction.",
+    "incorrectAnswers": [
+      "Get dismissed because the timing is inconvenient.",
+      "Be proposed in private before being announced.",
+      "Return to a subject the group thought was settled."
+    ],
+    "explanation": "The phrase borrows the name of a baseball position. A question from left field can surprise people by seeming unrelated to the conversation. Example: “We were discussing rent, so the question about parrots came out of left field.”",
+    "keywords": [
+      "english",
+      "come-out-of-left-field"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/come-out-of-left-field"
+  },
+  {
+    "itemId": "e6763915-3ee0-5450-b4e1-84fefb915bcf",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a paper tiger” mean?",
+    "correctAnswer": "Something that looks powerful but has little real force.",
+    "incorrectAnswers": [
+      "Something minor that grows dangerous when ignored.",
+      "Someone who exercises power through intermediaries.",
+      "A group whose influence depends on a single leader."
+    ],
+    "explanation": "The contrast between a tiger and paper makes the expression useful for threats that look formidable on display. Example: “Without the authority to issue fines, the board proved to be a paper tiger.”",
+    "keywords": [
+      "english",
+      "a-paper-tiger"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/paper%20tiger"
+  },
+  {
+    "itemId": "644f6ee0-e968-5d45-a801-0ddff8e198c8",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "Why might someone call a property “a white elephant”?",
+    "correctAnswer": "A possession that costs more trouble or money than it's worth.",
+    "incorrectAnswers": [
+      "An unusually valuable item whose owner wants to keep it secret.",
+      "An inexpensive item people mistake for an antique.",
+      "A useful possession that is hard to replace."
+    ],
+    "explanation": "This sense can apply to buildings or projects. It differs from the playful gift-exchange use, where people swap novelty presents. Example: “The old arena became a white elephant once the team moved out.”",
+    "keywords": [
+      "english",
+      "a-white-elephant"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/white-elephant"
+  },
+  {
+    "itemId": "c02ed48d-b238-5f4e-8727-706c80828d00",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a sacred cow” mean?",
+    "correctAnswer": "An idea, institution, or practice people are reluctant to criticize.",
+    "incorrectAnswers": [
+      "A project that earns money without much oversight.",
+      "A rule that has been quietly replaced in practice.",
+      "An unpopular cause promoted by one influential person."
+    ],
+    "explanation": "This figurative use often suggests that a rule or institution is overdue for scrutiny. Example: “The Saturday shift used to be a sacred cow until sales dropped below weekday levels.”",
+    "keywords": [
+      "english",
+      "a-sacred-cow"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/sacred-cow"
+  },
+  {
+    "itemId": "ddeae818-5f71-5d68-84c4-621dc914971c",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What is a “cash cow” in business?",
+    "correctAnswer": "A product or business that reliably brings in substantial money.",
+    "incorrectAnswers": [
+      "A new venture that needs heavy investment to grow.",
+      "A costly asset held mainly for its resale value.",
+      "A product that generates interest without generating sales."
+    ],
+    "explanation": "In workplace talk, the phrase often describes an established earner that funds other work. Example: “The basic accounting app is our cash cow, even though the new tools get all the publicity.”",
+    "keywords": [
+      "english",
+      "a-cash-cow"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/cash-cow"
+  },
+  {
+    "itemId": "61fec595-1b02-53c1-b008-4d72826e47c5",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "idioms",
+    "question": "What does “a dark horse” mean?",
+    "correctAnswer": "A little-known contender who could do surprisingly well.",
+    "incorrectAnswers": [
+      "An established favorite who suddenly drops out.",
+      "A public figure whose reputation outweighs their influence.",
+      "A competitor who joins solely to split the vote."
+    ],
+    "explanation": "The racing image carries over to elections, contests, and sports. A dark horse attracts little attention at first. Example: “The community college was the dark horse of the robotics tournament.”",
+    "keywords": [
+      "english",
+      "a-dark-horse"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/dark-horse"
+  }
+]

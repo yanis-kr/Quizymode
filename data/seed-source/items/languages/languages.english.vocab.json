@@ -1052,5 +1052,45 @@
       "trip-words"
     ],
     "source": "https://dictionary.cambridge.org/dictionary/english/route"
+  },
+  {
+    "itemId": "920f22ad-bd73-4e25-85d4-3843dbcd9ef1",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "vocab",
+    "question": "If a friend says your idea sounds “cool,” what are they expressing?",
+    "correctAnswer": "They like the idea.",
+    "incorrectAnswers": [
+      "They agree to handle the details.",
+      "They were already planning to do it.",
+      "They think it needs some changes."
+    ],
+    "explanation": "Cool is an informal sign of approval. On its own, it can also acknowledge or accept a plan. Example: “A picnic by the river sounds cool.”",
+    "keywords": [
+      "english",
+      "slang",
+      "approval"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/cool"
+  },
+  {
+    "itemId": "c752ca41-93b7-4ce0-a868-929c107811c9",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "vocab",
+    "question": "What does it mean to call a purchase “a rip-off”?",
+    "correctAnswer": "The price is unfair for what you get.",
+    "incorrectAnswers": [
+      "The price dropped right after you paid.",
+      "The product is worth the wait.",
+      "The seller charges the same price everywhere."
+    ],
+    "explanation": "A rip-off can be a bad deal or an outright scam. In shopping talk, it often means the buyer feels overcharged. Example: “Twelve dollars for a tiny bag of popcorn? That’s a rip-off.”",
+    "keywords": [
+      "english",
+      "slang",
+      "price"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/rip-off"
   }
 ]

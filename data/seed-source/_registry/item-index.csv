@@ -4880,10 +4880,14 @@ f92fde2e-e99f-4a37-8378-346f35a3356c,languages,chinese,core,What does '是' (sh�
 a3999239-02a7-4ebb-b851-ec02b315f14e,languages,chinese,core,Why do tones matter in Mandarin for words like 'mā,data/seed-source/items/languages/languages.chinese.core.json
 066e910e-1f59-4bd4-bc0e-3e63d2588ab6,languages,chinese,idioms,What does the Chinese idiom '{{zh-CN|炒冷饭|chǎo lěng,data/seed-source/items/languages/languages.chinese.idioms.json
 e9ba4782-3cfe-46f7-93c2-ecb58b2e50b2,languages,chinese,idioms,What does the Chinese idiom '{{zh-CN|画蛇添足|huà shé ,data/seed-source/items/languages/languages.chinese.idioms.json
+0769fdbc-1f77-48af-84e2-b99c8c9e0af3,languages,english,conversation,A friend apologizes for calling late. What does “N,data/seed-source/items/languages/languages.english.conversation.json
+c1143583-10c0-40c8-9b0a-565ac68ef6cf,languages,english,conversation,"If a friend says “Let’s hang out this weekend,” wh",data/seed-source/items/languages/languages.english.conversation.json
 13e2a859-0e69-4d41-8856-a4d66569447c,languages,english,conversation,"If you did not hear a question, what is a polite f",data/seed-source/items/languages/languages.english.conversation.json
 56913daa-fa00-491c-bba6-b6bfa50593c9,languages,english,conversation,"If you need a moment to think, which filler is neu",data/seed-source/items/languages/languages.english.conversation.json
 2bab5d77-035b-4073-81d3-3c1a76168e48,languages,english,conversation,"In a short phone call, what is a clear opening?",data/seed-source/items/languages/languages.english.conversation.json
 cf9ba17d-3360-489b-b244-cc4767753a4d,languages,english,conversation,What does clear speech usually need from word stre,data/seed-source/items/languages/languages.english.conversation.json
+1e778fbe-d086-4f54-933f-6b5ced1e2504,languages,english,conversation,What does someone usually mean when they say “I’m ,data/seed-source/items/languages/languages.english.conversation.json
+5fccacce-d77f-42d7-9782-d2ef1581237f,languages,english,conversation,"When a friend replies “I’m in” to a proposed plan,",data/seed-source/items/languages/languages.english.conversation.json
 a1d7f43b-e5ac-4308-bddc-12d3fd64c869,languages,english,conversation,"When you agree politely, which phrase is common in",data/seed-source/items/languages/languages.english.conversation.json
 3b576f1b-0f72-49ef-84c7-9aa8634953c7,languages,english,conversation,Which intonation pattern is typical for a yes/no q,data/seed-source/items/languages/languages.english.conversation.json
 1fa2dced-fc2e-479f-b27d-baa80887cde5,languages,english,core,How do you introduce yourself in English?,data/seed-source/items/languages/languages.english.core.json
@@ -4948,106 +4952,180 @@ c1661f4d-084f-4b7a-8aa8-58cb202fe7ad,languages,english,grammar,You want to say t
 d2e92382-adaf-475a-a2d8-a021930d7a30,languages,english,grammar,"You want to write one complete English idea, not j",data/seed-source/items/languages/languages.english.grammar.json
 2e3e9009-bb75-4a38-acdd-ee881ed69586,languages,english,grammar,"You want to write the contraction for ""it is"" in a",data/seed-source/items/languages/languages.english.grammar.json
 7ed27592-bef7-459c-ba1e-ef60e17ac636,languages,english,grammar,"You wrote ""Although it was late"" by itself. Why is",data/seed-source/items/languages/languages.english.grammar.json
-03704cee-a4e0-49e0-9c67-e5399a179c7e,languages,english,idioms,"""A friend in need is a friend indeed"" highlights w",data/seed-source/items/languages/languages.english.idioms.json
-3b2f31f9-3396-4d22-ac22-ed089746ae2a,languages,english,idioms,"""Don't count your chickens before they hatch"" warn",data/seed-source/items/languages/languages.english.idioms.json
-31fe32ad-369d-4de8-a378-504e37182ca9,languages,english,idioms,"""You reap what you sow"" connects results to what e",data/seed-source/items/languages/languages.english.idioms.json
-c1143583-10c0-40c8-9b0a-565ac68ef6cf,languages,english,idioms,"If a friend says ""Let's hang out this weekend,"" wh",data/seed-source/items/languages/languages.english.idioms.json
-0769fdbc-1f77-48af-84e2-b99c8c9e0af3,languages,english,idioms,"If a person says ""No worries"" to calm you, what is",data/seed-source/items/languages/languages.english.idioms.json
-5fccacce-d77f-42d7-9782-d2ef1581237f,languages,english,idioms,"If someone says ""I'm in,"" what are they often expr",data/seed-source/items/languages/languages.english.idioms.json
-7e6767d6-8b7d-4061-840e-74779bded7cd,languages,english,idioms,"If someone says ""Look before you leap,"" what are t",data/seed-source/items/languages/languages.english.idioms.json
-dbe4872b-4ec8-4406-b54c-ed2ce8b50858,languages,english,idioms,If someone says something is 'barking up the wrong,data/seed-source/items/languages/languages.english.idioms.json
-f9ccf857-3a69-4b09-82b6-ca7a7e6a77de,languages,english,idioms,If someone says something is 'big fish in a small ,data/seed-source/items/languages/languages.english.idioms.json
-e3fc8350-254e-459b-9ba1-f3679e34b483,languages,english,idioms,"If someone says something is 'call it a day', what",data/seed-source/items/languages/languages.english.idioms.json
-25e34fbe-2020-4ad1-91f0-96253cef2557,languages,english,idioms,If someone says something is 'cry over spilled mil,data/seed-source/items/languages/languages.english.idioms.json
-1070fb84-f3d5-4dfa-ab28-85955d5d1bce,languages,english,idioms,"If someone says something is 'hang in there', what",data/seed-source/items/languages/languages.english.idioms.json
-54fe4c8f-a94c-4481-909a-a5d3eda8a450,languages,english,idioms,"If someone says something is 'hold your horses', w",data/seed-source/items/languages/languages.english.idioms.json
-66edbfab-6e72-4e59-b771-141a94aeefbc,languages,english,idioms,"If someone says something is 'keep an eye on', wha",data/seed-source/items/languages/languages.english.idioms.json
-1a5f2e71-457b-4177-b5e1-0aec2ac61f46,languages,english,idioms,If someone says something is 'let the cat out of t,data/seed-source/items/languages/languages.english.idioms.json
-9d650a05-96fe-49b8-87c2-4552ce201d2a,languages,english,idioms,"If someone says something is 'miss the boat', what",data/seed-source/items/languages/languages.english.idioms.json
-b0e90860-9fe8-4bdf-b5b4-504769ff18c9,languages,english,idioms,"If someone says something is 'no pain, no gain', w",data/seed-source/items/languages/languages.english.idioms.json
-9c012459-7785-47a9-8d99-73e958585bb2,languages,english,idioms,"If someone says something is 'out of the blue', wh",data/seed-source/items/languages/languages.english.idioms.json
-e3b26b46-3a7a-4d72-a22b-80415f1b4a88,languages,english,idioms,"If someone says something is 'pull someone's leg',",data/seed-source/items/languages/languages.english.idioms.json
-c2022719-1857-439a-bd97-39d90946517d,languages,english,idioms,If someone says something is 'put all your eggs in,data/seed-source/items/languages/languages.english.idioms.json
-245d191e-6d46-48e1-a10c-e276565a9ae9,languages,english,idioms,"If someone says something is 'sit on the fence', w",data/seed-source/items/languages/languages.english.idioms.json
-8597ed72-f083-4f00-bf0a-b8f182c25ccc,languages,english,idioms,If someone says something is 'skeletons in the clo,data/seed-source/items/languages/languages.english.idioms.json
-37e9d8da-57a0-4076-a2f5-4b68d7678606,languages,english,idioms,"If someone says something is 'smooth sailing', wha",data/seed-source/items/languages/languages.english.idioms.json
-188562eb-d110-48fc-83bc-2becf3cf0fd8,languages,english,idioms,"If someone says something is 'spill the beans', wh",data/seed-source/items/languages/languages.english.idioms.json
-47036b91-71ec-45df-8c81-235493ecf5c7,languages,english,idioms,If someone says something is 'steal someone's thun,data/seed-source/items/languages/languages.english.idioms.json
-fa483aaa-8308-4a3e-bb89-0ad188e23e9e,languages,english,idioms,If someone says something is 'take it with a grain,data/seed-source/items/languages/languages.english.idioms.json
-157c27bf-736f-4e1e-8e2b-c1241d13e9a5,languages,english,idioms,If someone says something is 'the ball is in your ,data/seed-source/items/languages/languages.english.idioms.json
-d270e9f1-c355-4681-8b0b-87270481f102,languages,english,idioms,If someone says something is 'the best of both wor,data/seed-source/items/languages/languages.english.idioms.json
-42e8195a-d172-416e-b1f6-e657eb486680,languages,english,idioms,If someone says something is 'the writing on the w,data/seed-source/items/languages/languages.english.idioms.json
-b32b2ca6-14e1-4193-b67f-63e81cb339c2,languages,english,idioms,"If someone says something is 'throw in the towel',",data/seed-source/items/languages/languages.english.idioms.json
-8fe93e49-c1cc-4d41-a813-afa1c248e6bd,languages,english,idioms,If someone says something is 'water under the brid,data/seed-source/items/languages/languages.english.idioms.json
-d2251c64-5670-4bab-8e67-711351740065,languages,english,idioms,If someone says something is 'you can say that aga,data/seed-source/items/languages/languages.english.idioms.json
-c4f45bfd-7a90-45ba-8bb8-2a5a600e5cee,languages,english,idioms,"If something happens once in a blue moon, how ofte",data/seed-source/items/languages/languages.english.idioms.json
-1c33dd6e-57d0-4b45-936c-42e6f0c63662,languages,english,idioms,"If something is a piece of cake, what does that us",data/seed-source/items/languages/languages.english.idioms.json
-b1407449-778d-4fc6-96cb-27fe41817a92,languages,english,idioms,"If the ball is in your court, who must act next?",data/seed-source/items/languages/languages.english.idioms.json
-7a1b134d-2549-4138-becd-c67c0769e348,languages,english,idioms,"If you ""spill the beans,"" what did you do?",data/seed-source/items/languages/languages.english.idioms.json
-04efab10-edc0-46c2-8a6f-ff554885f753,languages,english,idioms,"If you are under the weather, how do you most like",data/seed-source/items/languages/languages.english.idioms.json
-474dfcce-390c-44af-8ee4-9b10798d4b3a,languages,english,idioms,"If you break the ice at a meeting, what did you he",data/seed-source/items/languages/languages.english.idioms.json
-f198947e-aa5c-43b4-b9a6-c748a83fd013,languages,english,idioms,"If you hit the nail on the head, what did you do?",data/seed-source/items/languages/languages.english.idioms.json
-920f22ad-bd73-4e25-85d4-3843dbcd9ef1,languages,english,idioms,"In casual English, if someone says an idea sounds ",data/seed-source/items/languages/languages.english.idioms.json
-c752ca41-93b7-4ce0-a868-929c107811c9,languages,english,idioms,"In casual English, what does it mean when somethin",data/seed-source/items/languages/languages.english.idioms.json
-5e66944b-97e8-43df-88c4-31237e066de2,languages,english,idioms,"The proverb ""Don't put all your eggs in one basket",data/seed-source/items/languages/languages.english.idioms.json
-bec5d9a5-891e-4755-83a9-7e363fc0eb2e,languages,english,idioms,"The proverb ""Honesty is the best policy"" praises w",data/seed-source/items/languages/languages.english.idioms.json
-f9ef0c7d-7f99-40f1-9678-17213e2f4f9a,languages,english,idioms,"The proverb ""Practice makes perfect"" supports whic",data/seed-source/items/languages/languages.english.idioms.json
-eff8398b-973a-4549-87b6-b56c400081d9,languages,english,idioms,"The saying ""Better late than never"" stresses which",data/seed-source/items/languages/languages.english.idioms.json
-e02b4cfd-5f0d-4ea4-87e1-d59c2fad6ba3,languages,english,idioms,"The saying ""Rome wasn't built in a day"" is used wh",data/seed-source/items/languages/languages.english.idioms.json
-61216b7c-c02a-4b88-bbef-efb3975f00f1,languages,english,idioms,"The saying ""The early bird catches the worm"" is mo",data/seed-source/items/languages/languages.english.idioms.json
-ad5baaee-899a-43ba-a68e-501331f54860,languages,english,idioms,"What does ""Actions speak louder than words"" ask yo",data/seed-source/items/languages/languages.english.idioms.json
-3a0fa466-0cac-4eda-b592-974f66ec10a2,languages,english,idioms,What does the English idiom 'a blessing in disguis,data/seed-source/items/languages/languages.english.idioms.json
-67e7d24e-e049-419f-a2d4-53b426543ae0,languages,english,idioms,What does the English idiom 'a wild goose chase' u,data/seed-source/items/languages/languages.english.idioms.json
-8a3d72f8-a5e9-4fc2-9e4d-bcd53379f291,languages,english,idioms,What does the English idiom 'add insult to injury',data/seed-source/items/languages/languages.english.idioms.json
-1b7f4c38-3360-4646-a6e8-ca4b996127a8,languages,english,idioms,What does the English idiom 'bend over backward' u,data/seed-source/items/languages/languages.english.idioms.json
-72c63653-ada6-47e4-a570-2d4ed513f072,languages,english,idioms,What does the English idiom 'cost an arm and a leg,data/seed-source/items/languages/languages.english.idioms.json
-b8f22132-724d-48bb-b72a-fe909b7237c8,languages,english,idioms,What does the English idiom 'cut corners' usually ,data/seed-source/items/languages/languages.english.idioms.json
-9a8ec53e-47b5-4c41-a469-e51ca7708bfa,languages,english,idioms,What does the English idiom 'face the music' usual,data/seed-source/items/languages/languages.english.idioms.json
-16875a81-888f-485f-a3b0-5cddd8527175,languages,english,idioms,What does the English idiom 'fish out of water' us,data/seed-source/items/languages/languages.english.idioms.json
-91341ba0-cffd-4698-b4bb-74ec56375315,languages,english,idioms,What does the English idiom 'get out of hand' usua,data/seed-source/items/languages/languages.english.idioms.json
-1a8ee874-e371-4a96-873a-b17023bcfdac,languages,english,idioms,What does the English idiom 'hit the nail on the h,data/seed-source/items/languages/languages.english.idioms.json
-05707ceb-4341-4046-9bed-c546a9c16fd1,languages,english,idioms,What does the English idiom 'hit the sack' usually,data/seed-source/items/languages/languages.english.idioms.json
-0bfcde52-f3c2-4d8f-800a-8ed8627b6d3b,languages,english,idioms,What does the English idiom 'in hot water' usually,data/seed-source/items/languages/languages.english.idioms.json
-ddce5831-0daf-45d1-9536-7f8e3e723749,languages,english,idioms,What does the English idiom 'in the same boat' usu,data/seed-source/items/languages/languages.english.idioms.json
-08de06d1-e96c-4695-b1a0-5ad6c1472d0f,languages,english,idioms,What does the English idiom 'leave no stone unturn,data/seed-source/items/languages/languages.english.idioms.json
-add60b9e-ce5e-423b-a788-d906fca34eb2,languages,english,idioms,What does the English idiom 'make a mountain out o,data/seed-source/items/languages/languages.english.idioms.json
-ba1cf525-c6e5-40eb-96d4-a1485c98a83a,languages,english,idioms,What does the English idiom 'not my cup of tea' us,data/seed-source/items/languages/languages.english.idioms.json
-4211935d-4e84-45e3-bba5-e21b771a914c,languages,english,idioms,What does the English idiom 'pass with flying colo,data/seed-source/items/languages/languages.english.idioms.json
-f9adcfb1-dc63-4aba-817b-a8f9b90877f3,languages,english,idioms,What does the English idiom 'put something on the ,data/seed-source/items/languages/languages.english.idioms.json
-5334ed30-9176-49d2-b456-c981b7c4c346,languages,english,idioms,What does the English idiom 'read between the line,data/seed-source/items/languages/languages.english.idioms.json
-0e68ad7a-c876-4b95-8b11-2e546e6829d9,languages,english,idioms,What does the English idiom 'snowed under' usually,data/seed-source/items/languages/languages.english.idioms.json
-c5ab09d6-b33e-46d9-a51e-cd351e8918aa,languages,english,idioms,"What does the English idiom 'so far, so good' usua",data/seed-source/items/languages/languages.english.idioms.json
-02247e73-8e70-4639-b016-334b6ca936f1,languages,english,idioms,What does the English idiom 'the last straw' usual,data/seed-source/items/languages/languages.english.idioms.json
-951d6c69-2f50-4fa7-aa8d-729208502ec8,languages,english,idioms,What does the English idiom 'twist someone's arm' ,data/seed-source/items/languages/languages.english.idioms.json
-9e8d5480-7212-4840-baa6-e430480798ae,languages,english,idioms,What does the English idiom 'when pigs fly' usuall,data/seed-source/items/languages/languages.english.idioms.json
-45042332-4d9b-4be9-9729-e6a8b80d1df4,languages,english,idioms,What does the English idiom 'zip your lip' usually,data/seed-source/items/languages/languages.english.idioms.json
-23e2a1fc-8024-4717-935e-3ace496da249,languages,english,idioms,"When English speakers say ""You can't judge a book ",data/seed-source/items/languages/languages.english.idioms.json
-1e778fbe-d086-4f54-933f-6b5ced1e2504,languages,english,idioms,"When someone says ""I'm beat"" after a long day, wha",data/seed-source/items/languages/languages.english.idioms.json
-8fd0be1f-a0a5-4494-835e-9f0218b0ce45,languages,english,idioms,Which meaning best matches the idiom 'a penny for ,data/seed-source/items/languages/languages.english.idioms.json
-4b436942-a0cc-4e00-a0f8-53b355938043,languages,english,idioms,Which meaning best matches the idiom 'back to squa,data/seed-source/items/languages/languages.english.idioms.json
-220c9268-4054-437a-ae20-49df18298a27,languages,english,idioms,Which meaning best matches the idiom 'beat around ,data/seed-source/items/languages/languages.english.idioms.json
-9676d17b-2bc1-4a15-9d50-f02c423fbabc,languages,english,idioms,Which meaning best matches the idiom 'bite the bul,data/seed-source/items/languages/languages.english.idioms.json
-d9e2b72c-be86-499c-b91f-62bca1083c8f,languages,english,idioms,Which meaning best matches the idiom 'break a leg',data/seed-source/items/languages/languages.english.idioms.json
-f3e9d988-60dd-4b1f-b760-45160f4f2696,languages,english,idioms,Which meaning best matches the idiom 'burn the mid,data/seed-source/items/languages/languages.english.idioms.json
-1849662c-457d-4ee7-b568-8dfe74d93c19,languages,english,idioms,Which meaning best matches the idiom 'by the skin ,data/seed-source/items/languages/languages.english.idioms.json
-8737b3b4-0e34-4960-8f8f-06a1569e00e2,languages,english,idioms,Which meaning best matches the idiom 'down to the ,data/seed-source/items/languages/languages.english.idioms.json
-65115837-2c32-46ea-be90-5983ed5834bc,languages,english,idioms,Which meaning best matches the idiom 'full of bean,data/seed-source/items/languages/languages.english.idioms.json
-0f7a6f32-c5f0-40cc-9652-b3f2aa8c6f50,languages,english,idioms,Which meaning best matches the idiom 'get cold fee,data/seed-source/items/languages/languages.english.idioms.json
-6f5c866c-4f29-43cf-9ef6-0afc69b72dbf,languages,english,idioms,Which meaning best matches the idiom 'get your duc,data/seed-source/items/languages/languages.english.idioms.json
-141be86f-c6ea-4314-b3ea-0095d9f122c5,languages,english,idioms,Which meaning best matches the idiom 'give someone,data/seed-source/items/languages/languages.english.idioms.json
-ca115c44-6340-4110-8508-f6f0eac84910,languages,english,idioms,Which meaning best matches the idiom 'go the extra,data/seed-source/items/languages/languages.english.idioms.json
-023ed3ee-5331-476b-af4f-17e4e1d57c32,languages,english,idioms,Which meaning best matches the idiom 'jump the gun,data/seed-source/items/languages/languages.english.idioms.json
-380e7458-cc16-4cf3-b234-1439ba150061,languages,english,idioms,Which meaning best matches the idiom 'loose cannon,data/seed-source/items/languages/languages.english.idioms.json
-e14a8bb1-41a4-400e-85f4-6167aec370b1,languages,english,idioms,Which meaning best matches the idiom 'make a long ,data/seed-source/items/languages/languages.english.idioms.json
-91fd1fa8-ff07-41f2-ac48-a2a46b265d1c,languages,english,idioms,Which meaning best matches the idiom 'on cloud nin,data/seed-source/items/languages/languages.english.idioms.json
-b1dc842f-ffa7-4391-ada3-51a0e0aa457d,languages,english,idioms,Which meaning best matches the idiom 'on thin ice',data/seed-source/items/languages/languages.english.idioms.json
-cffd7820-0ce6-44c2-a40c-daa32a79dfc6,languages,english,idioms,Which meaning best matches the idiom 'see eye to e,data/seed-source/items/languages/languages.english.idioms.json
-03e96b90-29ba-4268-9e15-5da5b74bc244,languages,english,idioms,Which meaning best matches the idiom 'take a rain ,data/seed-source/items/languages/languages.english.idioms.json
-12553ea2-ed58-4cc7-8c70-4ccbd9bcf6f9,languages,english,idioms,Which meaning best matches the idiom 'the elephant,data/seed-source/items/languages/languages.english.idioms.json
-574222f2-1119-4696-a863-4036ac783494,languages,english,idioms,Which meaning best matches the idiom 'the tip of t,data/seed-source/items/languages/languages.english.idioms.json
-e389262c-d712-4e31-a15c-7c457e41f780,languages,english,idioms,Which meaning best matches the idiom 'through thic,data/seed-source/items/languages/languages.english.idioms.json
-8d569426-4a1e-4b7e-9129-b75bf22bb07d,languages,english,idioms,Which meaning best matches the idiom 'under your n,data/seed-source/items/languages/languages.english.idioms.json
-a293b50b-87c8-4f3e-8734-7a00eb3da2ca,languages,english,idioms,Which meaning best matches the idiom 'up in the ai,data/seed-source/items/languages/languages.english.idioms.json
+04efab10-edc0-46c2-8a6f-ff554885f753,languages,english,idioms,How are you feeling if you’re under the weather?,data/seed-source/items/languages/languages.english.idioms.001.json
+b6cbbd14-cbf3-5352-b892-dedb4b6377a8,languages,english,idioms,How does someone paint themselves into a corner?,data/seed-source/items/languages/languages.english.idioms.002.json
+c4f45bfd-7a90-45ba-8bb8-2a5a600e5cee,languages,english,idioms,How often does something happen if it happens once,data/seed-source/items/languages/languages.english.idioms.001.json
+75d10e34-9c1b-54e2-900b-912ee2018e31,languages,english,idioms,"If a company has you over a barrel, what position ",data/seed-source/items/languages/languages.english.idioms.001.json
+1c33dd6e-57d0-4b45-936c-42e6f0c63662,languages,english,idioms,"If a job is a piece of cake, what is it like?",data/seed-source/items/languages/languages.english.idioms.001.json
+bf2701b8-12a9-5827-924e-cfd516a77992,languages,english,idioms,"If friends are busting your chops, what are they d",data/seed-source/items/languages/languages.english.idioms.002.json
+03e96b90-29ba-4268-9e15-5da5b74bc244,languages,english,idioms,"If someone asks for a rain check on dinner, what d",data/seed-source/items/languages/languages.english.idioms.001.json
+997c7576-b23d-5b9e-afab-8c95f718e102,languages,english,idioms,"If someone asks to ride shotgun in your car, what ",data/seed-source/items/languages/languages.english.idioms.002.json
+e64a32b4-4771-5247-9ec7-5aaa8d4906e5,languages,english,idioms,"If someone calls you a wet blanket, what are they ",data/seed-source/items/languages/languages.english.idioms.002.json
+05707ceb-4341-4046-9bed-c546a9c16fd1,languages,english,idioms,"If someone says they’re going to hit the sack, wha",data/seed-source/items/languages/languages.english.idioms.001.json
+35b57a11-330d-5d30-b562-a968e56f8338,languages,english,idioms,"If someone says “I don’t know him from Adam,” what",data/seed-source/items/languages/languages.english.idioms.002.json
+b1407449-778d-4fc6-96cb-27fe41817a92,languages,english,idioms,"If someone says “The ball is in your court,” what ",data/seed-source/items/languages/languages.english.idioms.001.json
+5016a806-8e37-5371-b86f-a9f96800283a,languages,english,idioms,"If you can’t make heads or tails of something, wha",data/seed-source/items/languages/languages.english.idioms.002.json
+6ab82870-ae14-5d3a-ab4b-661cb3e20338,languages,english,idioms,If you don’t have a leg to stand on in an argument,data/seed-source/items/languages/languages.english.idioms.002.json
+0f7a6f32-c5f0-40cc-9652-b3f2aa8c6f50,languages,english,idioms,"If you get cold feet just before a decision, what ",data/seed-source/items/languages/languages.english.idioms.001.json
+ab6c940f-227c-54d1-90bc-3de5283a4438,languages,english,idioms,"If you have a dog in the fight, what do you have?",data/seed-source/items/languages/languages.english.idioms.002.json
+d0196da6-d7d8-5a0f-a02a-0c0145c24604,languages,english,idioms,"If you put the cart before the horse, what have yo",data/seed-source/items/languages/languages.english.idioms.001.json
+f8373ce7-82e6-51a9-a6fd-7cdb8c110587,languages,english,idioms,"If your nose gets out of joint, how do you feel?",data/seed-source/items/languages/languages.english.idioms.002.json
+1070fb84-f3d5-4dfa-ab28-85955d5d1bce,languages,english,idioms,What are you telling someone when you say “Hang in,data/seed-source/items/languages/languages.english.idioms.001.json
+f198947e-aa5c-43b4-b9a6-c748a83fd013,languages,english,idioms,What did you do if you hit the nail on the head?,data/seed-source/items/languages/languages.english.idioms.001.json
+7a1b134d-2549-4138-becd-c67c0769e348,languages,english,idioms,What did you do if you spilled the beans?,data/seed-source/items/languages/languages.english.idioms.001.json
+40f1d3ef-8b81-55d4-9884-b7c5cf3c8fdc,languages,english,idioms,What did you do if you went off half-cocked?,data/seed-source/items/languages/languages.english.idioms.002.json
+474dfcce-390c-44af-8ee4-9b10798d4b3a,languages,english,idioms,What do you do when you break the ice?,data/seed-source/items/languages/languages.english.idioms.001.json
+9a8ec53e-47b5-4c41-a469-e51ca7708bfa,languages,english,idioms,What do you do when you face the music?,data/seed-source/items/languages/languages.english.idioms.001.json
+9d650a05-96fe-49b8-87c2-4552ce201d2a,languages,english,idioms,What does it mean if you missed the boat on an opp,data/seed-source/items/languages/languages.english.idioms.001.json
+3330f63d-21ee-5b20-a801-4059447fa854,languages,english,idioms,What does it mean to go cold turkey on a habit?,data/seed-source/items/languages/languages.english.idioms.002.json
+eea400aa-c85f-5c45-a71e-043c2929a816,languages,english,idioms,What does it mean to have a chip on your shoulder?,data/seed-source/items/languages/languages.english.idioms.001.json
+889c639a-6429-5d02-9018-b9754c6f6e43,languages,english,idioms,What does it mean to have a monkey on your back?,data/seed-source/items/languages/languages.english.idioms.002.json
+b15604bf-d769-5f98-88bf-1aeddf34ca26,languages,english,idioms,What does it mean to have an axe to grind?,data/seed-source/items/languages/languages.english.idioms.001.json
+87842812-7a9e-5873-be30-8487108ac5fe,languages,english,idioms,What does it mean to look a gift horse in the mout,data/seed-source/items/languages/languages.english.idioms.002.json
+5e5a7641-67e6-5cbd-bed9-4781c59e1fad,languages,english,idioms,What does it mean to read someone the riot act?,data/seed-source/items/languages/languages.english.idioms.002.json
+6bca39c9-f7bc-5baf-aa1f-2d92889f05a7,languages,english,idioms,What does it mean to rob Peter to pay Paul?,data/seed-source/items/languages/languages.english.idioms.001.json
+cc9f7c97-a92d-57b7-8dec-76f310612a5d,languages,english,idioms,What does it mean to throw a monkey wrench into a ,data/seed-source/items/languages/languages.english.idioms.002.json
+5c482783-cef4-5ee6-9416-02fe5f2ee64a,languages,english,idioms,What does it mean to “bring home the bacon” for yo,data/seed-source/items/languages/languages.english.idioms.002.json
+aedbba5d-bc98-55a9-9e67-28ef43baac81,languages,english,idioms,"What does someone mean by “Six of one, half a doze",data/seed-source/items/languages/languages.english.idioms.002.json
+8fd0be1f-a0a5-4494-835e-9f0218b0ce45,languages,english,idioms,What does someone want when they say “A penny for ,data/seed-source/items/languages/languages.english.idioms.001.json
+67e7d24e-e049-419f-a2d4-53b426543ae0,languages,english,idioms,What does the English idiom 'a wild goose chase' (,data/seed-source/items/languages/languages.english.idioms.001.json
+2eb5afd8-6af5-5d0e-bb2e-92e764aff3d6,languages,english,idioms,What does the English idiom 'all hat and no cattle,data/seed-source/items/languages/languages.english.idioms.002.json
+77c17a13-8ce8-5a59-b434-23a660e20d04,languages,english,idioms,What does the English idiom 'as nervous as a long-,data/seed-source/items/languages/languages.english.idioms.002.json
+dbe4872b-4ec8-4406-b54c-ed2ce8b50858,languages,english,idioms,What does the English idiom 'barking up the wrong ,data/seed-source/items/languages/languages.english.idioms.001.json
+738d9512-3152-5ba9-8ed9-9462c57a75ba,languages,english,idioms,What does the English idiom 'be in a pickle' (lite,data/seed-source/items/languages/languages.english.idioms.002.json
+136d51b5-fc74-5a41-a6dc-7a48223a9d53,languages,english,idioms,What does the English idiom 'be in the catbird sea,data/seed-source/items/languages/languages.english.idioms.002.json
+d9e2b72c-be86-499c-b91f-62bca1083c8f,languages,english,idioms,What does the English idiom 'break a leg' (literal,data/seed-source/items/languages/languages.english.idioms.001.json
+a688dcf9-eda9-5dc0-af1f-bea0f8b6ac06,languages,english,idioms,What does the English idiom 'buy the farm' (litera,data/seed-source/items/languages/languages.english.idioms.002.json
+1849662c-457d-4ee7-b568-8dfe74d93c19,languages,english,idioms,What does the English idiom 'by the skin of your t,data/seed-source/items/languages/languages.english.idioms.001.json
+dc107b28-5c85-501f-a0a7-14ac6ba5ba5c,languages,english,idioms,What does the English idiom 'cat got your tongue' ,data/seed-source/items/languages/languages.english.idioms.002.json
+72c63653-ada6-47e4-a570-2d4ed513f072,languages,english,idioms,What does the English idiom 'cost an arm and a leg,data/seed-source/items/languages/languages.english.idioms.001.json
+466c4780-8572-539b-ae4e-44993b2fdd12,languages,english,idioms,What does the English idiom 'couldn't hit the broa,data/seed-source/items/languages/languages.english.idioms.002.json
+11f6a6fd-e74b-5ad1-b2d9-875d275a9954,languages,english,idioms,What does the English idiom 'cut the mustard' (lit,data/seed-source/items/languages/languages.english.idioms.002.json
+01419dcd-1e91-590b-8fe2-7f8d04c25a8f,languages,english,idioms,What does the English idiom 'don't take any wooden,data/seed-source/items/languages/languages.english.idioms.002.json
+462c16de-ea35-5ff5-990f-89b193bcc5dd,languages,english,idioms,What does the English idiom 'fall off the turnip t,data/seed-source/items/languages/languages.english.idioms.002.json
+8e59128a-fbac-548a-8f86-fb733bd2c8d2,languages,english,idioms,What does the English idiom 'get out of Dodge' (li,data/seed-source/items/languages/languages.english.idioms.002.json
+6f5c866c-4f29-43cf-9ef6-0afc69b72dbf,languages,english,idioms,What does the English idiom 'get your ducks in a r,data/seed-source/items/languages/languages.english.idioms.001.json
+9af5becb-454a-5e13-853c-1d680f2c58f5,languages,english,idioms,What does the English idiom 'go over like a lead b,data/seed-source/items/languages/languages.english.idioms.002.json
+9084e0b2-bfff-58fc-9f27-dadc0671bcf6,languages,english,idioms,What does the English idiom 'grin like a Cheshire ,data/seed-source/items/languages/languages.english.idioms.002.json
+ac623a60-ca4c-558a-a618-a0fd7481ec90,languages,english,idioms,What does the English idiom 'happy as a clam' (lit,data/seed-source/items/languages/languages.english.idioms.002.json
+f8d4de8f-44f8-5f70-98b1-a150874c4b3e,languages,english,idioms,What does the English idiom 'have a bee in your bo,data/seed-source/items/languages/languages.english.idioms.002.json
+1815c4a9-e6f8-5d26-88a8-9e1f0b7bbad5,languages,english,idioms,What does the English idiom 'have a burr under you,data/seed-source/items/languages/languages.english.idioms.002.json
+a4d7dc0d-c2d1-5647-952a-d4b4e7c3f35a,languages,english,idioms,What does the English idiom 'have a screw loose' (,data/seed-source/items/languages/languages.english.idioms.002.json
+3af99e2c-362f-5d57-b33d-06f5daca0439,languages,english,idioms,What does the English idiom 'have bats in the belf,data/seed-source/items/languages/languages.english.idioms.002.json
+ef7e8e16-24e0-5c07-a9ee-536028ccdeea,languages,english,idioms,What does the English idiom 'have egg on your face,data/seed-source/items/languages/languages.english.idioms.002.json
+54fe4c8f-a94c-4481-909a-a5d3eda8a450,languages,english,idioms,What does the English idiom 'hold your horses' (li,data/seed-source/items/languages/languages.english.idioms.001.json
+b71670f0-007d-5d14-a61b-d787d2f048aa,languages,english,idioms,What does the English idiom 'in a pig's eye' (lite,data/seed-source/items/languages/languages.english.idioms.002.json
+b602e069-9f0d-5df3-9128-c0dd15628d44,languages,english,idioms,What does the English idiom 'lay an egg' (literall,data/seed-source/items/languages/languages.english.idioms.002.json
+7cae4b5e-bd6a-598c-895e-de6653fe486b,languages,english,idioms,What does the English idiom 'like herding cats' (l,data/seed-source/items/languages/languages.english.idioms.002.json
+16086aae-9067-5b06-9f68-08c3548d90ff,languages,english,idioms,What does the English idiom 'make out like a bandi,data/seed-source/items/languages/languages.english.idioms.002.json
+e5fd58cc-b165-5194-a930-cb478c1ea4b9,languages,english,idioms,What does the English idiom 'not enough room to sw,data/seed-source/items/languages/languages.english.idioms.002.json
+985ec235-f401-521a-ab90-979525514a05,languages,english,idioms,What does the English idiom 'put a sock in it' (li,data/seed-source/items/languages/languages.english.idioms.002.json
+452b1713-8908-5861-adfb-c08229fdf619,languages,english,idioms,What does the English idiom 'put lipstick on a pig,data/seed-source/items/languages/languages.english.idioms.002.json
+2fd4d7ab-f8c0-5321-aabb-e5863b0ed35c,languages,english,idioms,What does the English idiom 'rode hard and put awa,data/seed-source/items/languages/languages.english.idioms.002.json
+209ec160-e3b1-59f5-948a-2efc241831ee,languages,english,idioms,What does the English idiom 'see a man about a dog,data/seed-source/items/languages/languages.english.idioms.002.json
+2a782021-11f8-5834-a778-0b7913591621,languages,english,idioms,What does the English idiom 'stick a fork in it' (,data/seed-source/items/languages/languages.english.idioms.002.json
+ae4181d1-8d75-51a3-af38-7db05805957c,languages,english,idioms,What does the English idiom 'that dog won't hunt' ,data/seed-source/items/languages/languages.english.idioms.002.json
+17570b3b-541d-5151-aa63-0c68d1069d75,languages,english,idioms,What does the English idiom 'the bee's knees' (lit,data/seed-source/items/languages/languages.english.idioms.002.json
+12553ea2-ed58-4cc7-8c70-4ccbd9bcf6f9,languages,english,idioms,What does the English idiom 'the elephant in the r,data/seed-source/items/languages/languages.english.idioms.001.json
+205f56a1-74cc-597e-83ad-4f6692b31e27,languages,english,idioms,What does the English idiom 'this isn't my first r,data/seed-source/items/languages/languages.english.idioms.002.json
+42e00cf0-07e5-56db-a9e6-40eded8be2fd,languages,english,idioms,What does the English idiom 'throw the baby out wi,data/seed-source/items/languages/languages.english.idioms.001.json
+9e8d5480-7212-4840-baa6-e430480798ae,languages,english,idioms,What does the English idiom 'when pigs fly' (liter,data/seed-source/items/languages/languages.english.idioms.001.json
+f9ccf857-3a69-4b09-82b6-ca7a7e6a77de,languages,english,idioms,What does “a big fish in a small pond” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+3a0fa466-0cac-4eda-b592-974f66ec10a2,languages,english,idioms,What does “a blessing in disguise” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+61fec595-1b02-53c1-b008-4d72826e47c5,languages,english,idioms,What does “a dark horse” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+9a6e45a6-581b-5f0d-9294-9c2ea715f53e,languages,english,idioms,What does “a day late and a dollar short” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+9b19152f-ecbc-5cea-bb82-cf6b043c93dc,languages,english,idioms,What does “a dime a dozen” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+23186eb7-97bf-5662-80a3-d822e24bd228,languages,english,idioms,What does “a feather in your cap” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+16875a81-888f-485f-a3b0-5cddd8527175,languages,english,idioms,What does “a fish out of water” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+772406cf-4501-55fa-8d25-0fc8f6a15327,languages,english,idioms,What does “a fly in the ointment” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+98a62dbd-8363-5fb0-aa33-49fd66bbbab5,languages,english,idioms,What does “a horse of a different color” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+380e7458-cc16-4cf3-b234-1439ba150061,languages,english,idioms,What does “a loose cannon” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+e6763915-3ee0-5450-b4e1-84fefb915bcf,languages,english,idioms,What does “a paper tiger” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+bc45e3aa-d6f5-57da-aec7-cff2bf14c0e7,languages,english,idioms,What does “a red herring” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+c02ed48d-b238-5f4e-8727-706c80828d00,languages,english,idioms,What does “a sacred cow” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+fbe6ceca-6c00-582f-93a1-aa8eb5fb1f48,languages,english,idioms,What does “a shot across the bow” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+cbf2681e-f59a-5947-baa4-48c048aa1db9,languages,english,idioms,What does “a stick in the mud” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+c3b258af-3105-5f6c-ad05-8cd928cc4962,languages,english,idioms,What does “a wolf in sheep's clothing” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+8a3d72f8-a5e9-4fc2-9e4d-bcd53379f291,languages,english,idioms,What does “add insult to injury” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+4b436942-a0cc-4e00-a0f8-53b355938043,languages,english,idioms,What does “back to square one” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+dc2b05ed-252a-59df-95a5-602b2b5c768c,languages,english,idioms,What does “be up a creek without a paddle” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+220c9268-4054-437a-ae20-49df18298a27,languages,english,idioms,What does “beat around the bush” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+1b7f4c38-3360-4646-a6e8-ca4b996127a8,languages,english,idioms,What does “bend over backward” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+9676d17b-2bc1-4a15-9d50-f02c423fbabc,languages,english,idioms,What does “bite the bullet” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+f3e9d988-60dd-4b1f-b760-45160f4f2696,languages,english,idioms,What does “burn the midnight oil” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+072c1d9c-71b0-51d8-b1dc-7eef337e6f59,languages,english,idioms,What does “chew the fat” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+24869e90-d952-58d0-a2cc-bcc52e671c11,languages,english,idioms,What does “come out of left field” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+25e34fbe-2020-4ad1-91f0-96253cef2557,languages,english,idioms,What does “cry over spilled milk” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+b8f22132-724d-48bb-b72a-fe909b7237c8,languages,english,idioms,What does “cut corners” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+78f764d9-c55e-5044-92e1-c17ca7050b5e,languages,english,idioms,What does “cut someone some slack” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+3b2f31f9-3396-4d22-ac22-ed089746ae2a,languages,english,idioms,What does “don't count your chickens before they h,data/seed-source/items/languages/languages.english.idioms.001.json
+8e1c2601-8260-5e5d-9d31-2f564254bd67,languages,english,idioms,What does “eat humble pie” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+cbf7b8b3-6a9b-5f84-909e-918e7d2c0d06,languages,english,idioms,What does “from soup to nuts” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+91341ba0-cffd-4698-b4bb-74ec56375315,languages,english,idioms,What does “get out of hand” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+141be86f-c6ea-4314-b3ea-0095d9f122c5,languages,english,idioms,What does “give someone the cold shoulder” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+54a2a7fd-cc1e-5c4b-a80f-115b4206822d,languages,english,idioms,What does “go for broke” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+ca115c44-6340-4110-8508-f6f0eac84910,languages,english,idioms,What does “go the extra mile” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+8c6cd91e-6c49-5314-98f3-4b4eeacc9ff7,languages,english,idioms,What does “have a bone to pick with someone” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+f65a56e5-dd7b-5fd7-966b-afa8af432b39,languages,english,idioms,What does “have a finger in every pie” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+77c54e13-1d85-5313-8955-920e0f821b87,languages,english,idioms,What does “have bigger fish to fry” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+cfaa3a5c-077b-50b1-a88b-04a1528dac69,languages,english,idioms,What does “hold someone's feet to the fire” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+2134bd32-c649-5ecb-bf08-3772683f4810,languages,english,idioms,What does “in a dog's age” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+0bfcde52-f3c2-4d8f-800a-8ed8627b6d3b,languages,english,idioms,What does “in hot water” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+ddce5831-0daf-45d1-9536-7f8e3e723749,languages,english,idioms,What does “in the same boat” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+023ed3ee-5331-476b-af4f-17e4e1d57c32,languages,english,idioms,What does “jump the gun” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+ef779c4e-36fc-551d-bf08-33409b6687bf,languages,english,idioms,What does “keep your powder dry” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+08de06d1-e96c-4695-b1a0-5ad6c1472d0f,languages,english,idioms,What does “leave no stone unturned” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+1a5f2e71-457b-4177-b5e1-0aec2ac61f46,languages,english,idioms,What does “let the cat out of the bag” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+1d9c3a81-15eb-5d8c-88ed-00fedea74153,languages,english,idioms,What does “let your hair down” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+add60b9e-ce5e-423b-a788-d906fca34eb2,languages,english,idioms,What does “make a mountain out of a molehill” mean,data/seed-source/items/languages/languages.english.idioms.001.json
+b9f3327f-4ce3-5be0-a1cf-d35fd5e0f4cf,languages,english,idioms,What does “move the goalposts” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+ba1cf525-c6e5-40eb-96d4-a1485c98a83a,languages,english,idioms,What does “not my cup of tea” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+91fd1fa8-ff07-41f2-ac48-a2a46b265d1c,languages,english,idioms,What does “on cloud nine” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+b1dc842f-ffa7-4391-ada3-51a0e0aa457d,languages,english,idioms,What does “on thin ice” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+ed7426c1-fc28-5fe5-af91-ca58e153bb91,languages,english,idioms,What does “open a can of worms” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+9c012459-7785-47a9-8d99-73e958585bb2,languages,english,idioms,What does “out of the blue” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+4211935d-4e84-45e3-bba5-e21b771a914c,languages,english,idioms,What does “pass with flying colors” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+909665bc-48fe-529d-845d-7dc5cbbf04df,languages,english,idioms,What does “pull the wool over someone's eyes” mean,data/seed-source/items/languages/languages.english.idioms.002.json
+339819c0-efd5-5931-b528-f7eeeab9c854,languages,english,idioms,What does “punch above your weight” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+c2022719-1857-439a-bd97-39d90946517d,languages,english,idioms,What does “put all your eggs in one basket” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+f9adcfb1-dc63-4aba-817b-a8f9b90877f3,languages,english,idioms,What does “put something on the back burner” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+d0d8a73f-d4fb-5716-89d4-dcd7a746fd18,languages,english,idioms,What does “put your foot in your mouth” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+5334ed30-9176-49d2-b456-c981b7c4c346,languages,english,idioms,What does “read between the lines” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+af289e62-071e-5d66-a69b-31f7adbdca2a,languages,english,idioms,What does “ride herd on someone” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+cffd7820-0ce6-44c2-a40c-daa32a79dfc6,languages,english,idioms,What does “see eye to eye” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+985a29b9-ed39-5255-a996-30aea1e185f1,languages,english,idioms,What does “shoot from the hip” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+f36f7cc6-0bdc-5c54-8345-a4f784548ae7,languages,english,idioms,What does “shoot the breeze” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+245d191e-6d46-48e1-a10c-e276565a9ae9,languages,english,idioms,What does “sit on the fence” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+8597ed72-f083-4f00-bf0a-b8f182c25ccc,languages,english,idioms,What does “skeletons in the closet” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+37e9d8da-57a0-4076-a2f5-4b68d7678606,languages,english,idioms,What does “smooth sailing” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+0e68ad7a-c876-4b95-8b11-2e546e6829d9,languages,english,idioms,What does “snowed under” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+47036b91-71ec-45df-8c81-235493ecf5c7,languages,english,idioms,What does “steal someone's thunder” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+34a00a39-7729-5e1b-86d5-519cfd0615b7,languages,english,idioms,What does “straight from the horse's mouth” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+fa483aaa-8308-4a3e-bb89-0ad188e23e9e,languages,english,idioms,What does “take it with a grain of salt” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+6eaf47eb-876a-5469-afd5-8ca9b5315384,languages,english,idioms,What does “take the wind out of someone's sails” m,data/seed-source/items/languages/languages.english.idioms.002.json
+d270e9f1-c355-4681-8b0b-87270481f102,languages,english,idioms,What does “the best of both worlds” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+508eecec-4da8-5577-9902-b2a51905915e,languages,english,idioms,What does “the jury is still out” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+02247e73-8e70-4639-b016-334b6ca936f1,languages,english,idioms,What does “the last straw” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+7b7904eb-dd12-5c73-b718-cf1c38ea7af7,languages,english,idioms,What does “the pot calling the kettle black” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+aa2936e3-2dc6-555f-9212-6acd53764a8d,languages,english,idioms,What does “the tail wagging the dog” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+574222f2-1119-4696-a863-4036ac783494,languages,english,idioms,What does “the tip of the iceberg” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+f9dce56a-490e-5daa-ac06-76287157c26f,languages,english,idioms,What does “the whole nine yards” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+42e8195a-d172-416e-b1f6-e657eb486680,languages,english,idioms,What does “the writing on the wall” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+e389262c-d712-4e31-a15c-7c457e41f780,languages,english,idioms,What does “through thick and thin” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+b32b2ca6-14e1-4193-b67f-63e81cb339c2,languages,english,idioms,What does “throw in the towel” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+30c0b944-5551-5951-9931-68e5df350958,languages,english,idioms,What does “throw someone under the bus” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+7a0bc6a4-7301-502a-80ee-e58f6f2a808a,languages,english,idioms,What does “till the cows come home” mean?,data/seed-source/items/languages/languages.english.idioms.002.json
+951d6c69-2f50-4fa7-aa8d-729208502ec8,languages,english,idioms,What does “twist someone's arm” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+8d569426-4a1e-4b7e-9129-b75bf22bb07d,languages,english,idioms,What does “under your nose” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+a293b50b-87c8-4f3e-8734-7a00eb3da2ca,languages,english,idioms,What does “up in the air” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+8fe93e49-c1cc-4d41-a813-afa1c248e6bd,languages,english,idioms,What does “water under the bridge” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+45042332-4d9b-4be9-9729-e6a8b80d1df4,languages,english,idioms,What does “zip your lip” mean?,data/seed-source/items/languages/languages.english.idioms.001.json
+fbd87705-111b-50ea-8735-7ff7f9985e72,languages,english,idioms,What happened if a business went belly-up?,data/seed-source/items/languages/languages.english.idioms.002.json
+8737b3b4-0e34-4960-8f8f-06a1569e00e2,languages,english,idioms,What happens if a contest goes down to the wire?,data/seed-source/items/languages/languages.english.idioms.001.json
+ddeae818-5f71-5d68-84c4-621dc914971c,languages,english,idioms,What is a “cash cow” in business?,data/seed-source/items/languages/languages.english.idioms.001.json
+e3b26b46-3a7a-4d72-a22b-80415f1b4a88,languages,english,idioms,What is someone doing if they’re pulling your leg?,data/seed-source/items/languages/languages.english.idioms.001.json
+e3fc8350-254e-459b-9ba1-f3679e34b483,languages,english,idioms,What is someone suggesting when they say “Let’s ca,data/seed-source/items/languages/languages.english.idioms.001.json
+644f6ee0-e968-5d45-a801-0ddff8e198c8,languages,english,idioms,Why might someone call a property “a white elephan,data/seed-source/items/languages/languages.english.idioms.001.json
 8f0954f9-6cfd-41cb-894a-b2ac0611e45c,languages,english,listening,"If a speaker says ""Could you..."", what kind of fun",data/seed-source/items/languages/languages.english.listening.json
 41d3b8b1-86bc-471e-b0f3-7e814224e9aa,languages,english,listening,"If audio gives a phone number, what kind of listen",data/seed-source/items/languages/languages.english.listening.json
 98bcc298-36cd-40ac-930d-c33ff4802999,languages,english,listening,What helps listeners follow a longer talk?,data/seed-source/items/languages/languages.english.listening.json
@@ -5115,6 +5193,7 @@ a801e250-8190-4448-b6c4-7a25d20059a1,languages,english,travel,"What does ""on sa
 992f217b-f626-4d4a-a034-d11ec6f3bf7a,languages,english,travel,"What is a ""landmark"" when you ask for directions?",data/seed-source/items/languages/languages.english.travel.json
 26b0bdfa-0a46-4825-aefb-205fd25cf16b,languages,english,travel,"What is a ""receipt"" in a store?",data/seed-source/items/languages/languages.english.travel.json
 4726e894-56db-4853-b742-ac6c5da73ee0,languages,english,travel,"What is the usual meaning of ""duty-free"" in an air",data/seed-source/items/languages/languages.english.travel.json
+920f22ad-bd73-4e25-85d4-3843dbcd9ef1,languages,english,vocab,"If a friend says your idea sounds “cool,” what are",data/seed-source/items/languages/languages.english.vocab.json
 db43aab2-753c-4343-9047-216364abbc1e,languages,english,vocab,"In ESL vocabulary, which word means a mother or fa",data/seed-source/items/languages/languages.english.vocab.json
 d856359d-f44a-4dec-8356-c7be023239ee,languages,english,vocab,"In beginner English vocabulary, which word means a",data/seed-source/items/languages/languages.english.vocab.json
 5f189856-d527-4673-a4d0-c7d9ed8a74b3,languages,english,vocab,"The Greek root ""bio-"" often relates to which idea?",data/seed-source/items/languages/languages.english.vocab.json
@@ -5123,6 +5202,7 @@ f164bd7a-4800-4d1c-aaa9-87532b234590,languages,english,vocab,"The Greek root ""g
 24603326-a4da-40c0-86ff-37b955cf18db,languages,english,vocab,"The Greek root ""tele-"" often relates to which idea",data/seed-source/items/languages/languages.english.vocab.json
 f5a9b015-3bc5-4d34-95a8-a247acfa1375,languages,english,vocab,"The Latin root ""aud"" often relates to which idea?",data/seed-source/items/languages/languages.english.vocab.json
 8dcf8006-0d84-4e72-b8d7-d83dc52acd4e,languages,english,vocab,"The Latin root ""dict"" often relates to which idea?",data/seed-source/items/languages/languages.english.vocab.json
+c752ca41-93b7-4ce0-a868-929c107811c9,languages,english,vocab,What does it mean to call a purchase “a rip-off”?,data/seed-source/items/languages/languages.english.vocab.json
 ea1371be-b4ad-4696-848e-f36559ee805a,languages,english,vocab,Which pair is closest for a polite request starter,data/seed-source/items/languages/languages.english.vocab.json
 b57f6035-34b3-42a6-bf07-3e57e0de1839,languages,english,vocab,Which pair is closest in everyday meaning?,data/seed-source/items/languages/languages.english.vocab.json
 e305ba53-7aa7-43c1-80a2-b10eba1ab0d7,languages,english,vocab,Which pair is closest when you describe a good moo,data/seed-source/items/languages/languages.english.vocab.json
