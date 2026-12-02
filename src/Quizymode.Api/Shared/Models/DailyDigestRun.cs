@@ -2,7 +2,7 @@ namespace Quizymode.Api.Shared.Models;
 
 /// <summary>
 /// One daily maintainer digest (#509). Scheduled rows are unique per Chicago report date; ad hoc rows are labelled
-/// and never block or change the scheduled row for the same day. <see cref="SummaryJson"/> holds aggregates only.
+/// and never block or change the scheduled row for the same day. <see cref="SummaryJson"/> holds the computed report snapshot.
 /// </summary>
 public sealed class DailyDigestRun
 {
