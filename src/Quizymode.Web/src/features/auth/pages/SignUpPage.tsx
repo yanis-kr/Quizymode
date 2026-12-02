@@ -24,6 +24,7 @@ import {
   trackSignupSubmitted,
 } from "@/features/auth/utils/authAnalytics";
 import { GoogleSignInSection } from "@/features/auth/components/GoogleSignInSection";
+import { SIGNUP_PROMPT_COPY } from "@/features/auth/utils/signupPrompt";
 import { QM_USE_GOOGLE, hasSentinel } from "@/features/auth/utils/googleAuthErrors";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 
@@ -37,10 +38,7 @@ interface BenefitCopy {
 // Maps only #110's allowlisted reasons. Copy must only promise account
 // features the app provides today (#564).
 const BENEFIT_COPY: Record<AuthReason, BenefitCopy> = {
-  "keep-collection": {
-    heading: "Make your next study session yours.",
-    body: "Create a free account to bookmark this collection for later and build private collections of your own.",
-  },
+  "keep-collection": SIGNUP_PROMPT_COPY["keep-collection"],
   "create-content": {
     heading: "Make your next study session yours.",
     body: "Create a free account to create private questions and collections, and turn your notes into quizzes.",

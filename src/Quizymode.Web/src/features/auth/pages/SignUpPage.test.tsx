@@ -82,7 +82,7 @@ describe("SignUpPage wording (#924)", () => {
 
   it.each([
     ["", "bookmark public collections and build your own private ones."],
-    ["keep-collection", "bookmark this collection for later and build private collections of your own."],
+    ["keep-collection", "Sign in on this browser to add your saved collection bookmarks to your account."],
     ["create-content", "create private questions and collections"],
     ["join-discussion", ""],
     ["save-progress", ""],
@@ -117,7 +117,7 @@ describe("SignUpPage", () => {
   });
 
   it.each([
-    ["keep-collection", /bookmark this collection/i],
+    ["keep-collection", /sign in on this browser to add your saved collection bookmarks to your account/i],
     ["create-content", /create private questions/i],
     ["join-discussion", /join the discussion/i],
     ["save-progress", /streak and quiz results follow you to every device/i],

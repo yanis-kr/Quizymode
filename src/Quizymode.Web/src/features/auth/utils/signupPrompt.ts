@@ -18,9 +18,9 @@ export const SIGNUP_PROMPT_COPY: Record<AuthReason, SignupPromptCopy> = {
     cta: "Create a free account",
   },
   "keep-collection": {
-    heading: "Keep this collection",
-    body: "Create a free account to bookmark this collection and find it again later.",
-    cta: "Create account to bookmark",
+    heading: "Bookmarks saved in this browser",
+    body: "Sign in on this browser to add your saved collection bookmarks to your account.",
+    cta: "Create a free account",
   },
   "create-content": {
     heading: "Create your own collections",
