@@ -76,6 +76,31 @@ describe("useScopeLanding (#646)", () => {
     expect(result.current.title).toBe("Anthropic Claude Architect (CCAR-F)");
   });
 
+  it("identifies OpenAI Academy AI Foundations on its exact course topic path (#987)", () => {
+    const description = "Practice for the OpenAI Academy AI Foundations course assessment and workplace ChatGPT skills.";
+    const input: ScopeLandingInput = {
+      categoryName: "Exams",
+      categorySlug: "exams",
+      nav: ["openai", "ai-foundations"],
+      keywordDescriptions: [
+        { name: "openai", description: "OpenAI Academy learning courses" },
+        { name: "ai-foundations", description },
+      ],
+      enabled: true,
+    };
+    const { result, rerender } = renderHook((scope) => useScopeLanding(scope), {
+      initialProps: input,
+      wrapper: wrapper(),
+    });
+
+    expect(result.current.title).toBe("OpenAI Academy AI Foundations");
+    expect(result.current.description).toBe(description);
+    expect(result.current.seoTitle).toBeUndefined();
+
+    rerender({ ...input, nav: ["openai", "other-course"], keywordDescriptions: undefined });
+    expect(result.current.title).toBe("Other Course");
+  });
+
   it("reports a count error without throwing and fetches nothing when disabled", async () => {
     vi.mocked(itemsApi.getAll).mockRejectedValue(new Error("boom"));
     const failed = renderHook(() => useScopeLanding(base), { wrapper: wrapper() });

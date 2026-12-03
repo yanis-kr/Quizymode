@@ -37,6 +37,20 @@ SENTENCE_BREAK = re.compile(
 
 # original_ids: the items present before the exam's first slice, in file order.
 EXAMS: dict[str, dict[str, object]] = {
+    "ai-foundations": {
+        "file_stem": "exams.openai.ai-foundations",
+        "min_items": 50,
+        "whole_set": True,
+        "weights": {
+            "llm-basics": 20,
+            "prompt-engineering": 24,
+            "prompt-context": 16,
+            "output-evaluation": 20,
+            "responsible-ai": 20,
+        },
+        "hosts": ("help.openai.com", "academy.openai.com"),
+        "original_ids": [],
+    },
     "ai-fluency": {
         "file_stem": "exams.anthropic.ai-fluency",
         "min_items": 50,
@@ -144,6 +158,19 @@ EXAMS: dict[str, dict[str, object]] = {
 
 # One entry per slice, in issue order. domain_targets: expected added items per domain, within tolerance.
 SLICES: tuple[dict[str, object], ...] = (
+    {
+        "issue": 987,
+        "exam": "ai-foundations",
+        "added": 50,
+        "domain_targets": {
+            "llm-basics": 10,
+            "prompt-engineering": 12,
+            "prompt-context": 8,
+            "output-evaluation": 10,
+            "responsible-ai": 10,
+        },
+        "tolerance": 0,
+    },
     {
         "issue": 986,
         "exam": "ai-fluency",
@@ -947,27 +974,29 @@ class ExamBankTests(unittest.TestCase):
                 self.assertEqual(row["contentHash"], content_hash(item))
                 self.assertEqual([row["domain"]], domain_keywords(item, exams_by_id[item_id]))
 
-    def test_ai_fluency_review_covers_every_seed_item_and_source(self) -> None:
-        rows = self.reviews[986]["items"]
-        items = self.exam_items(EXAMS["ai-fluency"])
-        self.assertEqual({row["itemId"] for row in rows}, {item.item_id for item in items})
-        self.assertGreaterEqual(len({urlparse(item.source or "").hostname for item in items}), 2)
-        ledger = {(row["itemId"], row["level"], row["callId"]): row for row in read_rows(ledger_path("exams")) if row.get("callId")}
-        for row in rows:
-            with self.subTest(item=row["itemId"]):
-                self.assertIn(row["difficulty"], ("easy", "medium", "challenging"))
-                self.assertIn(row["reviewerDifficulty"], ("easy", "medium", "hard"))
-                self.assertRegex(row["finalSourceUrl"], r"^https://\S+$")
-                self.assertIs(row["multipleDefensibleAnswers"], False)
-                blind = ledger[(row["itemId"], "L1", row["blindReviewCallId"])]
-                grounded = ledger[(row["itemId"], "L2", row["sourceReviewCallId"])]
-                self.assertEqual(blind["status"], "blind-agree")
-                self.assertEqual(blind["answer"], row["reviewerAnswer"])
-                self.assertEqual(blind["contentHash"], row["contentHash"])
-                self.assertEqual(grounded["status"], "source-verified")
-                self.assertEqual(grounded["contentHash"], row["contentHash"])
-                self.assertEqual(grounded["sourceUrl"], row["sourceUrl"])
-                self.assertTrue(grounded["quote"] and grounded["sourceTextHash"])
+    def test_course_bank_reviews_cover_every_seed_item_and_source(self) -> None:
+        for issue, name in ((986, "ai-fluency"), (987, "ai-foundations")):
+            with self.subTest(issue=issue):
+                rows = self.reviews[issue]["items"]
+                items = self.exam_items(EXAMS[name])
+                self.assertEqual({row["itemId"] for row in rows}, {item.item_id for item in items})
+                self.assertGreaterEqual(len({urlparse(item.source or "").hostname for item in items}), 2)
+                ledger = {(row["itemId"], row["level"], row["callId"]): row for row in read_rows(ledger_path("exams")) if row.get("callId")}
+                for row in rows:
+                    with self.subTest(item=row["itemId"]):
+                        self.assertIn(row["difficulty"], ("easy", "medium", "challenging"))
+                        self.assertIn(row["reviewerDifficulty"], ("easy", "medium", "hard"))
+                        self.assertRegex(row["finalSourceUrl"], r"^https://\S+$")
+                        self.assertIs(row["multipleDefensibleAnswers"], False)
+                        blind = ledger[(row["itemId"], "L1", row["blindReviewCallId"])]
+                        grounded = ledger[(row["itemId"], "L2", row["sourceReviewCallId"])]
+                        self.assertEqual(blind["status"], "blind-agree")
+                        self.assertEqual(blind["answer"], row["reviewerAnswer"])
+                        self.assertEqual(blind["contentHash"], row["contentHash"])
+                        self.assertEqual(grounded["status"], "source-verified")
+                        self.assertEqual(grounded["contentHash"], row["contentHash"])
+                        self.assertEqual(grounded["sourceUrl"], row["sourceUrl"])
+                        self.assertTrue(grounded["quote"] and grounded["sourceTextHash"])
 
     def test_reviewer_answer_recorded(self) -> None:
         missing = [i for i, r in self.latest_rows.items() if not str(r.get("reviewerAnswer") or "").strip()]
@@ -1007,7 +1036,7 @@ class ExamBankTests(unittest.TestCase):
         ]
         found: set[tuple[str, str]] = set()
         for entry in SLICES:
-            candidates = [*exam_items, *related_tech] if entry["exam"] == "ai-fluency" else exam_items
+            candidates = [*exam_items, *related_tech] if entry["exam"] in ("ai-fluency", "ai-foundations") else exam_items
             for added in self.added_items(entry):
                 for other in candidates:
                     if other.item_id == added.item_id:

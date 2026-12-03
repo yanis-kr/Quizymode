@@ -8,6 +8,8 @@ export type LandingLoadState = "loading" | "ready" | "error";
 
 const AI_FLUENCY_SCOPE = "exams/anthropic/ai-fluency";
 const AI_FLUENCY_TITLE = "Anthropic AI Fluency: Framework and foundations";
+const AI_FOUNDATIONS_SCOPE = "exams/openai/ai-foundations";
+const AI_FOUNDATIONS_TITLE = "OpenAI Academy AI Foundations";
 
 export interface ScopeLandingInput {
   categoryName: string | null;
@@ -88,6 +90,7 @@ export function useScopeLanding(input: ScopeLandingInput): ScopeLanding {
   const title =
     page?.h1 ??
     (scopePath === AI_FLUENCY_SCOPE ? AI_FLUENCY_TITLE : undefined) ??
+    (scopePath === AI_FOUNDATIONS_SCOPE ? AI_FOUNDATIONS_TITLE : undefined) ??
     featuredSet?.displayName ??
     (nav.length > 0 && deepestName
       ? keywordDisplayName(deepestName)
