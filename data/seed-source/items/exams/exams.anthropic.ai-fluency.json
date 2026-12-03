@@ -1,0 +1,952 @@
+[
+  {
+    "itemId": "da9878ef-d063-4698-9d62-e80dbae58955",
+    "seedId": "ae648711-33cc-40bf-ae1a-ba4f33544800",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A museum wants AI help drafting exhibit labels. The archive lead alone can interpret disputed dates. How should they divide the work?",
+    "correctAnswer": "Have AI draft from verified notes and let the lead resolve disputed dates.",
+    "incorrectAnswers": [
+      "Have AI settle disputed dates and let the lead check readability.",
+      "Have staff draft labels and ask AI to approve the disputed dates.",
+      "Have AI pick tentative dates and ask staff to check a small sample."
+    ],
+    "explanation": "Drafting from verified notes makes the text easier to review. Keep decisions about conflicting records with the person who can interpret them.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "4006f433-945e-4fd5-ab00-b3a979cea8ec",
+    "seedId": "aa6f7553-3671-4ea9-9cb3-07c8e5944561",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A library wants AI to cut queues. What should it investigate first?",
+    "correctAnswer": "Where patrons get delayed",
+    "incorrectAnswers": [
+      "Which tool costs less",
+      "How to word a new sign",
+      "Which branch gets a pilot"
+    ],
+    "explanation": "Problem Awareness starts by finding the actual obstacle. A slow lookup and an unclear queue layout call for different responses.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "2a073045-aa3f-4ed2-a402-936f98e9a15f",
+    "seedId": "ffb82f5e-9c2a-452e-8c52-61d4964d7400",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An audio club wants searchable transcripts of noisy interviews. What most directly tests whether a candidate tool is suited to the work?",
+    "correctAnswer": "Check a noisy sample transcript against its recording.",
+    "incorrectAnswers": [
+      "Test whether it summarizes a clean transcript in the right tone.",
+      "Compare how quickly it drafts questions for new interviews.",
+      "Check whether its transcripts can be exported as text."
+    ],
+    "explanation": "Platform Awareness requires testing the capability the task depends on. Export and summarization matter only if the tool can reliably transcribe the recordings.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "f7ed6448-c12f-414c-ad50-e0ac74200cda",
+    "seedId": "d34a1d9d-148b-40b9-9913-5f4c9e24d5d6",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An editor needs alternate headlines for a finished article. The topic is familiar and the options are quick to review. How should the editor use AI?",
+    "correctAnswer": "Let AI draft variants and select one against the article.",
+    "incorrectAnswers": [
+      "Have AI select a headline before reading the article.",
+      "Ask AI to change the angle so any headline will fit.",
+      "Use AI to choose which audience the story is for."
+    ],
+    "explanation": "AI can produce alternatives for a clear, reviewable task. The editor can then choose a headline that reflects the article.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "f54ab2bd-ef45-4569-bec2-f820d500047b",
+    "seedId": "e998870a-4ab8-478f-8bc4-c63489aa3b70",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A bicycle shop wants to reduce repeat repair visits, but its records mix mechanical faults and missed pickup messages. What would improve the decision about where AI could help?",
+    "correctAnswer": "Separate the two causes and define success for each.",
+    "incorrectAnswers": [
+      "Ask a model to predict which customers will return.",
+      "Choose a tool that supports both email and spreadsheets.",
+      "Have AI suggest a single target for all repeat visits."
+    ],
+    "explanation": "Defining the underlying problems makes it possible to identify useful tasks. Ranking tools or picking a measure too early can lock in the wrong problem.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "2dc8dcc3-fa02-427c-8e58-25154464653b",
+    "seedId": "cda72017-b2bc-476d-afd1-484c715d6d3a",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A reading tutor is preparing a lesson. She wants several ways to explain an idea and needs to adapt them as she notices gaps. How should she divide the planning?",
+    "correctAnswer": "Develop examples with AI and refine them using her knowledge of the class.",
+    "incorrectAnswers": [
+      "Have AI write and select the lesson, then adjust timing herself.",
+      "Write every example first and use AI to correct punctuation.",
+      "Have AI choose the teaching goal from the existing worksheets."
+    ],
+    "explanation": "Collaboration lets AI surface options while the tutor steers the examples using knowledge the tool lacks. Copyediting alone would miss the chance to explore approaches.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "98633d53-3bd0-46aa-a1b2-24b950287359",
+    "seedId": "a72da7c9-c703-4087-b15d-5c4ee326e9d7",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A small gallery can compare caption drafts immediately, but preparing accessible photo descriptions requires inspecting images. Which evidence best informs its tool choice?",
+    "correctAnswer": "A trial comparing written captions and image descriptions against gallery examples.",
+    "incorrectAnswers": [
+      "A comparison of which tool follows caption word limits most consistently.",
+      "A check of which tool offers the longest history of saved chats.",
+      "A comparison of per-image charges before either tool sees an image."
+    ],
+    "explanation": "Platform fit depends on how each candidate handles the inputs and outputs that matter. A test of writing alone leaves image interpretation untested.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "a72104bc-aaeb-44de-94d0-34e9cbfcca8b",
+    "seedId": "c1a0eb12-1697-4d22-b66f-a8d120b59858",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A volunteer needs to record a one-line correction after spotting a mislabeled box. Explaining the shelf layout to AI would take longer than recording the correction. What is the best delegation decision?",
+    "correctAnswer": "Make the correction directly and revisit AI for repeat work.",
+    "incorrectAnswers": [
+      "Ask AI to draft the correction from the shelf number alone.",
+      "Document the full layout now so AI can complete the single edit.",
+      "Ask AI to decide whether to correct the label or move the box."
+    ],
+    "explanation": "The work of briefing and reviewing AI can outweigh the benefit for a small task. Delegation can mean doing the work personally when the cost of collaboration is higher.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "110cd30e-91bb-4a0e-abf3-51ba877f6a28",
+    "seedId": "3b48c20f-f276-4766-8688-61cd9afda0a2",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A mailroom pilot uses AI to draft replies. Editing the drafts takes longer than writing them, but AI reliably sorts incoming mail by topic. What change best follows from the pilot?",
+    "correctAnswer": "Delegate sorting and have staff write the replies.",
+    "incorrectAnswers": [
+      "Keep AI drafting and have staff sort all incoming mail.",
+      "Have AI sort and send the replies without editing.",
+      "Keep the existing split until every topic has been tested."
+    ],
+    "explanation": "Delegation should change when evidence shows where each contributor adds value. Keep the useful sorting task and return reply writing to staff.",
+    "keywords": [
+      "delegation"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-delegation"
+  },
+  {
+    "itemId": "2f4a77e0-42ba-40c7-bb7d-d103a86f0b9d",
+    "seedId": "e667ec88-099b-4fef-bbc9-f1078fd4df64",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A volunteer coordinator uses AI to plan a community event. The plans are readable, but the AI agrees even when the coordinator suggests impractical ideas. Which new instruction addresses how the AI collaborates?",
+    "correctAnswer": "Challenge my suggestions when they appear impractical.",
+    "incorrectAnswers": [
+      "Present the final plan on one page.",
+      "Compare estimated costs before selecting activities.",
+      "Include a table of staffing requirements."
+    ],
+    "explanation": "Performance Description sets expectations about collaborative behavior. Asking AI to challenge suggestions changes the exchange, while format and comparison steps specify a product or method.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description"
+  },
+  {
+    "itemId": "9d27beae-d0bb-4088-a8ed-7c690ae6b163",
+    "seedId": "f5bc6bbc-6cc4-4df1-b368-1856305fea0d",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A handout must be legible outdoors. Which instruction sets its format?",
+    "correctAnswer": "Use large print.",
+    "incorrectAnswers": [
+      "Check the source first.",
+      "Ask about the audience.",
+      "Rank the steps by risk."
+    ],
+    "explanation": "Product Description states a property of the finished handout. Checking sources and ranking steps specify working methods.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description"
+  },
+  {
+    "itemId": "69b1d845-7197-4e76-9d65-9a45d82aae66",
+    "seedId": "6ab96491-64de-4526-9fa4-57cb392768ee",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An office assistant wants AI to screen meeting times before comparing convenience. Which prompt specifies a working method?",
+    "correctAnswer": "Reject times with a required attendee absent, then compare the rest.",
+    "incorrectAnswers": [
+      "Return the top three meeting times in a short table.",
+      "Ask a clarifying question when my preferences conflict.",
+      "Use plain language in the final scheduling note."
+    ],
+    "explanation": "Process Description gives an order of operations. Filtering first ensures convenience is compared only among feasible times.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description"
+  },
+  {
+    "itemId": "c90f6a7f-4a74-44fc-b939-340f8f0031c4",
+    "seedId": "41f15c3d-742c-4012-9ab3-b7d76ffc47a9",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A volunteer gives AI caption examples from one campaign. The next campaign has a different audience, but AI keeps copying the old greeting. Which change makes the examples more useful?",
+    "correctAnswer": "Show captions for several audiences, with the intended audience labeled in each.",
+    "incorrectAnswers": [
+      "Keep the old examples and ask for more creative wording.",
+      "Show more captions that all use the same familiar greeting.",
+      "Remove the audience from the task and provide a stricter word limit."
+    ],
+    "explanation": "Varied, relevant examples help AI learn which details should change. Repeating one greeting in every example can make it look like a house rule.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+    "itemId": "294cb363-4829-4ae1-b8b9-bdb62633e593",
+    "seedId": "ba6e456f-15e9-44d6-8c21-b12c12470307",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A radio producer asks for a station announcement and gets a polished paragraph that takes a minute to read. Which prompt edit best addresses the mismatch?",
+    "correctAnswer": "Specify a spoken announcement that fits in a 15-second slot.",
+    "incorrectAnswers": [
+      "Ask the AI to start by reviewing the event date.",
+      "Tell the AI why listeners like the station.",
+      "Ask the AI to offer several ways to promote the event."
+    ],
+    "explanation": "A measurable duration tells the model what the output must fit. Background information alone leaves the length requirement implicit.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop"
+  },
+  {
+    "itemId": "f31cc3b3-fd31-458f-a9e4-d58f248a16df",
+    "seedId": "f19c2ee2-d25a-4ec2-b7e1-78053623bc82",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A choreographer wants AI to help compare rehearsal schedules. When availability is missing, she wants a question before any recommendation. Which instruction directs the collaboration?",
+    "correctAnswer": "Pause and ask me which times are available before recommending a schedule.",
+    "incorrectAnswers": [
+      "Put unknown dates in a separate column in the schedule.",
+      "Rank rehearsal slots by the number of dancers who can attend.",
+      "State assumptions in a note at the bottom of the schedule."
+    ],
+    "explanation": "The instruction governs what AI should do in the conversation when it lacks information. A note or table can document uncertainty without prompting the needed exchange.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description"
+  },
+  {
+    "itemId": "da672c52-6941-4910-8538-5d3a6c020908",
+    "seedId": "d1be8370-f6a4-45b9-99ae-47dc7b479dcd",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A food pantry asks AI to summarize usage totals. The last draft counted transfers twice. Which instruction describes a method that addresses that failure?",
+    "correctAnswer": "Match incoming and outgoing records by transfer ID before totaling usage.",
+    "incorrectAnswers": [
+      "Provide a short summary and an appendix listing all transfers.",
+      "Flag totals above the expected range in the finished report.",
+      "Ask me which report layout our volunteers prefer after drafting."
+    ],
+    "explanation": "The prompt specifies how to handle the records before aggregation. An appendix or flag may expose an issue without preventing double counting.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-description"
+  },
+  {
+    "itemId": "18f4b381-66b3-47b9-9d47-9daafc29ab18",
+    "seedId": "35a3eba7-8d2f-47be-8d8b-63d8e0c267d4",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A ticket office supplies a policy and a sample reply. AI keeps using the example's refund duration even though the policy gives a different one. How should the prompt distinguish the two inputs?",
+    "correctAnswer": "Label the policy as the rule and the example as a guide to tone only.",
+    "incorrectAnswers": [
+      "Put the shorter document first so the AI can read it faster.",
+      "Provide more examples with the same duration as the original.",
+      "Ask the AI to average any durations that differ across inputs."
+    ],
+    "explanation": "Clear labels tell the AI which input controls the facts and which illustrates style. More conflicting examples would reinforce the wrong pattern.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  },
+  {
+    "itemId": "097d1998-ea38-4c0a-83e4-90e3f789acd1",
+    "seedId": "1f7b0de5-98cc-40e9-9316-00706dc37266",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A design team likes the AI brief's structure and cost estimates. The material choices overlook accessibility. Which feedback makes the most useful next request?",
+    "correctAnswer": "Keep the structure and estimates. Reconsider each material using the accessibility checklist.",
+    "incorrectAnswers": [
+      "Rank all materials again and keep any conclusions that match the first brief.",
+      "Rewrite the brief from scratch using the accessibility checklist as the only constraint.",
+      "Change the description of each material and append the accessibility checklist."
+    ],
+    "explanation": "Targeted feedback tells the AI which parts to preserve and how to change the rest. Appending a checklist does not direct the tool to apply it.",
+    "keywords": [
+      "description"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop"
+  },
+  {
+    "itemId": "46f64d68-6e0e-43a0-9830-e36a399f27ea",
+    "seedId": "ed53bf7d-0357-44c4-aa8f-22c2e91cee39",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A poster must be readable across a room. What checks the finished poster?",
+    "correctAnswer": "Test a full-size print.",
+    "incorrectAnswers": [
+      "Ask why it chose the font.",
+      "Review its draft order.",
+      "Check how AI replied."
+    ],
+    "explanation": "Product Discernment tests the artifact against its intended use. Looking at a printed poster from the expected distance can expose readability problems.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  },
+  {
+    "itemId": "65301bf3-9ead-4f39-8727-4a54c60490a8",
+    "seedId": "09fed477-01f2-4c92-ae08-9a456ea85a74",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "The music club asked its AI partner to push back on unrealistic plans. Which evidence best tests that behavior?",
+    "correctAnswer": "Read exchanges where members proposed unrealistic rehearsal times.",
+    "incorrectAnswers": [
+      "Count tracks listed in the final rehearsal document.",
+      "Compare the draft schedule with the club's room bookings.",
+      "Check which rules the AI used to order the schedule."
+    ],
+    "explanation": "Performance Discernment evaluates observed behavior in the collaboration. The transcript shows whether AI challenged a proposal when the situation called for it.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  },
+  {
+    "itemId": "0336369e-cd53-41d4-99a4-65dc00e89e9f",
+    "seedId": "92d2e178-5d34-4ccf-b08d-bfe507009d6c",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An AI's inventory total matches a known example. The owner wants to check whether returns were handled correctly. Where should the owner look?",
+    "correctAnswer": "In the itemized calculations showing how return entries were counted.",
+    "incorrectAnswers": [
+      "In the note describing how the final table was formatted.",
+      "In the final total, since it matches the expected number.",
+      "In the chat to see how promptly the AI replied."
+    ],
+    "explanation": "An intermediate calculation shows how the result was produced. A matching total alone cannot establish that returns were treated correctly.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  },
+  {
+    "itemId": "f8aea631-0b96-44a8-80f3-fe1db9f0de13",
+    "seedId": "3d697b36-c1d0-4ed0-9bba-672259e3ca88",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An AI writes a visitor FAQ for people who have never entered a theater. What best checks whether the finished FAQ is useful?",
+    "correctAnswer": "Ask first-time visitors to find the entrance and seating instructions using it.",
+    "incorrectAnswers": [
+      "Ask the AI to list the approach it used to draft the FAQ.",
+      "Check whether the AI mentioned missing information during the chat.",
+      "Count how many source pages were supplied to the AI."
+    ],
+    "explanation": "The product is useful if its intended users can act on it. Drafting methods and interaction quality are separate checks.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  },
+  {
+    "itemId": "8cad9f6c-ccc6-4274-8bd2-ae865ad49c0c",
+    "seedId": "a15752d2-5352-4d21-bc0c-71f1e01ac192",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A park planner sees that an AI grouped nearby trail repairs by trail name instead of shared access routes. What should the planner do next?",
+    "correctAnswer": "Specify that groups should follow access routes and check the revision against the map.",
+    "incorrectAnswers": [
+      "Request a clearer chart of the current groups and check its readability.",
+      "Repeat the original request and compare the new groups with the old ones.",
+      "Move the known misplaced repairs manually and accept the remaining groups."
+    ],
+    "explanation": "The grouping reveals a problem with the method. Directing it to use access routes and checking the new result against the map completes the feedback loop.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop"
+  },
+  {
+    "itemId": "85cc40c6-1e42-49b5-bab3-8e3ba7f0e67a",
+    "seedId": "c29a160b-e6b0-4463-8be7-894f0dd352d4",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An assistant used a shared scoring rubric to sort suggestions. The top picks look reasonable, but one category may have outweighed all the others. Which check targets the suspected problem?",
+    "correctAnswer": "Inspect the scored examples to see how rubric criteria affected rankings.",
+    "incorrectAnswers": [
+      "Ask colleagues whether they like the selected suggestions.",
+      "Compare the tone of the suggestions at the top and bottom.",
+      "Check whether the assistant accepted the proposed rubric politely."
+    ],
+    "explanation": "Process Discernment checks how criteria were applied. Liking the final selections would not show whether the scoring method followed the intended weights.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  },
+  {
+    "itemId": "9c2b64bb-b9b0-4f8a-9c1a-238a01126015",
+    "seedId": "493862a9-947e-417e-a74f-8f18ddf9ff73",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A language learner asks AI to wait for her attempt before giving a solution. The worksheets are accurate, but she suspects the AI is answering too soon. Which review resolves that concern?",
+    "correctAnswer": "Check whether each learner attempt came before the solution.",
+    "incorrectAnswers": [
+      "Score the sample answers for accuracy and level of detail.",
+      "Compare how many worksheets the AI made in each session.",
+      "Review which grammar topics the AI picked for the lessons."
+    ],
+    "explanation": "The sequence of messages shows whether the AI waited. Accurate solutions and appropriate lesson topics can coexist with unhelpful timing.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  },
+  {
+    "itemId": "7eae430f-3cd4-4915-9b5e-12a62ba073b5",
+    "seedId": "0c613b8b-20fd-4164-a5d8-6b30d39adb76",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A repair guide omitted a step that assumes readers own a special stand. A revised prompt asks AI to write for users without that stand. Which follow-up best tests whether the feedback worked?",
+    "correctAnswer": "Test the revised guide using only the available equipment.",
+    "incorrectAnswers": [
+      "Ask AI to report whether it followed the updated prompt.",
+      "Compare the number of steps in the old and new guides.",
+      "Read a second draft from the original prompt to see if it is clearer."
+    ],
+    "explanation": "Reassess against the criterion that prompted the revision. A practical walkthrough can reveal whether the instructions still depend on unavailable equipment.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/the-description-discernment-loop"
+  },
+  {
+    "itemId": "cd146b42-4220-4082-a63a-d7225fbde7db",
+    "seedId": "22823c80-04b4-428a-ae8b-a58cb5b1710a",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An AI briefing accurately cites three transcripts but claims participants broadly agreed. It excludes dissenting transcripts because its evidence table only records repeated phrases. Which observation most directly demonstrates Process Discernment?",
+    "correctAnswer": "The selection rule missed dissent phrased in different words.",
+    "incorrectAnswers": [
+      "The final claim gives readers a misleading impression of agreement.",
+      "The briefing should include a summary of the dissenting views.",
+      "The assistant delivered its caveats only after a follow-up question."
+    ],
+    "explanation": "The evidence table exposes how material was selected. A misleading claim concerns the product, while delayed caveats concern collaborative behavior.",
+    "keywords": [
+      "discernment"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-discernment"
+  },
+  {
+    "itemId": "02662f0e-8018-4161-a67e-7d9d496cdb58",
+    "seedId": "db2267ad-11d7-453c-9e85-3d2d50a7dd80",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A committee uses AI to synthesize proposals for a public memo. Which addition specifically demonstrates Transparency Diligence?",
+    "correctAnswer": "State which parts of the memo AI helped produce.",
+    "incorrectAnswers": [
+      "Explain how the committee verified the memo.",
+      "Identify which documents the AI was allowed to use.",
+      "Name the person responsible for the final memo."
+    ],
+    "explanation": "Transparency makes AI's contribution clear to the readers who need to know. The other additions address review, information sharing or accountability.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "ba6678ee-b25a-4ec4-9710-58bd1369bb7e",
+    "seedId": "af713f04-71e2-4894-b966-6755c302fd4d",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A club wants to summarize member feedback with AI. The file includes names and private contact details the summary does not need. What is a responsible first step?",
+    "correctAnswer": "Remove unnecessary personal details before using a club-approved tool.",
+    "incorrectAnswers": [
+      "Upload the full file and remove names from the generated summary.",
+      "Use a personal AI account to keep the file out of the club workspace.",
+      "Disclose in the summary that the original file contained contact details."
+    ],
+    "explanation": "Creation Diligence covers the choice of system and what you share with it. Redacting the final summary does not undo an unnecessary disclosure in the input.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "e1ea00c9-c4f6-435a-8ab8-c66bc696afec",
+    "seedId": "428169dc-f7e0-4f5e-8427-79cfa30a4718",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A shop posts AI-drafted hours. Who is accountable for the public notice?",
+    "correctAnswer": "The staff who publish it",
+    "incorrectAnswers": [
+      "The tool provider",
+      "The assistant that wrote it",
+      "The readers who flag typos"
+    ],
+    "explanation": "Deployment Diligence means taking responsibility for AI-assisted work you share. The staff should verify the hours against the approved schedule.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "54c8e166-c836-42de-966c-a68713e6d4a7",
+    "seedId": "81979a89-5721-4279-b5c6-5d50f9c1cede",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A student used AI to brainstorm research angles and wrote the paper herself. Her course asks students to disclose AI contributions. Which entry meets that request?",
+    "correctAnswer": "AI suggested research angles, and I chose the angle and wrote the paper.",
+    "incorrectAnswers": [
+      "AI was available, and I checked all citations before submission.",
+      "My final wording was original, and I used digital research tools.",
+      "AI reviewed the final paper after I completed the writing."
+    ],
+    "explanation": "A disclosure should accurately describe the contribution. Brainstorming can warrant disclosure when the audience requires it even if AI wrote none of the paper.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "0b3d9d58-8664-4a94-b03d-9bf9bd6e8e58",
+    "seedId": "40e9504a-77d0-4032-b8e1-257592abca03",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "Two tools can summarize board minutes equally well. One lacks the data controls required for confidential records under the board's policy. What should the secretary do before uploading the minutes?",
+    "correctAnswer": "Use the policy-compliant tool for the confidential minutes.",
+    "incorrectAnswers": [
+      "Use the quicker tool and share the summary only with board members.",
+      "Upload to both and keep only the output from the policy-compliant tool.",
+      "Use the cheaper tool and disclose the tool choice in the minutes."
+    ],
+    "explanation": "Creation Diligence includes choosing tools that handle information appropriately. Restricting readers or disclosing the choice does not change how a tool handled the upload.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "d635c49c-ee6b-4976-b53e-e710e94635d1",
+    "seedId": "73d1427b-4f4a-4628-8975-92c4725be329",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A farm publishes AI-assisted instructions for a seasonal booking process. The process changes after publication. Which action best demonstrates ongoing accountability?",
+    "correctAnswer": "Assign a staff member to update the instructions and correct the public version.",
+    "incorrectAnswers": [
+      "Ask AI to generate alternate versions and keep the first page in place.",
+      "Add the AI tool's name next to the date the instructions were drafted.",
+      "Tell readers to contact the AI provider for questions about the old instructions."
+    ],
+    "explanation": "Responsibility continues after publication. Updating the public copy gives users accurate instructions and keeps the farm accountable for its material.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "4d41f6b0-a49d-4207-9a6c-801bd3ca7efa",
+    "seedId": "55d51662-1d5a-455d-9a4c-af5f980c818e",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A workplace asks staff to disclose substantive AI assistance in reports, while routine spelling correction is exempt. AI rewrote a report's recommendations but only corrected typos in a separate note. What should the writer do?",
+    "correctAnswer": "Disclose the rewriting in the report and follow the stated exemption for the note.",
+    "incorrectAnswers": [
+      "Use the same disclosure in both because both involved AI.",
+      "Disclose only in the note because the spelling changes are easy to list.",
+      "Skip the disclosure in both if a colleague approves the final wording."
+    ],
+    "explanation": "Transparency depends on the audience's expectations and the actual contribution. Colleague approval can support quality control, but it does not satisfy a disclosure requirement.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "d377caa4-af78-4739-bde6-6c7b3b7ee47e",
+    "seedId": "c304d489-239b-4dad-b7e9-4af8e1d052dd",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "AI proposes visitor information for a venue. A staff member finds a fictional overflow lot in the draft. Which response takes responsibility for what visitors will rely on?",
+    "correctAnswer": "Remove the lot, verify the remaining details and approve the revision.",
+    "incorrectAnswers": [
+      "Remove the lot and leave the other details because only one error was spotted.",
+      "Send the original with a note saying the parking details came from AI.",
+      "Ask the same model to rewrite the paragraph and publish if it sounds clearer."
+    ],
+    "explanation": "Finding one false detail warrants checking the other facts visitors will act on. A disclaimer or clearer wording cannot establish that parking instructions are accurate.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "78831633-cb69-4e93-b098-f5ec8852d12d",
+    "seedId": "a8ddc5fe-e8b7-4bf3-b16e-69e3321393d2",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A nonprofit will distribute AI-assisted orientation slides with tips about staff and facilities. The slides use data cleared for the tool, and the AI contribution is disclosed. A preview reveals that external readers may interpret an internal shortcut as public access. Which safeguard is missing?",
+    "correctAnswer": "Check the slides for public use and correct the access advice.",
+    "incorrectAnswers": [
+      "Repeat the AI disclosure on every slide that mentions a facility.",
+      "Recheck the tool's data controls for the approved materials.",
+      "Ask the tool to generate a different presentation layout."
+    ],
+    "explanation": "Deployment Diligence includes checking how outputs will be understood and used. Appropriate input handling and disclosure leave the organization responsible for the instructions it publishes.",
+    "keywords": [
+      "diligence"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/a-closer-look-at-diligence"
+  },
+  {
+    "itemId": "2031e1fb-7979-4d2c-8ed1-15a2d68da696",
+    "seedId": "44907d34-6c0b-4f7f-9940-6bca372e124a",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A travel desk first tags messages with a destination, then asks AI to turn the tagged messages into a weekly digest. Which change would move the first step itself toward a generative task?",
+    "correctAnswer": "Have it compose a short destination description based on each message.",
+    "incorrectAnswers": [
+      "Let it assign several approved destination tags to a single message.",
+      "Have it flag messages without enough information for any approved tag.",
+      "Let it rank the approved destinations by confidence for each message."
+    ],
+    "explanation": "Writing a description creates new text. Adding labels, ranking labels and declining to label still operate on the existing label set.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary?hl=en"
+  },
+  {
+    "itemId": "58043a7d-a23b-4ce3-82ff-7241629e9a30",
+    "seedId": "b9bc4063-7fb4-4671-99a8-439c81319a9d",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An AI summary includes a quote attributed to the meeting chair. The chair remembers the topic but disputes the wording. Which step specifically tests the quotation?",
+    "correctAnswer": "Find the quoted passage in the recording or transcript and compare it word for word.",
+    "incorrectAnswers": [
+      "Ask the AI to identify the topic covered immediately before the quotation.",
+      "Read the summary aloud to see whether the disputed sentence sounds like the chair.",
+      "Ask a second AI to restate what the chair typically says about the topic."
+    ],
+    "explanation": "A fluent sentence can be unsupported even when its topic is accurate. Comparing the claimed words with the original record tests the actual attribution.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+  },
+  {
+    "itemId": "edee6630-535f-4d9b-9d82-2efa3c72ab61",
+    "seedId": "76cf697c-9766-476d-a93e-f3cd77adc7a2",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A new assistant cannot browse or access outside tools. A student asks about a schedule released yesterday, later than the model's training information. How can the student make the request answerable from that schedule?",
+    "correctAnswer": "Provide the schedule in the conversation and ask the model to use it.",
+    "incorrectAnswers": [
+      "Supply the timetable title and ask it to recall the latest dates.",
+      "Repeat the question with the date in bold so the model updates its knowledge.",
+      "Start a fresh conversation so the model can retrieve newer training data."
+    ],
+    "explanation": "A model can use material present in its current context even when its training does not cover it. Prompt formatting or a fresh chat cannot supply the missing schedule.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations"
+  },
+  {
+    "itemId": "57c149a8-0958-464b-b391-2f1ebc72806f",
+    "seedId": "19e938fe-c3b6-4701-8609-750b33055501",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A history club supplies a long set of minutes to an assistant. The assistant cannot use all of the text at once. Which approach fits that limitation?",
+    "correctAnswer": "Process labeled sections separately and reconcile findings against the original minutes.",
+    "incorrectAnswers": [
+      "Paste the same material twice to make early sections harder to overlook.",
+      "Add a summary request but keep all of the material in one oversized message.",
+      "Ask it to keep everything in permanent memory before answering."
+    ],
+    "explanation": "A context window limits the amount the model can use at once. Work with sections the model can handle and check the combined result against the source.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations"
+  },
+  {
+    "itemId": "8a01375e-3169-425c-a446-d80ee1881bb0",
+    "seedId": "bc7aa81b-7ca1-4906-9a48-ab038c904336",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A text-only assistant is asked to compare two photos attached to a brief. What would give it usable evidence about the photos?",
+    "correctAnswer": "Supply reliable written descriptions of the features to compare.",
+    "incorrectAnswers": [
+      "Provide higher-resolution versions of the same photos.",
+      "Ask the same question with more detailed visual vocabulary.",
+      "Turn the images into attachments inside a longer text document."
+    ],
+    "explanation": "A system that consumes text alone can use descriptions supplied as text. More pixels or a different container does not give it the ability to see an image.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference?hl=en"
+  },
+  {
+    "itemId": "9f91d472-22cd-4ce1-baf1-8b279103da7c",
+    "seedId": "153b4212-9b8a-4742-9fcb-165fa8cd422e",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A volunteer pastes the current house rules into a prompt to draft an orientation note. Another volunteer suggests training the tool again each time a rule changes. What can the original approach accomplish?",
+    "correctAnswer": "The supplied rules can inform this draft without changing the model's training.",
+    "incorrectAnswers": [
+      "The supplied rules become part of the model's training once it uses them in a draft.",
+      "The supplied rules can make the note more accurate only if they match the training examples.",
+      "The supplied rules change what the model can recall in future sessions without being provided again."
+    ],
+    "explanation": "A model uses the information in the immediate conversation as context. Supplying current rules for a draft does not update the patterns learned during training.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/transparency-note"
+  },
+  {
+    "itemId": "5c392b41-4409-45ce-bb5f-d21dd5be128c",
+    "seedId": "7b5318a0-d744-46f0-b34f-d3ca438b6bd7",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A teacher asks AI to make a fable that combines a lighthouse and a chess club. The assistant returns a plausible original scene. Which explanation best accounts for the output?",
+    "correctAnswer": "The model can combine learned patterns to produce new text for a prompt.",
+    "incorrectAnswers": [
+      "A classification model chose an existing fable from a fixed list.",
+      "The model had to locate a training example with that exact combination.",
+      "The model looked up recent fables before composing the scene."
+    ],
+    "explanation": "Generative models synthesize new text using patterns learned in training. An unusual combination does not require a matching story to exist in the training data.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary?hl=en"
+  },
+  {
+    "itemId": "f358d822-776b-435b-b735-ccc805ee8e49",
+    "seedId": "13844472-d365-4aaa-b33f-77f6170fbec6",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "AI finds every entry in a compact practice log but misses older records when asked the same question about a much longer log. Which test best isolates the likely limitation?",
+    "correctAnswer": "Ask it to find a known older record in a short excerpt, then in the full log.",
+    "incorrectAnswers": [
+      "Compare model answers after changing the output from bullets to a table.",
+      "Ask a different question that relies only on the newest entries.",
+      "Rerun the full log twice and compare wording across the responses."
+    ],
+    "explanation": "Changing input length while holding the lookup constant tests whether the amount of context affects retrieval. Changing the format or target would mix multiple factors.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/capabilities-limitations"
+  },
+  {
+    "itemId": "05e811f4-ed36-4a95-916b-43e400f4d276",
+    "seedId": "d214ee18-5f11-4707-8d75-8b2b22390078",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "AI sends a set reply for each survey outcome. Which mode is it using?",
+    "correctAnswer": "Automation",
+    "incorrectAnswers": [
+      "Agency",
+      "Augmentation",
+      "Manual review"
+    ],
+    "explanation": "A written rule can prescribe a specific task even when the response depends on what came in. Agency would leave AI room to choose actions toward a delegated goal.",
+    "keywords": [
+      "ai-interaction-modes"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency"
+  },
+  {
+    "itemId": "9d9da6d2-7b88-43ec-8ee5-c3b78090b674",
+    "seedId": "603ee995-0034-4433-b008-47d72471f39f",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A designer asks AI to draft one slogan and sends it as written. On the next campaign she wants to use AI as a thinking partner. What change would achieve that?",
+    "correctAnswer": "Compare directions together, challenge ideas and refine the strongest slogan.",
+    "incorrectAnswers": [
+      "Ask for more slogans in one request and send the first one that fits the word limit.",
+      "Have AI score the drafts against a fixed list before sending the top-scoring slogan.",
+      "Have AI follow brand rules and decide which campaigns would benefit from a new slogan."
+    ],
+    "explanation": "Thinking partnership requires reciprocal contributions during the work. Generating more options or applying a rubric in one pass leaves the assistant completing a prescribed task.",
+    "keywords": [
+      "ai-interaction-modes"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency"
+  },
+  {
+    "itemId": "e3a1c40b-91fb-473c-907e-1014d37e2d5f",
+    "seedId": "bea07d5b-d180-4b37-b1e7-188d04d36985",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An organization uses AI to convert applications to set summaries, refine recruitment ideas with a coordinator and pursue recruitment goals independently within rules. Which sequence classifies the three activities?",
+    "correctAnswer": "Automation, augmentation, agency",
+    "incorrectAnswers": [
+      "Agency, augmentation, automation",
+      "Augmentation, automation, agency",
+      "Automation, agency, augmentation"
+    ],
+    "explanation": "A prescribed conversion is automation, and joint refinement is augmentation. An AI that chooses how to pursue delegated goals within boundaries exhibits agency.",
+    "keywords": [
+      "ai-interaction-modes"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency"
+  },
+  {
+    "itemId": "4b722aa4-41b5-49bc-841a-2d888c7732ee",
+    "seedId": "a6f25993-ec2a-40d3-8171-667ad26e7ed2",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A theater uses AI to apply the same written triage rule to each new request and draft a standard reply. A staff member approves each reply. What would shift the AI's work furthest toward agency?",
+    "correctAnswer": "Set a service goal and let it choose how to follow up within limits.",
+    "incorrectAnswers": [
+      "Run the same triage rule each hour rather than on demand.",
+      "Remove human approval while keeping the same draft rule and trigger.",
+      "Have staff and AI brainstorm new reply wording in a shared chat."
+    ],
+    "explanation": "Agency gives AI room to choose actions in pursuit of a delegated goal. Removing a checkpoint or changing the timing can leave the underlying task fixed.",
+    "keywords": [
+      "ai-interaction-modes"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency"
+  },
+  {
+    "itemId": "015b939d-f3ac-405b-9abd-63c6dcf55ce6",
+    "seedId": "6b82d3b0-98d0-44a0-8cd7-3f1de69956fe",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "An assistant independently coordinates room-booking requests within venue rules. Staff also meet with it weekly to rethink how to prioritize renovations. Which mode describes the weekly discussion?",
+    "correctAnswer": "Augmentation, because staff and AI shape the renovation priorities together.",
+    "incorrectAnswers": [
+      "Agency, because the same assistant handles room requests independently.",
+      "Automation, because the discussion recurs on a weekly schedule.",
+      "Agency, because both activities serve the same venue."
+    ],
+    "explanation": "The classification applies to the weekly discussion. Jointly shaping priorities is augmentation even when the same assistant acts independently elsewhere.",
+    "keywords": [
+      "ai-interaction-modes"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency"
+  },
+  {
+    "itemId": "c882cf5a-295a-4145-b14f-de4e7ad29b2e",
+    "seedId": "2df5224c-049e-4ad1-a786-ea0c3532f17b",
+    "category": "exams",
+    "navigationKeyword1": "anthropic",
+    "navigationKeyword2": "ai-fluency",
+    "question": "A team wants an AI to independently help new members get settled. Which instruction supplies a boundary while leaving choices about how to pursue that goal to the AI?",
+    "correctAnswer": "Choose relevant follow-ups, and use only the public orientation materials.",
+    "incorrectAnswers": [
+      "Send the same orientation note on the same day to each member.",
+      "Wait for a coordinator to choose a member and write each follow-up.",
+      "Decide what to tell each member and use any available material."
+    ],
+    "explanation": "Agency gives the AI latitude over actions while the human sets boundaries. Restricting the material protects that limit without prescribing each follow-up.",
+    "keywords": [
+      "ai-interaction-modes"
+    ],
+    "source": "https://academy.claude.com/courses/ai-fluency-framework-foundations/why-do-we-need-ai-fluency"
+  }
+]
