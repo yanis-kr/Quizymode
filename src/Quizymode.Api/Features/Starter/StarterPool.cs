@@ -68,6 +68,7 @@ public static class StarterPool
         List<Item> candidates = await db.Items.AsNoTracking()
             .Include(i => i.Category)
             .Include(i => i.ItemKeywords).ThenInclude(ik => ik.Keyword)
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.PublicEligible)
             .Where(i => i.IsRepoManaged && i.StarterWorld != null && i.WowLine != null)
             .OrderBy(i => i.Id)

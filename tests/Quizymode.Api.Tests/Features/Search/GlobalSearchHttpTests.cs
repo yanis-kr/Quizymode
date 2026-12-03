@@ -1,13 +1,19 @@
 using System.Net;
+using System.Net.Http.Json;
 using System.Text.Json;
 using FluentAssertions;
+using FluentValidation;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using Quizymode.Api.Data;
+using Quizymode.Api.Features.Admin;
+using Quizymode.Api.Features.Categories;
 using Quizymode.Api.Features.Search;
 using Quizymode.Api.Services.Taxonomy;
+using Quizymode.Api.Services.Taxonomy.Suggestions;
 using Quizymode.Api.Shared.Models;
 using Quizymode.Api.Shared.Options;
 using Quizymode.Api.Tests.TestFixtures;
@@ -45,8 +51,15 @@ public sealed class GlobalSearchHttpTests(PostgresContainerFixture fixture) : IC
                 services.AddMemoryCache();
                 services.AddSingleton<ITaxonomySearchIndex>(_ => new TaxonomySearchIndex(Registry));
                 services.AddSingleton<TaxonomySearchCounts>();
+                services.AddScoped<IValidator<RepoItemRetirement.Request>, RepoItemRetirement.Validator>();
+                services.AddSingleton<ITopicSuggestionInvalidator, NoOpTopicSuggestionInvalidator>();
             },
-            app => new GlobalSearch.Endpoint().MapEndpoint(app),
+            app =>
+            {
+                new GlobalSearch.Endpoint().MapEndpoint(app);
+                new RepoItemRetirement.Endpoint().MapEndpoint(app);
+                new GetCategories.Endpoint().MapEndpoint(app);
+            },
             useUserUpsertMiddleware: true,
             useRateLimiting: rateLimiting);
     }
@@ -116,6 +129,51 @@ public sealed class GlobalSearchHttpTests(PostgresContainerFixture fixture) : IC
 
     private static List<string> Titles(JsonElement group) =>
         group.GetProperty("results").EnumerateArray().Select(e => e.GetProperty("title").GetString()!).ToList();
+
+    [SkippableFact]
+    public async Task ApplyRetirement_ExcludesItemFromPostgresSearchAndCategoryCounts()
+    {
+        await using JwtHttpTestHost host = await StartAsync();
+        string word = Word();
+        Guid retiredId;
+        Guid activeId;
+        string categoryName;
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            Category category = VisibilitySeed.AddCategory(db);
+            categoryName = category.Name;
+            Keyword first = new() { Id = Guid.NewGuid(), Name = Word(), CreatedBy = "seed" };
+            Keyword second = new() { Id = Guid.NewGuid(), Name = Word(), CreatedBy = "seed" };
+            db.Keywords.AddRange(first, second);
+            Item retired = VisibilitySeed.AddItem(db, category, "seed", false);
+            retired.IsRepoManaged = true;
+            retired.Question = $"{word} retire this question";
+            retired.NavigationKeywordId1 = first.Id;
+            retired.NavigationKeywordId2 = second.Id;
+            retiredId = retired.Id;
+            Item active = VisibilitySeed.AddItem(db, category, "seed", false);
+            active.Question = $"{word} keep this question";
+            activeId = active.Id;
+            await db.SaveChangesAsync();
+
+            string subject = Guid.NewGuid().ToString();
+            string token = host.CreateToken(subject, $"{subject}@example.test", ["Admins"], emailVerified: true);
+            using HttpRequestMessage request = JwtHttpTestHost.Request(HttpMethod.Post, "/admin/seed-retirement/apply", token);
+            request.Content = JsonContent.Create(new RepoItemRetirement.Request(
+                categoryName, first.Name, second.Name, [retiredId], true));
+            using HttpResponseMessage response = await host.Client.SendAsync(request);
+            response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
+        }
+
+        JsonElement search = await GetJsonAsync(host, $"/search?q={word}&types=items", null);
+        Ids(search.GetProperty("groups").GetProperty("items")).Should().Equal(activeId.ToString());
+        JsonElement categories = await GetJsonAsync(host, $"/categories?search={categoryName}", null);
+        categories.GetProperty("categories").EnumerateArray().Single(row => row.GetProperty("category").GetString() == categoryName)
+            .GetProperty("count").GetInt32().Should().Be(1);
+
+        await using ApplicationDbContext verified = fixture.CreateDbContext();
+        (await verified.Items.SingleAsync(item => item.Id == retiredId)).IsRetired.Should().BeTrue();
+    }
 
     [SkippableFact]
     public async Task Anonymous_GetsSuccessWithMineNull_EvenWhenMineIsRequested()

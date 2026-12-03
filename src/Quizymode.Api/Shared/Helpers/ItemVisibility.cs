@@ -14,6 +14,9 @@ namespace Quizymode.Api.Shared.Helpers;
 /// </summary>
 internal static class ItemVisibility
 {
+    /// <summary>Catalog discovery and dynamic selection exclude retired items. ID access and explicit membership use their own rules.</summary>
+    public static Expression<Func<Item, bool>> ActiveInCatalog { get; } = i => !i.IsRetired;
+
     /// <summary>No uploaded pictures, or the uploaded pictures are Approved.</summary>
     public static bool IsMediaEligible(Item item) =>
         item.ImageReviewState is null or ItemImageReviewState.Approved;

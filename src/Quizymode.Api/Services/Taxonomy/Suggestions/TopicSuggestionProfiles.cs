@@ -238,6 +238,7 @@ internal sealed class TopicSuggestionProfiles(
     {
         return db.Items
             .AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.PublicEligible)
             .Where(item => item.CategoryId != null
                 && !item.Category!.IsPrivate
@@ -260,6 +261,7 @@ internal sealed class TopicSuggestionProfiles(
     {
         var row = await db.Items
             .AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.PublicEligible)
             .GroupBy(_ => 1)
             .Select(group => new { Count = group.Count(), Newest = group.Max(item => item.UpdatedAt ?? item.CreatedAt) })

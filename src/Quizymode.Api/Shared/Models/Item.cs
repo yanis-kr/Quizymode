@@ -8,6 +8,8 @@ public sealed class Item
 
     public bool IsRepoManaged { get; set; }
 
+    public bool IsRetired { get; set; }
+
     public bool IsPrivate { get; set; }
 
     public string Question { get; set; } = string.Empty;

@@ -110,6 +110,7 @@ public static class GetCategories
                 FROM ""Categories"" c
                 LEFT JOIN ""Items"" i
                     ON i.""CategoryId"" = c.""Id""
+                    AND NOT i.""IsRetired""
                     AND (
                         (@IsAuthenticated = 0 AND i.""IsPrivate"" = false AND (i.""ImageReviewState"" IS NULL OR i.""ImageReviewState"" = 'Approved'))
                         OR (@IsAuthenticated = 1 AND ((i.""IsPrivate"" = false AND (i.""ImageReviewState"" IS NULL OR i.""ImageReviewState"" = 'Approved')) OR i.""CreatedBy"" = @CurrentUserId))

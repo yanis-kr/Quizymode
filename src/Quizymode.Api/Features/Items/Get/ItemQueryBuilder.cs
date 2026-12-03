@@ -83,7 +83,7 @@ internal sealed class ItemQueryBuilder
             {
                 return visibilityResult;
             }
-            query = visibilityResult.Value;
+            query = visibilityResult.Value.Where(ItemVisibility.ActiveInCatalog);
         }
 
         Result<IQueryable<Item>> categoryResult = await ApplyCategoryFilterAsync(query, request);

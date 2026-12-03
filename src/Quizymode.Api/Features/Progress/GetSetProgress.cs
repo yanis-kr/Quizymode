@@ -148,6 +148,7 @@ public static class GetSetProgress
         if (categoryId is null) return 0;
 
         IQueryable<Item> items = db.Items.AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.VisibleTo(userId))
             .Where(i => i.CategoryId == categoryId);
 

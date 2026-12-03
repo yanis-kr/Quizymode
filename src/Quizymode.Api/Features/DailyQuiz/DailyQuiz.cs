@@ -524,6 +524,7 @@ public static class DailyQuiz
     {
         // IncorrectAnswers is a value-converted JSON column, so the playable check runs after projection.
         var rows = await db.Items.AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.PublicEligible)
             .Where(i => i.Category != null && !i.Category.IsPrivate)
             .Select(i => new { i.Id, i.CorrectAnswer, i.IncorrectAnswers })
@@ -765,6 +766,7 @@ public static class DailyQuiz
     {
         // Category names are compared lower-cased so SQLite and Npgsql agree; the length and distractor rules run in memory on trimmed text.
         var rows = await db.Items.AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.PublicEligible)
             .Where(i => i.Category != null && !i.Category.IsPrivate && AllowedCategories.Contains(i.Category.Name.ToLower()))
             .Select(i => new
