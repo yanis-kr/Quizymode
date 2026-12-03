@@ -128,5 +128,85 @@
       "esl-speaking"
     ],
     "source": "https://dictionary.cambridge.org/grammar/british-grammar/word-stress"
+  },
+  {
+    "itemId": "c1143583-10c0-40c8-9b0a-565ac68ef6cf",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "conversation",
+    "question": "If a friend says “Let’s hang out this weekend,” what are they suggesting?",
+    "correctAnswer": "Spend some casual time together.",
+    "incorrectAnswers": [
+      "Set aside time to get work done together.",
+      "Tell each other what we did over the weekend.",
+      "Plan a formal get-together for a group."
+    ],
+    "explanation": "Hang out is an informal way to talk about spending time somewhere or with someone. Example: “We hung out at Luis’s place and listened to records.”",
+    "keywords": [
+      "english",
+      "slang",
+      "social"
+    ],
+    "source": "https://www.merriam-webster.com/dictionary/hang%20out"
+  },
+  {
+    "itemId": "1e778fbe-d086-4f54-933f-6b5ced1e2504",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "conversation",
+    "question": "What does someone usually mean when they say “I’m beat”?",
+    "correctAnswer": "I’m worn out.",
+    "incorrectAnswers": [
+      "I’m running late.",
+      "I’m in a bad mood.",
+      "I’m ready to leave."
+    ],
+    "explanation": "This informal use of beat means tired. It often comes after work, travel, or exercise. Example: “I’m beat. I stayed up assembling the dresser.”",
+    "keywords": [
+      "english",
+      "slang",
+      "tired"
+    ],
+    "source": "https://www.collinsdictionary.com/dictionary/english/beat"
+  },
+  {
+    "itemId": "0769fdbc-1f77-48af-84e2-b99c8c9e0af3",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "conversation",
+    "question": "A friend apologizes for calling late. What does “No worries” mean in reply?",
+    "correctAnswer": "It’s okay. No need to apologize.",
+    "incorrectAnswers": [
+      "Let’s talk when you have more time.",
+      "I was about to call you anyway.",
+      "Please let me know next time."
+    ],
+    "explanation": "No worries can reassure someone after a small inconvenience. It can also answer a thank-you. Example: “No worries. I hadn’t gone to bed yet.”",
+    "keywords": [
+      "english",
+      "slang",
+      "reassurance"
+    ],
+    "source": "https://www.oxfordlearnersdictionaries.com/definition/english/no-worries_1"
+  },
+  {
+    "itemId": "5fccacce-d77f-42d7-9782-d2ef1581237f",
+    "category": "languages",
+    "navigationKeyword1": "english",
+    "navigationKeyword2": "conversation",
+    "question": "When a friend replies “I’m in” to a proposed plan, what are they saying?",
+    "correctAnswer": "Count me in. I’ll take part.",
+    "incorrectAnswers": [
+      "Keep me posted. I haven’t decided.",
+      "I’ve already made another plan.",
+      "I’d rather do it at a different time."
+    ],
+    "explanation": "I’m in is a brief, informal acceptance. Example: “A movie and tacos on Friday? I’m in.”",
+    "keywords": [
+      "english",
+      "slang",
+      "agreement"
+    ],
+    "source": "https://dictionary.cambridge.org/dictionary/english/count-me-in"
   }
 ]
