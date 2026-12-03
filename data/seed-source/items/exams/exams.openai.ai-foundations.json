@@ -1,0 +1,952 @@
+[
+  {
+    "itemId": "858dd1b0-bdc8-454c-a0c6-390877b9a5a0",
+    "seedId": "887d3c7b-912e-4271-befa-a684c843aa0d",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A new employee thinks ChatGPT retrieves a prepared answer for every request. Which description better explains its basic responses?",
+    "correctAnswer": "It generates responses from patterns learned during training.",
+    "incorrectAnswers": [
+      "It selects a fixed answer written for each possible request.",
+      "It consults a verified company database for every response.",
+      "It checks each sentence against a human-approved answer list."
+    ],
+    "explanation": "LLMs learn patterns from large amounts of data and generate responses from those patterns. A fluent reply still needs review when its accuracy matters.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "10fe9ec9-f98b-42cc-a6a3-66709f06a574",
+    "seedId": "35c6e791-388e-4fb7-b9fc-70bc9af4f6f9",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A coordinator has permission to share a photographed whiteboard. ChatGPT's image input is available. How can she use the photo?",
+    "correctAnswer": "Upload it and ask ChatGPT to interpret the visible notes.",
+    "incorrectAnswers": [
+      "Convert it into training data before asking about the notes.",
+      "Describe every mark manually because prompts accept only text.",
+      "Treat the upload as permission to publish everyone named in it."
+    ],
+    "explanation": "An available image input can help interpret a diagram or extract visible content. Review the interpretation against the image.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+  },
+  {
+    "itemId": "b0b1595d-052a-4563-8a42-1a7afd3669c2",
+    "seedId": "ad1c8646-5998-4219-8449-60bf5d3796e4",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A buyer needs today's delivery restrictions. A ChatGPT conversation has no current source or search result. What limits the answer?",
+    "correctAnswer": "Training knowledge alone may miss the latest restrictions.",
+    "incorrectAnswers": [
+      "A longer answer necessarily includes the latest restrictions.",
+      "The model's confidence establishes that its information is current.",
+      "Asking twice gives the model access to the carrier's live records."
+    ],
+    "explanation": "Training data has a cutoff and may omit later changes. Check current authoritative sources for a decision that depends on recency.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "583bfacc-327d-4867-854d-f3738940231b",
+    "seedId": "8055dda7-9832-4b77-b15b-de0bc8811ef7",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team has an approved English announcement and needs a Spanish draft for review by a bilingual colleague. Which use fits ChatGPT's language capabilities?",
+    "correctAnswer": "Translate the announcement and have the colleague check its meaning.",
+    "incorrectAnswers": [
+      "Certify the translation for every legal jurisdiction automatically.",
+      "Replace the approved announcement with assumed cultural details.",
+      "Infer missing business terms before translating the announcement."
+    ],
+    "explanation": "ChatGPT can translate between languages. Human review checks that the draft preserves the intended meaning and suits its audience.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+  },
+  {
+    "itemId": "22a82795-a912-41fb-a447-8c081b6460bc",
+    "seedId": "b4c6768f-3a84-47bb-a204-875c37a4b7c0",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A planner has an approved spreadsheet and wants a chart of monthly totals. Data analysis is enabled. Which capability most directly supports the task?",
+    "correctAnswer": "Analyze the structured data and create a visualization.",
+    "incorrectAnswers": [
+      "Generate an image of a plausible monthly chart without the data.",
+      "Rewrite the column headings as a narrative summary.",
+      "Use voice mode to estimate totals from the file name."
+    ],
+    "explanation": "Data analysis can calculate and visualize structured data. An invented chart would not establish the totals in the spreadsheet.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+  },
+  {
+    "itemId": "c81f50b5-cd19-498f-a28d-fcca41f3ccc4",
+    "seedId": "1e541932-a1b0-4ba2-ab1b-ea58dc7db5f1",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A learner wants ChatGPT to explain a confusing workplace term. What role does the learner's prompt play?",
+    "correctAnswer": "It guides the kind of explanation the model generates.",
+    "incorrectAnswers": [
+      "It permanently changes the model's training for every user.",
+      "It proves that any example in the reply is factually correct.",
+      "It automatically gives the model access to private work files."
+    ],
+    "explanation": "A prompt supplies the question or instructions that shape a response. It does not itself verify the output or grant access to private material.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "f2470646-ba3a-4e67-8e5e-7ce8803e3d18",
+    "seedId": "874ce24b-20d9-49d9-ab37-7496db96d6d9",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "An editor asks ChatGPT to shorten a draft, then says, 'Keep the examples from the previous version.' Which behavior makes this follow-up useful?",
+    "correctAnswer": "The conversation can use earlier turns as context.",
+    "incorrectAnswers": [
+      "Every follow-up starts with no information from the conversation.",
+      "The instruction permanently adds the examples to every future chat.",
+      "The model retrieves the draft from a public search index."
+    ],
+    "explanation": "ChatGPT can use previous turns in the conversation to adapt a response. This supports iterative editing of a draft.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+  },
+  {
+    "itemId": "ae659edb-7c27-48b0-aa7d-1b49b9ceb5a8",
+    "seedId": "c5f3e79c-6e7e-4298-9a32-25565a8d3824",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A supervisor asks ChatGPT whether it wrote an employee's report. It answers yes. What can the supervisor conclude from that answer?",
+    "correctAnswer": "It is insufficient evidence of who wrote the report.",
+    "incorrectAnswers": [
+      "The answer proves that the report came from this model.",
+      "The answer proves that the employee used an unapproved account.",
+      "The answer identifies how much of the report was AI-generated."
+    ],
+    "explanation": "ChatGPT cannot reliably determine AI authorship from text. A claim about having written a document is not dependable authorship evidence.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "5c1d1479-95c1-4dad-941f-9a329e01bc8f",
+    "seedId": "d647c4ff-ebb3-41d0-b8cd-fbdbbd4fc787",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A researcher sees a cited web answer in one chat but no browsing in another. What should she consider before assuming identical capabilities?",
+    "correctAnswer": "Available tools can depend on settings and subscription.",
+    "incorrectAnswers": [
+      "Every conversation always runs the same tools automatically.",
+      "A natural-language answer proves that browsing was used.",
+      "A request for citations automatically supplies access to every website."
+    ],
+    "explanation": "Tools expand ChatGPT's capabilities, and their availability depends on the environment. Check the actual sources and enabled capabilities for the task.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview"
+  },
+  {
+    "itemId": "daae9a53-0b63-4fcb-974b-10a4251c1e09",
+    "seedId": "02de0431-ad11-46bb-bb28-65d8d6cd38ab",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A retailer asks for a supplier's unpublished sales figures. ChatGPT supplies precise numbers without a source. Which interpretation is safest?",
+    "correctAnswer": "The numbers may be generated guesses despite their precision.",
+    "incorrectAnswers": [
+      "Precise numbers show that the model accessed the supplier's records.",
+      "A structured table makes the figures independently verified.",
+      "The figures become reliable if the model repeats them consistently."
+    ],
+    "explanation": "Language models can generate plausible but false facts. Numerical detail and consistent presentation do not establish a source.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "27bf38a2-dd27-4a66-b6a3-127ae57b3fa2",
+    "seedId": "2b217e3c-6f3a-4307-bfce-346044919485",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A manager asks, 'Write something about our workshop,' and receives a sales pitch. She needs an invitation for existing customers. Which prompt is most useful?",
+    "correctAnswer": "Draft an invitation for existing customers.",
+    "incorrectAnswers": [
+      "Write a more professional version about the workshop.",
+      "Create the strongest possible workshop content.",
+      "Explain everything a customer could want to know about workshops."
+    ],
+    "explanation": "Naming the task and audience clarifies the intended result. A general request for quality leaves the purpose unresolved.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "d4add146-ddbf-47a9-9463-70a5167a7ace",
+    "seedId": "90163fbc-f311-4ee8-8a45-a58592f1711a",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team needs a briefing it can scan during a five-minute meeting. Which instruction best defines the output?",
+    "correctAnswer": "Use three bullets covering the decision, main risk and next action.",
+    "incorrectAnswers": [
+      "Give a detailed and comprehensive response.",
+      "Use whatever format makes the subject sound impressive.",
+      "Include as much background as possible before the recommendation."
+    ],
+    "explanation": "Specifying the structure and focus helps ChatGPT produce a usable briefing. General requests do not define the meeting's practical constraint.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "9a9a63da-0f9e-429c-a3b4-15a9c143586f",
+    "seedId": "d0011d0b-deca-4dac-924c-416f3ac5259f",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A request combines rewriting a policy, designing a survey and analyzing its future results. Responses miss parts of the work. What is a useful next step?",
+    "correctAnswer": "Separate the work into focused prompts and review each stage.",
+    "incorrectAnswers": [
+      "Add more unrelated examples to the original request.",
+      "Repeat the same request until a response looks complete.",
+      "Ask for a longer response without changing the task structure."
+    ],
+    "explanation": "Breaking a complex workflow into focused steps makes omissions easier to detect and correct. Each stage can build on reviewed results.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "94b34ef2-cacc-45e8-87a1-198f11a04fa6",
+    "seedId": "d827356f-d9bf-4678-bc7b-c0d0d8603d62",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A trainer wants a plain-language handout for new hires. Which instruction most directly guides its reading level?",
+    "correctAnswer": "Explain the process for new hires and define unfamiliar terms.",
+    "incorrectAnswers": [
+      "Make the handout sound authoritative.",
+      "Write as though the reader already uses the process daily.",
+      "Include technical wording wherever it could fit."
+    ],
+    "explanation": "Audience and style instructions guide how the response is expressed. New hires need terminology explained at their level.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "3160f23f-f0c1-4a99-81b0-e3a951cd7d37",
+    "seedId": "b3085643-18dc-4964-90e1-900b6538e858",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A communications team wants several ways to present a confirmed change. The facts must stay consistent. What should it request?",
+    "correctAnswer": "Offer two presentation options using the same confirmed facts.",
+    "incorrectAnswers": [
+      "Choose whichever version adds the most persuasive new claims.",
+      "Produce one version and describe it as the only reasonable approach.",
+      "Change the supporting facts to fit each proposed presentation."
+    ],
+    "explanation": "Asking for options can reveal different presentation choices while preserving the task's factual constraints. Creativity should operate within those constraints.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "24bb82bb-1b09-4d56-924d-2c20dfc61464",
+    "seedId": "21db407c-d3f5-4436-8fad-dcf07ab1e380",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A draft is too formal for an internal team update. The facts and length are already right. Which follow-up targets the problem?",
+    "correctAnswer": "Keep the facts and length, but use a friendly conversational tone.",
+    "incorrectAnswers": [
+      "Rewrite everything from scratch with more information.",
+      "Make it better and more engaging.",
+      "Add extra examples and technical details."
+    ],
+    "explanation": "A specific follow-up can change tone while preserving successful aspects of the draft. Vague feedback does not identify the desired revision.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "658c9c08-b522-43f7-847d-833e6d215ad0",
+    "seedId": "c3dd0c5c-4d2b-4e10-81a8-5f6bd9d5ca2c",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A director values accuracy over speed for a report and wants uncertainties visible. Which instruction sets the priorities?",
+    "correctAnswer": "Prioritize supported claims and clearly mark uncertainty even if the draft takes longer.",
+    "incorrectAnswers": [
+      "Prioritize a polished final answer and fill small gaps with likely details.",
+      "Deliver quickly and remove qualifications that interrupt the narrative.",
+      "Give every claim equal emphasis so readers can choose what matters."
+    ],
+    "explanation": "Explicit priorities guide trade-offs in the response. Marking uncertainty helps preserve accuracy when the evidence is incomplete.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "e9370918-1f39-4d5f-aa30-8539ca9f28ad",
+    "seedId": "96c44f82-c4d8-481d-9018-10987f516c7e",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team asks for a launch plan but only wants actions it can complete this week. Which addition best limits the scope?",
+    "correctAnswer": "Recommend only actions feasible this week.",
+    "incorrectAnswers": [
+      "Describe the long-term opportunity in more detail.",
+      "Make the plan ambitious and comprehensive.",
+      "Add examples of successful launches at larger companies."
+    ],
+    "explanation": "A one-week limit focuses the plan on actions the team can complete in that period. Broad ambitions do not communicate the required time scope.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "249c00ba-3e2d-4f99-9f9c-fa35c094a9b4",
+    "seedId": "e08eb91f-7da1-4423-aff2-dd3ae089bfb9",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A salesperson wants an email that ends with a request to schedule a demonstration. Which instruction makes that goal explicit?",
+    "correctAnswer": "End with a clear invitation to book a demonstration.",
+    "incorrectAnswers": [
+      "Use an enthusiastic style throughout.",
+      "Include a general paragraph about the company.",
+      "Make the email as short as possible."
+    ],
+    "explanation": "Stating the desired next action helps shape the message around its purpose. Tone or brevity alone does not specify that action.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "000a86dc-bd18-413b-a5ca-dc06f6ff971d",
+    "seedId": "045e9e44-bea1-4632-9800-4cf8e28b3523",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A first answer compares three proposals but ignores operating cost. What follow-up best supports iterative improvement?",
+    "correctAnswer": "Add operating cost to the comparison using the supplied figures.",
+    "incorrectAnswers": [
+      "Answer the original question again without further guidance.",
+      "Make the preferred proposal sound more convincing.",
+      "Increase the response length while keeping the same comparison."
+    ],
+    "explanation": "Specific feedback tells ChatGPT what the next version must address. Iteration works best when it targets a concrete gap.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "f56e3041-744c-4a4d-84c0-7d292834aa3d",
+    "seedId": "eb058a21-a4f9-4c1d-9a17-26b66fd0bab1",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A project brief contains two goals that conflict under a strict word limit. What should the requester clarify before asking for another draft?",
+    "correctAnswer": "Which goal takes priority and how much space each should receive.",
+    "incorrectAnswers": [
+      "Which font the finished draft should use.",
+      "How many alternative titles ChatGPT can suggest.",
+      "Whether the next draft can repeat the same wording."
+    ],
+    "explanation": "Clear priorities help resolve competing requirements. Surface formatting does not settle which content should receive limited space.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "216d9f17-5be4-4487-bf77-6eb6efa9cdbe",
+    "seedId": "24d8dc26-1f58-474c-89ca-c9f7b8c487ff",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A consultant wants to compare candidate approaches before writing a recommendation. Which prompt best supports that stage?",
+    "correctAnswer": "Compare approaches against our criteria and identify trade-offs.",
+    "incorrectAnswers": [
+      "Write a confident recommendation for whichever option sounds strongest.",
+      "Draft the recommendation first and choose supporting criteria afterward.",
+      "Combine every approach into a single plan without discussing differences."
+    ],
+    "explanation": "Defining the current task as comparison helps examine alternatives before committing to a recommendation. The criteria give the comparison a purpose.",
+    "keywords": [
+      "prompt-engineering"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "0ad2ec3f-47ab-4941-8391-eee2d1b89444",
+    "seedId": "ff6f8a20-afd9-482e-9667-8b408392ad0a",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A writer has already specified the audience and format for a new benefits summary. Which additional material is most relevant?",
+    "correctAnswer": "The current approved benefits policy.",
+    "incorrectAnswers": [
+      "An older newsletter with a different benefits scheme.",
+      "A broad article about employee motivation.",
+      "The writer's unrelated meeting notes."
+    ],
+    "explanation": "Task-relevant documentation gives the model the facts needed for the requested summary. Similar-looking material can describe the wrong policy.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "feeb5dc1-d8e3-47f2-92a4-514fe62a71db",
+    "seedId": "316dff0a-e354-4328-bdf1-a58503cbee1f",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A sales analyst asks for an explanation of a revenue decline. The period and question are defined. Which context should be supplied first?",
+    "correctAnswer": "The relevant sales figures and definitions for that period.",
+    "incorrectAnswers": [
+      "A list of possible causes copied from a general business article.",
+      "A collection of unrelated positive customer comments.",
+      "A template showing an attractive revenue chart."
+    ],
+    "explanation": "Relevant data and its meaning provide a basis for analyzing the decline. Generic causes or presentation examples do not establish what happened.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "c109900a-4e39-460e-8b09-2924113f306e",
+    "seedId": "a6d51c00-1c02-432c-9950-3da7baf24e6e",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A colleague wants a reply to a customer's question about a delivery. Which background helps ChatGPT answer that particular case?",
+    "correctAnswer": "The question and verified delivery status.",
+    "incorrectAnswers": [
+      "The company's complete history.",
+      "A sample reply about an unrelated product.",
+      "A general list of common shipping delays."
+    ],
+    "explanation": "Relevant case details connect the draft to the customer's actual situation. Extra background is useful only when it informs the response.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "aa04faef-dd46-4ae9-b833-fc93c8c49209",
+    "seedId": "6b03efdf-9ed4-49ae-92b9-269e5ac1ee88",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team asks for a summary of changes between two approved policy versions. What context is necessary?",
+    "correctAnswer": "Both policy versions, clearly identified.",
+    "incorrectAnswers": [
+      "Only the newer version and a request to infer what changed.",
+      "A summary of a different organization's policy changes.",
+      "Only the older version and the new document's title."
+    ],
+    "explanation": "Comparing identified versions provides evidence for the actual changes. Missing versions force assumptions about what the other document contains.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "2c2c2798-aebf-4808-a403-7003a1fd84f3",
+    "seedId": "068d872e-b2d6-4336-8179-44dd980551b4",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A writer wants a draft to match an established internal briefing style. The facts and task are already clear. Which context is most helpful?",
+    "correctAnswer": "A relevant approved example illustrating the desired style.",
+    "incorrectAnswers": [
+      "A much longer document from an unrelated department.",
+      "A list of adjectives without any example of the format.",
+      "The names of everyone who received the previous briefing."
+    ],
+    "explanation": "A suitable example can show the expected structure and style. Choose context for its relevance to the output being requested.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "7798d076-7883-4eb2-9c29-629976ad1689",
+    "seedId": "9d99ae56-4d88-482a-b7a5-9d1c76fb419e",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team has many project documents and asks for a decision memo about a specific proposal. How should it choose the context?",
+    "correctAnswer": "Select documents relevant to the proposal and decision.",
+    "incorrectAnswers": [
+      "Upload every document without distinguishing relevance.",
+      "Use only the shortest files regardless of their relevance.",
+      "Choose documents only because their writing style is impressive."
+    ],
+    "explanation": "Helpful context supplies the background and documentation needed for the task. Selecting relevant facts helps the model address the actual decision.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "4d86500c-3539-41b5-a2ba-8c2161df871d",
+    "seedId": "503ec35c-463a-42d8-8690-70c796d63eb3",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "An analyst asks for regional comparisons, but the supplied tables use different definitions of a customer. What context should be clarified?",
+    "correctAnswer": "The definitions and whether the measures are comparable.",
+    "incorrectAnswers": [
+      "Which region should look strongest in the final report.",
+      "Which chart colors the audience usually prefers.",
+      "How to make every regional total the same size."
+    ],
+    "explanation": "Definitions affect what the figures mean and whether comparisons are valid. A well-specified task still needs adequate factual context.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "c24a35c7-2b18-47eb-b500-d94852e374eb",
+    "seedId": "afd3a1f6-17d1-491b-a37c-297d18d4d0b9",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team asks ChatGPT to prepare talking points from a survey. Which material best anchors the talking points?",
+    "correctAnswer": "The relevant survey results.",
+    "incorrectAnswers": [
+      "A previous presentation about a different survey.",
+      "A list of messages the team hopes respondents expressed.",
+      "General industry opinions with no link to the survey."
+    ],
+    "explanation": "The actual survey results anchor the talking points in evidence. Desired messages should not substitute for what respondents reported.",
+    "keywords": [
+      "prompt-context"
+    ],
+    "source": "https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting"
+  },
+  {
+    "itemId": "b103a741-9365-4cca-9b14-eb9aeae88fa3",
+    "seedId": "2c11d06d-6a9b-4e20-9b99-7df669c9cdb4",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A generated bibliography names a journal article, but the publisher's archive and identifier lookup show no record of it. What should the writer do?",
+    "correctAnswer": "Withhold the reference and its dependent claim until a real supporting source is found.",
+    "incorrectAnswers": [
+      "Keep it if the title closely matches the subject of the report.",
+      "Use it if the model generates the same citation a second time.",
+      "Replace the missing identifier with the journal's homepage and keep the claim."
+    ],
+    "explanation": "Language models can fabricate references that look plausible. An unverified citation cannot establish support for a claim.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "83268b5e-8c7f-46a0-9cba-f9be51ecf115",
+    "seedId": "60b3fb54-e4ad-46ac-bef1-71daf52b43db",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A summary says a trial caused higher sales, but the source describes a correlation. What should the reviewer correct?",
+    "correctAnswer": "The unsupported causal conclusion.",
+    "incorrectAnswers": [
+      "The sentence length while retaining the causal claim.",
+      "The chart title while retaining the same conclusion.",
+      "The order of the paragraphs while retaining the causal claim."
+    ],
+    "explanation": "A polished summary can overstate the evidence. Align the conclusion with what the source actually supports.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "06955ef4-0b6e-49ca-91c5-c333b84bd0ec",
+    "seedId": "405f43d9-a686-4334-8553-c484e23ec2dc",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "ChatGPT gives a confident answer about an unfamiliar rule. Which check best establishes whether the rule is correct?",
+    "correctAnswer": "Consult the relevant authoritative source.",
+    "incorrectAnswers": [
+      "Ask whether ChatGPT is very confident.",
+      "Choose the answer with the most detailed wording.",
+      "Compare how quickly the answer was generated."
+    ],
+    "explanation": "Confidence and fluency do not establish factual reliability. Important claims need verification against dependable evidence.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "31575892-5680-41a1-80ce-1f14e5e159db",
+    "seedId": "d581a7df-c821-4d27-8da0-3ce60da8b2d7",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A market overview cites three recent articles. What should a reviewer do before using their conclusions?",
+    "correctAnswer": "Open the articles and check that they support the claims.",
+    "incorrectAnswers": [
+      "Treat citation formatting as proof of source quality.",
+      "Count the citations and accept the overview if there are enough.",
+      "Keep the claims if the publication names sound familiar."
+    ],
+    "explanation": "Citations need inspection for existence, relevance and support. A source list alone does not validate the response.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "7392857c-3667-4dd7-a0d9-4ec6a95ae033",
+    "seedId": "70af1e3a-7e19-411a-bffa-c9704b70343d",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A draft's verified facts are correct, but readers cannot find the next steps. Which refinement addresses that usability problem?",
+    "correctAnswer": "Reorganize the confirmed actions into a clear next-steps section.",
+    "incorrectAnswers": [
+      "Add plausible new actions to make the draft feel complete.",
+      "Change factual details to make the story simpler.",
+      "Remove the actions and keep only the background."
+    ],
+    "explanation": "Refinement can improve organization while preserving verified facts. State the particular usability problem in the follow-up request.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "2e477158-0b32-450c-a218-fdbef482600b",
+    "seedId": "f4cc161c-97cd-4719-937f-2241e2b2cd8f",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "Two generated answers disagree about a technical requirement. Both sound certain. How should the team resolve the disagreement?",
+    "correctAnswer": "Check the applicable documentation and compare each claim with it.",
+    "incorrectAnswers": [
+      "Accept the longer answer because it includes more detail.",
+      "Take a vote among repeated generated answers.",
+      "Combine both requirements without checking compatibility."
+    ],
+    "explanation": "Confident outputs can conflict and still be wrong. Relevant authoritative evidence is a stronger basis for resolving the disagreement.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "c46d5c97-06ff-4398-a76a-31c8bf999f70",
+    "seedId": "3e8b0789-1fcb-4816-9d81-5e948a0218b0",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A meeting summary lists an agreement that the transcript never records. What should the reviewer do?",
+    "correctAnswer": "Remove or qualify it after checking the transcript.",
+    "incorrectAnswers": [
+      "Keep it if it sounds like a sensible decision.",
+      "Attribute it to the entire team to avoid naming one speaker.",
+      "Move it to the opening paragraph so readers notice it."
+    ],
+    "explanation": "A summary should reflect the source material. Plausibility is insufficient evidence that participants reached an agreement.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "23a322f5-57fb-4300-a87d-bb46a8867ca0",
+    "seedId": "c4883296-8230-4eda-831a-bf64dee06278",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A generated explanation is accurate but too dense for its audience. Which follow-up preserves what already works?",
+    "correctAnswer": "Keep the verified meaning and explain it in simpler language.",
+    "incorrectAnswers": [
+      "Shorten it by removing whichever qualifications seem least interesting.",
+      "Replace technical facts with a more persuasive story.",
+      "Ask for a new answer without mentioning the audience."
+    ],
+    "explanation": "Targeted iteration can improve clarity without changing established facts. Preserve essential qualifications when simplifying.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/4936848-how-do-i-create-a-good-prompt-for-an-ai-model"
+  },
+  {
+    "itemId": "1830763f-7b95-4749-a3dd-fc4d98984f68",
+    "seedId": "e07d54fe-6a41-4122-8f54-74fdba85325a",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A financial table contains totals produced in a text answer. What should the reviewer check before using it?",
+    "correctAnswer": "Recalculate the totals from the underlying figures.",
+    "incorrectAnswers": [
+      "Accept the totals if the table looks professionally formatted.",
+      "Round every total until the differences appear small.",
+      "Use the average of two generated totals."
+    ],
+    "explanation": "Generated numerical claims require verification. Recalculation from the actual data checks the figures independently.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "03fc0d10-ece0-44e1-b6ea-75c8d081cebb",
+    "seedId": "8dd5a0fa-25cd-42b6-8f76-682a21068359",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A briefing on a debated topic presents only one perspective as settled. What should the reviewer examine?",
+    "correctAnswer": "Whether the response omits important evidence or competing perspectives.",
+    "incorrectAnswers": [
+      "Whether the briefing can state that perspective more confidently.",
+      "Whether more decorative charts would make the conclusion credible.",
+      "Whether the preferred conclusion appears in the first sentence."
+    ],
+    "explanation": "Models can oversimplify nuanced issues or present one perspective as absolute. Review the evidence and framing before relying on the conclusion.",
+    "keywords": [
+      "output-evaluation"
+    ],
+    "source": "https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth"
+  },
+  {
+    "itemId": "15f39fbc-63c5-4a4b-8a08-f2b484a52515",
+    "seedId": "cf346d39-093a-4a42-b736-85826258f00b",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A company allows only approved AI tools for work. An employee prefers a personal ChatGPT account. What should she do first?",
+    "correctAnswer": "Check and follow the company's policy for this task.",
+    "incorrectAnswers": [
+      "Use the personal account if its interface seems more convenient.",
+      "Assume a free account is exempt from workplace rules.",
+      "Ask ChatGPT to grant permission for the company's documents."
+    ],
+    "explanation": "Workplace rules govern how company information may be used with AI. Tool preference does not establish authorization.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "537b7f7c-82ac-4c92-9237-7fcd33f76ad4",
+    "seedId": "e242c35a-5cd7-43fd-9cbf-03dc090f4314",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team uses AI to draft guidance about a major contract obligation. What review is appropriate before acting?",
+    "correctAnswer": "Have a qualified legal reviewer assess the guidance.",
+    "incorrectAnswers": [
+      "Treat the AI draft as legal clearance if it includes citations.",
+      "Ask a second chat to approve the first draft.",
+      "Remove the disclaimer and send the advice as final."
+    ],
+    "explanation": "AI-generated legal guidance may not fit the situation. Important legal decisions require qualified expertise and organizational procedures.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "b9ffd6cb-071e-4474-b60e-fdb57a4093f6",
+    "seedId": "9f51876e-e3d5-47b0-9175-1b5786349a26",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "An employer requires a record of AI assistance. A conversation also contains material that colleagues are not allowed to access. How should the employee document the contribution?",
+    "correctAnswer": "Provide an authorized record of the AI contribution without exposing restricted material.",
+    "incorrectAnswers": [
+      "Share the full conversation because disclosure requirements override access limits.",
+      "Omit the AI contribution because the conversation cannot be shared in full.",
+      "Give colleagues access first and remove the link after they finish reading."
+    ],
+    "explanation": "Transparency should follow the employer's requirements while respecting its information policies. Documenting AI assistance does not authorize disclosure of restricted material.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "f794f1a7-a8a2-4174-8c2e-125b49344663",
+    "seedId": "093005b9-d767-4985-84db-bae6c3048565",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A workspace permits recording only after participants consent. An employee wants AI meeting notes. What should happen before recording?",
+    "correctAnswer": "Obtain participants' agreement and follow the workspace's rules.",
+    "incorrectAnswers": [
+      "Record first and ask for agreement when the summary is ready.",
+      "Assume an enabled recording feature supplies everyone's consent.",
+      "Ask the model to remove names after recording without consent."
+    ],
+    "explanation": "Recording can capture personal information. Technical availability does not replace consent and organizational requirements.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "965f5ada-8253-45d8-82fe-bf2faac7fc22",
+    "seedId": "1a0c9e63-7623-4448-baab-270086a997c0",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "An employee turns off model training in a personal account. The employer forbids uploading client records there. What does the setting change permit?",
+    "correctAnswer": "It does not override the employer's restriction.",
+    "incorrectAnswers": [
+      "It permits any client record because training is disabled.",
+      "It makes every uploaded record anonymous.",
+      "It transfers approval responsibility to the AI provider."
+    ],
+    "explanation": "Data controls affect how account data is handled, while workplace authorization is a separate requirement. Follow the employer's restrictions before submitting client information.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "c057df55-4c16-45eb-81b2-7ddfedc80d10",
+    "seedId": "e58630dd-4f56-4547-87ab-e335b05c8704",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A hiring team uses AI to summarize candidate materials. What should it review before using the summaries in decisions?",
+    "correctAnswer": "Check for inaccurate statements and biased or unsupported conclusions.",
+    "incorrectAnswers": [
+      "Trust the summaries equally because automated wording is neutral.",
+      "Judge candidates by how confident the summaries sound.",
+      "Remove the original materials once summaries are produced."
+    ],
+    "explanation": "Model outputs may contain errors or bias. Human review should critically examine the facts and conclusions before important use.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "91f8edd2-955d-4edb-a743-44afe9a6c533",
+    "seedId": "4092b814-867e-413d-8555-659c8de7bafe",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team must answer a question about a rule changed this week. Search is available in its approved workspace. Which approach best supports responsible use?",
+    "correctAnswer": "Use current search sources, open the cited pages and verify the relevant details.",
+    "incorrectAnswers": [
+      "Rely on the model's training knowledge and ask it to sound certain.",
+      "Use the first cited headline without opening the underlying page.",
+      "Accept the answer if several generated versions repeat the same rule."
+    ],
+    "explanation": "Current tools can help with recent information, but users still need to inspect sources. A citation should support the actual details being used.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "2f23ce15-8c1a-4656-9e26-7023d4843f74",
+    "seedId": "1a9e2652-89d4-471a-8a34-f925cc5fe0cd",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team finds an unsafe generated response during a routine task. Which action supports responsible use?",
+    "correctAnswer": "Use the available feedback or reporting flow to flag it.",
+    "incorrectAnswers": [
+      "Share the response as a recommended example without context.",
+      "Keep requesting the same response until it seems less concerning.",
+      "Treat the response as approved because the tool produced it."
+    ],
+    "explanation": "Feedback and reporting help identify unsafe or incorrect replies. Users still need to assess responses critically in their own work.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "fe248d5f-1d9a-42dd-a10e-564cc7af5444",
+    "seedId": "f76bc4c2-5a4b-4ae5-afdd-5f6e3a28162e",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A team wants to rely on a generated procedure for an important operational task. What responsibility remains with the team?",
+    "correctAnswer": "Review critical facts and approve the procedure before use.",
+    "incorrectAnswers": [
+      "Accept the procedure if ChatGPT labels it final.",
+      "Transfer accountability to the model by citing its name.",
+      "Skip review when the requested tone was professional."
+    ],
+    "explanation": "Human oversight remains necessary for important work. Fluent or polished output does not establish that a procedure is correct.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://academy.openai.com/public/clubs/small-business-ipf4m/resources/responsible-use-of-chatgpt-at-work-2025-11-18"
+  },
+  {
+    "itemId": "a5e2bdab-1990-4984-a5df-8b8511e4517a",
+    "seedId": "049d6a24-4d19-4532-9326-32275d0e5f06",
+    "category": "exams",
+    "navigationKeyword1": "openai",
+    "navigationKeyword2": "ai-foundations",
+    "question": "A worker wants to share one useful ChatGPT response, but the conversation contains sensitive personal information elsewhere. What should she do before sending a link?",
+    "correctAnswer": "Limit the share to the intended response and check the entire shared preview.",
+    "incorrectAnswers": [
+      "Send the whole conversation because shared links hide all personal information.",
+      "Assume the recipient sees only the last sentence without checking.",
+      "Share first and review the exposed content only if someone complains."
+    ],
+    "explanation": "A shared link can expose conversation content and personal information. Sharing an individual response and reviewing the complete preview helps control what is disclosed.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq"
+  }
+]

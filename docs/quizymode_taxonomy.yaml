@@ -93,6 +93,10 @@ exams:
         pcne: Cloud network
         pcai: GenAI engineer
         genai-leader: Gen AI leader
+    openai:
+      description: OpenAI Academy learning courses
+      keywords:
+        ai-foundations: Practice for the OpenAI Academy AI Foundations course assessment and workplace ChatGPT skills.
     anthropic:
       description: Claude certs
       keywords:

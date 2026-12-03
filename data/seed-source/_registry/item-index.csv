@@ -2381,6 +2381,56 @@ b42bf4b0-9dea-4758-aba9-ca05d27dc33a,exams,nursing,pharm,Taking too much acetami
 dd739b2f-1a38-4144-8cfe-dc97e5eeb41a,exams,nursing,pharm,What medicine can rapidly reverse an opioid overdo,data/seed-source/items/exams/exams.nursing.pharm.json
 c6fb3cb0-2a0f-494c-8f02-6b1ea252503e,exams,nursing,pharm,What should you do with leftover antibiotics?,data/seed-source/items/exams/exams.nursing.pharm.json
 753fb203-df5a-4310-98eb-64b226068b6e,exams,nursing,pharm,Which common illness listed by CDC does not need a,data/seed-source/items/exams/exams.nursing.pharm.json
+03fc0d10-ece0-44e1-b6ea-75c8d081cebb,exams,openai,ai-foundations,A briefing on a debated topic presents only one pe,data/seed-source/items/exams/exams.openai.ai-foundations.json
+b0b1595d-052a-4563-8a42-1a7afd3669c2,exams,openai,ai-foundations,A buyer needs today's delivery restrictions. A Cha,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c109900a-4e39-460e-8b09-2924113f306e,exams,openai,ai-foundations,A colleague wants a reply to a customer's question,data/seed-source/items/exams/exams.openai.ai-foundations.json
+3160f23f-f0c1-4a99-81b0-e3a951cd7d37,exams,openai,ai-foundations,A communications team wants several ways to presen,data/seed-source/items/exams/exams.openai.ai-foundations.json
+15f39fbc-63c5-4a4b-8a08-f2b484a52515,exams,openai,ai-foundations,A company allows only approved AI tools for work. ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+216d9f17-5be4-4487-bf77-6eb6efa9cdbe,exams,openai,ai-foundations,A consultant wants to compare candidate approaches,data/seed-source/items/exams/exams.openai.ai-foundations.json
+10fe9ec9-f98b-42cc-a6a3-66709f06a574,exams,openai,ai-foundations,A coordinator has permission to share a photograph,data/seed-source/items/exams/exams.openai.ai-foundations.json
+658c9c08-b522-43f7-847d-833e6d215ad0,exams,openai,ai-foundations,A director values accuracy over speed for a report,data/seed-source/items/exams/exams.openai.ai-foundations.json
+24bb82bb-1b09-4d56-924d-2c20dfc61464,exams,openai,ai-foundations,A draft is too formal for an internal team update.,data/seed-source/items/exams/exams.openai.ai-foundations.json
+7392857c-3667-4dd7-a0d9-4ec6a95ae033,exams,openai,ai-foundations,"A draft's verified facts are correct, but readers ",data/seed-source/items/exams/exams.openai.ai-foundations.json
+1830763f-7b95-4749-a3dd-fc4d98984f68,exams,openai,ai-foundations,A financial table contains totals produced in a te,data/seed-source/items/exams/exams.openai.ai-foundations.json
+000a86dc-bd18-413b-a5ca-dc06f6ff971d,exams,openai,ai-foundations,A first answer compares three proposals but ignore,data/seed-source/items/exams/exams.openai.ai-foundations.json
+b103a741-9365-4cca-9b14-eb9aeae88fa3,exams,openai,ai-foundations,"A generated bibliography names a journal article, ",data/seed-source/items/exams/exams.openai.ai-foundations.json
+23a322f5-57fb-4300-a87d-bb46a8867ca0,exams,openai,ai-foundations,A generated explanation is accurate but too dense ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c057df55-4c16-45eb-81b2-7ddfedc80d10,exams,openai,ai-foundations,A hiring team uses AI to summarize candidate mater,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c81f50b5-cd19-498f-a28d-fcca41f3ccc4,exams,openai,ai-foundations,A learner wants ChatGPT to explain a confusing wor,data/seed-source/items/exams/exams.openai.ai-foundations.json
+27bf38a2-dd27-4a66-b6a3-127ae57b3fa2,exams,openai,ai-foundations,"A manager asks, 'Write something about our worksho",data/seed-source/items/exams/exams.openai.ai-foundations.json
+31575892-5680-41a1-80ce-1f14e5e159db,exams,openai,ai-foundations,A market overview cites three recent articles. Wha,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c46d5c97-06ff-4398-a76a-31c8bf999f70,exams,openai,ai-foundations,A meeting summary lists an agreement that the tran,data/seed-source/items/exams/exams.openai.ai-foundations.json
+858dd1b0-bdc8-454c-a0c6-390877b9a5a0,exams,openai,ai-foundations,A new employee thinks ChatGPT retrieves a prepared,data/seed-source/items/exams/exams.openai.ai-foundations.json
+22a82795-a912-41fb-a447-8c081b6460bc,exams,openai,ai-foundations,A planner has an approved spreadsheet and wants a ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+f56e3041-744c-4a4d-84c0-7d292834aa3d,exams,openai,ai-foundations,A project brief contains two goals that conflict u,data/seed-source/items/exams/exams.openai.ai-foundations.json
+9a9a63da-0f9e-429c-a3b4-15a9c143586f,exams,openai,ai-foundations,"A request combines rewriting a policy, designing a",data/seed-source/items/exams/exams.openai.ai-foundations.json
+5c1d1479-95c1-4dad-941f-9a329e01bc8f,exams,openai,ai-foundations,A researcher sees a cited web answer in one chat b,data/seed-source/items/exams/exams.openai.ai-foundations.json
+daae9a53-0b63-4fcb-974b-10a4251c1e09,exams,openai,ai-foundations,A retailer asks for a supplier's unpublished sales,data/seed-source/items/exams/exams.openai.ai-foundations.json
+feeb5dc1-d8e3-47f2-92a4-514fe62a71db,exams,openai,ai-foundations,A sales analyst asks for an explanation of a reven,data/seed-source/items/exams/exams.openai.ai-foundations.json
+249c00ba-3e2d-4f99-9f9c-fa35c094a9b4,exams,openai,ai-foundations,A salesperson wants an email that ends with a requ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+83268b5e-8c7f-46a0-9cba-f9be51ecf115,exams,openai,ai-foundations,"A summary says a trial caused higher sales, but th",data/seed-source/items/exams/exams.openai.ai-foundations.json
+ae659edb-7c27-48b0-aa7d-1b49b9ceb5a8,exams,openai,ai-foundations,A supervisor asks ChatGPT whether it wrote an empl,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c24a35c7-2b18-47eb-b500-d94852e374eb,exams,openai,ai-foundations,A team asks ChatGPT to prepare talking points from,data/seed-source/items/exams/exams.openai.ai-foundations.json
+e9370918-1f39-4d5f-aa30-8539ca9f28ad,exams,openai,ai-foundations,A team asks for a launch plan but only wants actio,data/seed-source/items/exams/exams.openai.ai-foundations.json
+aa04faef-dd46-4ae9-b833-fc93c8c49209,exams,openai,ai-foundations,A team asks for a summary of changes between two a,data/seed-source/items/exams/exams.openai.ai-foundations.json
+2f23ce15-8c1a-4656-9e26-7023d4843f74,exams,openai,ai-foundations,A team finds an unsafe generated response during a,data/seed-source/items/exams/exams.openai.ai-foundations.json
+583bfacc-327d-4867-854d-f3738940231b,exams,openai,ai-foundations,A team has an approved English announcement and ne,data/seed-source/items/exams/exams.openai.ai-foundations.json
+7798d076-7883-4eb2-9c29-629976ad1689,exams,openai,ai-foundations,A team has many project documents and asks for a d,data/seed-source/items/exams/exams.openai.ai-foundations.json
+91f8edd2-955d-4edb-a743-44afe9a6c533,exams,openai,ai-foundations,A team must answer a question about a rule changed,data/seed-source/items/exams/exams.openai.ai-foundations.json
+d4add146-ddbf-47a9-9463-70a5167a7ace,exams,openai,ai-foundations,A team needs a briefing it can scan during a five-,data/seed-source/items/exams/exams.openai.ai-foundations.json
+537b7f7c-82ac-4c92-9237-7fcd33f76ad4,exams,openai,ai-foundations,A team uses AI to draft guidance about a major con,data/seed-source/items/exams/exams.openai.ai-foundations.json
+fe248d5f-1d9a-42dd-a10e-564cc7af5444,exams,openai,ai-foundations,A team wants to rely on a generated procedure for ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+94b34ef2-cacc-45e8-87a1-198f11a04fa6,exams,openai,ai-foundations,A trainer wants a plain-language handout for new h,data/seed-source/items/exams/exams.openai.ai-foundations.json
+a5e2bdab-1990-4984-a5df-8b8511e4517a,exams,openai,ai-foundations,A worker wants to share one useful ChatGPT respons,data/seed-source/items/exams/exams.openai.ai-foundations.json
+f794f1a7-a8a2-4174-8c2e-125b49344663,exams,openai,ai-foundations,A workspace permits recording only after participa,data/seed-source/items/exams/exams.openai.ai-foundations.json
+0ad2ec3f-47ab-4941-8391-eee2d1b89444,exams,openai,ai-foundations,A writer has already specified the audience and fo,data/seed-source/items/exams/exams.openai.ai-foundations.json
+2c2c2798-aebf-4808-a403-7003a1fd84f3,exams,openai,ai-foundations,A writer wants a draft to match an established int,data/seed-source/items/exams/exams.openai.ai-foundations.json
+4d86500c-3539-41b5-a2ba-8c2161df871d,exams,openai,ai-foundations,"An analyst asks for regional comparisons, but the ",data/seed-source/items/exams/exams.openai.ai-foundations.json
+f2470646-ba3a-4e67-8e5e-7ce8803e3d18,exams,openai,ai-foundations,"An editor asks ChatGPT to shorten a draft, then sa",data/seed-source/items/exams/exams.openai.ai-foundations.json
+965f5ada-8253-45d8-82fe-bf2faac7fc22,exams,openai,ai-foundations,An employee turns off model training in a personal,data/seed-source/items/exams/exams.openai.ai-foundations.json
+b9ffd6cb-071e-4474-b60e-fdb57a4093f6,exams,openai,ai-foundations,An employer requires a record of AI assistance. A ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+06955ef4-0b6e-49ca-91c5-c333b84bd0ec,exams,openai,ai-foundations,ChatGPT gives a confident answer about an unfamili,data/seed-source/items/exams/exams.openai.ai-foundations.json
+2e477158-0b32-450c-a218-fdbef482600b,exams,openai,ai-foundations,Two generated answers disagree about a technical r,data/seed-source/items/exams/exams.openai.ai-foundations.json
 3aa6e6c4-cec8-4126-b26d-d57d9728a4e6,exams,sat,general-sat,How is the digital SAT organized within each secti,data/seed-source/items/exams/exams.sat.general-sat.json
 e5f9cab2-eead-462b-972e-f02f648114e4,exams,sat,general-sat,How long does the current digital SAT take to comp,data/seed-source/items/exams/exams.sat.general-sat.json
 f45767bd-f11c-45bd-8c77-d556f836954a,exams,sat,general-sat,Is there a break during the digital SAT?,data/seed-source/items/exams/exams.sat.general-sat.json
