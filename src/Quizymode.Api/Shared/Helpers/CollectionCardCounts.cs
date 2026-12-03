@@ -68,6 +68,7 @@ internal static class CollectionCardCounts
         List<Item> topicCandidates = topics.Count == 0
             ? []
             : await db.Items
+                .Where(ItemVisibility.ActiveInCatalog)
                 .Where(ItemVisibility.VisibleTo(viewerId))
                 .Where(i => i.CategoryId != null && categoryIds.Contains(i.CategoryId.Value))
                 .Where(i => i.NavigationKeywordId1 != null && keyword1Ids.Contains(i.NavigationKeywordId1.Value))

@@ -115,6 +115,7 @@ public static class GetFeatured
 
                 IQueryable<Item> query = db.Items
                     .AsNoTracking()
+                    .Where(ItemVisibility.ActiveInCatalog)
                     .Where(ItemVisibility.PublicEligible)
                     .Where(i => i.CategoryId == categoryId);
 

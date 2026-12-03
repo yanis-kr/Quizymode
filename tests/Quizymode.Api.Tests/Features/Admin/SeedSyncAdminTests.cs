@@ -292,6 +292,34 @@ public sealed class SeedSyncAdminTests : ItemTestFixture
         DbContext.Items.Should().Contain(i => i.Id == itemId && i.CreatedBy == "seeder" && i.IsRepoManaged && !i.IsPrivate);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ApplyAsync_PreservesRetirementWhenSeedSourceIncludesOrOmitsTheItem(bool incremental)
+    {
+        await EnsureGeographyPublicWithNavAsync("seeder");
+        Guid itemId = Guid.NewGuid();
+        SeedSyncAdmin.SeedItemRequest item = BuildItem(itemId, "What is the capital of France?", "Paris", ["Lyon"]);
+        (await _service.ApplyAsync(BuildRequest([item]), CancellationToken.None)).IsSuccess.Should().BeTrue();
+        Item retired = await DbContext.Items.SingleAsync(row => row.Id == itemId);
+        retired.IsRetired = true;
+        await DbContext.SaveChangesAsync();
+
+        string? since = incremental ? "abc123def456" : null;
+        SeedSyncAdmin.Request includes = BuildRequest([item with { Explanation = "Older source content applied again." }])
+            with { SinceCommitSha = since };
+        (await _service.ApplyAsync(includes, CancellationToken.None)).IsSuccess.Should().BeTrue();
+        Item updated = await DbContext.Items.AsNoTracking().SingleAsync(row => row.Id == itemId);
+        updated.Explanation.Should().Be("Older source content applied again.");
+        updated.IsRetired.Should().BeTrue();
+
+        SeedSyncAdmin.Request omits = BuildRequest([
+            BuildItem(Guid.NewGuid(), "What is the capital of Germany?", "Berlin", ["Hamburg"])
+        ]) with { SinceCommitSha = since };
+        (await _service.ApplyAsync(omits, CancellationToken.None)).IsSuccess.Should().BeTrue();
+        (await DbContext.Items.AsNoTracking().SingleAsync(row => row.Id == itemId)).IsRetired.Should().BeTrue();
+    }
+
     [Fact]
     public async Task PreviewAsync_AllowsLongSourceUrlsWithinExpandedLimit()
     {

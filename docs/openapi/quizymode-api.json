@@ -2438,6 +2438,108 @@
         ]
       }
     },
+    "/admin/seed-retirement/preview": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Preview retirement or reactivation of repo-managed items",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.RepoItemRetirement.Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.RepoItemRetirement.Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/admin/seed-retirement/apply": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Retire or reactivate repo-managed items",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.RepoItemRetirement.Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.RepoItemRetirement.Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/admin/keywords/{id}/approve": {
       "post": {
         "tags": [
@@ -12924,6 +13026,70 @@
           }
         }
       },
+      "Quizymode.Api.Features.Admin.RepoItemRetirement.ItemOutcome": {
+        "required": [
+          "itemId",
+          "outcome"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "$ref": "#/components/schemas/System.Guid"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/System.String"
+          }
+        }
+      },
+      "Quizymode.Api.Features.Admin.RepoItemRetirement.Request": {
+        "required": [
+          "category",
+          "navigationKeyword1",
+          "navigationKeyword2",
+          "itemIds",
+          "isRetired"
+        ],
+        "type": "object",
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "navigationKeyword1": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "navigationKeyword2": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "itemIds": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfSystem.Guid"
+          },
+          "isRetired": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Boolean"
+              }
+            ]
+          }
+        }
+      },
+      "Quizymode.Api.Features.Admin.RepoItemRetirement.Response": {
+        "required": [
+          "isRetired",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "isRetired": {
+            "$ref": "#/components/schemas/System.Boolean"
+          },
+          "items": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.RepoItemRetirement.ItemOutcome"
+          }
+        }
+      },
       "Quizymode.Api.Features.Admin.ReviewKeywordAdmin.KeywordReviewResponse": {
         "required": [
           "id",
@@ -21641,6 +21807,12 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.GetQuestionQualityReport.QuestionResponse"
+        }
+      },
+      "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.RepoItemRetirement.ItemOutcome": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.RepoItemRetirement.ItemOutcome"
         }
       },
       "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.SeedSyncAdmin.ChangeResponse": {

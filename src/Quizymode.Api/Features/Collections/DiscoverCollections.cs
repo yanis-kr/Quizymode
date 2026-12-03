@@ -238,7 +238,7 @@ public static class DiscoverCollections
         List<string> tagList,
         CancellationToken cancellationToken)
     {
-        IQueryable<Item> query = db.Items.Where(ItemVisibility.MediaEligible);
+        IQueryable<Item> query = db.Items.Where(ItemVisibility.ActiveInCatalog).Where(ItemVisibility.MediaEligible);
 
         Guid? categoryId = null;
         if (!string.IsNullOrWhiteSpace(category))

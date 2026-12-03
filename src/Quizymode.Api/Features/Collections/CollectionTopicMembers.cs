@@ -353,6 +353,7 @@ public static class CollectionTopicMembers
     /// <summary>Questions on this path that the viewer may see (owner's own private matches included, nobody else's).</summary>
     private static IQueryable<Item> TopicItems(ApplicationDbContext db, CollectionKeywordMember member, string? viewerId) =>
         db.Items
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.VisibleTo(viewerId))
             .Where(i => i.CategoryId == member.CategoryId
                 && i.NavigationKeywordId1 == member.Keyword1Id

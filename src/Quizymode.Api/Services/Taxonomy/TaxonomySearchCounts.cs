@@ -59,6 +59,7 @@ internal sealed class TaxonomySearchCounts(
     {
         var rows = await db.Items
             .AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.PublicEligible)
             .Where(item => item.CategoryId != null)
             .GroupBy(item => new

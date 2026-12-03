@@ -177,6 +177,7 @@ public static class GetTaxonomy
 
         IQueryable<Item> query = db.Items
             .AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(item => item.CategoryId.HasValue && categoryIds.Contains(item.CategoryId.Value));
 
         if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
@@ -207,6 +208,7 @@ public static class GetTaxonomy
 
         IQueryable<Item> visibleItems = db.Items
             .AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(item => item.CategoryId.HasValue && categoryIds.Contains(item.CategoryId.Value));
 
         if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))

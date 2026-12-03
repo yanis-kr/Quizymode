@@ -346,6 +346,7 @@ public static class GetKeywords
 
         IQueryable<Item> visibleItems = db.Items
             .AsNoTracking()
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(item => item.CategoryId == categoryId);
 
         if (!isAuthenticated)
@@ -477,7 +478,7 @@ public static class GetKeywords
         }
 
         // Item IDs in category with visibility: match by NavigationKeywordId1/2 when path length 1 or 2, else by ItemKeywords
-        IQueryable<Item> itemsQuery = db.Items.Where(i => i.CategoryId == categoryId);
+        IQueryable<Item> itemsQuery = db.Items.Where(ItemVisibility.ActiveInCatalog).Where(i => i.CategoryId == categoryId);
         if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
             itemsQuery = itemsQuery.Where(ItemVisibility.PublicEligible);
         else
@@ -523,6 +524,7 @@ public static class GetKeywords
             INNER JOIN ""Items"" i ON i.""Id"" = ik.""ItemId""
             LEFT JOIN ""Ratings"" r ON r.""ItemId"" = i.""Id"" AND r.""Stars"" IS NOT NULL
             WHERE ik.""ItemId"" = ANY(@ItemIds)
+                AND NOT i.""IsRetired""
                 AND ik.""KeywordId"" != ALL(@PathKeywordIds)
                 AND ((@IsAuthenticated = 0 AND k.""IsPrivate"" = false)
                      OR (@IsAuthenticated = 1 AND (k.""IsPrivate"" = false OR (k.""IsPrivate"" = true AND k.""CreatedBy"" = @CurrentUserId))))
@@ -567,7 +569,7 @@ public static class GetKeywords
             .Select(kr => kr.ChildKeywordId)
             .ToListAsync(cancellationToken);
 
-        IQueryable<Item> query = db.Items.Where(i => i.CategoryId == categoryId);
+        IQueryable<Item> query = db.Items.Where(ItemVisibility.ActiveInCatalog).Where(i => i.CategoryId == categoryId);
 
         if (!isAuthenticated || string.IsNullOrEmpty(currentUserId))
             query = query.Where(ItemVisibility.PublicEligible);

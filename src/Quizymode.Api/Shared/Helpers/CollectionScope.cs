@@ -214,6 +214,7 @@ internal static class CollectionScope
             .Where(LivePath(db));
 
         IQueryable<Guid> topicItems = db.Items
+            .Where(ItemVisibility.ActiveInCatalog)
             .Where(ItemVisibility.VisibleTo(viewerId))
             .Where(i => topics.Any(m =>
                 m.CategoryId == i.CategoryId
