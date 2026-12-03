@@ -3,6 +3,7 @@ using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Quizymode.Api.Data;
 using Quizymode.Api.Features.Starter;
 using Quizymode.Api.Services;
@@ -210,7 +211,10 @@ public static class RepoItemRetirement
 
     public sealed class FeatureRegistration : IFeatureRegistration
     {
-        public void AddToServiceCollection(IServiceCollection services, IConfiguration configuration) =>
+        public void AddToServiceCollection(IServiceCollection services, IConfiguration configuration)
+        {
             services.AddScoped<IValidator<Request>, Validator>();
+            services.TryAddSingleton<ITopicSuggestionInvalidator, NoOpTopicSuggestionInvalidator>();
+        }
     }
 }
