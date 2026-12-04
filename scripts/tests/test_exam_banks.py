@@ -37,6 +37,14 @@ SENTENCE_BREAK = re.compile(
 
 # original_ids: the items present before the exam's first slice, in file order.
 EXAMS: dict[str, dict[str, object]] = {
+    "genai-fundamentals": {
+        "file_stem": "exams.gcp.genai-fundamentals",
+        "min_items": 50,
+        "whole_set": True,
+        "weights": {"genai-fundamentals": 30, "llm-basics": 30, "responsible-ai": 30, "google-ai-tools": 10},
+        "hosts": ("docs.cloud.google.com", "developers.google.com", "ai.google.dev", "aistudio.google.com"),
+        "original_ids": [],
+    },
     "ai-foundations": {
         "file_stem": "exams.openai.ai-foundations",
         "min_items": 50,
@@ -158,6 +166,13 @@ EXAMS: dict[str, dict[str, object]] = {
 
 # One entry per slice, in issue order. domain_targets: expected added items per domain, within tolerance.
 SLICES: tuple[dict[str, object], ...] = (
+    {
+        "issue": 988,
+        "exam": "genai-fundamentals",
+        "added": 50,
+        "domain_targets": {"genai-fundamentals": 15, "llm-basics": 15, "responsible-ai": 15, "google-ai-tools": 5},
+        "tolerance": 0,
+    },
     {
         "issue": 987,
         "exam": "ai-foundations",
@@ -975,7 +990,7 @@ class ExamBankTests(unittest.TestCase):
                 self.assertEqual([row["domain"]], domain_keywords(item, exams_by_id[item_id]))
 
     def test_course_bank_reviews_cover_every_seed_item_and_source(self) -> None:
-        for issue, name in ((986, "ai-fluency"), (987, "ai-foundations")):
+        for issue, name in ((986, "ai-fluency"), (987, "ai-foundations"), (988, "genai-fundamentals")):
             with self.subTest(issue=issue):
                 rows = self.reviews[issue]["items"]
                 items = self.exam_items(EXAMS[name])
@@ -1036,7 +1051,7 @@ class ExamBankTests(unittest.TestCase):
         ]
         found: set[tuple[str, str]] = set()
         for entry in SLICES:
-            candidates = [*exam_items, *related_tech] if entry["exam"] in ("ai-fluency", "ai-foundations") else exam_items
+            candidates = [*exam_items, *related_tech] if entry["exam"] in ("ai-fluency", "ai-foundations", "genai-fundamentals") else exam_items
             for added in self.added_items(entry):
                 for other in candidates:
                     if other.item_id == added.item_id:

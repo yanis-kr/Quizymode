@@ -2220,6 +2220,56 @@ defa2ebb-cadd-4a8e-847e-a760658232df,exams,gcp,ace,Which Google Cloud service is
 303cd77f-1075-475b-9090-846f9921c3d7,exams,gcp,ace,Which Google Cloud service provides virtual machin,data/seed-source/items/exams/exams.gcp.ace.json
 d0d4abcf-d8a5-4de2-87de-17c682fa128e,exams,gcp,ace,Which Google Cloud service provides visibility int,data/seed-source/items/exams/exams.gcp.ace.json
 7f8d393d-1273-495a-bd56-0ef11f31c9a4,exams,gcp,ace,Which Google Cloud service runs containerized appl,data/seed-source/items/exams/exams.gcp.ace.json
+e57ebfbc-f063-5b61-8011-2b4099b04ef0,exams,gcp,genai-fundamentals,A beginner wants to try a prompt and inspect the g,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+54c0202d-877a-5ced-acae-7e4d71b75fa5,exams,gcp,genai-fundamentals,A developer says a model is doing inference when i,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+90e1c834-6fe2-512b-9ea5-11bcf22a0b34,exams,gcp,genai-fundamentals,A home-loan model uses applicant names even though,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+625381f1-505c-5ceb-abb3-5840d00731ef,exams,gcp,genai-fundamentals,A learner gets an unhelpful response while explori,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+92caef50-48bb-5a82-bcbb-418213f9502b,exams,gcp,genai-fundamentals,A learner gives a model two examples that classify,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+bbae29af-ff7d-57bb-b379-3fafe30c2006,exams,gcp,genai-fundamentals,A learner has tried a sample prompt in Agent Studi,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+ba08e45f-66e2-50b8-a588-dfe6ba377514,exams,gcp,genai-fundamentals,A learner sees a system create new illustrations a,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+c0e1b2e1-78ce-58a2-ba74-b431545a94ec,exams,gcp,genai-fundamentals,A learner wants to explore a conversation that com,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+f574667f-203a-5355-a499-f01d62f976d7,exams,gcp,genai-fundamentals,A manager wants a standard template for documentin,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+1336a546-953c-5d5c-94ad-9d6973512e0f,exams,gcp,genai-fundamentals,"A model is useful for its intended purpose, but a ",data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+8fa89a72-4a8b-542b-ae42-e74225748f1a,exams,gcp,genai-fundamentals,A model must answer a request about a project name,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+9d53c07a-1af9-5e19-a7fe-e030c9862d45,exams,gcp,genai-fundamentals,A model repeatedly misreads a prompt whose key tas,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+bdf89c21-3eca-5fa2-bbda-cade5d810e09,exams,gcp,genai-fundamentals,A museum wants to create several possible captions,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+f6a295b2-3f2f-5adc-9c0f-e0d58a2e8e3a,exams,gcp,genai-fundamentals,"A project will use personal data, but its team pla",data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+0a005b3f-a2e7-5669-9338-978912ac3073,exams,gcp,genai-fundamentals,A prompt asks for a travel plan but omits the avai,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+72bf8c71-351e-5e71-9e01-04671638b07b,exams,gcp,genai-fundamentals,A prompt asks for three examples but supplies demo,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+590396ef-8455-5f8a-967e-47e1d1fa8583,exams,gcp,genai-fundamentals,"A prompt contains instructions, a long reference a",data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+e87e3278-303f-5091-9cd1-2f4caa4331e4,exams,gcp,genai-fundamentals,A prompt repeats the same instruction six times us,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+2e25d8f9-928e-5a38-93bb-df570fa665a0,exams,gcp,genai-fundamentals,A prompt uses a specialist acronym without definin,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+d1691e8b-b520-5e8e-a8e3-b909b1787173,exams,gcp,genai-fundamentals,A relevant user subgroup is rare in the training d,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+cfaf502d-d9ab-5257-ab97-95291f1d87e6,exams,gcp,genai-fundamentals,A repair company has labeled records of equipment ,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+a67b4239-7b10-5f87-9721-3783010bacd1,exams,gcp,genai-fundamentals,A requester wants a model to produce a useful comp,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+4e54d03b-39b0-5a29-956a-e25aa02a0d7a,exams,gcp,genai-fundamentals,A retailer needs both a demand forecast and readab,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+fae12bca-0d70-5a4d-87b5-2722e4156743,exams,gcp,genai-fundamentals,A service changes its user population after launch,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+feab0226-6e62-5e92-913b-ca59c59a08a7,exams,gcp,genai-fundamentals,A service has strong overall accuracy but consiste,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+4569fed0-38f9-5a2d-8074-4d0280ded44d,exams,gcp,genai-fundamentals,A summary contains only supported statements but l,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+b1577e4c-366f-5446-a3d2-3113b7989411,exams,gcp,genai-fundamentals,A team compares two tuning methods. One updates ev,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+ec9cf3dd-45f8-5194-944d-742320c9dba6,exams,gcp,genai-fundamentals,A team discovers that historical labels encode pas,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+51db329f-0851-5ccc-b6f1-56a46cdf45f0,exams,gcp,genai-fundamentals,A team documents where a model performs well and w,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+375118f9-d113-5c84-b7b5-9929be0e7550,exams,gcp,genai-fundamentals,A team estimates a prompt budget by counting words,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+5e6b8d08-108e-5959-b2a0-742562140599,exams,gcp,genai-fundamentals,A team finds that an available pretrained model al,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+06fc1114-c94e-5ee2-99aa-cf372d022c28,exams,gcp,genai-fundamentals,A team gets different drafts from repeated request,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+cd7da424-fb8c-5771-ae9e-966c693a7e45,exams,gcp,genai-fundamentals,A team has enough labeled data and needs control o,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+271817c4-e5e9-59e5-9c58-ebcd1f5b8701,exams,gcp,genai-fundamentals,A team has selected a model that accepts only text,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+f4a72450-5def-5f54-b564-2c6ed4a9bf29,exams,gcp,genai-fundamentals,A team improves an assistant by supplying relevant,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+b6d4360a-185e-5728-a4f0-20d6c3d16030,exams,gcp,genai-fundamentals,A team is defining success for a new ML applicatio,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+071bea44-eed8-56f2-bedd-0d21ad6d5cdf,exams,gcp,genai-fundamentals,A team keeps changing its model after examining it,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+46fd945a-610a-52c6-a399-91a86fad2beb,exams,gcp,genai-fundamentals,A team needs machine-readable model output but pro,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+a10a984c-d62f-5832-90ef-c408d8d7388c,exams,gcp,genai-fundamentals,A team plans to train a model on a dataset of cust,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+c32b0168-262b-57f6-9089-c4529352447c,exams,gcp,genai-fundamentals,A team rates generated summaries for fluency and b,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+99a7037e-a6bf-58e9-91e3-e7f2c890e6ff,exams,gcp,genai-fundamentals,A team removes personal identifiers from a trainin,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+0732866b-11b5-5999-9c6f-ebd09b75cb30,exams,gcp,genai-fundamentals,A team wants a model to preserve a particular term,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+6bbe2b37-0101-5cd7-b9ad-f9ef9b652318,exams,gcp,genai-fundamentals,A team wants a repeatable way to check its model f,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+7209fe91-e9d4-5b37-9f19-d5261669dd88,exams,gcp,genai-fundamentals,A team wants all support summaries to follow the s,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+b3dc4ff5-86ba-563f-b9f4-7c23350f9e33,exams,gcp,genai-fundamentals,A team wants users to understand a model-assisted ,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+5adf30f2-3891-5dcc-a004-dd5616ed0ccb,exams,gcp,genai-fundamentals,A training dataset matches the proportions of its ,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+a2efdf8b-64ad-5fa7-8175-c301e937abf0,exams,gcp,genai-fundamentals,A warehouse needs an alert when sensor values depa,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+38ca1d7d-c777-5896-b14b-e71f1b9dbf87,exams,gcp,genai-fundamentals,An analyst wants a model to extract only named tas,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+409e5f6f-7b5f-50f1-a385-4de83306455b,exams,gcp,genai-fundamentals,An analyst wants to inspect responses from differe,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+19940054-3834-5773-9340-ee6ecfc2192d,exams,gcp,genai-fundamentals,An insurer needs to assign each claim to one of si,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
 53b23049-9016-464c-9d69-07c5da204852,exams,gcp,genai-leader,A chatbot confidently states a product feature tha,data/seed-source/items/exams/exams.gcp.genai-leader.json
 8a3060a5-8ace-4871-af94-8bd2c0b490d7,exams,gcp,genai-leader,A chatbot must answer questions about recent publi,data/seed-source/items/exams/exams.gcp.genai-leader.json
 103a6912-3c1e-430f-bba6-859a620d7afc,exams,gcp,genai-leader,A company wants an open model to check gen AI inpu,data/seed-source/items/exams/exams.gcp.genai-leader.json
