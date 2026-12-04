@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T18:56:01.923215+00:00",
-  "totalItems": 14594,
+  "generatedAt": "2026-12-04T00:21:34.150639+00:00",
+  "totalItems": 14644,
   "files": [
     {
       "path": "data/seed-source/items/business/business.accounting.audit.json",
@@ -1497,6 +1497,14 @@
       "nav2": "ace",
       "itemCount": 10,
       "modifiedAt": "2026-11-26T11:49:43.181969+00:00"
+    },
+    {
+      "path": "data/seed-source/items/exams/exams.gcp.genai-fundamentals.json",
+      "category": "exams",
+      "nav1": "gcp",
+      "nav2": "genai-fundamentals",
+      "itemCount": 50,
+      "modifiedAt": "2026-12-04T00:21:34.150639+00:00"
     },
     {
       "path": "data/seed-source/items/exams/exams.gcp.genai-leader.json",
