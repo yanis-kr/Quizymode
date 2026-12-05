@@ -1,0 +1,952 @@
+[
+  {
+    "itemId": "bdf89c21-3eca-5fa2-bbda-cade5d810e09",
+    "seedId": "33944aa9-a4a6-5ba0-84b6-b014506f4449",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A museum wants to create several possible captions from a curator-approved description. Which capability best fits this task?",
+    "correctAnswer": "Generate new text from the supplied description.",
+    "incorrectAnswers": [
+      "Predict visitor totals from past attendance.",
+      "Classify visitors into existing membership groups.",
+      "Detect unusual values in ticket transactions."
+    ],
+    "explanation": "Generative AI creates new content from patterns and supplied inputs. Forecasting, classification and anomaly detection address different tasks.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "cfaf502d-d9ab-5257-ab97-95291f1d87e6",
+    "seedId": "e8a9c5fe-afec-5404-8412-ea661c6aff1f",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A repair company has labeled records of equipment failures and wants to predict whether another machine will fail next week. Which approach most directly fits?",
+    "correctAnswer": "Train a predictive model on the labeled records.",
+    "incorrectAnswers": [
+      "Ask a text generator for several maintenance slogans.",
+      "Generate synthetic product descriptions for the machines.",
+      "Use an image generator to illustrate likely damage."
+    ],
+    "explanation": "Traditional predictive machine learning fits forecasting or classification from structured historical data. Producing new content does not itself establish a failure prediction.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "4e54d03b-39b0-5a29-956a-e25aa02a0d7a",
+    "seedId": "6e4b1bb1-0548-56ba-b636-e859db8652c8",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A retailer needs both a demand forecast and readable notes explaining its business implications. How should the team assign the two tasks?",
+    "correctAnswer": "Use predictive ML for the forecast and generative AI for the notes.",
+    "incorrectAnswers": [
+      "Use generative AI for both without checking numerical predictions.",
+      "Use predictive ML to draft notes and generative AI to validate sales.",
+      "Use an image generator to derive both outputs from a sales chart."
+    ],
+    "explanation": "Predictive models and generative models can serve different parts of one workflow. Forecasting future values differs from generating a useful explanation.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "ba08e45f-66e2-50b8-a588-dfe6ba377514",
+    "seedId": "24d27213-8420-5bbc-ba99-e72cd6d6e55f",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A learner sees a system create new illustrations after studying patterns in many images. What makes this a generative use of AI?",
+    "correctAnswer": "It produces new content based on learned patterns.",
+    "incorrectAnswers": [
+      "It assigns each existing image to a fixed category.",
+      "It retrieves only an unchanged image from an archive.",
+      "It compares two files for an exact byte match."
+    ],
+    "explanation": "A generative model learns patterns and uses them to create content. Classification, retrieval and exact comparison have different purposes.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary"
+  },
+  {
+    "itemId": "5e6b8d08-108e-5959-b2a0-742562140599",
+    "seedId": "13f7e347-88b8-52c3-ac99-c2cce0ec72c3",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team finds that an available pretrained model already meets its business requirements. What should it consider before starting a custom training project?",
+    "correctAnswer": "Using the suitable pretrained model as it is.",
+    "incorrectAnswers": [
+      "Training a new model even when it adds no needed capability.",
+      "Replacing the requirements to justify a new training effort.",
+      "Discarding the model solely because it was pretrained."
+    ],
+    "explanation": "Google recommends first checking whether a pretrained model can meet the need. Custom training should address requirements that the available model does not satisfy.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "271817c4-e5e9-59e5-9c58-ebcd1f5b8701",
+    "seedId": "53bda0c9-121c-55e5-ae4d-b3b306e628b7",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team has selected a model that accepts only text, but its next task requires reading diagrams alongside written questions. What capability should it check before proceeding?",
+    "correctAnswer": "Support for image and text inputs together.",
+    "incorrectAnswers": [
+      "Support for a larger text-only context window.",
+      "Support for more possible text output formats.",
+      "Support for additional text sampling controls."
+    ],
+    "explanation": "Multimodal models can process different types of data. A text-only interface does not supply the diagram content needed for the task.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "54c0202d-877a-5ced-acae-7e4d71b75fa5",
+    "seedId": "f3e68069-76ae-5213-8b1a-ef007fa37baa",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A developer says a model is doing inference when it answers a user. Which activity does that describe?",
+    "correctAnswer": "Using a trained model to produce an output.",
+    "incorrectAnswers": [
+      "Changing model weights using a new training set.",
+      "Labeling every example before model training.",
+      "Splitting a dataset into training and test sets."
+    ],
+    "explanation": "Inference applies a trained model to inputs. Training and data preparation are separate activities.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "b1577e4c-366f-5446-a3d2-3113b7989411",
+    "seedId": "9ce29382-2233-5bd3-adbc-5b8adecb197e",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team compares two tuning methods. One updates every model parameter, while the other updates only some parameters. Which describes the first method?",
+    "correctAnswer": "Full fine-tuning.",
+    "incorrectAnswers": [
+      "Parameter-efficient tuning.",
+      "Prompt-only inference.",
+      "Token counting."
+    ],
+    "explanation": "Full fine-tuning updates all model parameters. Parameter-efficient tuning updates a subset and is generally less resource intensive.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary"
+  },
+  {
+    "itemId": "19940054-3834-5773-9340-ee6ecfc2192d",
+    "seedId": "97a9d943-444b-524b-ad3b-4fd5dc395e58",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "An insurer needs to assign each claim to one of six established routing categories. The labels are already defined. Which task type fits?",
+    "correctAnswer": "Classification.",
+    "incorrectAnswers": [
+      "Open-ended content generation.",
+      "Image synthesis.",
+      "Creative text completion."
+    ],
+    "explanation": "Classification assigns inputs to predefined categories. Creating new prose or images solves a different task.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "a2efdf8b-64ad-5fa7-8175-c301e937abf0",
+    "seedId": "c6405bef-d62f-5b14-82ce-0aac9eaf5a60",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A warehouse needs an alert when sensor values depart sharply from usual operating patterns. Which task should the team consider first?",
+    "correctAnswer": "Anomaly detection.",
+    "incorrectAnswers": [
+      "Marketing copy generation.",
+      "Conversational paraphrasing.",
+      "Illustration generation."
+    ],
+    "explanation": "Anomaly detection identifies unusual patterns relative to expected behavior. The warehouse needs detection rather than new content.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "06fc1114-c94e-5ee2-99aa-cf372d022c28",
+    "seedId": "57749299-05e8-5c31-8c97-d7ae957fc40b",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team gets different drafts from repeated requests without tuning the model. Do the different responses alone show that model weights changed?",
+    "correctAnswer": "No, token selection can vary during inference.",
+    "incorrectAnswers": [
+      "Yes, every different response proves another training pass.",
+      "Yes, output variation is possible only after model tuning.",
+      "Yes, each generated word permanently replaces a model weight."
+    ],
+    "explanation": "Prompting parameters can affect token selection and output during inference without directly changing learned parameters. Output variation alone does not establish retraining.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary"
+  },
+  {
+    "itemId": "375118f9-d113-5c84-b7b5-9929be0e7550",
+    "seedId": "7eaa865c-6b4f-5d84-8f43-6c518323f16b",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team estimates a prompt budget by counting words as if every word were one token. What should it account for?",
+    "correctAnswer": "A word can be represented by multiple tokens.",
+    "incorrectAnswers": [
+      "Every word has exactly the same token count.",
+      "Only whole words count toward the prompt budget.",
+      "Punctuation and word fragments are excluded from tokens."
+    ],
+    "explanation": "Tokens can be words or parts of words. Word count and token count are not interchangeable.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary"
+  },
+  {
+    "itemId": "cd7da424-fb8c-5771-ae9e-966c693a7e45",
+    "seedId": "ed5fde0a-ed79-532f-9ee9-baa3786939fa",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team has enough labeled data and needs control over the training algorithm, loss function and model layers. Which approach best matches those requirements?",
+    "correctAnswer": "Custom training of a traditional model.",
+    "incorrectAnswers": [
+      "Using a fixed pretrained model through prompts alone.",
+      "Selecting a model only by its example response quality.",
+      "Applying the same output-format prompt to every model."
+    ],
+    "explanation": "Custom training can provide detailed control over the algorithm and training configuration. That need differs from using a generative model for a faster initial solution.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/generative-ai-or-traditional-ai"
+  },
+  {
+    "itemId": "f4a72450-5def-5f54-b564-2c6ed4a9bf29",
+    "seedId": "a7097f29-70c1-5d21-bd95-3af3b1431bad",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team improves an assistant by supplying relevant material when a request runs, without retraining its weights. Which distinction is correct?",
+    "correctAnswer": "The added context affects the request without being model training.",
+    "incorrectAnswers": [
+      "Every supplied document automatically fine-tunes the model.",
+      "The model must forget its earlier training before reading context.",
+      "Any prompt permanently replaces the model parameters."
+    ],
+    "explanation": "Prompt context is input used during inference, while training changes learned model parameters. Adding context and fine-tuning are different mechanisms.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://docs.cloud.google.com/docs/ai-ml/generative-ai/glossary"
+  },
+  {
+    "itemId": "071bea44-eed8-56f2-bedd-0d21ad6d5cdf",
+    "seedId": "a94462ba-9c5f-5648-8511-634a3fe07714",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team keeps changing its model after examining its held-out test score. What should it preserve to make its final evaluation more trustworthy?",
+    "correctAnswer": "A separate test set reserved for final evaluation.",
+    "incorrectAnswers": [
+      "One dataset used repeatedly for every model choice.",
+      "A test set copied directly from training examples.",
+      "A final score calculated only on the best training rows."
+    ],
+    "explanation": "Separate training, validation and test data help evaluate performance on unseen examples. Repeatedly using test results to guide changes can undermine that independence.",
+    "keywords": [
+      "genai-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "8fa89a72-4a8b-542b-ae42-e74225748f1a",
+    "seedId": "11d49162-a98b-5f81-8d81-cfa9f038ca41",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A model must answer a request about a project named Mercury, but it responds about the planet. What should the requester add?",
+    "correctAnswer": "Context identifying Mercury as the project.",
+    "incorrectAnswers": [
+      "A demand for a longer answer.",
+      "A request for more formal language.",
+      "A different spelling of the same ambiguous name."
+    ],
+    "explanation": "Relevant context resolves ambiguity in the task. Tone and length instructions do not establish what an ambiguous term refers to.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "7209fe91-e9d4-5b37-9f19-d5261669dd88",
+    "seedId": "194d7459-db6a-58c4-b5dc-689bfe57e7f7",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team wants all support summaries to follow the same three-field layout. Which prompt addition most directly helps?",
+    "correctAnswer": "An explicit example of the required output format.",
+    "incorrectAnswers": [
+      "A larger amount of unrelated background text.",
+      "A request to use an impressive writing style.",
+      "Several conflicting layouts presented without priority."
+    ],
+    "explanation": "Examples can demonstrate the desired output structure. The model needs a consistent pattern rather than conflicting or unrelated material.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "9d53c07a-1af9-5e19-a7fe-e030c9862d45",
+    "seedId": "23c8b9d9-b6ac-5638-aa77-5454c8147e68",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A model repeatedly misreads a prompt whose key task word is misspelled. What should the requester check before adding more examples?",
+    "correctAnswer": "Correctness of the task-defining words.",
+    "incorrectAnswers": [
+      "Whether the response uses a more formal tone.",
+      "Whether the input contains more unrelated context.",
+      "Whether the requested answer is longer than before."
+    ],
+    "explanation": "Prompt keywords and technical terms should be checked for typos. A misspelled task can misdirect the model before examples are useful.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "0a005b3f-a2e7-5669-9338-978912ac3073",
+    "seedId": "6a2882b2-e204-5642-a5d5-a45ed7407eb3",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A prompt asks for a travel plan but omits the available days and budget. Which revision is most useful before judging the result?",
+    "correctAnswer": "Supply the schedule and budget constraints.",
+    "incorrectAnswers": [
+      "Show an example trip with a different schedule and budget.",
+      "Ask the model to choose its own time and cost limits.",
+      "Request a detailed itinerary before defining either limit."
+    ],
+    "explanation": "Clear constraints give the model information needed to meet the task. Presentation changes cannot supply missing requirements.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "38ca1d7d-c777-5896-b14b-e71f1b9dbf87",
+    "seedId": "335e031a-b98c-5e83-9d38-68ae9904b358",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "An analyst wants a model to extract only named tasks from meeting notes. The prompt currently says “Summarize these notes.” What should change?",
+    "correctAnswer": "State the extraction task and define what counts as a task.",
+    "incorrectAnswers": [
+      "Request a shorter summary with the same general objective.",
+      "Add more meeting notes without defining the selection rule.",
+      "Ask for a formal tone without changing the task instruction."
+    ],
+    "explanation": "Clear task instructions distinguish extraction from summarization. Adding input alone does not resolve the intended operation.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "92caef50-48bb-5a82-bcbb-418213f9502b",
+    "seedId": "6066ebb5-e16c-51d2-ac53-cef047b3b776",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A learner gives a model two examples that classify requests using the same labels. What purpose do these examples serve?",
+    "correctAnswer": "They demonstrate the expected response pattern.",
+    "incorrectAnswers": [
+      "They guarantee every future answer is correct.",
+      "They permanently change the model weights.",
+      "They replace the need for a clear task instruction."
+    ],
+    "explanation": "Few-shot examples show how inputs should map to outputs. They guide the response without guaranteeing accuracy or replacing clear instructions.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "2e25d8f9-928e-5a38-93bb-df570fa665a0",
+    "seedId": "09f7d0b7-81a9-50ed-9d1f-bdf57e6b2384",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A prompt uses a specialist acronym without defining it, and the model interprets it incorrectly. Which edit directly addresses this problem?",
+    "correctAnswer": "Define the acronym in the prompt context.",
+    "incorrectAnswers": [
+      "Ask for an expert persona without defining the acronym.",
+      "Request a longer response using the same undefined acronym.",
+      "Assume the model will infer the intended meaning on every trial."
+    ],
+    "explanation": "Undefined jargon and acronyms can make a prompt ambiguous. Explicitly supplying the intended meaning addresses that information gap.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "590396ef-8455-5f8a-967e-47e1d1fa8583",
+    "seedId": "b7dc84c9-dec6-56b9-9a51-2dd28073adae",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A prompt contains instructions, a long reference article and an example answer in one unmarked block. The model mixes their roles. What revision is most useful?",
+    "correctAnswer": "Separate and label the instructions, context and example.",
+    "incorrectAnswers": [
+      "Repeat the entire block without changing its structure.",
+      "Add another unlabeled example at the end.",
+      "Remove every instruction and retain the article alone."
+    ],
+    "explanation": "Clear structure and delimiters help distinguish prompt components. Repeating an ambiguous layout preserves the same problem.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "0732866b-11b5-5999-9c6f-ebd09b75cb30",
+    "seedId": "83c1f3c6-f210-5c55-a40f-eb3ec651711a",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team wants a model to preserve a particular term while simplifying the surrounding paragraph. What should its prompt include?",
+    "correctAnswer": "An explicit constraint naming the term to preserve.",
+    "incorrectAnswers": [
+      "Ask for a shorter version without naming the required term.",
+      "Provide examples that use several different terms for it.",
+      "Request a new style without stating what must be retained."
+    ],
+    "explanation": "Explicit constraints identify requirements that the response must satisfy. A broad simplification request leaves the protected term unspecified.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "72bf8c71-351e-5e71-9e01-04671638b07b",
+    "seedId": "850e749e-fa9c-5395-90c1-91934e0f6a5c",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A prompt asks for three examples but supplies demonstrations with different numbers of examples. How should the demonstrations be improved?",
+    "correctAnswer": "Make them consistent with the requested count.",
+    "incorrectAnswers": [
+      "Keep the conflicting counts and add more demonstrations.",
+      "Remove the requested count and rely on the mixed examples.",
+      "Change the topic while retaining the inconsistent pattern."
+    ],
+    "explanation": "Consistent examples reinforce the desired pattern. Conflicting examples can make the expected response less clear.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "4569fed0-38f9-5a2d-8074-4d0280ded44d",
+    "seedId": "cd9c1d8f-0a4a-515f-98ca-6afc5c0569fd",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A summary contains only supported statements but leaves out a central finding from the report. Which check targets that remaining problem?",
+    "correctAnswer": "Whether key information was lost during summarization.",
+    "incorrectAnswers": [
+      "Whether unsupported facts were introduced.",
+      "Whether every sentence has the same tone.",
+      "Whether the response contains more technical vocabulary."
+    ],
+    "explanation": "Summary quality includes retaining relevant key information. A response can be grounded in the source yet omit information the summary needs to preserve.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates"
+  },
+  {
+    "itemId": "c32b0168-262b-57f6-9089-c4529352447c",
+    "seedId": "df895c17-69c1-551d-98de-e4dbd9321654",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team rates generated summaries for fluency and brevity. Which additional criterion checks whether their statements stay within the source evidence?",
+    "correctAnswer": "Groundedness.",
+    "incorrectAnswers": [
+      "Stylistic consistency.",
+      "Response conciseness.",
+      "Language fluency."
+    ],
+    "explanation": "Groundedness checks whether information in the response is attributable to the supplied context. Fluency and brevity measure other aspects of summary quality.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/metrics-templates"
+  },
+  {
+    "itemId": "a67b4239-7b10-5f87-9721-3783010bacd1",
+    "seedId": "5647479f-5da7-5657-a525-6e9b23fcddb1",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A requester wants a model to produce a useful comparison but asks only “Compare these products.” Which added detail most directly guides the comparison?",
+    "correctAnswer": "The decision criteria that matter to the requester.",
+    "incorrectAnswers": [
+      "The format of the greeting before the comparison.",
+      "A general request to make the comparison comprehensive.",
+      "An example comparing products for an unrelated decision."
+    ],
+    "explanation": "Specific instructions and context clarify the intended task. Supplying decision criteria makes a comparison more focused and useful.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "e87e3278-303f-5091-9cd1-2f4caa4331e4",
+    "seedId": "76d9fc4e-cb15-57cc-8238-5b19fd0ec692",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A prompt repeats the same instruction six times using slightly different words, with no additional requirement. What revision does the prompt health checklist suggest?",
+    "correctAnswer": "Remove redundant instructions that add no information.",
+    "incorrectAnswers": [
+      "Repeat each instruction once more for emphasis.",
+      "Move the repetitions into several unlabeled examples.",
+      "Add another version without clarifying its purpose."
+    ],
+    "explanation": "Redundant instructions can add noise without improving the task. The checklist recommends checking whether repeated wording contributes new information or nuance.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "46fd945a-610a-52c6-a399-91a86fad2beb",
+    "seedId": "97f89e7d-2269-54e7-b830-8c6aafa4a352",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team needs machine-readable model output but proposes an unfamiliar custom text format. What does the prompt guidance recommend trying first?",
+    "correctAnswer": "A recognized structured format such as JSON.",
+    "incorrectAnswers": [
+      "A new separator pattern with no parsing conventions.",
+      "A prose paragraph whose fields must be guessed later.",
+      "An output format that changes between each response."
+    ],
+    "explanation": "Widely recognized formats can be parsed by common libraries. If a custom format is needed, the guidance suggests converting from a common format with code.",
+    "keywords": [
+      "llm-basics"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  },
+  {
+    "itemId": "6bbe2b37-0101-5cd7-b9ad-f9ef9b652318",
+    "seedId": "49defa1b-ab18-5427-afef-d5b271d37574",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team wants a repeatable way to check its model for fairness problems and implicit bias before release. Which resource does the source recommend?",
+    "correctAnswer": "A golden benchmark dataset for fairness checks.",
+    "incorrectAnswers": [
+      "A set containing only the most successful demonstrations.",
+      "An average score computed without subgroup checks.",
+      "A larger dataset that preserves every existing imbalance."
+    ],
+    "explanation": "Golden or benchmark datasets can help validate models for fairness issues and implicit bias. Favorable demonstrations alone are not that evaluation.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "feab0226-6e62-5e92-913b-ca59c59a08a7",
+    "seedId": "299cd6be-9c92-5177-bb2e-0cc6884b5f64",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A service has strong overall accuracy but consistently fails for one language community. What should the team investigate?",
+    "correctAnswer": "The performance differences for that community.",
+    "incorrectAnswers": [
+      "Recalculate the same aggregate accuracy on more majority-language requests.",
+      "Report the overall success rate without language-specific results.",
+      "Check response fluency in the majority language as a proxy."
+    ],
+    "explanation": "Fairness requires examining how model outcomes affect different groups. Strong overall performance does not settle group-specific failures.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "a10a984c-d62f-5832-90ef-c408d8d7388c",
+    "seedId": "0e9f571b-e248-5998-949a-0f702312a18b",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team plans to train a model on a dataset of customers. Which issue should it consider when deciding what information to collect?",
+    "correctAnswer": "Privacy and the sensitivity of the personal data.",
+    "incorrectAnswers": [
+      "Whether all customer attributes might someday be useful.",
+      "Whether the data can be copied before access is reviewed.",
+      "Whether hiding names in the interface settles data privacy."
+    ],
+    "explanation": "Privacy is a responsible-AI concern throughout data collection and use. Realism or record length does not justify collecting unnecessary sensitive information.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "99a7037e-a6bf-58e9-91e3-e7f2c890e6ff",
+    "seedId": "08c13058-6fce-510f-814a-b2db9b59d5c1",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team removes personal identifiers from a training dataset but stores it in a repository readable by everyone. What should it review next?",
+    "correctAnswer": "The access permissions on its data and model repositories.",
+    "incorrectAnswers": [
+      "The consistency of the labels used for model training.",
+      "The predictive accuracy achieved on the training examples.",
+      "The response latency measured in the application prototype."
+    ],
+    "explanation": "Protecting personal data includes appropriate repository access permissions. Removing identifiers does not make every storage permission appropriate.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "1336a546-953c-5d5c-94ad-9d6973512e0f",
+    "seedId": "4618358c-2323-5cb5-8d1a-9ea747250011",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A model is useful for its intended purpose, but a team identifies a foreseeable harmful use. What should the team do during development?",
+    "correctAnswer": "Assess the risk and consider safeguards against misuse.",
+    "incorrectAnswers": [
+      "Evaluate only typical inputs because misuse is unintended.",
+      "Rely on average accuracy to establish safety for every use.",
+      "Defer risk assessment until users report a harmful outcome."
+    ],
+    "explanation": "Responsible AI includes considering negative outcomes and potential misuse. Intended usefulness does not remove the need for risk assessment.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "51db329f-0851-5ccc-b6f1-56a46cdf45f0",
+    "seedId": "3acba80a-7d66-5992-a22f-1e75573167e9",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team documents where a model performs well and where its results are unreliable. Which responsible practice does this support?",
+    "correctAnswer": "Transparency about capabilities and limitations.",
+    "incorrectAnswers": [
+      "Reporting only the single best test score.",
+      "Presenting broad capabilities without their limitations.",
+      "Describing the interface without documenting model behavior."
+    ],
+    "explanation": "Transparency helps people understand a model and its limitations. Claims about capability should reflect observed evidence.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "f574667f-203a-5355-a499-f01d62f976d7",
+    "seedId": "1fa80d8e-5a79-5c4f-922f-1c78b2abcd48",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A manager wants a standard template for documenting a model and making its behavior understandable. Which resource does the responsible-AI guidance identify?",
+    "correctAnswer": "A model card.",
+    "incorrectAnswers": [
+      "A training-data split list.",
+      "A model-latency chart alone.",
+      "A tuning hyperparameter list alone."
+    ],
+    "explanation": "Model cards provide a template for documenting a model and creating transparency artifacts. Isolated technical measurements do not provide the same model documentation.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "b3dc4ff5-86ba-563f-b9f4-7c23350f9e33",
+    "seedId": "fec09e0d-110f-5222-a004-72b3a4d013c5",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team wants users to understand a model-assisted decision that affects them. Which need should it consider?",
+    "correctAnswer": "An appropriate explanation of how the decision was reached.",
+    "incorrectAnswers": [
+      "A list of technical terms without their practical meaning.",
+      "A general statement that the model is statistically accurate.",
+      "The output alone without information about model behavior."
+    ],
+    "explanation": "Explainability helps people understand model behavior and decisions. Technical complexity or accuracy alone does not provide a useful explanation.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "fae12bca-0d70-5a4d-87b5-2722e4156743",
+    "seedId": "452a12a6-9849-51fc-87b2-883f877bae70",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A service changes its user population after launch. Its old test results no longer describe all current users. What is a responsible response?",
+    "correctAnswer": "Reevaluate the system using relevant current conditions.",
+    "incorrectAnswers": [
+      "Apply the launch score to the changed population without checking.",
+      "Keep the old test set and omit requests from the new users.",
+      "Use the total request count as evidence of model quality."
+    ],
+    "explanation": "Responsible development includes considering the context in which a model operates. Evaluation should reflect the people and conditions it serves.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "5adf30f2-3891-5dcc-a004-dd5616ed0ccb",
+    "seedId": "0472b17e-00e7-582c-bcce-350ffd74f82b",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A training dataset matches the proportions of its user groups. Does that fact alone establish that the model will be fair?",
+    "correctAnswer": "No, other sources of bias still need investigation.",
+    "incorrectAnswers": [
+      "Yes, matching group proportions rules out every kind of bias.",
+      "Yes, a representative training set guarantees equal outcomes.",
+      "Yes, model features cannot introduce bias once proportions match."
+    ],
+    "explanation": "Representation matters, but it is only one source of bias. Historical decisions and features with different predictive power across groups can also affect fairness.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "d1691e8b-b520-5e8e-a8e3-b909b1787173",
+    "seedId": "bbd4f407-e403-58fd-8b21-d31ecf5a2c08",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A relevant user subgroup is rare in the training data, and the team wants to improve its representation. Which data strategy should it consider?",
+    "correctAnswer": "Oversampling examples from that subgroup.",
+    "incorrectAnswers": [
+      "Remove the subgroup from evaluation to stabilize the score.",
+      "Add more examples only from the already dominant group.",
+      "Retain the imbalance and report one aggregate metric."
+    ],
+    "explanation": "Oversampling can increase an underrepresented subgroup's presence in training data. It addresses representation rather than concealing the group during evaluation.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "f6a295b2-3f2f-5adc-9c0f-e0d58a2e8e3a",
+    "seedId": "95803de7-b864-5429-b320-0789f38219ea",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A project will use personal data, but its team plans to consider privacy only after training. When should privacy design begin?",
+    "correctAnswer": "At the beginning of the project.",
+    "incorrectAnswers": [
+      "After collecting the complete dataset.",
+      "After final model training has finished.",
+      "After receiving the first privacy complaint."
+    ],
+    "explanation": "Privacy design should be incorporated from the beginning. Deferring it until a finished system can leave data handling choices unexamined.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "b6d4360a-185e-5728-a4f0-20d6c3d16030",
+    "seedId": "3255da26-d584-513d-acb4-3984cc179eb5",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team is defining success for a new ML application. What should it consider alongside technical performance?",
+    "correctAnswer": "Potential benefits and harms for people affected.",
+    "incorrectAnswers": [
+      "Whether the demonstration gives uniformly fluent answers.",
+      "Whether a single overall score exceeds the prior model.",
+      "Whether inference latency improves over the existing service."
+    ],
+    "explanation": "Responsible ML considers social effects as well as technical metrics. A technically strong model can still create harmful outcomes.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "ec9cf3dd-45f8-5194-944d-742320c9dba6",
+    "seedId": "9d14665f-1d3f-51ef-8317-15378fde9b09",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A team discovers that historical labels encode past unequal treatment. What is the most useful response?",
+    "correctAnswer": "Investigate how those labels could reproduce unfair patterns.",
+    "incorrectAnswers": [
+      "Assume a random train-test split eliminates the historical pattern.",
+      "Treat a large sample as proof the historical labels are neutral.",
+      "Keep the labels unexamined if the model predicts them accurately."
+    ],
+    "explanation": "Data can contain societal biases and historical patterns. Understanding those patterns is part of addressing fairness in model development.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "90e1c834-6fe2-512b-9ea5-11bcf22a0b34",
+    "seedId": "e9e72f2c-124d-5c16-89d3-64d8b0f1e743",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A home-loan model uses applicant names even though they have no relevant explanatory role in repayment. Which change addresses the documented fairness concern?",
+    "correctAnswer": "Remove the irrelevant name feature from training.",
+    "incorrectAnswers": [
+      "Encode names numerically while keeping them as predictors.",
+      "Shuffle the training records while retaining the name feature.",
+      "Increase the sample size without reviewing the feature choice."
+    ],
+    "explanation": "Irrelevant personal features can enable implicit bias in sensitive decisions. The source specifically warns against applicant names in a loan model.",
+    "keywords": [
+      "responsible-ai"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "409e5f6f-7b5f-50f1-a385-4de83306455b",
+    "seedId": "cffee544-7321-5d10-b16f-020009b710bd",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "An analyst wants to inspect responses from different prompts next to each other in Agent Studio. Which capability directly supports this comparison?",
+    "correctAnswer": "Side-by-side prompt and response comparison.",
+    "incorrectAnswers": [
+      "Run each prompt separately and compare only filenames.",
+      "Export only aggregate usage statistics for the two prompts.",
+      "Compare saved model labels without inspecting their outputs."
+    ],
+    "explanation": "Agent Studio supports side-by-side comparison of prompts and responses. This helps inspect differences while developing a prompt.",
+    "keywords": [
+      "google-ai-tools"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/agent-studio-capabilities"
+  },
+  {
+    "itemId": "e57ebfbc-f063-5b61-8011-2b4099b04ef0",
+    "seedId": "4854390a-e88e-5cd0-b1d7-74aee427b900",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A beginner wants to try a prompt and inspect the generated response before building an application. Which workflow fits Agent Studio?",
+    "correctAnswer": "Run the prompt interactively and inspect its response.",
+    "incorrectAnswers": [
+      "Deploy the final application before trying its first prompt.",
+      "Start custom model training before inspecting any responses.",
+      "Build an API integration before using the interactive workspace."
+    ],
+    "explanation": "Agent Studio provides an interactive environment for trying prompts with models. A complete deployed application is not needed for that initial experiment.",
+    "keywords": [
+      "google-ai-tools"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart"
+  },
+  {
+    "itemId": "c0e1b2e1-78ce-58a2-ba74-b431545a94ec",
+    "seedId": "0e0ce764-8ef1-5c7b-8abf-072f0564d5c4",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A learner wants to explore a conversation that combines written questions and image inputs in Agent Studio. Which playground category fits?",
+    "correctAnswer": "Chat for multimodal prompting.",
+    "incorrectAnswers": [
+      "Image for generation and editing of image outputs.",
+      "Speech for generation and transcription of audio.",
+      "Video for generation of new video outputs."
+    ],
+    "explanation": "The Chat playground supports multi-turn text and multimodal prompting. The media playgrounds focus on their respective output types.",
+    "keywords": [
+      "google-ai-tools"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/agent-studio-capabilities"
+  },
+  {
+    "itemId": "bbae29af-ff7d-57bb-b379-3fafe30c2006",
+    "seedId": "0086eff6-cfab-5d54-b687-7b70aff8cb49",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A learner has tried a sample prompt in Agent Studio and wants to inspect the programmatic request behind the response. Which next step fits the documented workflow?",
+    "correctAnswer": "View the code generated for the prompt.",
+    "incorrectAnswers": [
+      "Choose a different model without inspecting the request.",
+      "Copy the output alone and infer the request settings.",
+      "Start a new training job to discover the request format."
+    ],
+    "explanation": "Agent Studio lets a learner view sample code for a tested prompt. This exposes how the request is made without requiring a completed application.",
+    "keywords": [
+      "google-ai-tools"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart"
+  },
+  {
+    "itemId": "625381f1-505c-5ceb-abb3-5840d00731ef",
+    "seedId": "d2180200-161a-54f7-bb24-219fe09732e7",
+    "category": "exams",
+    "navigationKeyword1": "gcp",
+    "navigationKeyword2": "genai-fundamentals",
+    "question": "A learner gets an unhelpful response while exploring prompts with a Google model. What supports an iterative development workflow?",
+    "correctAnswer": "Revise the prompt, rerun it and compare the responses.",
+    "incorrectAnswers": [
+      "Choose the first fluent response without testing revisions.",
+      "Change the task between trials and compare unrelated answers.",
+      "Select the longest answer without checking the task objective."
+    ],
+    "explanation": "Interactive prompt testing allows a learner to refine instructions and inspect results. Iteration should be tied to the intended task.",
+    "keywords": [
+      "google-ai-tools"
+    ],
+    "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies"
+  }
+]

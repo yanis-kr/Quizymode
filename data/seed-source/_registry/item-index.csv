@@ -2220,6 +2220,56 @@ defa2ebb-cadd-4a8e-847e-a760658232df,exams,gcp,ace,Which Google Cloud service is
 303cd77f-1075-475b-9090-846f9921c3d7,exams,gcp,ace,Which Google Cloud service provides virtual machin,data/seed-source/items/exams/exams.gcp.ace.json
 d0d4abcf-d8a5-4de2-87de-17c682fa128e,exams,gcp,ace,Which Google Cloud service provides visibility int,data/seed-source/items/exams/exams.gcp.ace.json
 7f8d393d-1273-495a-bd56-0ef11f31c9a4,exams,gcp,ace,Which Google Cloud service runs containerized appl,data/seed-source/items/exams/exams.gcp.ace.json
+e57ebfbc-f063-5b61-8011-2b4099b04ef0,exams,gcp,genai-fundamentals,A beginner wants to try a prompt and inspect the g,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+54c0202d-877a-5ced-acae-7e4d71b75fa5,exams,gcp,genai-fundamentals,A developer says a model is doing inference when i,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+90e1c834-6fe2-512b-9ea5-11bcf22a0b34,exams,gcp,genai-fundamentals,A home-loan model uses applicant names even though,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+625381f1-505c-5ceb-abb3-5840d00731ef,exams,gcp,genai-fundamentals,A learner gets an unhelpful response while explori,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+92caef50-48bb-5a82-bcbb-418213f9502b,exams,gcp,genai-fundamentals,A learner gives a model two examples that classify,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+bbae29af-ff7d-57bb-b379-3fafe30c2006,exams,gcp,genai-fundamentals,A learner has tried a sample prompt in Agent Studi,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+ba08e45f-66e2-50b8-a588-dfe6ba377514,exams,gcp,genai-fundamentals,A learner sees a system create new illustrations a,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+c0e1b2e1-78ce-58a2-ba74-b431545a94ec,exams,gcp,genai-fundamentals,A learner wants to explore a conversation that com,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+f574667f-203a-5355-a499-f01d62f976d7,exams,gcp,genai-fundamentals,A manager wants a standard template for documentin,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+1336a546-953c-5d5c-94ad-9d6973512e0f,exams,gcp,genai-fundamentals,"A model is useful for its intended purpose, but a ",data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+8fa89a72-4a8b-542b-ae42-e74225748f1a,exams,gcp,genai-fundamentals,A model must answer a request about a project name,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+9d53c07a-1af9-5e19-a7fe-e030c9862d45,exams,gcp,genai-fundamentals,A model repeatedly misreads a prompt whose key tas,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+bdf89c21-3eca-5fa2-bbda-cade5d810e09,exams,gcp,genai-fundamentals,A museum wants to create several possible captions,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+f6a295b2-3f2f-5adc-9c0f-e0d58a2e8e3a,exams,gcp,genai-fundamentals,"A project will use personal data, but its team pla",data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+0a005b3f-a2e7-5669-9338-978912ac3073,exams,gcp,genai-fundamentals,A prompt asks for a travel plan but omits the avai,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+72bf8c71-351e-5e71-9e01-04671638b07b,exams,gcp,genai-fundamentals,A prompt asks for three examples but supplies demo,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+590396ef-8455-5f8a-967e-47e1d1fa8583,exams,gcp,genai-fundamentals,"A prompt contains instructions, a long reference a",data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+e87e3278-303f-5091-9cd1-2f4caa4331e4,exams,gcp,genai-fundamentals,A prompt repeats the same instruction six times us,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+2e25d8f9-928e-5a38-93bb-df570fa665a0,exams,gcp,genai-fundamentals,A prompt uses a specialist acronym without definin,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+d1691e8b-b520-5e8e-a8e3-b909b1787173,exams,gcp,genai-fundamentals,A relevant user subgroup is rare in the training d,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+cfaf502d-d9ab-5257-ab97-95291f1d87e6,exams,gcp,genai-fundamentals,A repair company has labeled records of equipment ,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+a67b4239-7b10-5f87-9721-3783010bacd1,exams,gcp,genai-fundamentals,A requester wants a model to produce a useful comp,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+4e54d03b-39b0-5a29-956a-e25aa02a0d7a,exams,gcp,genai-fundamentals,A retailer needs both a demand forecast and readab,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+fae12bca-0d70-5a4d-87b5-2722e4156743,exams,gcp,genai-fundamentals,A service changes its user population after launch,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+feab0226-6e62-5e92-913b-ca59c59a08a7,exams,gcp,genai-fundamentals,A service has strong overall accuracy but consiste,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+4569fed0-38f9-5a2d-8074-4d0280ded44d,exams,gcp,genai-fundamentals,A summary contains only supported statements but l,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+b1577e4c-366f-5446-a3d2-3113b7989411,exams,gcp,genai-fundamentals,A team compares two tuning methods. One updates ev,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+ec9cf3dd-45f8-5194-944d-742320c9dba6,exams,gcp,genai-fundamentals,A team discovers that historical labels encode pas,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+51db329f-0851-5ccc-b6f1-56a46cdf45f0,exams,gcp,genai-fundamentals,A team documents where a model performs well and w,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+375118f9-d113-5c84-b7b5-9929be0e7550,exams,gcp,genai-fundamentals,A team estimates a prompt budget by counting words,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+5e6b8d08-108e-5959-b2a0-742562140599,exams,gcp,genai-fundamentals,A team finds that an available pretrained model al,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+06fc1114-c94e-5ee2-99aa-cf372d022c28,exams,gcp,genai-fundamentals,A team gets different drafts from repeated request,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+cd7da424-fb8c-5771-ae9e-966c693a7e45,exams,gcp,genai-fundamentals,A team has enough labeled data and needs control o,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+271817c4-e5e9-59e5-9c58-ebcd1f5b8701,exams,gcp,genai-fundamentals,A team has selected a model that accepts only text,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+f4a72450-5def-5f54-b564-2c6ed4a9bf29,exams,gcp,genai-fundamentals,A team improves an assistant by supplying relevant,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+b6d4360a-185e-5728-a4f0-20d6c3d16030,exams,gcp,genai-fundamentals,A team is defining success for a new ML applicatio,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+071bea44-eed8-56f2-bedd-0d21ad6d5cdf,exams,gcp,genai-fundamentals,A team keeps changing its model after examining it,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+46fd945a-610a-52c6-a399-91a86fad2beb,exams,gcp,genai-fundamentals,A team needs machine-readable model output but pro,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+a10a984c-d62f-5832-90ef-c408d8d7388c,exams,gcp,genai-fundamentals,A team plans to train a model on a dataset of cust,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+c32b0168-262b-57f6-9089-c4529352447c,exams,gcp,genai-fundamentals,A team rates generated summaries for fluency and b,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+99a7037e-a6bf-58e9-91e3-e7f2c890e6ff,exams,gcp,genai-fundamentals,A team removes personal identifiers from a trainin,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+0732866b-11b5-5999-9c6f-ebd09b75cb30,exams,gcp,genai-fundamentals,A team wants a model to preserve a particular term,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+6bbe2b37-0101-5cd7-b9ad-f9ef9b652318,exams,gcp,genai-fundamentals,A team wants a repeatable way to check its model f,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+7209fe91-e9d4-5b37-9f19-d5261669dd88,exams,gcp,genai-fundamentals,A team wants all support summaries to follow the s,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+b3dc4ff5-86ba-563f-b9f4-7c23350f9e33,exams,gcp,genai-fundamentals,A team wants users to understand a model-assisted ,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+5adf30f2-3891-5dcc-a004-dd5616ed0ccb,exams,gcp,genai-fundamentals,A training dataset matches the proportions of its ,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+a2efdf8b-64ad-5fa7-8175-c301e937abf0,exams,gcp,genai-fundamentals,A warehouse needs an alert when sensor values depa,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+38ca1d7d-c777-5896-b14b-e71f1b9dbf87,exams,gcp,genai-fundamentals,An analyst wants a model to extract only named tas,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+409e5f6f-7b5f-50f1-a385-4de83306455b,exams,gcp,genai-fundamentals,An analyst wants to inspect responses from differe,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
+19940054-3834-5773-9340-ee6ecfc2192d,exams,gcp,genai-fundamentals,An insurer needs to assign each claim to one of si,data/seed-source/items/exams/exams.gcp.genai-fundamentals.json
 53b23049-9016-464c-9d69-07c5da204852,exams,gcp,genai-leader,A chatbot confidently states a product feature tha,data/seed-source/items/exams/exams.gcp.genai-leader.json
 8a3060a5-8ace-4871-af94-8bd2c0b490d7,exams,gcp,genai-leader,A chatbot must answer questions about recent publi,data/seed-source/items/exams/exams.gcp.genai-leader.json
 103a6912-3c1e-430f-bba6-859a620d7afc,exams,gcp,genai-leader,A company wants an open model to check gen AI inpu,data/seed-source/items/exams/exams.gcp.genai-leader.json
@@ -2381,6 +2431,56 @@ b42bf4b0-9dea-4758-aba9-ca05d27dc33a,exams,nursing,pharm,Taking too much acetami
 dd739b2f-1a38-4144-8cfe-dc97e5eeb41a,exams,nursing,pharm,What medicine can rapidly reverse an opioid overdo,data/seed-source/items/exams/exams.nursing.pharm.json
 c6fb3cb0-2a0f-494c-8f02-6b1ea252503e,exams,nursing,pharm,What should you do with leftover antibiotics?,data/seed-source/items/exams/exams.nursing.pharm.json
 753fb203-df5a-4310-98eb-64b226068b6e,exams,nursing,pharm,Which common illness listed by CDC does not need a,data/seed-source/items/exams/exams.nursing.pharm.json
+03fc0d10-ece0-44e1-b6ea-75c8d081cebb,exams,openai,ai-foundations,A briefing on a debated topic presents only one pe,data/seed-source/items/exams/exams.openai.ai-foundations.json
+b0b1595d-052a-4563-8a42-1a7afd3669c2,exams,openai,ai-foundations,A buyer needs today's delivery restrictions. A Cha,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c109900a-4e39-460e-8b09-2924113f306e,exams,openai,ai-foundations,A colleague wants a reply to a customer's question,data/seed-source/items/exams/exams.openai.ai-foundations.json
+3160f23f-f0c1-4a99-81b0-e3a951cd7d37,exams,openai,ai-foundations,A communications team wants several ways to presen,data/seed-source/items/exams/exams.openai.ai-foundations.json
+15f39fbc-63c5-4a4b-8a08-f2b484a52515,exams,openai,ai-foundations,A company allows only approved AI tools for work. ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+216d9f17-5be4-4487-bf77-6eb6efa9cdbe,exams,openai,ai-foundations,A consultant wants to compare candidate approaches,data/seed-source/items/exams/exams.openai.ai-foundations.json
+10fe9ec9-f98b-42cc-a6a3-66709f06a574,exams,openai,ai-foundations,A coordinator has permission to share a photograph,data/seed-source/items/exams/exams.openai.ai-foundations.json
+658c9c08-b522-43f7-847d-833e6d215ad0,exams,openai,ai-foundations,A director values accuracy over speed for a report,data/seed-source/items/exams/exams.openai.ai-foundations.json
+24bb82bb-1b09-4d56-924d-2c20dfc61464,exams,openai,ai-foundations,A draft is too formal for an internal team update.,data/seed-source/items/exams/exams.openai.ai-foundations.json
+7392857c-3667-4dd7-a0d9-4ec6a95ae033,exams,openai,ai-foundations,"A draft's verified facts are correct, but readers ",data/seed-source/items/exams/exams.openai.ai-foundations.json
+1830763f-7b95-4749-a3dd-fc4d98984f68,exams,openai,ai-foundations,A financial table contains totals produced in a te,data/seed-source/items/exams/exams.openai.ai-foundations.json
+000a86dc-bd18-413b-a5ca-dc06f6ff971d,exams,openai,ai-foundations,A first answer compares three proposals but ignore,data/seed-source/items/exams/exams.openai.ai-foundations.json
+b103a741-9365-4cca-9b14-eb9aeae88fa3,exams,openai,ai-foundations,"A generated bibliography names a journal article, ",data/seed-source/items/exams/exams.openai.ai-foundations.json
+23a322f5-57fb-4300-a87d-bb46a8867ca0,exams,openai,ai-foundations,A generated explanation is accurate but too dense ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c057df55-4c16-45eb-81b2-7ddfedc80d10,exams,openai,ai-foundations,A hiring team uses AI to summarize candidate mater,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c81f50b5-cd19-498f-a28d-fcca41f3ccc4,exams,openai,ai-foundations,A learner wants ChatGPT to explain a confusing wor,data/seed-source/items/exams/exams.openai.ai-foundations.json
+27bf38a2-dd27-4a66-b6a3-127ae57b3fa2,exams,openai,ai-foundations,"A manager asks, 'Write something about our worksho",data/seed-source/items/exams/exams.openai.ai-foundations.json
+31575892-5680-41a1-80ce-1f14e5e159db,exams,openai,ai-foundations,A market overview cites three recent articles. Wha,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c46d5c97-06ff-4398-a76a-31c8bf999f70,exams,openai,ai-foundations,A meeting summary lists an agreement that the tran,data/seed-source/items/exams/exams.openai.ai-foundations.json
+858dd1b0-bdc8-454c-a0c6-390877b9a5a0,exams,openai,ai-foundations,A new employee thinks ChatGPT retrieves a prepared,data/seed-source/items/exams/exams.openai.ai-foundations.json
+22a82795-a912-41fb-a447-8c081b6460bc,exams,openai,ai-foundations,A planner has an approved spreadsheet and wants a ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+f56e3041-744c-4a4d-84c0-7d292834aa3d,exams,openai,ai-foundations,A project brief contains two goals that conflict u,data/seed-source/items/exams/exams.openai.ai-foundations.json
+9a9a63da-0f9e-429c-a3b4-15a9c143586f,exams,openai,ai-foundations,"A request combines rewriting a policy, designing a",data/seed-source/items/exams/exams.openai.ai-foundations.json
+5c1d1479-95c1-4dad-941f-9a329e01bc8f,exams,openai,ai-foundations,A researcher sees a cited web answer in one chat b,data/seed-source/items/exams/exams.openai.ai-foundations.json
+daae9a53-0b63-4fcb-974b-10a4251c1e09,exams,openai,ai-foundations,A retailer asks for a supplier's unpublished sales,data/seed-source/items/exams/exams.openai.ai-foundations.json
+feeb5dc1-d8e3-47f2-92a4-514fe62a71db,exams,openai,ai-foundations,A sales analyst asks for an explanation of a reven,data/seed-source/items/exams/exams.openai.ai-foundations.json
+249c00ba-3e2d-4f99-9f9c-fa35c094a9b4,exams,openai,ai-foundations,A salesperson wants an email that ends with a requ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+83268b5e-8c7f-46a0-9cba-f9be51ecf115,exams,openai,ai-foundations,"A summary says a trial caused higher sales, but th",data/seed-source/items/exams/exams.openai.ai-foundations.json
+ae659edb-7c27-48b0-aa7d-1b49b9ceb5a8,exams,openai,ai-foundations,A supervisor asks ChatGPT whether it wrote an empl,data/seed-source/items/exams/exams.openai.ai-foundations.json
+c24a35c7-2b18-47eb-b500-d94852e374eb,exams,openai,ai-foundations,A team asks ChatGPT to prepare talking points from,data/seed-source/items/exams/exams.openai.ai-foundations.json
+e9370918-1f39-4d5f-aa30-8539ca9f28ad,exams,openai,ai-foundations,A team asks for a launch plan but only wants actio,data/seed-source/items/exams/exams.openai.ai-foundations.json
+aa04faef-dd46-4ae9-b833-fc93c8c49209,exams,openai,ai-foundations,A team asks for a summary of changes between two a,data/seed-source/items/exams/exams.openai.ai-foundations.json
+2f23ce15-8c1a-4656-9e26-7023d4843f74,exams,openai,ai-foundations,A team finds an unsafe generated response during a,data/seed-source/items/exams/exams.openai.ai-foundations.json
+583bfacc-327d-4867-854d-f3738940231b,exams,openai,ai-foundations,A team has an approved English announcement and ne,data/seed-source/items/exams/exams.openai.ai-foundations.json
+7798d076-7883-4eb2-9c29-629976ad1689,exams,openai,ai-foundations,A team has many project documents and asks for a d,data/seed-source/items/exams/exams.openai.ai-foundations.json
+91f8edd2-955d-4edb-a743-44afe9a6c533,exams,openai,ai-foundations,A team must answer a question about a rule changed,data/seed-source/items/exams/exams.openai.ai-foundations.json
+d4add146-ddbf-47a9-9463-70a5167a7ace,exams,openai,ai-foundations,A team needs a briefing it can scan during a five-,data/seed-source/items/exams/exams.openai.ai-foundations.json
+537b7f7c-82ac-4c92-9237-7fcd33f76ad4,exams,openai,ai-foundations,A team uses AI to draft guidance about a major con,data/seed-source/items/exams/exams.openai.ai-foundations.json
+fe248d5f-1d9a-42dd-a10e-564cc7af5444,exams,openai,ai-foundations,A team wants to rely on a generated procedure for ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+94b34ef2-cacc-45e8-87a1-198f11a04fa6,exams,openai,ai-foundations,A trainer wants a plain-language handout for new h,data/seed-source/items/exams/exams.openai.ai-foundations.json
+a5e2bdab-1990-4984-a5df-8b8511e4517a,exams,openai,ai-foundations,A worker wants to share one useful ChatGPT respons,data/seed-source/items/exams/exams.openai.ai-foundations.json
+f794f1a7-a8a2-4174-8c2e-125b49344663,exams,openai,ai-foundations,A workspace permits recording only after participa,data/seed-source/items/exams/exams.openai.ai-foundations.json
+0ad2ec3f-47ab-4941-8391-eee2d1b89444,exams,openai,ai-foundations,A writer has already specified the audience and fo,data/seed-source/items/exams/exams.openai.ai-foundations.json
+2c2c2798-aebf-4808-a403-7003a1fd84f3,exams,openai,ai-foundations,A writer wants a draft to match an established int,data/seed-source/items/exams/exams.openai.ai-foundations.json
+4d86500c-3539-41b5-a2ba-8c2161df871d,exams,openai,ai-foundations,"An analyst asks for regional comparisons, but the ",data/seed-source/items/exams/exams.openai.ai-foundations.json
+f2470646-ba3a-4e67-8e5e-7ce8803e3d18,exams,openai,ai-foundations,"An editor asks ChatGPT to shorten a draft, then sa",data/seed-source/items/exams/exams.openai.ai-foundations.json
+965f5ada-8253-45d8-82fe-bf2faac7fc22,exams,openai,ai-foundations,An employee turns off model training in a personal,data/seed-source/items/exams/exams.openai.ai-foundations.json
+b9ffd6cb-071e-4474-b60e-fdb57a4093f6,exams,openai,ai-foundations,An employer requires a record of AI assistance. A ,data/seed-source/items/exams/exams.openai.ai-foundations.json
+06955ef4-0b6e-49ca-91c5-c333b84bd0ec,exams,openai,ai-foundations,ChatGPT gives a confident answer about an unfamili,data/seed-source/items/exams/exams.openai.ai-foundations.json
+2e477158-0b32-450c-a218-fdbef482600b,exams,openai,ai-foundations,Two generated answers disagree about a technical r,data/seed-source/items/exams/exams.openai.ai-foundations.json
 3aa6e6c4-cec8-4126-b26d-d57d9728a4e6,exams,sat,general-sat,How is the digital SAT organized within each secti,data/seed-source/items/exams/exams.sat.general-sat.json
 e5f9cab2-eead-462b-972e-f02f648114e4,exams,sat,general-sat,How long does the current digital SAT take to comp,data/seed-source/items/exams/exams.sat.general-sat.json
 f45767bd-f11c-45bd-8c77-d556f836954a,exams,sat,general-sat,Is there a break during the digital SAT?,data/seed-source/items/exams/exams.sat.general-sat.json

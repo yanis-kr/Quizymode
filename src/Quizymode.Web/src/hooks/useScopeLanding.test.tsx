@@ -76,6 +76,56 @@ describe("useScopeLanding (#646)", () => {
     expect(result.current.title).toBe("Anthropic Claude Architect (CCAR-F)");
   });
 
+  it("identifies OpenAI Academy AI Foundations on its exact course topic path (#987)", () => {
+    const description = "Practice for the OpenAI Academy AI Foundations course assessment and workplace ChatGPT skills.";
+    const input: ScopeLandingInput = {
+      categoryName: "Exams",
+      categorySlug: "exams",
+      nav: ["openai", "ai-foundations"],
+      keywordDescriptions: [
+        { name: "openai", description: "OpenAI Academy learning courses" },
+        { name: "ai-foundations", description },
+      ],
+      enabled: true,
+    };
+    const { result, rerender } = renderHook((scope) => useScopeLanding(scope), {
+      initialProps: input,
+      wrapper: wrapper(),
+    });
+
+    expect(result.current.title).toBe("OpenAI Academy AI Foundations");
+    expect(result.current.description).toBe(description);
+    expect(result.current.seoTitle).toBeUndefined();
+
+    rerender({ ...input, nav: ["openai", "other-course"], keywordDescriptions: undefined });
+    expect(result.current.title).toBe("Other Course");
+  });
+
+  it("identifies Google Cloud Beginner: Introduction to Generative AI on its exact course topic path (#988)", () => {
+    const description = "Practice for the Google Cloud Beginner Introduction to Generative AI learning path.";
+    const input: ScopeLandingInput = {
+      categoryName: "Exams",
+      categorySlug: "exams",
+      nav: ["gcp", "genai-fundamentals"],
+      keywordDescriptions: [
+        { name: "gcp", description: "Google certs" },
+        { name: "genai-fundamentals", description },
+      ],
+      enabled: true,
+    };
+    const { result, rerender } = renderHook((scope) => useScopeLanding(scope), {
+      initialProps: input,
+      wrapper: wrapper(),
+    });
+
+    expect(result.current.title).toBe("Google Cloud Beginner: Introduction to Generative AI");
+    expect(result.current.description).toBe(description);
+    expect(result.current.seoTitle).toBeUndefined();
+
+    rerender({ ...input, nav: ["gcp", "other-course"], keywordDescriptions: undefined });
+    expect(result.current.title).toBe("Other Course");
+  });
+
   it("reports a count error without throwing and fetches nothing when disabled", async () => {
     vi.mocked(itemsApi.getAll).mockRejectedValue(new Error("boom"));
     const failed = renderHook(() => useScopeLanding(base), { wrapper: wrapper() });
