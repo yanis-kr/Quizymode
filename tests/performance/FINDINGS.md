@@ -44,3 +44,34 @@ Copy this block per supported finding.
 ```
 
 No findings yet.
+
+## Measured: production stepped read test (run stress-20261205a)
+
+Window 2026-12-05T17:27:11Z to 17:32:04Z. Profile `prod-stress`: anonymous GETs, no search, 60 s steps at 5/10/15/20/25 req/s, one client IP. Target: production API (Lightsail container-service-1).
+
+| Step req/s | Requests | p50 ms | p95 ms | p99 ms | Result |
+|---|---|---|---|---|---|
+| 5 | 300 | 56 | 195 | 288 | passed |
+| 10 | 600 | 51 | 210 | 315 | passed |
+| 15 | 900 | 67 | 201 | 249 | passed |
+| 20 | 1200 | 86 | 231 | 284 | passed |
+| 25 | 1231 (aborted) | 330 | 1248 | 2267 | p95 breach, 0 errors |
+
+Highest passing step: 20 req/s. Latency knee: between 20 and 25 req/s. No errors, no 429s.
+
+### Server-side correlation (Grafana, 60 s samples, approximate alignment)
+- **DB pool:** `db_client_connection_count` rose 1 -> 5 and reached the pool maximum (`db_client_connection_max` = 5) at about 17:31:30Z, the start of step 5. `npgsql_pending_requests` hit 2 and thread-pool queue length 1 at the same time. Pool exhaustion coincides with the p95 breach.
+- **Queries per request:** DB operations per minute were about 3.1k at 10/s, 4.5k at 20/s and 5.9k at 25/s: roughly 3.5 to 4 queries per HTTP request.
+- **Mean DB operation time:** about 10 ms at 10/s, 12 ms at 20/s, 16 ms at 25/s, then about 41 ms in the following minute as the pool saturated.
+- **CPU:** process CPU stayed at roughly 15-18% of one core (2 cores available) at 20 to 25 req/s. The API is not CPU-bound.
+
+### Interpretation (supported, not yet proven)
+The bottleneck is the database path, not the app CPU: a Npgsql pool capped at 5 connections combined with about 4 queries per request. Past about 20 req/s requests queue for a connection and latency climbs sharply with no errors.
+
+### Follow-ups to evaluate (hypotheses until measured)
+1. Raise the Npgsql max pool size, checking the Supabase pooler and connection limits first.
+2. Reduce queries per request (batching, caching of taxonomy/categories/featured, which are near-static).
+3. Check the Supabase Query Performance and pool dashboards for the same window (not available to this run).
+4. Re-run the same `prod-stress` profile after each change and compare steps like for like.
+
+Caveats: single client IP, 60 s steps, status and latency only (no content checks), client latency includes TLS and network from the test machine, Supabase-side telemetry not inspected.

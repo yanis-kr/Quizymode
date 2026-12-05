@@ -106,6 +106,24 @@ gh run download <run-id> -n perf-summary-<run-id>-1
 Or use Actions, Performance (k6), Run workflow. Hosted runners are shared and noisy: compare baselines recorded on the same runner
 class, and treat the first run after a cold start separately.
 
+## prod-stress profile (explicit opt-in, authorized stepped production run)
+
+A separate, self-contained path (`lib/prod-stress.mjs`, no k6) for finding the first degraded step on production. It targets only the
+exact origin in `STRESS_APPROVALS` and does not change `APPROVALS.production`, so smoke production stays blocked. It reads nothing from
+the environment: both flags are mandatory and there is no env bypass. Anonymous `GET`s only (categories, taxonomy, featured, items with
+page sizes 10/25/50 and random, item by id, collections discover); never `/search`, auth, mutation or analytics routes. Pre-flight is
+3 requests (`/health` must be Healthy, `/categories`, one `/items` page to learn a category and item ids). Steps default to
+5,10,15,20,25,30 requests/s for 60 s each: 300+600+900+1200+1500+1800 = 6300 workload requests, 6303 including pre-flight (the enforced
+ceiling). The top step is 1800/min, 75% of the 2400/min per-IP global limit. Abort on the first 429, 5xx, transport error, 401/403 or an
+unexpected status, or p95 above `--p95-ms` (default 1000). The report lists the UTC window (for Grafana), highest passing step, first
+degraded step and abort reason. Exit: 0 all steps passed, 1 aborted, 2 rejected, 3 pre-flight failed.
+
+```powershell
+./tests/performance/Run-PerfTest.ps1 --profile prod-stress --target https://container-service-1.g3tzw2psg9dm4.us-east-1.cs.amazonlightsail.com --allow-production-stress --run-id stress-20261205a --confirm-run-id stress-20261205a
+```
+
+Add `--validate-only` to check the guards without sending anything. Rehearse against a local API first by changing `--target`.
+
 ## Production guardrails (production is DISABLED)
 
 `lib/config.mjs` allows production only as an opted-in `smoke` run (`--allow-production`) with an exact approved HTTPS origin, no
