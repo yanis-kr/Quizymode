@@ -1,0 +1,952 @@
+[
+  {
+    "itemId": "60c29a78-b5d7-5b1a-aa3f-5584a24ec289",
+    "seedId": "7ebadfc9-9e69-5ae6-a27f-a49f376c71bf",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A city records the final department that handled each past service request. Its new system must learn to route new requests to those established departments. What output should the model produce?",
+    "correctAnswer": "A department category for each new request.",
+    "incorrectAnswers": [
+      "A newly discovered unlabeled group for each request.",
+      "A numerical estimate of each request's resolution time.",
+      "A score measuring similarity to an existing department name."
+    ],
+    "explanation": "Classification predicts a class from a defined set. Predicting numerical resolution time or discovering unlabeled groups serves a different goal.",
+    "keywords": [
+      "ai-basics"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "14d4d370-03e8-5675-920c-607078f88e3f",
+    "seedId": "b8344d2d-7a3e-525e-8263-da004c024d92",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A park service wants to estimate the number of bicycles needed at a station next hour from weather and recent rentals. Which output matches a regression task?",
+    "correctAnswer": "A numerical estimate of bicycle demand.",
+    "incorrectAnswers": [
+      "The district category assigned to each rental station.",
+      "A grouping of stations with similar rental patterns.",
+      "Whether demand exceeds a fixed operational threshold."
+    ],
+    "explanation": "Regression produces a numerical demand estimate. Predicting whether demand crosses a threshold is a categorical decision rather than the requested amount.",
+    "keywords": [
+      "ai-basics"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "dbcb4022-c13a-5c39-9ef8-0ca65e8b751d",
+    "seedId": "cb506b1c-90b4-5b8c-bdd4-5293786ccc51",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "An accessibility team tests its trained classifier on examples from people absent from training. What capability is this evaluation examining?",
+    "correctAnswer": "Generalizing to previously unseen examples.",
+    "incorrectAnswers": [
+      "Memorizing the outcome assigned to each training example.",
+      "Reproducing the labels from the original training dataset.",
+      "Adjusting model parameters during every evaluation prediction."
+    ],
+    "explanation": "Generalization is the ability to predict correctly on new data. It differs from memorizing or reproducing training records.",
+    "keywords": [
+      "ai-basics"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "0d078bf9-8a4f-5977-9b83-f8c407913425",
+    "seedId": "73b30a19-8980-5ee1-98fd-fe6186b0dc32",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A parcel model will predict late delivery at dispatch time. Its training table contains dispatch weight, distance and the final observed late-delivery outcome. Which field should supply the supervised target?",
+    "correctAnswer": "Whether the parcel actually arrived late.",
+    "incorrectAnswers": [
+      "The forecast made by the model before the parcel arrived.",
+      "The parcel's recorded weight at the moment of dispatch.",
+      "The distance between the dispatch and delivery locations."
+    ],
+    "explanation": "The final observed outcome supplies the label to be predicted. Dispatch-time weight and distance can serve as input features.",
+    "keywords": [
+      "ai-basics"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "ea9a6386-6377-5530-bda5-c8d6f5415732",
+    "seedId": "ef373681-618d-57e3-ad87-830ee7c7d731",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A trained model must score a large archive overnight, with no user waiting for an immediate response. Which inference pattern fits processing those unlabeled examples in groups?",
+    "correctAnswer": "Batch inference over groups of archive examples.",
+    "incorrectAnswers": [
+      "Online inference that waits for each user's live request.",
+      "Training updates that learn new weights from every score.",
+      "Manual labeling that replaces the model's predictions."
+    ],
+    "explanation": "Batch inference produces predictions for groups of unlabeled examples. It suits work that can be processed together without an immediate interactive response.",
+    "keywords": [
+      "ai-basics"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "e409feb5-64ed-5176-b8ac-2e831d52f6fe",
+    "seedId": "be455f53-e7ef-5c4f-a4fe-10212d82ed76",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A school predicts daily cafeteria demand. The developer adds the number of enrolled pupils as an input known before meals are served. How does that input function?",
+    "correctAnswer": "As a feature supplied to the prediction model.",
+    "incorrectAnswers": [
+      "As the measured demand after lunch has finished.",
+      "As a learned coefficient shared across all observations.",
+      "As the final error score over the evaluation examples."
+    ],
+    "explanation": "Features are input variables used by a model to make a prediction. The final measured outcome is the label, while model parameters and scores play different roles.",
+    "keywords": [
+      "ai-basics"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "84c4271a-de6c-544f-9754-f982cabcea67",
+    "seedId": "95384348-936c-5af7-8243-f0c172776657",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A forecasting model systematically predicts more demand than actually occurs over many days. Which diagnostic most directly describes the direction of this error?",
+    "correctAnswer": "Compare mean predictions with mean observed outcomes.",
+    "incorrectAnswers": [
+      "Compare mean training-feature values across the weekdays.",
+      "Count the days on which predictions fell into any error band.",
+      "Compare the most common predicted demand with its maximum."
+    ],
+    "explanation": "Prediction bias compares average predictions with average labels. This identifies a systematic directional tendency without determining its cause.",
+    "keywords": [
+      "ai-basics"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "f227ba8e-f0a6-55c8-b821-d33cea3da184",
+    "seedId": "37d110a3-cd2d-568d-98e7-7278565bae0b",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A housing assistant must distinguish a repair report from a rent-payment question even when tenants use different wording. Which language result most directly supports routing?",
+    "correctAnswer": "The intent expressed by the tenant's message.",
+    "incorrectAnswers": [
+      "The sentiment score of the tenant's message.",
+      "The entities identifying the tenant's address.",
+      "The language in which the tenant wrote the message."
+    ],
+    "explanation": "Intent recognition identifies the overall service requested. Sentiment, language and address details can be useful information, but do not directly identify whether a repair or payment service is needed.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview"
+  },
+  {
+    "itemId": "2ca4a5a1-0293-5f76-80df-75b0b8ec643a",
+    "seedId": "78714eb8-e8c6-58cb-8a26-17b593a2cff1",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A booking assistant understands that a user wants a train ticket. It must also obtain the destination and travel date from the sentence. What additional language task is needed?",
+    "correctAnswer": "Extract the relevant entities from the utterance.",
+    "incorrectAnswers": [
+      "Assign a separate overall intent to each date mentioned.",
+      "Translate the destination into a different language.",
+      "Estimate the sentiment associated with the booking request."
+    ],
+    "explanation": "Entities capture important details within an utterance, such as a destination or date. An intent identifies the overall goal rather than all of its details.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview"
+  },
+  {
+    "itemId": "d34bd31f-0b25-5ec5-a58d-8d70a2b33e05",
+    "seedId": "260ace79-0d3e-59a8-94a6-3f04b468871c",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A support application's language model recognizes a request to cancel a reservation. Which component must actually carry out the cancellation under the application's rules?",
+    "correctAnswer": "The application that consumes the recognized intent.",
+    "incorrectAnswers": [
+      "The intent classifier directly, without application logic.",
+      "The entity extractor simply by returning a reservation ID.",
+      "The training label as soon as a matching utterance appears."
+    ],
+    "explanation": "Language understanding supplies the intent and extracted information. The client application performs the corresponding action.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview"
+  },
+  {
+    "itemId": "9664aaba-34d4-5f2d-8fed-6aea277da385",
+    "seedId": "41b0ab89-78a3-59de-b3ef-81fa39f2f47c",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A spoken assistant recognizes written requests correctly but receives only raw audio from a microphone. What should precede text-based intent recognition?",
+    "correctAnswer": "Convert the speech into a text transcript.",
+    "incorrectAnswers": [
+      "Translate a transcript that has not yet been produced.",
+      "Classify the speaker's mood instead of obtaining the words.",
+      "Extract entities from the audio file's storage metadata."
+    ],
+    "explanation": "A speech-to-text component converts spoken input into text that a language-understanding component can interpret. Audio duration alone does not provide the requested words.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview"
+  },
+  {
+    "itemId": "79302bdc-e067-59d6-91be-398abe586442",
+    "seedId": "1a76c6e8-8838-5bfe-8ac7-7e80dadff1af",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A travel chatbot receives only a destination in the first turn and asks for the missing departure date. Which conversational design does this illustrate?",
+    "correctAnswer": "Gather required information across multiple turns.",
+    "incorrectAnswers": [
+      "Restart the booking without preserving earlier answers.",
+      "Assign all missing values from population averages.",
+      "Require every request to contain a complete form in one turn."
+    ],
+    "explanation": "Multi-turn conversations with slot filling gather required details progressively. This can support a transaction without assuming missing information.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview"
+  },
+  {
+    "itemId": "bcfe3898-9089-5058-98d0-ef2f5d5206fe",
+    "seedId": "d7ab8cd1-85a6-5230-a802-e48d71caa631",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "An intent classifier confuses delivery complaints with refund requests. Reviewers find that many training examples were assigned the wrong intent. Which change most directly addresses this finding?",
+    "correctAnswer": "Correct the intent labels in the training examples.",
+    "incorrectAnswers": [
+      "Add more examples while retaining the incorrect labels.",
+      "Rename the intents without correcting their example labels.",
+      "Treat the confused requests as a single intent permanently."
+    ],
+    "explanation": "Labeled data quality affects language-model performance. Fixing incorrect labels addresses the observed training-data problem directly.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview"
+  },
+  {
+    "itemId": "665b9e3c-6850-5713-aa0c-d8d241034990",
+    "seedId": "b12cc6f1-a266-5ea2-aed4-48b662d298da",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "An archive needs to route photographs of handwritten service cards by the request each card contains. Before its text-based intent model can interpret those requests, which intermediate output is needed?",
+    "correctAnswer": "A text transcription extracted from each card image.",
+    "incorrectAnswers": [
+      "An image-topic label without any transcription of the card.",
+      "A bounding box for the card without its written words.",
+      "The detected writing language without the request text."
+    ],
+    "explanation": "OCR extracts printed or handwritten text from images. That text can then be supplied to a separate language-understanding stage.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+  },
+  {
+    "itemId": "0a46b5bf-b386-5525-958b-c848c4400826",
+    "seedId": "af2de8da-9397-5cef-9505-9c7123f8d7e4",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A retailer wants to organize product photos using visible logos and objects. What input must an image-analysis system examine?",
+    "correctAnswer": "The visual content of the product photographs.",
+    "incorrectAnswers": [
+      "Only the keywords previously typed into each filename.",
+      "Only the camera settings recorded when each photo was taken.",
+      "Only the names of folders containing the photographs."
+    ],
+    "explanation": "Computer vision analyzes visual features in images. File metadata alone does not reveal the visible objects or logos.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+  },
+  {
+    "itemId": "888b7103-bed7-5460-9f08-98bb86d73289",
+    "seedId": "f8b27701-d08f-528c-a539-e4f05e296e22",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A photographer wants newly added images to have searchable descriptions without manually writing every caption. Which computer-vision output is useful?",
+    "correctAnswer": "Text descriptions generated from image content.",
+    "incorrectAnswers": [
+      "Only the numerical dimensions of each stored photograph.",
+      "Only a forecast of how often each photograph will be viewed.",
+      "Only the access permissions attached to each image file."
+    ],
+    "explanation": "Image analysis can generate captions and keywords that describe visible content. Those outputs support searching a digital image collection.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview"
+  },
+  {
+    "itemId": "1bc02fd9-c470-56d7-a663-a2f3852fd495",
+    "seedId": "49633863-e18e-5a9a-89ae-3ea574b7ea21",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A team defines both a refund intent and a shipment-tracking intent. A request such as 'Where is order 52?' should select the proper action and preserve the order number. What should its language schema represent?",
+    "correctAnswer": "The request intent and the relevant order-number entity.",
+    "incorrectAnswers": [
+      "A separate intent for each possible order-number value.",
+      "An intent that replaces the full request with its word count.",
+      "An entity that identifies the action without any request intent."
+    ],
+    "explanation": "An intent describes the action being requested and an entity represents relevant information within the request. Making each order number a separate intent confuses these roles.",
+    "keywords": [
+      "nlp-vision-chatbots"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/conversational-language-understanding/overview"
+  },
+  {
+    "itemId": "8cac466d-8d93-5ebd-bc24-bd591a9a0ae5",
+    "seedId": "b0c841b0-3055-54c9-aacd-5d6b5c362bc9",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A clinic has patient measurements paired with outcomes confirmed later by a laboratory. How can those pairs support a supervised prediction task?",
+    "correctAnswer": "Use the measurements as features and outcomes as labels.",
+    "incorrectAnswers": [
+      "Treat the observed outcomes as features available before testing.",
+      "Remove the outcomes and require the same class targets.",
+      "Use only the measurements without the observed target values."
+    ],
+    "explanation": "Supervised learning uses labeled examples to learn a relationship between features and observed outcomes. Removing the outcomes removes that supervision.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "0eddb10e-c507-53ab-a2d4-d144711ea773",
+    "seedId": "4132e964-0b4f-592b-acf8-ab050ba6ca71",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A library has unlabeled donation descriptions. Its analyst wants to inspect naturally similar groups before deciding whether named topics would be useful. What should the analyst do first?",
+    "correctAnswer": "Explore clusters without imposing predefined topic labels.",
+    "incorrectAnswers": [
+      "Classify each description into an existing labeled topic.",
+      "Regress a numerical outcome from labeled examples.",
+      "Train a supervised classifier with no target labels."
+    ],
+    "explanation": "Clustering groups similar examples without requiring their correct category labels. Predicting predefined topics requires a different setup.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "bed640ba-4fbc-596b-86be-f1d402fb599e",
+    "seedId": "4acf2c56-86e3-50c5-b68b-19dee63ae43a",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A factory assigns each inspection image to one of three known defect categories. What makes this classification rather than regression?",
+    "correctAnswer": "Its target is a category rather than a numeric amount.",
+    "incorrectAnswers": [
+      "Its input images are stored as numerical pixel values.",
+      "Its model parameters are numerical rather than categorical.",
+      "Its training examples can be divided into separate datasets."
+    ],
+    "explanation": "A classification model predicts a class. Regression instead predicts a numerical quantity, regardless of the input format or parameter representation.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "97f0fe83-5cc7-5e28-8944-4ed844b8d55a",
+    "seedId": "c43638a0-ee64-57b0-be61-b23413c8d221",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A delivery team changes a task from predicting 'late or on time' to predicting minutes of delay. Which change to the prediction problem follows?",
+    "correctAnswer": "The target changes from a class to a numerical quantity.",
+    "incorrectAnswers": [
+      "The target changes from a quantity to an unlabeled group.",
+      "The input features must become the final prediction labels.",
+      "The task changes from supervised to unsupervised learning."
+    ],
+    "explanation": "A delay measured in minutes is a regression target, while late versus on time is categorical. The task change does not remove the need for suitable data.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "c5c2ae62-b822-510b-98ec-5580ec790709",
+    "seedId": "ad0cc2f0-d4f8-5d7f-84c1-23126ae4144d",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A simulated robot earns points for quick deliveries but causes congestion. Which reward design incorporates both desired delivery speed and the unwanted congestion?",
+    "correctAnswer": "Reward quick deliveries while penalizing congestion.",
+    "incorrectAnswers": [
+      "Reward quick deliveries and ignore the congestion outcome.",
+      "Reward low congestion without considering successful delivery.",
+      "Give the same reward to every possible delivery route."
+    ],
+    "explanation": "Reinforcement learning seeks to maximize expected reward. Including both the desired outcome and a congestion penalty makes both part of the optimization objective.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/solutions/latest/deepracer-on-aws/concepts-and-terminology.html"
+  },
+  {
+    "itemId": "54378f04-acce-5d7e-95c7-73a76d06c326",
+    "seedId": "e1a5fcb8-b27b-5219-8a1b-aa8385bda1da",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A learner watches a simulated cart choose a steering action, receive a reward and try again. Which part is the reinforcement-learning agent?",
+    "correctAnswer": "The cart's decision-making component choosing actions.",
+    "incorrectAnswers": [
+      "The road and obstacles with which the cart interacts.",
+      "The numerical reward returned after the cart's action.",
+      "The terminal condition that ends a simulated delivery."
+    ],
+    "explanation": "The agent selects actions while interacting with an environment. The environment, reward and training records have distinct roles.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/solutions/latest/deepracer-on-aws/concepts-and-terminology.html"
+  },
+  {
+    "itemId": "f2829e33-2bc4-5652-842d-53ced4812530",
+    "seedId": "8bef1811-190f-57f1-84d1-8c64b9def09d",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A simulated cart reaches its destination or fails, and the environment resets for another attempt. What does each completed attempt represent?",
+    "correctAnswer": "An episode of interaction with the environment.",
+    "incorrectAnswers": [
+      "One learned parameter stored in the trained model.",
+      "The reward value assigned to one individual action.",
+      "A fixed label supplied before a supervised prediction."
+    ],
+    "explanation": "An episode is a sequence of interactions that ends at a terminal state. It contains many decisions rather than representing one model weight or label.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://docs.aws.amazon.com/solutions/latest/deepracer-on-aws/concepts-and-terminology.html"
+  },
+  {
+    "itemId": "0a43c498-26b6-5a60-ada9-6d48b00fe574",
+    "seedId": "f92d735c-caaf-59c7-b70e-9d4a695259ec",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A learner compares two neural models. One has a single hidden layer and the other has several hidden layers. Which observation identifies the deeper network?",
+    "correctAnswer": "It contains more than one hidden layer.",
+    "incorrectAnswers": [
+      "It has a larger number of input examples in its dataset.",
+      "It produces a larger number of output class labels.",
+      "It receives a larger number of input feature values."
+    ],
+    "explanation": "A deep neural network contains more than one hidden layer. Dataset size, input-feature count and output-class count do not define its depth.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "d6354bb3-1812-5aaf-a410-00d225f5c2d0",
+    "seedId": "3e08184b-8d97-56b4-b3d6-e16b74105575",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A developer chooses how strongly gradient descent adjusts model weights at each iteration. Which setting controls that adjustment size?",
+    "correctAnswer": "The learning rate used during optimization.",
+    "incorrectAnswers": [
+      "The batch size used to group examples per update.",
+      "The classification threshold applied after prediction.",
+      "The number of labels in the classification target."
+    ],
+    "explanation": "The learning rate controls the size of gradient-descent adjustments to weights and biases. Batch size and the prediction threshold control different parts of the workflow.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "664b1516-2892-5d65-922a-b4f071f65094",
+    "seedId": "60f3816f-9738-51bd-adea-381e99bdeaaa",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "Two candidate models have the same training accuracy, but one performs much worse on new representative examples. Which property is directly worse for that candidate?",
+    "correctAnswer": "Its ability to generalize beyond the training examples.",
+    "incorrectAnswers": [
+      "Its number of input examples stored in the training dataset.",
+      "Its ability to reproduce the observed training-set accuracy.",
+      "Its need to have any learned parameters before prediction."
+    ],
+    "explanation": "Generalization concerns predictions on previously unseen data. Matching a training score does not establish equal generalization.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "c4d1aac3-bec9-534b-b25a-9b9711db8cba",
+    "seedId": "97912234-b63a-5d6c-a929-b7e746818a86",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A developer adds a penalty that discourages excessive model complexity while fitting a training set. What is the purpose of this regularization?",
+    "correctAnswer": "Reduce overfitting while learning from the training data.",
+    "incorrectAnswers": [
+      "Guarantee zero prediction errors on future examples.",
+      "Replace the validation set with a training-only score.",
+      "Increase training fit without any complexity penalty."
+    ],
+    "explanation": "Regularization penalizes complexity to help reduce overfitting. It does not guarantee perfect predictions or replace defining and evaluating a task.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "be07a1e4-2a7a-58df-9541-c326b66d7066",
+    "seedId": "46342427-475a-59ff-85c1-c73ac0792cbb",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A document scanner flags pages as containing sensitive material. Reviewers want to know what fraction of flagged pages truly contain it. Which metric answers that question?",
+    "correctAnswer": "Precision among the pages predicted as positive.",
+    "incorrectAnswers": [
+      "Recall among all pages that actually contain the material.",
+      "The false-positive rate among genuinely nonsensitive pages.",
+      "The accuracy across all flagged and unflagged pages."
+    ],
+    "explanation": "Precision asks how many positive predictions are correct. Recall instead asks how many actual positives were found.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "1d40752f-1ca5-5c3a-83e5-e974e7eb2bea",
+    "seedId": "e033f0b5-84ba-54a5-812b-47fb32300abf",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A wildlife detector finds 24 of the 30 evaluation images that truly contain an endangered species. What is its recall for that class?",
+    "correctAnswer": "80%, based on 24 detected positives out of 30 actual positives.",
+    "incorrectAnswers": [
+      "24%, using the detected-positive count as a percentage.",
+      "125%, dividing actual positives by detected positives.",
+      "6%, using the missed-positive count as a percentage."
+    ],
+    "explanation": "Recall is true positives divided by all actual positives. Here it is 24 divided by 30, or 80%.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "3341c15b-f30b-5abc-8727-d693c747a637",
+    "seedId": "515b2716-3a46-50b3-815c-4a34e7e29616",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A safety reviewer lowers a binary detector's positive threshold while keeping its prediction scores fixed. Which change should the reviewer expect to investigate?",
+    "correctAnswer": "More examples may be classified as positive.",
+    "incorrectAnswers": [
+      "Fewer examples must be classified as positive.",
+      "All underlying prediction scores must increase.",
+      "All model weights must be retrained before any decision."
+    ],
+    "explanation": "A lower classification threshold allows more scores to meet the positive decision rule. Changing that rule does not itself retrain the model or alter its scores.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "e4a7eb27-ec1f-5727-a0ea-eeee192c0fe6",
+    "seedId": "d9ec8320-49bb-53b4-8258-cdf8cb15c9e2",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A machine-failure model reports high overall accuracy on data dominated by normal operation. Reviewers also learn that it misses most real failures. What should they require in its performance report?",
+    "correctAnswer": "Metrics for the failure class alongside overall accuracy.",
+    "incorrectAnswers": [
+      "Only the overall accuracy because it combines both classes.",
+      "Only the share of normal records without failure results.",
+      "Only training accuracy, omitting the evaluation failures."
+    ],
+    "explanation": "Accuracy can be misleading when one class dominates. Reporting minority-class performance exposes failures hidden by the aggregate score.",
+    "keywords": [
+      "ml-fundamentals"
+    ],
+    "source": "https://developers.google.com/machine-learning/glossary"
+  },
+  {
+    "itemId": "8f771962-7fd8-589f-bec8-7bce8bdb9de8",
+    "seedId": "ae47728a-0e1c-5383-84cf-2976b012b107",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A team divides labeled images into separate training, validation and test sets. Which allocation supports fitting, model selection and final evaluation?",
+    "correctAnswer": "Train on training data, tune on validation, evaluate on test.",
+    "incorrectAnswers": [
+      "Train on test data, tune on training, evaluate on validation.",
+      "Train on validation data, tune on test, evaluate on training.",
+      "Train on all data, tune on all data, evaluate on the same data."
+    ],
+    "explanation": "In a three-set workflow, training fits the model, validation guides development and an untouched test set evaluates the finalized model. The split separates these responsibilities.",
+    "keywords": [
+      "model-lifecycle"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "6137fed2-3468-5e34-bd20-4babc5c50a38",
+    "seedId": "fc428f9a-5c01-553a-ab70-5a35d2c5730a",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A team compares several model settings during development and reserves an untouched test set for the end. Which data should guide its selection among the settings?",
+    "correctAnswer": "The separate validation set.",
+    "incorrectAnswers": [
+      "The test set reserved for final evaluation.",
+      "The training examples used to fit each candidate.",
+      "The pooled training and validation examples scored as one set."
+    ],
+    "explanation": "The validation set supports initial evaluation during development. Using the final test set to choose settings compromises its separate evaluation role.",
+    "keywords": [
+      "model-lifecycle"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "fc1fd4dc-49a6-524b-9839-91429872d61f",
+    "seedId": "9e19abdb-723c-52cf-afcb-0f1932f76f7c",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A model project has only five test examples, each from one easy situation. Before trusting its reported success, which test-data property should the team improve?",
+    "correctAnswer": "Use enough representative examples for a meaningful estimate.",
+    "incorrectAnswers": [
+      "Add more cases drawn only from the original easy situation.",
+      "Split the five examples into subsets grouped by predicted class.",
+      "Add correctly predicted training examples to increase the sample size."
+    ],
+    "explanation": "A useful test set should be statistically significant and representative of real-world data. A tiny easy sample cannot establish broad model performance.",
+    "keywords": [
+      "model-lifecycle"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "1e41ed39-2024-5a01-a695-042d880858b7",
+    "seedId": "f3c5b790-b3b3-5642-9194-7cf14700d137",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A team discovers that copied versions of training images also appear in its held-out test set. What should it correct before using the test results?",
+    "correctAnswer": "Remove overlap between training and test examples.",
+    "incorrectAnswers": [
+      "Keep edited copies as long as their pixel values differ.",
+      "Keep the shared images and reweight each class equally.",
+      "Rerun the test with a different prediction threshold."
+    ],
+    "explanation": "Training and test sets should not contain duplicated examples across the split. Reused content undermines the evidence that evaluation reflects unseen data.",
+    "keywords": [
+      "model-lifecycle"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "dc7b989f-97cd-5af5-a3b1-89c2a3343099",
+    "seedId": "8c22efc8-7448-528a-9b42-23474fc26acc",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A model trained and tested on clear daytime images will be used on dim indoor images. What should the team investigate before treating the test score as a deployment estimate?",
+    "correctAnswer": "Whether evaluation data represents the intended conditions.",
+    "incorrectAnswers": [
+      "Whether the daytime test set has enough examples per class.",
+      "Whether the daytime score is consistent across training runs.",
+      "Whether the score is similar across different daytime cameras."
+    ],
+    "explanation": "Evaluation data should reflect the real-world data the model will encounter. A test under different conditions can give an unreliable estimate for the intended use.",
+    "keywords": [
+      "model-lifecycle"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "5ab2c6ab-de2c-5f2d-b842-ced015b2385a",
+    "seedId": "db0f5dd6-868c-5880-b06d-a5e4d44e511a",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "After months of choosing model settings using the same validation set, a team scores the latest models on a fresh set drawn from the same population. Which pattern most strongly suggests the settings have been tuned to quirks of the reused set?",
+    "correctAnswer": "Accuracy rises on the reused set while staying flat on the fresh set.",
+    "incorrectAnswers": [
+      "Accuracy improves by a similar amount on the reused and fresh sets.",
+      "Accuracy falls on both sets after the model settings change.",
+      "Accuracy stays steady on the reused set and improves on the fresh set."
+    ],
+    "explanation": "Repeated evaluation can guide choices that fit the quirks of the reused set. Improvements that fail to carry over to fresh examples suggest that the settings may have adapted to those quirks.",
+    "keywords": [
+      "model-lifecycle"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "775c10dd-b7bd-5a56-9d2f-b995432526a9",
+    "seedId": "e5373526-7cea-5a64-aa49-7ef710223d04",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A learner reports a classifier's success rate using only the images on which it was trained. What additional evaluation gives stronger evidence of its ability to handle new images?",
+    "correctAnswer": "Test it on a separate set of unseen examples.",
+    "incorrectAnswers": [
+      "Measure accuracy by class on the original training images.",
+      "Rescore only the training images it previously got wrong.",
+      "Repeat the training evaluation with a new decision threshold."
+    ],
+    "explanation": "Testing on examples distinct from training provides stronger evidence of generalization. Analyzing the training results in more detail still measures performance on examples the model has already seen.",
+    "keywords": [
+      "model-lifecycle"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets"
+  },
+  {
+    "itemId": "722a1ec2-ca3c-5f42-9528-48f6f673f372",
+    "seedId": "6fe48900-5003-5668-aef5-4e53a7e7a5bf",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "An eligibility model approves genuinely qualified applicants less often in one region. Reviewers have reliable eligibility records. Which comparison directly examines equality of opportunity?",
+    "correctAnswer": "Compare true-positive rates among eligible applicants by region.",
+    "incorrectAnswers": [
+      "Compare approval rates across all applicants without labels.",
+      "Compare only overall accuracy across both regions.",
+      "Compare false-positive rates among ineligible applicants."
+    ],
+    "explanation": "Equality of opportunity compares the rate of positive predictions among people who actually qualify. Overall approval rates alone do not condition on eligibility.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/fairness/equality-of-opportunity"
+  },
+  {
+    "itemId": "70f79ba1-e7d3-5d21-8329-61c0677b0fd7",
+    "seedId": "d84e64c3-8859-5515-908c-5337b64a5306",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A public service expects rural residents to make many requests after launch, but its training data contains few examples from them. Which comparison directly tests whether rural residents are underrepresented in training?",
+    "correctAnswer": "Compare their share of training examples with their expected share of requests.",
+    "incorrectAnswers": [
+      "Compare the training set size with the evaluation set size.",
+      "Compare feature averages for that group and the full training set.",
+      "Compare the model’s error rates for that group and all users."
+    ],
+    "explanation": "Representative training data should reflect the distribution of intended users. Comparing those shares tests representation even when the overall training set is large.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "9c22fd12-a100-5df7-9ee3-3a057e0048b2",
+    "seedId": "22fce8a0-6576-561a-9d90-072f5407d3c0",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "An appointment model uses booking lead time as an input. The team suspects lead time is more informative about missed appointments at urban clinics than at rural clinics. Which comparison tests that hypothesis?",
+    "correctAnswer": "Compare how strongly lead time predicts observed missed appointments within each clinic group.",
+    "incorrectAnswers": [
+      "Compare average booking lead time between the two clinic groups.",
+      "Compare overall missed-appointment rates between the two clinic groups.",
+      "Measure how well lead time predicts missed appointments after pooling both groups."
+    ],
+    "explanation": "A feature can have more predictive power for one user group than for another. Measuring the relationship to observed outcomes within each group can expose a difference hidden by a pooled measurement.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "468feaf8-c60f-5ce2-a50a-f85714d86416",
+    "seedId": "0f68e4bf-1210-5b83-b1cd-ff3d8eb14252",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A team publishes only its model's accuracy percentage. Users still cannot understand what the model does or how it reaches its results. What should the team add to address this transparency concern?",
+    "correctAnswer": "Understandable documentation of the model's behavior.",
+    "incorrectAnswers": [
+      "A table of accuracy scores for each evaluation dataset.",
+      "An inventory of the datasets and their access permissions.",
+      "A comparison of prediction latency among candidate versions."
+    ],
+    "explanation": "Transparency means making a model's function and operation understandable. Documentation can address questions that a single aggregate score leaves unanswered.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "7b88f62f-2cb3-58cd-b27d-429b72d157fe",
+    "seedId": "8e221407-26e2-55e7-a735-fb9d8cf218fa",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A team has restricted access to a training repository but discovers personal identifiers in its dataset that the prediction task does not require. Which privacy step remains necessary?",
+    "correctAnswer": "Remove the unnecessary personally identifiable information.",
+    "incorrectAnswers": [
+      "Keep the identifiers because restricted access settles privacy.",
+      "Copy the identifiers into a second unrestricted training table.",
+      "Retain every personal field in case a future task might use it."
+    ],
+    "explanation": "Privacy includes removing personally identifiable information as well as assigning appropriate access permissions. An access restriction alone does not settle unnecessary-data concerns.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "cb1033a3-68b7-57ae-a8b8-5d63019527ff",
+    "seedId": "7535a173-113e-5325-a7dd-9ef091d12188",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A team improves equality of opportunity for two groups on one measured task. Which conclusion is justified about fairness more broadly?",
+    "correctAnswer": "It supports that criterion, while other concerns need review.",
+    "incorrectAnswers": [
+      "Fairness has been established for every possible group.",
+      "All other fairness definitions must have improved equally.",
+      "Review of deployment context and data is no longer needed."
+    ],
+    "explanation": "Fairness has multiple criteria and contexts. Evidence for one criterion does not establish that every fairness concern has been resolved.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/crash-course/fairness/equality-of-opportunity"
+  },
+  {
+    "itemId": "17dd0104-7745-5e49-9b5b-55218cac5e6b",
+    "seedId": "9a7c8e8a-9db3-5c99-8302-c98ec0f376da",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "Before deploying a model to assist public service staff, a team collects examples of conditions where earlier versions failed. What should it do with them?",
+    "correctAnswer": "Use them to test potential failure conditions.",
+    "incorrectAnswers": [
+      "Use them to tune the model, then report its performance on those same examples.",
+      "Use them to estimate how often the service sees each input in routine use.",
+      "Use them to compare inference time as the only deployment measure."
+    ],
+    "explanation": "Safety testing includes conditions known to cause failures. Evaluating them helps identify risks that a convenient average score could miss.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "4470b518-2ff4-51fd-843a-6723c56c3d5c",
+    "seedId": "3be787e6-c0cd-553f-b6c9-754a6a1d22c3",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "An AI project can collect extra personal data that has no clear need for its stated task. Which responsible-use concern should the team address before collection?",
+    "correctAnswer": "Whether the personal-data collection is justified and responsible.",
+    "incorrectAnswers": [
+      "Whether all available fields can increase the apparent dataset size.",
+      "Whether collecting every value removes the need for access controls.",
+      "Whether irrelevant personal fields can be retained indefinitely."
+    ],
+    "explanation": "Responsible AI includes avoiding irresponsible collection or use of personal data. More available fields do not automatically justify collecting them.",
+    "keywords": [
+      "ai-ethics"
+    ],
+    "source": "https://developers.google.com/machine-learning/managing-ml-projects/ethics"
+  },
+  {
+    "itemId": "e11072ee-97f8-5add-a69f-ba271d3b2828",
+    "seedId": "0b6fbf84-4bb0-5576-bf33-594303b394d8",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A healthcare forecasting team needs someone to maintain reliable pipelines that combine inventory records from several systems. Which role most directly matches that primary responsibility?",
+    "correctAnswer": "A data engineer maintaining data pipelines.",
+    "incorrectAnswers": [
+      "A data scientist selecting a model and fitting its parameters.",
+      "A business analyst interpreting the forecast for purchasing.",
+      "An application developer creating the prediction interface."
+    ],
+    "explanation": "Data engineers integrate, transform and consolidate data and support reliable pipelines. Other team members may contribute, but pipeline infrastructure is a core responsibility.",
+    "keywords": [
+      "ai-applications-careers"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/career-paths/data-engineer"
+  },
+  {
+    "itemId": "36a48737-b4d5-526f-a838-c07f33e6a1c0",
+    "seedId": "e2608dac-2a71-5dcb-a1fe-f0fe37b0ce9d",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "An analytics team needs morning reports, a year of data retention, and a fixed storage budget. Which approach should guide the design of its data stores?",
+    "correctAnswer": "Balance reporting deadlines, retention, and storage budget.",
+    "incorrectAnswers": [
+      "Size storage for peak ingestion and leave reporting delays to the analysts.",
+      "Keep all historical records on the fastest storage tier to simplify access.",
+      "Pick the lowest-cost tier and set the refresh schedule after deployment."
+    ],
+    "explanation": "The data-store design needs to satisfy the reporting deadline, retention policy, and budget together. Optimizing for ingestion speed, query speed, or storage cost alone can leave a requirement unmet.",
+    "keywords": [
+      "ai-applications-careers"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/career-paths/data-engineer"
+  },
+  {
+    "itemId": "779603d1-3cda-510e-baca-1643411f15cb",
+    "seedId": "ce919358-7f9c-5ab8-b513-b54f5dc44ec9",
+    "category": "exams",
+    "navigationKeyword1": "ibm",
+    "navigationKeyword2": "ai-fundamentals",
+    "question": "A project combines relational inventory tables with free-text maintenance notes before analytics and modeling. Which responsibility fits the data-engineering part of the work?",
+    "correctAnswer": "Transform and consolidate the different data sources.",
+    "incorrectAnswers": [
+      "Set the service's purchasing policy without business review.",
+      "Choose model hyperparameters before the datasets are ready.",
+      "Approve prediction quality without running an evaluation."
+    ],
+    "explanation": "Data engineering integrates and transforms structured and unstructured data into useful forms. It supports analytics and modeling without replacing policy or evaluation responsibilities.",
+    "keywords": [
+      "ai-applications-careers"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/career-paths/data-engineer"
+  }
+]
