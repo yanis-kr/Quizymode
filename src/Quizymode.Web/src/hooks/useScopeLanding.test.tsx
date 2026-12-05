@@ -126,6 +126,31 @@ describe("useScopeLanding (#646)", () => {
     expect(result.current.title).toBe("Other Course");
   });
 
+  it("identifies IBM SkillsBuild Artificial Intelligence Fundamentals on its exact course topic path (#989)", () => {
+    const description = "Practice for the IBM SkillsBuild Artificial Intelligence Fundamentals learning credential and its foundational AI skills.";
+    const input: ScopeLandingInput = {
+      categoryName: "Exams",
+      categorySlug: "exams",
+      nav: ["ibm", "ai-fundamentals"],
+      keywordDescriptions: [
+        { name: "ibm", description: "IBM SkillsBuild learning credentials" },
+        { name: "ai-fundamentals", description },
+      ],
+      enabled: true,
+    };
+    const { result, rerender } = renderHook((scope) => useScopeLanding(scope), {
+      initialProps: input,
+      wrapper: wrapper(),
+    });
+
+    expect(result.current.title).toBe("IBM SkillsBuild Artificial Intelligence Fundamentals");
+    expect(result.current.description).toBe(description);
+    expect(result.current.seoTitle).toBeUndefined();
+
+    rerender({ ...input, nav: ["ibm", "other-course"], keywordDescriptions: undefined });
+    expect(result.current.title).toBe("Other Course");
+  });
+
   it("reports a count error without throwing and fetches nothing when disabled", async () => {
     vi.mocked(itemsApi.getAll).mockRejectedValue(new Error("boom"));
     const failed = renderHook(() => useScopeLanding(base), { wrapper: wrapper() });

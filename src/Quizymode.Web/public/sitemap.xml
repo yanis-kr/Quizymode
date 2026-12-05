@@ -133,6 +133,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.quizymode.com/categories/exams/ibm</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.quizymode.com/categories/exams/ibm/ai-fundamentals</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.quizymode.com/categories/exams/anthropic</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>

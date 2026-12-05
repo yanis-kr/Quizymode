@@ -2381,6 +2381,56 @@ d30d9810-5730-429a-8072-9c9544c40442,exams,gre,verbal,The committee praised the 
 8c475e43-6389-4d55-99ea-d3761e88d83b,exams,gre,vocab,"The design of the building was intentionally ___, ",data/seed-source/items/exams/exams.gre.vocab.json
 2d0b888d-83cc-49d0-b82a-ac04b4309769,exams,gre,vocab,The lecture was so ___ that only specialists in th,data/seed-source/items/exams/exams.gre.vocab.json
 3118296a-e57e-43d2-ad2e-87c10032fe27,exams,gre,vocab,The mayor's answer was so ___ that reporters could,data/seed-source/items/exams/exams.gre.vocab.json
+2ca4a5a1-0293-5f76-80df-75b0b8ec643a,exams,ibm,ai-fundamentals,A booking assistant understands that a user wants ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+60c29a78-b5d7-5b1a-aa3f-5584a24ec289,exams,ibm,ai-fundamentals,A city records the final department that handled e,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+8cac466d-8d93-5ebd-bc24-bd591a9a0ae5,exams,ibm,ai-fundamentals,A clinic has patient measurements paired with outc,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+97f0fe83-5cc7-5e28-8944-4ed844b8d55a,exams,ibm,ai-fundamentals,A delivery team changes a task from predicting 'la,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+c4d1aac3-bec9-534b-b25a-9b9711db8cba,exams,ibm,ai-fundamentals,A developer adds a penalty that discourages excess,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+d6354bb3-1812-5aaf-a410-00d225f5c2d0,exams,ibm,ai-fundamentals,A developer chooses how strongly gradient descent ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+be07a1e4-2a7a-58df-9541-c326b66d7066,exams,ibm,ai-fundamentals,A document scanner flags pages as containing sensi,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+bed640ba-4fbc-596b-86be-f1d402fb599e,exams,ibm,ai-fundamentals,A factory assigns each inspection image to one of ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+84c4271a-de6c-544f-9754-f982cabcea67,exams,ibm,ai-fundamentals,A forecasting model systematically predicts more d,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+e11072ee-97f8-5add-a69f-ba271d3b2828,exams,ibm,ai-fundamentals,A healthcare forecasting team needs someone to mai,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+f227ba8e-f0a6-55c8-b821-d33cea3da184,exams,ibm,ai-fundamentals,A housing assistant must distinguish a repair repo,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+0a43c498-26b6-5a60-ada9-6d48b00fe574,exams,ibm,ai-fundamentals,A learner compares two neural models. One has a si,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+775c10dd-b7bd-5a56-9d2f-b995432526a9,exams,ibm,ai-fundamentals,A learner reports a classifier's success rate usin,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+54378f04-acce-5d7e-95c7-73a76d06c326,exams,ibm,ai-fundamentals,A learner watches a simulated cart choose a steeri,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+0eddb10e-c507-53ab-a2d4-d144711ea773,exams,ibm,ai-fundamentals,A library has unlabeled donation descriptions. Its,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+e4a7eb27-ec1f-5727-a0ea-eeee192c0fe6,exams,ibm,ai-fundamentals,A machine-failure model reports high overall accur,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+fc1fd4dc-49a6-524b-9839-91429872d61f,exams,ibm,ai-fundamentals,"A model project has only five test examples, each ",data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+dc7b989f-97cd-5af5-a3b1-89c2a3343099,exams,ibm,ai-fundamentals,A model trained and tested on clear daytime images,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+0d078bf9-8a4f-5977-9b83-f8c407913425,exams,ibm,ai-fundamentals,A parcel model will predict late delivery at dispa,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+14d4d370-03e8-5675-920c-607078f88e3f,exams,ibm,ai-fundamentals,A park service wants to estimate the number of bic,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+888b7103-bed7-5460-9f08-98bb86d73289,exams,ibm,ai-fundamentals,A photographer wants newly added images to have se,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+779603d1-3cda-510e-baca-1643411f15cb,exams,ibm,ai-fundamentals,A project combines relational inventory tables wit,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+70f79ba1-e7d3-5d21-8329-61c0677b0fd7,exams,ibm,ai-fundamentals,A public service expects rural residents to make m,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+0a46b5bf-b386-5525-958b-c848c4400826,exams,ibm,ai-fundamentals,A retailer wants to organize product photos using ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+3341c15b-f30b-5abc-8727-d693c747a637,exams,ibm,ai-fundamentals,A safety reviewer lowers a binary detector's posit,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+e409feb5-64ed-5176-b8ac-2e831d52f6fe,exams,ibm,ai-fundamentals,A school predicts daily cafeteria demand. The deve,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+f2829e33-2bc4-5652-842d-53ced4812530,exams,ibm,ai-fundamentals,"A simulated cart reaches its destination or fails,",data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+c5c2ae62-b822-510b-98ec-5580ec790709,exams,ibm,ai-fundamentals,A simulated robot earns points for quick deliverie,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+9664aaba-34d4-5f2d-8fed-6aea277da385,exams,ibm,ai-fundamentals,A spoken assistant recognizes written requests cor,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+d34bd31f-0b25-5ec5-a58d-8d70a2b33e05,exams,ibm,ai-fundamentals,A support application's language model recognizes ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+6137fed2-3468-5e34-bd20-4babc5c50a38,exams,ibm,ai-fundamentals,A team compares several model settings during deve,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+1bc02fd9-c470-56d7-a663-a2f3852fd495,exams,ibm,ai-fundamentals,A team defines both a refund intent and a shipment,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+1e41ed39-2024-5a01-a695-042d880858b7,exams,ibm,ai-fundamentals,A team discovers that copied versions of training ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+8f771962-7fd8-589f-bec8-7bce8bdb9de8,exams,ibm,ai-fundamentals,A team divides labeled images into separate traini,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+7b88f62f-2cb3-58cd-b27d-429b72d157fe,exams,ibm,ai-fundamentals,A team has restricted access to a training reposit,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+cb1033a3-68b7-57ae-a8b8-5d63019527ff,exams,ibm,ai-fundamentals,A team improves equality of opportunity for two gr,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+468feaf8-c60f-5ce2-a50a-f85714d86416,exams,ibm,ai-fundamentals,A team publishes only its model's accuracy percent,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+ea9a6386-6377-5530-bda5-c8d6f5415732,exams,ibm,ai-fundamentals,A trained model must score a large archive overnig,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+79302bdc-e067-59d6-91be-398abe586442,exams,ibm,ai-fundamentals,A travel chatbot receives only a destination in th,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+1d40752f-1ca5-5c3a-83e5-e974e7eb2bea,exams,ibm,ai-fundamentals,A wildlife detector finds 24 of the 30 evaluation ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+5ab2c6ab-de2c-5f2d-b842-ced015b2385a,exams,ibm,ai-fundamentals,After months of choosing model settings using the ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+4470b518-2ff4-51fd-843a-6723c56c3d5c,exams,ibm,ai-fundamentals,An AI project can collect extra personal data that,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+dbcb4022-c13a-5c39-9ef8-0ca65e8b751d,exams,ibm,ai-fundamentals,An accessibility team tests its trained classifier,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+36a48737-b4d5-526f-a838-c07f33e6a1c0,exams,ibm,ai-fundamentals,"An analytics team needs morning reports, a year of",data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+9c22fd12-a100-5df7-9ee3-3a057e0048b2,exams,ibm,ai-fundamentals,An appointment model uses booking lead time as an ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+665b9e3c-6850-5713-aa0c-d8d241034990,exams,ibm,ai-fundamentals,An archive needs to route photographs of handwritt,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+722a1ec2-ca3c-5f42-9528-48f6f673f372,exams,ibm,ai-fundamentals,An eligibility model approves genuinely qualified ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+bcfe3898-9089-5058-98d0-ef2f5d5206fe,exams,ibm,ai-fundamentals,An intent classifier confuses delivery complaints ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+17dd0104-7745-5e49-9b5b-55218cac5e6b,exams,ibm,ai-fundamentals,Before deploying a model to assist public service ,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
+664b1516-2892-5d65-922a-b4f071f65094,exams,ibm,ai-fundamentals,Two candidate models have the same training accura,data/seed-source/items/exams/exams.ibm.ai-fundamentals.json
 78109bac-a206-4fb4-9d86-88dbdd1de969,exams,nursing,fundamentals,How long should hands be washed with soap and wate,data/seed-source/items/exams/exams.nursing.fundamentals.json
 55a22603-300d-4e0f-b0c4-4a1610decd23,exams,nursing,fundamentals,"If soap and water are not available, what alcohol ",data/seed-source/items/exams/exams.nursing.fundamentals.json
 afb6f550-9944-463e-aa09-a838f5c5f56a,exams,nursing,fundamentals,"In most healthcare situations, what is CDC's prima",data/seed-source/items/exams/exams.nursing.fundamentals.json

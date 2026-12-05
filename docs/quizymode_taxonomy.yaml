@@ -98,6 +98,10 @@ exams:
       description: OpenAI Academy learning courses
       keywords:
         ai-foundations: Practice for the OpenAI Academy AI Foundations course assessment and workplace ChatGPT skills.
+    ibm:
+      description: IBM SkillsBuild learning credentials
+      keywords:
+        ai-fundamentals: Practice for the IBM SkillsBuild Artificial Intelligence Fundamentals learning credential and its foundational AI skills.
     anthropic:
       description: Claude certs
       keywords:
