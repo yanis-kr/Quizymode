@@ -67,3 +67,7 @@ Delivery snapshot protocol: first-party requests always send a positive DTO `exp
 ### Disabling cleanup
 
 Setting `Media__CleanupEnabled=false` (for example in the suspected-CSAM procedure in `docs/picture-policy.md`) stops the worker, so `QuizymodeMediaCleanupStalled` fires about 50 minutes later. Silence `alertname=QuizymodeMediaCleanupStalled` in Grafana for the length of the pause and remove the silence when cleanup is enabled again.
+
+### Notification policy and revert
+
+The `service=quizymode` child route of the Grafana notification policy sends to `quizymode-support` with `group_interval: 10m` and `repeat_interval: 6h` (set 2026-12-05, #1010), so a firing alert emails at most every 6 hours instead of every few minutes. Every rule carries `runbook_url` (the section of this file for that alert) and `dashboard_url` (dashboard `quizymode-media`). Policies are not in the repo. `PUT /api/v1/provisioning/policies` replaces the whole tree, so read the current policy first, change only the `service=quizymode` route, write it back, and read it again to confirm no other route changed. Manual revert: re-apply the policy and the rules saved from the read-back taken before the change (the Grafana Cloud API, or the rule's Edit page in the Grafana UI). The `Rollback` workflow does not revert live Grafana.
