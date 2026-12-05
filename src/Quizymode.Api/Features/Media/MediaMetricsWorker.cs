@@ -3,13 +3,16 @@ using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
 using Quizymode.Api.Shared.Models;
 namespace Quizymode.Api.Features.Media;
-internal sealed class MediaMetricsWorker(IServiceScopeFactory scopes, ILogger<MediaMetricsWorker> logger) : BackgroundService
+internal sealed class MediaMetricsWorker(IServiceScopeFactory scopes, ILogger<MediaMetricsWorker> logger, TimeProvider timeProvider) : BackgroundService
 {
+    internal static readonly TimeSpan StartupDelay = TimeSpan.FromSeconds(30);
+
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
         // Avoid database work during short-lived OpenAPI generation startup.
-        await Task.Delay(TimeSpan.FromSeconds(30), ct);
-        using PeriodicTimer timer = new(TimeSpan.FromMinutes(1));
+        await Task.Delay(StartupDelay, timeProvider, ct);
+        MediaMetrics.InitializeAlertSeries();
+        using PeriodicTimer timer = new(TimeSpan.FromMinutes(1), timeProvider);
         do
         {
             try

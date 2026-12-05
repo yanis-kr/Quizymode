@@ -1,10 +1,10 @@
-# Provisioned in Grafana Cloud (stack yaniskr) on 2026-11-13 for #637: folder "Quizymode", group "quizymode-media", uids qm-media-1 to qm-media-9 (same order as below). Datasource grafanacloud-prom. Notifications route by label service=quizymode to the email contact point quizymode-support (support@quizymode.com). Re-apply through the Grafana API or UI if these expressions change.
+# Provisioned in Grafana Cloud (stack yaniskr) on 2026-11-13 for #637: folder "Quizymode", group "quizymode-media", uids qm-media-1 to qm-media-11 (same order as below; qm-media-10 and qm-media-11 added 2026-12-05 for #1009). Datasource grafanacloud-prom. Grafana-only settings stay out of this file because promtool rejects unknown keys: every rule uses noDataState OK, execErrState Error, folder Quizymode and the uid above. Notifications route by label service=quizymode to the email contact point quizymode-support (support@quizymode.com). Re-apply through the Grafana API or UI if these expressions change.
 groups:
   - name: quizymode-media
     interval: 1m
     rules:
       - alert: QuizymodeMediaCleanupFailure
-        expr: sum(increase(quizymode_media_cleanup_total{outcome=~"retry|failure|missing"}[15m])) > 0
+        expr: sum(increase(quizymode_media_cleanup_total{outcome=~"retry|failure|missing"}[35m])) > 0
         for: 5m
         keep_firing_for: 20m
         labels: { severity: warning }
@@ -67,3 +67,17 @@ groups:
         annotations:
           summary: A picture was withdrawn
           description: Verify the prior delivery grant is gone within 300 seconds (AC 3.25.14).
+      - alert: QuizymodeMediaCleanupStalled
+        expr: sum(increase(quizymode_media_cleanup_total{outcome="run"}[45m])) == 0
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: Picture cleanup has not completed a run in 45 minutes
+          description: The cleanup worker runs every 15 minutes and counts one run outcome each time. Check it is enabled and scoped; silence this alert while Media__CleanupEnabled is false on purpose (docs/infra/MEDIA_OPERATIONS.md, Disabling cleanup).
+      - alert: QuizymodeMediaMetricsAbsent
+        expr: absent(quizymode_media_cleanup_backlog)
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: Picture metrics are missing from Prometheus
+          description: The always-present gauge quizymode_media_cleanup_backlog is gone, so the other media alerts cannot fire. Check the API is running and exporting metrics.
