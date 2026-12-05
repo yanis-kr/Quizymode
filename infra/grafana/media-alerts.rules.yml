@@ -6,6 +6,7 @@ groups:
       - alert: QuizymodeMediaCleanupFailure
         expr: sum(increase(quizymode_media_cleanup_total{outcome=~"retry|failure|missing"}[15m])) > 0
         for: 5m
+        keep_firing_for: 20m
         labels: { severity: warning }
         annotations:
           summary: Picture cleanup or reconciliation needs attention

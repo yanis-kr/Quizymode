@@ -2442,6 +2442,8 @@ Operators watch picture pipeline health in Grafana Cloud (stack `yaniskr`). The 
 - **AC 7.9.3** [Dev] [verify: unit] Metric tags are bounded. Counters use only `outcome`, `mode` or a stable problem code. No asset id, storage key, URL, user id or upload byte count is used as a metric tag (`MediaMetrics.cs`).
 - **AC 7.9.4** [Owner] [verify: api] The media log lines carry only identifiers, byte counts, dimensions, timings and cleanup counters. No EXIF, OCR text, user prose, bearer or signed URL, or picture bytes appear in a log line. Evidence: a Loki sample of 34 production media lines from 2026-11-13 recorded on #637, with the query `{service_name=~".+"} |~ "(?i)media"`.
 - **AC 7.9.5** [Dev] [verify: unit] With the durable switch `MediaControls.UploadsEnabled` off, an upload answers `503 Media.Disabled`. The same holds for the options switch `Media:UploadsEnabled=false`. The durable path is `MediaIngress.cs` and `MediaAdmission.cs`, and the tests are `DurableUploadSwitchOffReturns503Disabled` and `Upload_KillSwitchOff_Returns503Disabled`.
+- **AC 7.9.6** [Dev] [verify: unit] **Given** the picture bucket has no objects under the `normalized/` prefix and S3 returns a null object list, **when** the cleanup worker lists storage, **then** it receives an empty page and the run completes instead of failing with a null-reference error. The test is `S3Store_List_NullS3Objects_ReturnsEmptyPage`.
+- **AC 7.9.7** [Owner] [verify: api] The rule `QuizymodeMediaCleanupFailure` (`qm-media-1`) has `keep_firing_for` of 20 minutes, longer than the 15-minute cleanup period, so one failing run per cycle sends one Firing email and one Resolved email, not a pair every cycle.
 
 ### AC 7.10 AC verification gate, prod verification and generated evidence (#655)
 
