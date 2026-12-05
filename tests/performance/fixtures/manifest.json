@@ -1,0 +1,729 @@
+{
+ "manifestVersion": 1,
+ "seedRevision": "seed-dev:be524dc13512",
+ "source": {
+  "selection": "data/seed-dev/selection.json",
+  "collection": "data/seed-dev/collections/home-sample.json",
+  "items": "data/seed-source/items"
+ },
+ "counts": {
+  "items": 69,
+  "categories": 5,
+  "collections": 1
+ },
+ "category": {
+  "slug": "trivia",
+  "itemCount": 15
+ },
+ "nav": {
+  "l1": "general",
+  "itemCount": 5
+ },
+ "keyword": {
+  "name": "weird-animals",
+  "itemCount": 5
+ },
+ "search": {
+  "term": "Scotland",
+  "itemId": "9c536e25-e9e7-4356-b675-52d729469441"
+ },
+ "publicCollection": {
+  "id": "8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511",
+  "name": "Fun Trivia Facts",
+  "itemIds": [
+   "8fa4a171-1328-4e98-9048-c98edddaff2f",
+   "b9aaa60d-33ec-4b02-b313-3720665a01f9",
+   "ab50d87c-eb2a-4953-a34b-f2c6facaa139",
+   "9c536e25-e9e7-4356-b675-52d729469441",
+   "365b5b12-6803-48e9-b907-2b40c1d487f5"
+  ]
+ },
+ "privateCollection": {
+  "name": "perf-fixture-private",
+  "itemId": "8fa4a171-1328-4e98-9048-c98edddaff2f"
+ },
+ "items": [
+  {
+   "id": "017a87a1-fd3e-4420-9057-9e74791dae4c",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [],
+   "question": "Turning an AI's temperature setting up makes its answers more what?"
+  },
+  {
+   "id": "077de0f6-c191-4832-9732-bc53644405f6",
+   "category": "science",
+   "nav1": "anatomy",
+   "nav2": "cardio",
+   "keywords": [],
+   "question": "About how much blood does an adult body hold?"
+  },
+  {
+   "id": "0dc8f94e-c2b6-4ae1-a52f-39775d93c030",
+   "category": "trivia",
+   "nav1": "food-drink",
+   "nav2": "ingredients",
+   "keywords": [],
+   "question": "Botanically, a banana is a kind of what?"
+  },
+  {
+   "id": "0f6487a2-26b5-4d5e-b96d-3eb75ac26766",
+   "category": "trivia",
+   "nav1": "animals",
+   "nav2": "weird",
+   "keywords": [
+    "weird-animals",
+    "animal-trivia"
+   ],
+   "question": "Which mammal is covered in scales?"
+  },
+  {
+   "id": "112aaa0c-8594-4f6d-914e-ec4241632386",
+   "category": "history",
+   "nav1": "ancient",
+   "nav2": "egypt",
+   "keywords": [],
+   "question": "Tutankhamun became pharaoh at about what age?"
+  },
+  {
+   "id": "11ef4af5-6596-4329-861f-f6361c82309a",
+   "category": "history",
+   "nav1": "ancient",
+   "nav2": "egypt",
+   "keywords": [],
+   "question": "Our 365-day year goes back to a calendar used in which ancient land?"
+  },
+  {
+   "id": "16a7dafe-c714-5273-b81b-8fc007a39545",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "north-america"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "1c48ea8a-2ef3-4b88-ba4d-3d8597a83ab0",
+   "category": "science",
+   "nav1": "anatomy",
+   "nav2": "cardio",
+   "keywords": [],
+   "question": "How long does a red blood cell live?"
+  },
+  {
+   "id": "21b2fd34-a8f6-4d1c-9689-b574a7bd58bd",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "saturn",
+    "density",
+    "solar-system"
+   ],
+   "question": "Which planet is less dense than water, so it would float in a giant bathtub?"
+  },
+  {
+   "id": "264b2b45-f072-4ed0-a606-22e59a7bba9f",
+   "category": "trivia",
+   "nav1": "animals",
+   "nav2": "weird",
+   "keywords": [
+    "weird-animals",
+    "animal-trivia"
+   ],
+   "question": "What nickname is commonly used for a tardigrade?"
+  },
+  {
+   "id": "269730c1-266c-5ccc-b50c-49c37d1265ff",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "mixed",
+   "keywords": [
+    "asia"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "2769d58d-74a7-4a8a-8445-b9cf80301041",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "au",
+    "distance"
+   ],
+   "question": "What is an astronomical unit (AU) often used to mean?"
+  },
+  {
+   "id": "2b12ec96-5237-4ed8-be39-d61ae92d5cfc",
+   "category": "geography",
+   "nav1": "capitals",
+   "nav2": "world",
+   "keywords": [
+    "world",
+    "australia",
+    "oceania"
+   ],
+   "question": "What is the national capital of Australia?"
+  },
+  {
+   "id": "34340b15-8b3f-5bd4-ad55-83577d3ba29d",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "mixed",
+   "keywords": [
+    "africa"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "365b5b12-6803-48e9-b907-2b40c1d487f5",
+   "category": "trivia",
+   "nav1": "general",
+   "nav2": "mixed",
+   "keywords": [
+    "food",
+    "fun-facts"
+   ],
+   "question": "Which of these keeps for years in a sealed jar without going bad?"
+  },
+  {
+   "id": "373d0b76-e430-4689-b552-f271347a9291",
+   "category": "trivia",
+   "nav1": "animals",
+   "nav2": "weird",
+   "keywords": [
+    "weird-animals",
+    "animal-trivia"
+   ],
+   "question": "What does a platypus do that most mammals don't?"
+  },
+  {
+   "id": "3a9e238b-6bc2-4a7f-971b-c39af29af9ca",
+   "category": "geography",
+   "nav1": "capitals",
+   "nav2": "world",
+   "keywords": [
+    "world",
+    "malaysia",
+    "southeast-asia"
+   ],
+   "question": "What is the national capital of Malaysia?"
+  },
+  {
+   "id": "3bcac323-6e61-4e4a-96ae-2679e569d483",
+   "category": "trivia",
+   "nav1": "food-drink",
+   "nav2": "ingredients",
+   "keywords": [],
+   "question": "Botanically, a peanut is a kind of what?"
+  },
+  {
+   "id": "41a6951c-712a-4e2f-a875-6a39e13a4810",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [
+    "ai-ml",
+    "hallucination"
+   ],
+   "question": "When a chatbot confidently states something false as if it were fact, what is this called?"
+  },
+  {
+   "id": "48a317fd-34a2-41e1-9b54-a3fd5f247e69",
+   "category": "trivia",
+   "nav1": "animals",
+   "nav2": "weird",
+   "keywords": [
+    "weird-animals",
+    "animal-trivia"
+   ],
+   "question": "Mantis shrimp are famous for having an extremely powerful what?"
+  },
+  {
+   "id": "4a61330d-1644-5d98-af63-e2549d6dd88d",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "mixed",
+   "keywords": [
+    "africa"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "5219a5cb-6635-4371-b8d0-c89bf9fecf7b",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "solar-system",
+    "planets"
+   ],
+   "question": "Which planet is third from the Sun?"
+  },
+  {
+   "id": "55f5284c-950c-44c5-87ad-e7599be1c06d",
+   "category": "history",
+   "nav1": "ancient",
+   "nav2": "egypt",
+   "keywords": [],
+   "question": "For about how long was the Great Pyramid the tallest building on Earth?"
+  },
+  {
+   "id": "57724bac-d46e-46b3-a036-ec6ec520f08a",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [
+    "ai-ml",
+    "parameters",
+    "model-size"
+   ],
+   "question": "An AI model is described as \"7B\". What does it have 7 billion of?"
+  },
+  {
+   "id": "5985e875-e11b-45de-89c1-3b90e21e3251",
+   "category": "geography",
+   "nav1": "countries",
+   "nav2": "smallest",
+   "keywords": [],
+   "question": "Which Indian Ocean country is the lowest-lying on Earth?"
+  },
+  {
+   "id": "60e42a7f-3c48-46f9-a9e3-3c8fba1b3519",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "jupiter",
+    "mass"
+   ],
+   "question": "Which planet has the largest mass in the solar system?"
+  },
+  {
+   "id": "6496ede3-6dd5-4dba-ae69-248cfd9bb462",
+   "category": "trivia",
+   "nav1": "food-drink",
+   "nav2": "ingredients",
+   "keywords": [],
+   "question": "Which spice is usually the most expensive by weight?"
+  },
+  {
+   "id": "68a6fa13-c7dc-49c5-a303-468fc9743d24",
+   "category": "geography",
+   "nav1": "capitals",
+   "nav2": "world",
+   "keywords": [
+    "world",
+    "new-zealand",
+    "oceania"
+   ],
+   "question": "What is the national capital of New Zealand?"
+  },
+  {
+   "id": "6c3ff42f-fd1b-537f-b0b6-ebadb8645043",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "europe"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "76b3a580-d154-4af9-8e5c-c2601268befd",
+   "category": "trivia",
+   "nav1": "food-drink",
+   "nav2": "ingredients",
+   "keywords": [],
+   "question": "Chocolate is made from the seeds of which tree?"
+  },
+  {
+   "id": "779bcd24-b965-45d1-b977-9e10af5bdaa9",
+   "category": "geography",
+   "nav1": "countries",
+   "nav2": "smallest",
+   "keywords": [],
+   "question": "Which microstate inside Italy says it is the world's oldest republic?"
+  },
+  {
+   "id": "78f4f1a6-d489-4b4f-88fc-2f88f4fcb846",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "mars",
+    "sunset",
+    "atmosphere"
+   ],
+   "question": "What color do sunsets usually look on Mars?"
+  },
+  {
+   "id": "7e8b4f84-5964-497f-9d41-db0a523c3fa6",
+   "category": "trivia",
+   "nav1": "food-drink",
+   "nav2": "ingredients",
+   "keywords": [],
+   "question": "An almond is the seed of a fruit related to which fruit?"
+  },
+  {
+   "id": "7f5be752-5ab7-4be8-b344-8854624d49ff",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "sun",
+    "fusion"
+   ],
+   "question": "What is the Sun mainly composed of?"
+  },
+  {
+   "id": "7fb1fa16-cc89-4fdc-bf11-d61ddda1baa2",
+   "category": "science",
+   "nav1": "anatomy",
+   "nav2": "cardio",
+   "keywords": [],
+   "question": "What color is the blood inside your veins?"
+  },
+  {
+   "id": "81504ef0-e453-550e-ac87-bc64b8eeacd2",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "asia"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "8b5a2944-aee7-458d-b7af-a5368c28bf21",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "olympus-mons",
+    "volcanoes",
+    "planets"
+   ],
+   "question": "Olympus Mons, the largest volcano in the solar system, is found on which planet?"
+  },
+  {
+   "id": "8c6adcb5-a5e2-41e4-9002-40ed2bab01bf",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [
+    "ai-ml",
+    "chatgpt"
+   ],
+   "question": "Which company launched ChatGPT in November 2022?"
+  },
+  {
+   "id": "8e5d6692-4fdf-5899-b30e-61412b42f24f",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "asia"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "8fa4a171-1328-4e98-9048-c98edddaff2f",
+   "category": "trivia",
+   "nav1": "general",
+   "nav2": "mixed",
+   "keywords": [
+    "aviation",
+    "surprising-facts"
+   ],
+   "question": "What color is the \"black box\" flight recorder on most airplanes?"
+  },
+  {
+   "id": "90e317aa-75e6-4277-8968-8aab2b229c5f",
+   "category": "science",
+   "nav1": "anatomy",
+   "nav2": "cardio",
+   "keywords": [],
+   "question": "Which blood type is called the universal red-cell donor?"
+  },
+  {
+   "id": "94937873-ae1e-40ec-b1d3-492bfd68afc3",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [
+    "ai-ml",
+    "gpt",
+    "transformer"
+   ],
+   "question": "What does the T in GPT stand for?"
+  },
+  {
+   "id": "9c536e25-e9e7-4356-b675-52d729469441",
+   "category": "trivia",
+   "nav1": "general",
+   "nav2": "mixed",
+   "keywords": [
+    "countries",
+    "symbols"
+   ],
+   "question": "What is Scotland's national animal?"
+  },
+  {
+   "id": "9de65500-00b1-4e88-8263-3f26cef134ec",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "pluto",
+    "dwarf-planet"
+   ],
+   "question": "What is Pluto classified as today (common category)?"
+  },
+  {
+   "id": "a17c68c6-3dcc-5fd0-a160-d0d1713c743a",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "mixed",
+   "keywords": [
+    "europe"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "a6f37f13-d664-4188-8916-88aab37e6624",
+   "category": "science",
+   "nav1": "anatomy",
+   "nav2": "cardio",
+   "keywords": [],
+   "question": "About how many times does your heart beat in one day?"
+  },
+  {
+   "id": "ab50d87c-eb2a-4953-a34b-f2c6facaa139",
+   "category": "trivia",
+   "nav1": "general",
+   "nav2": "mixed",
+   "keywords": [
+    "space",
+    "planets"
+   ],
+   "question": "Which planet takes longer to spin once than to orbit the Sun?"
+  },
+  {
+   "id": "b1c03bb3-fa15-478a-b4ab-fac39548a4bd",
+   "category": "trivia",
+   "nav1": "animals",
+   "nav2": "weird",
+   "keywords": [
+    "weird-animals",
+    "animal-trivia"
+   ],
+   "question": "What body parts can an axolotl famously regrow?"
+  },
+  {
+   "id": "b9aaa60d-33ec-4b02-b313-3720665a01f9",
+   "category": "trivia",
+   "nav1": "general",
+   "nav2": "mixed",
+   "keywords": [
+    "animals",
+    "weird"
+   ],
+   "question": "Which animal's fingerprints are so like ours they could fool detectives?"
+  },
+  {
+   "id": "ba4208c8-67e4-4ab2-8645-2ce3d036372b",
+   "category": "geography",
+   "nav1": "countries",
+   "nav2": "smallest",
+   "keywords": [],
+   "question": "Which tiny coastal country is the most densely populated in the world?"
+  },
+  {
+   "id": "be088cf1-2e0f-4d04-8b8f-65f2f714e549",
+   "category": "geography",
+   "nav1": "countries",
+   "nav2": "smallest",
+   "keywords": [],
+   "question": "Which tiny Pacific country has no official capital city?"
+  },
+  {
+   "id": "c0d18bf6-a080-55da-870d-07edf541f15c",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "mixed",
+   "keywords": [
+    "asia"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "c1279928-f7df-4dc8-a356-6e6260b0b7ef",
+   "category": "geography",
+   "nav1": "countries",
+   "nav2": "smallest",
+   "keywords": [],
+   "question": "Which tiny Alpine country is one of only two doubly landlocked nations?"
+  },
+  {
+   "id": "c58f2bcc-c956-586b-99c8-f2ce40c48e14",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "mixed",
+   "keywords": [
+    "asia"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "cddfef48-46b3-43de-b53e-e0d16123123a",
+   "category": "history",
+   "nav1": "ancient",
+   "nav2": "egypt",
+   "keywords": [],
+   "question": "Who mostly built the Great Pyramid?"
+  },
+  {
+   "id": "cef69987-efe9-4dc8-a5d1-d0461a1d7ec6",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "comets",
+    "solar-wind"
+   ],
+   "question": "What is a comet’s icy tail generally pushed by?"
+  },
+  {
+   "id": "d039f82e-8338-53bd-b39f-92a9210034c2",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "south-america"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "d13327a4-7cda-4227-86d2-b94baf19a83d",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [],
+   "question": "How much text an AI model can consider at once is called its what?"
+  },
+  {
+   "id": "d79ea5ac-d73f-51ba-bf07-dc40663ef653",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "asia"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "d93c649a-551f-5987-ad82-df79a99411b4",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "mixed",
+   "keywords": [
+    "asia"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "e7e8eb01-8ae0-467a-b5e4-927c6a653c69",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [],
+   "question": "ChatGPT reads and writes text in small chunks called what?"
+  },
+  {
+   "id": "eed9eceb-f658-49eb-a533-d7e80a2833db",
+   "category": "geography",
+   "nav1": "countries",
+   "nav2": "smallest",
+   "keywords": [],
+   "question": "The world's smallest country sits entirely inside which city?"
+  },
+  {
+   "id": "f5ce94c5-fd5a-4806-b363-86fa96c0a4c6",
+   "category": "tech",
+   "nav1": "ai-ml",
+   "nav2": "llms",
+   "keywords": [
+    "ai-ml",
+    "llms"
+   ],
+   "question": "What does LLM stand for in AI?"
+  },
+  {
+   "id": "f7f1a513-0233-5b0b-b347-5bb68197b2be",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "europe"
+   ],
+   "question": "Which country's flag is this?"
+  },
+  {
+   "id": "f86006a4-97d6-4915-9613-8f318b6d4943",
+   "category": "geography",
+   "nav1": "capitals",
+   "nav2": "world",
+   "keywords": [
+    "world",
+    "indonesia",
+    "southeast-asia"
+   ],
+   "question": "What is the national capital of Indonesia?"
+  },
+  {
+   "id": "f8623c7c-a2cf-4eb8-b6f3-b248417d1261",
+   "category": "science",
+   "nav1": "astronomy",
+   "nav2": "solar-system",
+   "keywords": [
+    "asteroid-belt",
+    "orbits"
+   ],
+   "question": "What is the asteroid belt mostly between?"
+  },
+  {
+   "id": "fa6c1a27-fd3a-4900-a4c2-506bedeab535",
+   "category": "history",
+   "nav1": "ancient",
+   "nav2": "egypt",
+   "keywords": [],
+   "question": "Cleopatra lived closer in time to which of these events?"
+  },
+  {
+   "id": "fb37bfcf-7590-4bcf-bf4c-91630e11f035",
+   "category": "geography",
+   "nav1": "capitals",
+   "nav2": "world",
+   "keywords": [
+    "world",
+    "india",
+    "south-asia"
+   ],
+   "question": "What is the national capital of India?"
+  },
+  {
+   "id": "fd2b8567-91ce-58b6-a122-fc8f0cf89eb0",
+   "category": "geography",
+   "nav1": "flags",
+   "nav2": "countries",
+   "keywords": [
+    "north-america"
+   ],
+   "question": "Which country's flag is this?"
+  }
+ ]
+}
