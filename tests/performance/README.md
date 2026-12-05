@@ -1,0 +1,143 @@
+# API performance tests (k6)
+
+Repeatable, read-only API performance tests built on [Grafana k6](https://k6.io) (open source). They measure response
+latency (p50/p95/p99), throughput, HTTP/transport/content error rates and the highest sustained load step observed for a
+defined, versioned workload. Interpretation of results and optimisation hypotheses live in [FINDINGS.md](FINDINGS.md);
+measured runs are recorded in [BASELINES.md](BASELINES.md). Acceptance criteria: AC 7.20 in `docs/AC.md` (#998).
+
+## What runs
+
+`Run-PerfTest.mjs` is the single implementation (`Run-PerfTest.ps1` is a thin wrapper, the GitHub workflow calls the same
+file). It validates the input and guards (no traffic), verifies the fixture manifest, probes `/health`, provisions the local
+fixtures, then runs k6 (`k6/main.js`) and writes `summary.json` and `summary.md` (allowlisted fields only).
+
+| File | Purpose |
+|---|---|
+| `lib/config.mjs` | profiles, input validation, target allowlist, production guard, thresholds |
+| `lib/fixtures.mjs`, `fixtures/manifest.json` | fixture manifest (the `data/seed-dev` seed), verified against `data/seed-source` before traffic; local setup |
+| `lib/report.mjs` | allowlisted reports and secret redaction |
+| `k6/catalog.js`, `k6/checks.js` | versioned workload and pure content checks (also unit tested in Node) |
+| `k6/scenarios.js`, `k6/main.js` | the k6 script |
+
+Workload (v1): `GET /categories`, `/taxonomy`, `/featured`, `/items` (page sizes 10, 25, 50; category, navigation and
+keyword filters; `isRandom=true`), `/items/{id}`, `/search`, `/collections/discover`, `/collections/{id}`, the public
+collection's items, and the authenticated `GET /collections` as `perf-user`. Smoke adds one `pageSize=150` probe (the large-page
+limiter only counts pages above 100: 60 per 10 minutes). No analytics or mutation routes are called by the measured workload.
+Bump `WORKLOAD_VERSION` in `k6/catalog.js` whenever the workload changes, and only compare runs of the same version.
+
+## Profiles and inputs
+
+| Profile | Executor | Purpose |
+|---|---|---|
+| `smoke` | one VU runs the whole sequence once, paced by `--rate` (requests per second) | correctness probe: status, shape, fixture content |
+| `baseline` | `constant-arrival-rate`: `--rate` iterations/s for `--duration`, up to `--vus` VUs | fixed, comparable regression run |
+| `load` | one `constant-arrival-rate` run per step in `--steps` (iterations/s), each `--step-duration` | bounded steps, reports the highest step that met its thresholds |
+
+Options: `--profile`, `--target`, `--vus`, `--rate`, `--duration` (`90`, `90s`, `2m`), `--steps 5,10,15,20`, `--step-duration`,
+`--p95-ms` (per-scenario p95 threshold), `--error-rate`, `--max-requests`, `--run-id`, `--out-dir`, `--k6 <path>`,
+`--rate-limits-raised`, `--validate-only` (guards only, no requests). Unknown options are rejected.
+
+VUs versus arrival rate: `baseline` and `load` use an open model (a fixed arrival rate), so latency growth does not slow the offered
+load. k6 reuses up to `--vus` VUs; if every VU is busy when an iteration is due, k6 skips it and counts a **dropped iteration**.
+The report shows the **requested** rate next to the **achieved** requests/s and the dropped-iteration count; dropped iterations
+above 1% fail a threshold, because the generator or target could not keep up and the run is no longer the requested workload.
+Keep the same profile, rate, duration, VU limit, thresholds and workload version for regression comparisons.
+
+Rate limits: the workload must stay inside the existing limiters, per partition (one IP for anonymous reads): global 2400/min,
+search 120/min, large pages 60/10 min. The launcher rejects a run whose iteration rate exceeds 80% of the global limit or whose
+search share exceeds 80% of the search limit (about 23 iterations/s at the current weights). On a **disposable** stack the global
+limit can be raised (`RateLimits__Global__PermitLimit`, as `performance.yml` does) and `--rate-limits-raised` passed; the search
+limit is hard-coded and cannot be raised.
+
+Thresholds (defaults): p95 per scenario (smoke 1500 ms, baseline 800 ms, load 1000 ms), HTTP/transport error rate (smoke 0, others 1%),
+content failures always 0, at least one sample for every scenario, dropped iterations at most 1%. Baseline, load and production runs
+abort early on a sustained latency or error breach. A run with no required samples fails (exit 4 when k6 exits 0).
+
+Exit codes: the k6 exit code when k6 fails (99 threshold, 108 script abort), 2 rejected input or guard (before any request),
+3 setup, fixture, k6 or health failure, 4 no samples.
+
+## Install and run (PowerShell)
+
+1. Install k6 2.4.0 (the version CI pins): `winget install --id GrafanaLabs.k6 --version 2.4.0` (Windows),
+   `brew install k6` or the [release archive](https://github.com/grafana/k6/releases/tag/v2.4.0). Node 22+ is required.
+2. Start a disposable Development stack with the DevTest scheme (never point it at a shared database):
+
+   ```powershell
+   docker run -d --name qm-perf-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=quizymode -p 5432:5432 postgres:16
+   $env:ASPNETCORE_ENVIRONMENT = 'Development'
+   $env:Authentication__DevTest__Enabled = 'true'
+   $env:ASPNETCORE_URLS = 'https://127.0.0.1:8082'
+   $env:ConnectionStrings__PostgreSQL = 'Host=127.0.0.1;Port=5432;Database=quizymode;Username=postgres;Password=postgres'
+   dotnet run --no-launch-profile --project src/Quizymode.Api/Quizymode.Api.csproj -c Release
+   ```
+
+   Setting `ConnectionStrings__PostgreSQL` explicitly stops a user-secrets connection string from pointing the run at another database. Use `127.0.0.1`, not `localhost`, for the database and for `--target` on Windows: `localhost` tries IPv6 `::1` first and stalls about 2 s before falling back, which produced spurious early aborts on the abort-on-fail p95 thresholds.
+3. Run:
+
+   ```powershell
+   ./tests/performance/Run-PerfTest.ps1 --profile smoke --target https://127.0.0.1:8082
+   ./tests/performance/Run-PerfTest.ps1 --profile baseline --target https://127.0.0.1:8082 --rate 10 --duration 2m
+   ./tests/performance/Run-PerfTest.ps1 --profile load --target https://127.0.0.1:8082 --steps 5,10,15,20 --step-duration 30s
+   ```
+
+   Reports land in `tests/performance/results/<run-id>/` (git-ignored) unless `--out-dir` is given. Run smoke first as the
+   warm-up, then record baselines (see BASELINES.md).
+
+The launcher creates `perf-user`'s private fixture collection and flags `perf-user` internal through the DevTest admin identity
+`perf-setup-admin`, outside the measured workload. DevTest exists only in a Development host with
+`Authentication:DevTest:Enabled=true`.
+
+## GitHub Actions
+
+`.github/workflows/performance.yml` runs only on `workflow_dispatch`: never on push, pull request, release, deploy or schedule, and
+nothing depends on it. It starts a runner-local Postgres and API (as the `e2e` job in `ci.yml` does, without Playwright or Vite),
+installs k6 2.4.0 with a checksum check, runs the launcher and uploads `summary.json` and `summary.md` with `if: always()`.
+The k6 exit status fails the job. Once the workflow is on the default branch:
+
+```bash
+gh workflow run performance.yml -f profile=smoke
+gh workflow run performance.yml -f profile=baseline -f rate=10 -f duration=2m -f p95_ms=800
+gh workflow run performance.yml -f profile=load -f steps=5,10,15,20 -f step_duration=30s
+gh workflow run performance.yml -f profile=smoke -f p95_ms=1        # deliberate threshold failure
+gh run list --workflow performance.yml --limit 5
+gh run download <run-id> -n perf-summary-<run-id>-1
+```
+
+Or use Actions, Performance (k6), Run workflow. Hosted runners are shared and noisy: compare baselines recorded on the same runner
+class, and treat the first run after a cold start separately.
+
+## Production guardrails (production is DISABLED)
+
+`lib/config.mjs` allows production only as an opted-in `smoke` run (`--allow-production`) with an exact approved HTTPS origin, no
+redirects, 1 VU, at most 1 request per second, 60 seconds, a hard ceiling of 60 requests including the health probe, fixed
+thresholds that abort on the first breach, no k6/threshold/insecure overrides, and a short-lived Cognito bearer token for a
+pre-provisioned non-admin account in `PERF_BEARER_TOKEN` (missing token: exit 2 before any request). The approved-origin list and the
+four prerequisite flags are constants in `APPROVALS`; today the list is empty, so any production target is rejected as unknown.
+Before enabling production, verify and then record each prerequisite: the account is flagged internal; its email is covered by
+`AuditLogs:ExcludedEmails` (#977); synthetic traffic stays out of audience reports (ordinary-traffic control on an isolated
+stack); read-only production configuration evidence. Any Actions production path additionally needs a protected environment with
+maintainer approval and serialized dispatches. Unexpected 401/403, 429 or availability failures stop production traffic at once.
+Deployed-version verification for production is not implemented yet and is part of that enablement work.
+
+## Traffic classification
+
+Every request sends `User-Agent: ... QuizymodeE2E/k6` (recognised by `TrafficClassifier`, so hits are `automated`) and
+`X-Run-Id: <run id>` (the run id is `perf-<UTC time>-<random>` or `--run-id`, limited to `[A-Za-z0-9._-]` and 40 characters). The
+authenticated user-upsert middleware still runs on `GET /collections`; `perf-user` is flagged internal, which excludes it from
+analytics reports. Operational telemetry (Grafana, logs) still sees the traffic, which is what correlation in FINDINGS.md relies on.
+
+## Audit-report exclusion
+
+Internal-user exclusion (analytics) works from the `perf-user` flag the setup sets. The admin audit-report exclusion is a separate
+mechanism: it needs a configured email in `AuditLogs:ExcludedEmails` (#977). The DevTest identity `perf-user` has no email, so on the
+isolated stack its activity appears in audit logs unless that setting covers it; for a real account (production), the email must be
+configured and verified first. See [EVIDENCE.md](EVIDENCE.md) for the classification evidence recorded so far.
+
+## Tests
+
+```bash
+node --test scripts/tests/perf-config.test.mjs scripts/tests/perf-runner.test.mjs
+```
+
+The tests use a fake k6 executable and a fake local API (zero outbound requests on rejection); one test runs the real k6 against
+the fake API when k6 is installed.

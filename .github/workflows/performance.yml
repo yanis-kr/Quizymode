@@ -1,0 +1,145 @@
+name: Performance (k6)
+
+# #998: API performance tests with Grafana k6. Started by hand only (Actions UI or `gh workflow run performance.yml`), never by a
+# push, pull request, release, deploy or schedule. It runs against a runner-local disposable Development API and Postgres
+# (the same setup as the ci.yml e2e job, without Playwright or Vite). There is NO production path: production stays disabled
+# in tests/performance/lib/config.mjs until its prerequisites are verified, and any future production dispatch needs a
+# protected environment with maintainer approval.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Workload profile
+        type: choice
+        options: [smoke, baseline, load]
+        default: smoke
+      vus:
+        description: Maximum VUs (baseline and load)
+        type: string
+        default: "50"
+      rate:
+        description: Iterations per second (baseline)
+        type: string
+        default: "10"
+      duration:
+        description: Duration, for example 2m (baseline)
+        type: string
+        default: "2m"
+      steps:
+        description: Comma-separated iterations per second, one step each (load)
+        type: string
+        default: "5,10,15,20"
+      step_duration:
+        description: Duration of each load step
+        type: string
+        default: "30s"
+      p95_ms:
+        description: Per-scenario p95 latency threshold in ms (use 1 to force a threshold failure)
+        type: string
+        default: "1000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance
+  cancel-in-progress: false
+
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: quizymode
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Install k6 (pinned)
+        env:
+          K6_VERSION: "2.4.0"
+        run: |
+          set -euo pipefail
+          base="https://github.com/grafana/k6/releases/download/v${K6_VERSION}"
+          archive="k6-v${K6_VERSION}-linux-amd64.tar.gz"
+          curl -fsSL -o "${archive}" "${base}/${archive}"
+          curl -fsSL -o checksums.txt "${base}/k6-v${K6_VERSION}-checksums.txt"
+          grep " ${archive}\$" checksums.txt | sha256sum -c -
+          tar -xzf "${archive}"
+          sudo install "k6-v${K6_VERSION}-linux-amd64/k6" /usr/local/bin/k6
+          k6 version
+
+      - name: Create HTTPS dev certificate
+        run: dotnet dev-certs https
+
+      - name: Start API in Development (DevTest scheme on)
+        env:
+          ASPNETCORE_ENVIRONMENT: Development
+          Authentication__DevTest__Enabled: "true"
+          ASPNETCORE_URLS: https://localhost:8082
+          APP_Authentication__Cognito__Authority: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_CIDUMMY
+          APP_Authentication__Cognito__ClientId: ci-dummy
+          # The default load steps stay inside the limiter budgets; this disposable stack may raise the global limit for bigger steps.
+          RateLimits__Global__PermitLimit: "100000"
+        run: |
+          dotnet run --no-launch-profile --project src/Quizymode.Api/Quizymode.Api.csproj -c Release > api.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sk https://localhost:8082/health | grep -q Healthy; then echo "API healthy"; exit 0; fi
+            sleep 2
+          done
+          echo "API did not become healthy"; tail -n 80 api.log; exit 1
+
+      - name: Run k6 workload
+        env:
+          PERF_PROFILE: ${{ inputs.profile }}
+          PERF_VUS: ${{ inputs.vus }}
+          PERF_RATE: ${{ inputs.rate }}
+          PERF_DURATION: ${{ inputs.duration }}
+          PERF_STEPS: ${{ inputs.steps }}
+          PERF_STEP_DURATION: ${{ inputs.step_duration }}
+          PERF_P95_MS: ${{ inputs.p95_ms }}
+          PERF_RUN_ID: gha-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          args=(--profile "${PERF_PROFILE}" --target https://localhost:8082 --run-id "${PERF_RUN_ID}" --p95-ms "${PERF_P95_MS}" --out-dir perf-results)
+          case "${PERF_PROFILE}" in
+            baseline) args+=(--vus "${PERF_VUS}" --rate "${PERF_RATE}" --duration "${PERF_DURATION}") ;;
+            load) args+=(--vus "${PERF_VUS}" --steps "${PERF_STEPS}" --step-duration "${PERF_STEP_DURATION}") ;;
+          esac
+          # The launcher exits with the k6 exit code, so a threshold failure fails this step; the upload step still runs (if: always()).
+          node tests/performance/Run-PerfTest.mjs "${args[@]}"
+
+      - name: Upload allowlisted summaries
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: perf-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            perf-results/summary.json
+            perf-results/summary.md
+          if-no-files-found: warn
+          retention-days: 30
