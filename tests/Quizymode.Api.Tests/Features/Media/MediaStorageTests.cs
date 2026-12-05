@@ -264,6 +264,20 @@ public sealed class MediaStorageTests : IDisposable
             .Should().ThrowAsync<MediaStorageException>();
     }
 
+    [Fact]
+    public async Task S3Store_List_NullS3Objects_ReturnsEmptyPage()
+    {
+        Mock<IAmazonS3> client = new();
+        client.Setup(c => c.ListObjectsV2Async(It.IsAny<Amazon.S3.Model.ListObjectsV2Request>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new Amazon.S3.Model.ListObjectsV2Response { S3Objects = null });
+        using S3MediaObjectStore store = new(client.Object, "quizymode-media-prod");
+
+        MediaObjectPage page = await store.ListAsync(null, CancellationToken.None);
+
+        page.Objects.Should().BeEmpty();
+        page.ContinuationToken.Should().BeNull();
+    }
+
     private static S3MediaObjectStore StubS3(System.Net.HttpStatusCode status, string errorCode)
     {
         Moq.Mock<IAmazonS3> client = new();
