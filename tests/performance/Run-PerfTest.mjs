@@ -8,6 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ConfigError, PRODUCTION_LIMITS, USER_AGENT, buildExecutor, buildThresholds, parseArgs, resolveConfig } from "./lib/config.mjs";
 import { devTestHeader, loadManifest, provisionLocalFixtures, verifyFixtures } from "./lib/fixtures.mjs";
+import { stressMain } from "./lib/prod-stress.mjs";
 import { request } from "./lib/http.mjs";
 import { buildStepResult, buildSummary, redact, renderMarkdown, stepStatus, writeReports } from "./lib/report.mjs";
 
@@ -83,6 +84,10 @@ async function runK6({ k6Path, config, manifest, runtime, rate, durationSeconds,
 }
 
 export async function main(argv, env = process.env) {
+  // The prod-stress profile is a separate, self-contained path: it reads nothing from the environment and never reaches k6.
+  if (argv.some((a, i) => a === "--profile=prod-stress" || (a === "--profile" && argv[i + 1] === "prod-stress"))) {
+    return stressMain(argv);
+  }
   let config;
   try {
     config = resolveConfig(parseArgs(argv), { env });
