@@ -54,9 +54,9 @@ internal interface IStudyGuideTextExtractor
 /// <summary>
 /// Pure text extraction for study guide uploads. PDFs are read with PdfPig (content-order text per page, repeated
 /// headers/footers and bare page numbers removed, scans rejected); DOCX and PPTX are read with the Open XML SDK
-/// (read-only, no macros are ever executed, zip entry sizes are checked first); anything else must be valid UTF-8 text.
+/// (read-only, no macros are ever executed, actual decompressed bytes are bounded first); anything else must be valid UTF-8 text.
 /// </summary>
-internal sealed partial class StudyGuideTextExtractor(IOptions<StudyGuideDocumentOptions> options) : IStudyGuideTextExtractor
+internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
 {
     private const int ScannedPageMinChars = 40;
     private const int MaxHeaderFooterLineLength = 150;
@@ -64,7 +64,26 @@ internal sealed partial class StudyGuideTextExtractor(IOptions<StudyGuideDocumen
 
     private static readonly UTF8Encoding StrictUtf8 = new(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
 
-    private readonly StudyGuideDocumentOptions _options = options.Value;
+    private readonly StudyGuideDocumentOptions _options;
+    private readonly StudyGuideExtractionSlots _slots;
+    private readonly Func<byte[], CancellationToken, Result<ExtractedDocument>> _extract;
+    private readonly ILogger<StudyGuideTextExtractor>? _logger;
+
+    public StudyGuideTextExtractor(IOptions<StudyGuideDocumentOptions> options, ILogger<StudyGuideTextExtractor>? logger = null)
+        : this(options, logger, null)
+    {
+    }
+
+    internal StudyGuideTextExtractor(
+        IOptions<StudyGuideDocumentOptions> options,
+        ILogger<StudyGuideTextExtractor>? logger,
+        Func<byte[], CancellationToken, Result<ExtractedDocument>>? extract)
+    {
+        _options = options.Value;
+        _slots = new StudyGuideExtractionSlots(Math.Max(1, _options.MaxConcurrentExtractions));
+        _extract = extract ?? Extract;
+        _logger = logger;
+    }
 
     public async Task<Result<ExtractedDocument>> ExtractAsync(byte[] content, CancellationToken cancellationToken)
     {
@@ -78,13 +97,13 @@ internal sealed partial class StudyGuideTextExtractor(IOptions<StudyGuideDocumen
             return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.FileTooLarge(_options.MaxFileBytes));
         }
 
-        using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        timeout.CancelAfter(TimeSpan.FromSeconds(Math.Max(1, _options.ExtractionTimeoutSeconds)));
-        CancellationToken token = timeout.Token;
-
         try
         {
-            return await Task.Run(() => Extract(content, token), token);
+            return await _slots.RunAsync(
+                token => _extract(content, token),
+                TimeSpan.FromSeconds(Math.Max(1, _options.ExtractionTimeoutSeconds)),
+                cancellationToken,
+                () => _logger?.LogWarning("A study-guide extraction worker failed after its caller stopped waiting."));
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
@@ -104,6 +123,11 @@ internal sealed partial class StudyGuideTextExtractor(IOptions<StudyGuideDocumen
         if (IsZip(content))
         {
             return Guard(() => ExtractOpenXml(content, cancellationToken));
+        }
+
+        if (StudyGuideEncryptedOffice.IsEncryptedPackage(content, cancellationToken))
+        {
+            return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.Unreadable);
         }
 
         string? text = TryDecodeText(content);
@@ -202,17 +226,16 @@ internal sealed partial class StudyGuideTextExtractor(IOptions<StudyGuideDocumen
                 return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.Unreadable);
             }
 
-            long uncompressed = 0;
+            if (StudyGuideZipScan.CountInflatedBytes(content, archive.Entries.Count, _options.MaxDecompressedBytes, cancellationToken)
+                > _options.MaxDecompressedBytes)
+            {
+                return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.FileTooLarge(_options.MaxFileBytes));
+            }
+
             bool hasWord = false;
             bool hasPresentation = false;
             foreach (ZipArchiveEntry entry in archive.Entries)
             {
-                uncompressed += entry.Length;
-                if (uncompressed > _options.MaxDecompressedBytes)
-                {
-                    return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.FileTooLarge(_options.MaxFileBytes));
-                }
-
                 hasWord |= string.Equals(entry.FullName, "word/document.xml", StringComparison.OrdinalIgnoreCase);
                 hasPresentation |= string.Equals(entry.FullName, "ppt/presentation.xml", StringComparison.OrdinalIgnoreCase);
             }

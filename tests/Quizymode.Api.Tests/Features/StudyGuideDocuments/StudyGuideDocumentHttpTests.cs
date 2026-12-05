@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Features.StudyGuideDocuments;
+using Quizymode.Api.Features.StudyGuideDocuments.Extraction;
 using Quizymode.Api.Services;
 using Quizymode.Api.Services.Taxonomy;
 using Quizymode.Api.Tests.TestFixtures;
@@ -24,6 +25,7 @@ public sealed class StudyGuideDocumentHttpTests : ItemTestFixture, IAsyncLifetim
     private static readonly string[] AdminGroups = ["Admins"];
 
     private JwtHttpTestHost _host = null!;
+    private IStudyGuideTextExtractor? _controlledExtractor;
 
     public async Task InitializeAsync()
     {
@@ -42,6 +44,11 @@ public sealed class StudyGuideDocumentHttpTests : ItemTestFixture, IAsyncLifetim
             services =>
             {
                 new CreateStudyGuideDocument.FeatureRegistration().AddToServiceCollection(services, configuration);
+                services.AddSingleton<IStudyGuideTextExtractor>(provider => _controlledExtractor
+                    ?? new StudyGuideTextExtractor(
+                        provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<Quizymode.Api.Shared.Options.StudyGuideDocumentOptions>>(),
+                        provider.GetRequiredService<Microsoft.Extensions.Logging.ILogger<StudyGuideTextExtractor>>()));
+
                 new AdminLlmProviders.FeatureRegistration().AddToServiceCollection(services, configuration);
                 services.AddSingleton(StudyGuideTestData.Moderation());
                 services.AddSingleton(TaxonomyRegistry);
@@ -117,6 +124,28 @@ public sealed class StudyGuideDocumentHttpTests : ItemTestFixture, IAsyncLifetim
         config.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         list.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         create.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
+    [Fact]
+    public async Task Upload_WhenExtractionDeadlineExpires_ReturnsSafeHttp400()
+    {
+        using ControlledStudyGuideExtraction controlled = new();
+        _controlledExtractor = controlled.Extractor;
+        Task<HttpResponseMessage> uploading = SendAsync(HttpMethod.Post, "/study-guides/documents", Token("timeout-owner"),
+            Upload(StudyGuideTestData.Bytes("Ordinary small notes.")));
+        try
+        {
+            await controlled.Started.WaitAsync(TimeSpan.FromSeconds(5));
+            using HttpResponseMessage response = await uploading.WaitAsync(TimeSpan.FromSeconds(5));
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            using JsonDocument problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            problem.RootElement.GetProperty("title").GetString().Should().Be("StudyGuideDocument.ExtractionTimeout");
+            controlled.Calls.Should().Be(1);
+        }
+        finally
+        {
+            controlled.Release();
+        }
     }
 
     [Fact]

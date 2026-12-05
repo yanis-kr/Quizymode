@@ -16,6 +16,8 @@ internal sealed record class StudyGuideDocumentOptions
 
     public int ExtractionTimeoutSeconds { get; set; } = 30;
 
+    public int MaxConcurrentExtractions { get; set; } = 2;
+
     public long MaxDecompressedBytes { get; set; } = 100L * 1024 * 1024;
 
     public int SectionTargetBytes { get; set; } = 8_192;

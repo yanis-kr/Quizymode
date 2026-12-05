@@ -1,9 +1,13 @@
 using System.Text;
+using System.IO.Compression;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Quizymode.Api.Features.StudyGuideDocuments;
 using Quizymode.Api.Features.StudyGuideDocuments.Extraction;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Options;
+using Quizymode.Api.Tests.TestFixtures;
 using Xunit;
 
 namespace Quizymode.Api.Tests.Features.StudyGuideDocuments;
@@ -132,6 +136,68 @@ public sealed class StudyGuideExtractionTests
     }
 
     [Fact]
+    public async Task Zip64Docx_CountsEntryBytesAndExtractsText()
+    {
+        // A normal three-entry DOCX packaged by bsdtar --options zip:zip64.
+        byte[] content = Convert.FromBase64String(
+            "UEsDBC0ACAAIAA1mg10AAAAAAAAAAAAAAAATACAAW0NvbnRlbnRfVHlwZXNdLnhtbHV4CwABBAAAAAAEAAAAAFVUDQAHe7kRa3u5" +
+            "EWt7uRFrlZC9UsMwDMdfxaeVSxwYOI5L0oGPERjKA+hsJfHVln2WW9q3x2mhAxuj/f/4Seo3x+DVgbK4yAPcth0oYhOt43mAz+1r" +
+            "8wBKCrJFH5kGOJHAZuy3p0SiapZlgKWU9Ki1mIUCShsTcVWmmAOW+syzTmh2OJO+67p7bSIX4tKUtQPG/pkm3PuiXo71+zJHJi+g" +
+            "ni7GlTUApuSdwVJ1fWD7h9L8ENqaPHtkcUluqgH02L/XBbOzpD4wlzcMtU5/xWy1jWYfKqJdjf/ixWlyhq75tS3laEikXi749qoE" +
+            "dPw7hz6fbfwGUEsHCJaw3S7kAAAAAAAAAHUBAAAAAAAAUEsDBC0ACAAIAA1mg10AAAAAAAAAAAAAAAALACAAX3JlbHMvLnJlbHN1" +
+            "eAsAAQQAAAAABAAAAABVVA0AB3u5EWt7uRFre7kRa43POw7CMAwG4KtE3mlaBoRQ0y4IqSsqB7ASN61oHkrCo7cnAwNFDIy2f3+W" +
+            "6/ZpZnanECdnBVRFCYysdGqyWsClP232wGJCq3B2lgQsFKFt6jPNmPJKHCcfWTZsFDCm5A+cRzmSwVg4TzZPBhcMplwGzT3KK2ri" +
+            "27Lc8fBpwNpknRIQOlUB6xdP/9huGCZJRydvhmz6ceIrkWUMmpKAhwuKq3e7yCzwpuarF5sXUEsHCJv9N+qtAAAAAAAAACkBAAAA" +
+            "AAAAUEsDBC0ACAAIAA1mg10AAAAAAAAAAAAAAAARACAAd29yZC9kb2N1bWVudC54bWx1eAsAAQQAAAAABAAAAABVVA0AB3u5EWt7" +
+            "uRFre7kRa0WOMQ7CMAxFrxJlpykMCFVt2TgBiDlNTKnU2JGdUrg9SRlYnvVl++m353eY1QtYJsJO76taK0BHfsKx07frZXfSSpJF" +
+            "b2dC6PQHRJ/7dm08uSUAJpUFKM3a6WdKsTFG3BOClYoiYN49iINNOfJoVmIfmRyIZH+YzaGujybYCXVRDuQ/ZcYCLkj93SZgNYCj" +
+            "AKJeNhIrv3B+V7Alm3LzqjXluJA3xo0/ofmX7b9QSwcI2Xxy56wAAAAAAAAA8AAAAAAAAABQSwECLQMtAAgACAANZoNdlrDdLuQA" +
+            "AAB1AQAAEwAYAAAAAAAAAAAAtoEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHV4CwABBAAAAAAEAAAAAFVUBQABe7kRa1BLAQItAy0A" +
+            "CAAIAA1mg12b/TfqrQAAACkBAAALABgAAAAAAAAAAAC2gU0BAABfcmVscy8ucmVsc3V4CwABBAAAAAAEAAAAAFVUBQABe7kRa1BL" +
+            "AQItAy0ACAAIAA1mg13ZfHLnrAAAAPAAAAARABgAAAAAAAAAAAC2gVsCAAB3b3JkL2RvY3VtZW50LnhtbHV4CwABBAAAAAAEAAAA" +
+            "AFVUBQABe7kRa1BLBgYsAAAAAAAAAC0ALQAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAABAQAAAAAAAG4DAAAAAAAAUEsGBwAAAABv" +
+            "BAAAAAAAAAEAAABQSwUGAAAAAAMAAwABAQAAbgMAAAAA");
+        using MemoryStream stream = new(content, writable: false);
+        using ZipArchive archive = new(stream, ZipArchiveMode.Read);
+        long total = archive.Entries.Sum(entry => entry.Length);
+
+        StudyGuideZipScan.CountInflatedBytes(content, archive.Entries.Count, total, CancellationToken.None)
+            .Should().Be(total);
+        Result<ExtractedDocument> result = await StudyGuideTestData.Extractor().ExtractAsync(content, CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue(result.IsFailure ? result.Error.Description : null);
+        result.Value.FileType.Should().Be(StudyGuideFileTypes.Docx);
+        result.Value.FullText.Should().Contain("Water becomes vapor during evaporation.");
+    }
+
+    [Fact]
+    public async Task PasswordEncryptedOfficeZip_IsUnreadable()
+    {
+        // The same normal DOCX packaged with bsdtar ZIP encryption and password ordinary-test-password.
+        byte[] content = Convert.FromBase64String(
+            "UEsDBBQACQAIAA1mg10AAAAAAAAAAAAAAAATACAAW0NvbnRlbnRfVHlwZXNdLnhtbHV4CwABBAAAAAAEAAAAAFVUDQAHe7kRa3u5" +
+            "EWt7uRFr3/2lS9z/KmZSo42ywSWxWHqYoYkqTBGOdxKEIQtU+cPXijPcklAhz4qOVkOYyL0t6Eqc9xXCxM96kcVAbVopWi71bWHS" +
+            "hWbBHuvBPeH64UHAHx2QZFsO6N319dOI5i/SpX/H3XWevR5zY7BA/9ydqzrE0PcDJHWRiQ6dBwKruBKoYp0MxR0TWbWhwplE/FTz" +
+            "aCYGVKy11Ppqp99ACIdeKyVMks15tnwzm+8KMaL1pGboSaLMmN9haA3eVcKpdQYpw9dEQpTV5d5f6FNPwzS17ln5jtVGD6FVTaAX" +
+            "fxejhUeq8iGwWO3vKJTinmTpEjDrUEsHCJaw3S7wAAAAdQEAAFBLAwQUAAkACAANZoNdAAAAAAAAAAAAAAAACwAgAF9yZWxzLy5y" +
+            "ZWxzdXgLAAEEAAAAAAQAAAAAVVQNAAd7uRFre7kRa3u5EWsLEhrPrWsMvY44NKm/q0HDcFa4NjGx7ANwzAEBS5dyMRSNutisLsJC" +
+            "cTMi9Pb2XPuAeaMRV7GFunCydxtZ9U7V2U6zG4Xnm4QpZ+XUF8HAmKAJrqrwEGk9GkwQbCxKs6IAMRNEGkfdlFWhgx4kFuBR1HyL" +
+            "th8qCaxR/FPufGpkXDYQmkFdI92PRRjw1q06zGVSNYbuFIQC5sWy6TEngq5OdveHFbHlvoVUpapQ0YpY/ozElvUcqWibNFBLBwib" +
+            "/TfquQAAACkBAABQSwMEFAAJAAgADWaDXQAAAAAAAAAAAAAAABEAIAB3b3JkL2RvY3VtZW50LnhtbHV4CwABBAAAAAAEAAAAAFVU" +
+            "DQAHe7kRa3u5EWt7uRFr/yT40QPJ1KgtN/HgtI4JVeEtHNLarleOOAp7QabHYZeCAV2PLu/7r6dAgCyc2W04rjQvdc6vmmMtQ5Xx" +
+            "6kyD1jfgfr1p+Y4R0PvY705sjtR3SK5Wco5zn+VE8sKFIWF6ffyiuEPZ65q8VhkCJ7PiLYUHipd3rBYsc6L3lmVOIlmLv0G5WaFS" +
+            "y3W4U99IgHFohE7q8w9e3pvcNYk8tek5+Akv15tha4zHA0BwDYA0r6pmTIYDIUhV1FBLBwjZfHLnuAAAAPAAAABQSwECFAMUAAkA" +
+            "CAANZoNdlrDdLvAAAAB1AQAAEwAYAAAAAAAAAAAAtoEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHV4CwABBAAAAAAEAAAAAFVUBQAB" +
+            "e7kRa1BLAQIUAxQACQAIAA1mg12b/TfquQAAACkBAAALABgAAAAAAAAAAAC2gVEBAABfcmVscy8ucmVsc3V4CwABBAAAAAAEAAAA" +
+            "AFVUBQABe7kRa1BLAQIUAxQACQAIAA1mg13ZfHLnuAAAAPAAAAARABgAAAAAAAAAAAC2gWMCAAB3b3JkL2RvY3VtZW50LnhtbHV4" +
+            "CwABBAAAAAAEAAAAAFVUBQABe7kRa1BLBQYAAAAAAwADAAEBAAB6AwAAAAA=");
+
+        Result<ExtractedDocument> result = await StudyGuideTestData.Extractor().ExtractAsync(content, CancellationToken.None);
+
+        result.Error.Should().Be(StudyGuideDocumentErrors.Unreadable);
+    }
+
+    [Fact]
     public async Task ZipExpandingBeyondLimit_IsRejected()
     {
         byte[] docx = StudyGuideFixtures.Docx("Some text that expands a little when unzipped.");
@@ -140,6 +206,98 @@ public sealed class StudyGuideExtractionTests
             .ExtractAsync(docx, CancellationToken.None);
 
         result.Error.Code.Should().Be("StudyGuideDocument.FileTooLarge");
+    }
+
+    [Theory]
+    [InlineData(false, -1)]
+    [InlineData(false, 0)]
+    [InlineData(false, 1)]
+    [InlineData(true, -1)]
+    [InlineData(true, 0)]
+    [InlineData(true, 1)]
+    public async Task OfficePreflight_CountsAllEntryBytesAgainstTheExactLimit(bool presentation, int allowance)
+    {
+        byte[] content = presentation
+            ? StudyGuideFixtures.Pptx(["Water cycle", "Evaporation forms water vapor."], ["Clouds", "Condensation forms clouds."])
+            : StudyGuideFixtures.Docx("# Water cycle", "Evaporation forms water vapor.", "Condensation forms clouds.");
+        using MemoryStream stream = new(content, writable: false);
+        using ZipArchive archive = new(stream, ZipArchiveMode.Read);
+        archive.Entries.Count.Should().BeGreaterThan(1);
+        long total = archive.Entries.Sum(entry => entry.Length);
+
+        StudyGuideZipScan.CountInflatedBytes(content, archive.Entries.Count, total, CancellationToken.None).Should().Be(total);
+        Result<ExtractedDocument> result = await StudyGuideTestData.Extractor(
+            new StudyGuideDocumentOptions { MaxDecompressedBytes = total + allowance }).ExtractAsync(content, CancellationToken.None);
+
+        if (allowance < 0)
+        {
+            result.Error.Code.Should().Be("StudyGuideDocument.FileTooLarge");
+        }
+        else
+        {
+            result.IsSuccess.Should().BeTrue(result.IsFailure ? result.Error.Description : null);
+        }
+    }
+
+    [Fact]
+    public void OfficePreflight_HonorsCancellationBeforeReadingEntries()
+    {
+        byte[] content = StudyGuideFixtures.Docx("Small ordinary notes.");
+        using MemoryStream stream = new(content, writable: false);
+        using ZipArchive archive = new(stream, ZipArchiveMode.Read);
+        using CancellationTokenSource cancelled = new();
+        cancelled.Cancel();
+
+        Action scan = () => StudyGuideZipScan.CountInflatedBytes(content, archive.Entries.Count, 100_000, cancelled.Token);
+
+        scan.Should().Throw<OperationCanceledException>();
+    }
+
+    [Fact]
+    public async Task DamagedOfficePackage_IsUnreadable()
+    {
+        byte[] content = StudyGuideFixtures.Docx("Small ordinary notes.");
+
+        Result<ExtractedDocument> result = await StudyGuideTestData.Extractor()
+            .ExtractAsync(content[..^12], CancellationToken.None);
+
+        result.Error.Should().Be(StudyGuideDocumentErrors.Unreadable);
+    }
+
+    [Fact]
+    public async Task RequestCancellation_PropagatesAndLateFaultLogsOnlyTheGenericMessage()
+    {
+        using CapturingLoggerProvider logs = new();
+        using ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddProvider(logs));
+        using ManualResetEventSlim release = new();
+        using CancellationTokenSource cancelled = new();
+        TaskCompletionSource started = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        StudyGuideTextExtractor extractor = new(
+            Options.Create(new StudyGuideDocumentOptions()),
+            loggerFactory.CreateLogger<StudyGuideTextExtractor>(),
+            (_, _) =>
+            {
+                started.SetResult();
+                release.Wait();
+                throw new InvalidDataException("private fixture contents and path");
+            });
+        Task<Result<ExtractedDocument>> extracting = extractor.ExtractAsync(StudyGuideTestData.Bytes("Small ordinary notes."), cancelled.Token);
+        try
+        {
+            await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            cancelled.Cancel();
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => extracting);
+        }
+        finally
+        {
+            release.Set();
+        }
+
+        SpinWait.SpinUntil(() => logs.Entries.Count > 0, TimeSpan.FromSeconds(5)).Should().BeTrue();
+        CapturingLoggerProvider.CapturedLog entry = logs.Entries.Should().ContainSingle().Which;
+        entry.Level.Should().Be(LogLevel.Warning);
+        entry.Exception.Should().BeNull();
+        entry.Message.Should().Be("A study-guide extraction worker failed after its caller stopped waiting.");
     }
 
     [Fact]

@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Quizymode.Api.Data;
 using Quizymode.Api.Features.StudyGuideDocuments;
+using Quizymode.Api.Features.StudyGuideDocuments.Extraction;
 using Quizymode.Api.Features.StudyGuideDocuments.Generation;
 using Quizymode.Api.Services;
 using Quizymode.Api.Services.Taxonomy;
@@ -27,6 +28,7 @@ public sealed class StudyGuideQuickHttpTests : ItemTestFixture, IAsyncLifetime
     private static readonly string[] AdminGroups = ["Admins"];
 
     private JwtHttpTestHost _host = null!;
+    private IStudyGuideTextExtractor? _controlledExtractor;
 
     public async Task InitializeAsync()
     {
@@ -45,6 +47,11 @@ public sealed class StudyGuideQuickHttpTests : ItemTestFixture, IAsyncLifetime
             services =>
             {
                 new CreateStudyGuideDocument.FeatureRegistration().AddToServiceCollection(services, configuration);
+                services.AddSingleton<IStudyGuideTextExtractor>(provider => _controlledExtractor
+                    ?? new StudyGuideTextExtractor(
+                        provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<Quizymode.Api.Shared.Options.StudyGuideDocumentOptions>>(),
+                        provider.GetRequiredService<Microsoft.Extensions.Logging.ILogger<StudyGuideTextExtractor>>()));
+
                 services.AddSingleton(StudyGuideTestData.Moderation());
                 services.AddSingleton(TaxonomyRegistry);
                 services.AddScoped<ITaxonomyItemCategoryResolver>(provider =>
@@ -179,6 +186,69 @@ public sealed class StudyGuideQuickHttpTests : ItemTestFixture, IAsyncLifetime
         QuickStudyGuideDocument.Response again = (await second.Content.ReadFromJsonAsync<QuickStudyGuideDocument.Response>())!;
         again.Document.IsDuplicate.Should().BeTrue();
         again.ChargedSections.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task BothUploadRoutes_ShareCapacityUntilTheTimedOutWorkerFinishes()
+    {
+        using ControlledStudyGuideExtraction controlled = new();
+        _controlledExtractor = controlled.Extractor;
+        using MultipartFormDataContent standardForm = FileForm();
+        Task<HttpResponseMessage> standard = SendAsync(HttpMethod.Post, "/study-guides/documents", Token("standard-timeout"), standardForm);
+        try
+        {
+            await controlled.Started.WaitAsync(TimeSpan.FromSeconds(5));
+            using HttpResponseMessage standardResponse = await standard.WaitAsync(TimeSpan.FromSeconds(5));
+            standardResponse.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            using JsonDocument standardProblem = JsonDocument.Parse(await standardResponse.Content.ReadAsStringAsync());
+            standardProblem.RootElement.GetProperty("title").GetString().Should().Be("StudyGuideDocument.ExtractionTimeout");
+
+            using HttpResponseMessage quickResponse = await SendAsync(HttpMethod.Post, "/study-guides/documents/quick",
+                Token("quick-timeout"), FileForm()).WaitAsync(TimeSpan.FromSeconds(5));
+            quickResponse.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            using JsonDocument quickProblem = JsonDocument.Parse(await quickResponse.Content.ReadAsStringAsync());
+            quickProblem.RootElement.GetProperty("title").GetString().Should().Be("StudyGuideDocument.ExtractionTimeout");
+            controlled.Calls.Should().Be(1, "the queued quick request cannot start while the standard worker is still running");
+        }
+        finally
+        {
+            controlled.Release();
+        }
+
+        using HttpResponseMessage recovered = await SendAsync(HttpMethod.Post, "/study-guides/documents",
+            Token("recovered-owner"), FileForm()).WaitAsync(TimeSpan.FromSeconds(5));
+        recovered.StatusCode.Should().Be(HttpStatusCode.Created);
+        controlled.Calls.Should().Be(2);
+    }
+
+    [Theory]
+    [InlineData("password-protected.docx", "StudyGuideDocument.Unreadable")]
+    [InlineData("password-protected.pptx", "StudyGuideDocument.Unreadable")]
+    [InlineData("legacy-empty.doc", "StudyGuideDocument.UnsupportedType")]
+    [InlineData("legacy-empty.ppt", "StudyGuideDocument.UnsupportedType")]
+    [InlineData("empty-compound.cfb", "StudyGuideDocument.UnsupportedType")]
+    public async Task BothUploadRoutes_ClassifyNativeOfficeAndOtherCompoundFilesByBytes(string fixture, string expectedCode)
+    {
+        byte[] content = await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, "Fixtures", "StudyGuideExtraction", fixture));
+        foreach (string route in new[] { "/study-guides/documents", "/study-guides/documents/quick" })
+        {
+            using MultipartFormDataContent form = FileForm(content);
+            using HttpResponseMessage response = await SendAsync(HttpMethod.Post, route, Token("compound-fixture"), form);
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            using JsonDocument problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+            problem.RootElement.GetProperty("title").GetString().Should().Be(expectedCode);
+            string expectedDetail = expectedCode == "StudyGuideDocument.Unreadable"
+                ? StudyGuideDocumentErrors.Unreadable.Description
+                : StudyGuideDocumentErrors.UnsupportedType.Description;
+            problem.RootElement.GetProperty("detail").GetString().Should().Be(expectedDetail);
+        }
+    }
+
+    private static MultipartFormDataContent FileForm(byte[]? content = null)
+    {
+        MultipartFormDataContent form = Form(null);
+        form.Add(new ByteArrayContent(content ?? StudyGuideTestData.Bytes("Ordinary small notes.")), "file", "notes.txt");
+        return form;
     }
 
     [Fact]

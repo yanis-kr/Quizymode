@@ -13,6 +13,7 @@ using Quizymode.Api.Features.StudyGuideDocuments.Extraction;
 using Quizymode.Api.Features.StudyGuideDocuments.Generation;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Options;
+using Quizymode.Api.Shared.Kernel;
 using UglyToad.PdfPig.Content;
 using UglyToad.PdfPig.Core;
 using UglyToad.PdfPig.Fonts.Standard14Fonts;
@@ -260,4 +261,47 @@ internal static class StudyGuideTestData
     public static string Utf8(int bytes, char fill = 'a') => new(fill, bytes);
 
     public static byte[] Bytes(string text) => Encoding.UTF8.GetBytes(text);
+}
+
+
+/// <summary>Ordinary text extraction held by the test until its caller has stopped waiting.</summary>
+internal sealed class ControlledStudyGuideExtraction : IDisposable
+{
+    private readonly ManualResetEventSlim _release = new();
+    private readonly TaskCompletionSource _started = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource _finished = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private int _calls;
+
+    public ControlledStudyGuideExtraction()
+    {
+        Extractor = new StudyGuideTextExtractor(
+            MsOptions.Create(new StudyGuideDocumentOptions { MaxConcurrentExtractions = 1, ExtractionTimeoutSeconds = 1 }),
+            null,
+            (_, _) =>
+            {
+                Interlocked.Increment(ref _calls);
+                _started.TrySetResult();
+                _release.Wait();
+                Result<ExtractedDocument> result = StudyGuideTestData.Extractor().FromText(StudyGuideTestData.SectionText);
+                _finished.TrySetResult();
+                return result;
+            });
+    }
+
+    public StudyGuideTextExtractor Extractor { get; }
+    public Task Started => _started.Task;
+    public int Calls => Volatile.Read(ref _calls);
+
+    public void Release() => _release.Set();
+
+    public void Dispose()
+    {
+        _release.Set();
+        if (Calls > 0)
+        {
+            _finished.Task.GetAwaiter().GetResult();
+        }
+
+        _release.Dispose();
+    }
 }
