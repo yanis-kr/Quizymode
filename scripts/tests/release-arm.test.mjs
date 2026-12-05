@@ -35,7 +35,7 @@ function tempRoot() {
   return mkTmp("release-arm-");
 }
 
-const allPass = { changes: { result: "success" }, "build-test-publish": { result: "success" }, e2e: { result: "success" }, "ac-gate": { result: "success" }, "seed-quality": { result: "skipped" }, "automation-contract": { result: "success" } };
+const allPass = { changes: { result: "success" }, "build-test-publish": { result: "success" }, e2e: { result: "success" }, "ac-gate": { result: "success" }, "seed-quality": { result: "skipped" }, "automation-contract": { result: "success" }, "alert-rules": { result: "success" } };
 
 test("AC 7.19.1: release-ready passes only when every needed job succeeded or was skipped", () => {
   assert.deepEqual(releaseReady(allPass), { ok: true, failing: [] });
@@ -46,7 +46,7 @@ test("AC 7.19.1: release-ready passes only when every needed job succeeded or wa
   assert.deepEqual(cancelled.failing, ["ac-gate"]);
   const missing = releaseReady({ ...allPass, "seed-quality": undefined });
   assert.deepEqual(missing.failing, ["seed-quality"]);
-  assert.equal(RELEASE_READY_NEEDS.length, 6);
+  assert.equal(RELEASE_READY_NEEDS.length, 7);
   const brokenChanges = releaseReady({ ...allPass, changes: { result: "failure" } });
   assert.deepEqual(brokenChanges.failing, ["changes"]);
 });

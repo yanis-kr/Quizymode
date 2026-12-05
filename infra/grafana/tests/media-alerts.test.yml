@@ -1,0 +1,441 @@
+# promtool unit tests for infra/grafana/media-alerts.rules.yml (#1011). Run: promtool test rules infra/grafana/tests/media-alerts.test.yml
+# Every rule has at least one firing and one non-firing case. Expected annotations are copied from the rules file, so a wording change there must be mirrored here.
+rule_files:
+  - ../media-alerts.rules.yml
+evaluation_interval: 1m
+
+tests:
+  # CleanupFailure: a failing run every 15 minutes keeps one alert firing without a gap (2026-12-05 flapping)
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="failure"}'
+        values: '0x14 1x14 2x14 3x14 4x14 5x14'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 40m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 50m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 60m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 70m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 80m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # CleanupFailure: a single failure keeps the alert firing past the 35 minute window and 20 minute hold, then resolves
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="failure"}'
+        values: '0x14 1x120'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts: []
+      - eval_time: 22m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 55m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 100m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts: []
+  # CleanupFailure: retry and missing outcomes also fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="retry"}'
+        values: '0x14 1x30'
+      - series: 'quizymode_media_cleanup_total{outcome="missing"}'
+        values: '0x14 1x30'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup or reconciliation needs attention"
+              description: "Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # CleanupFailure: deleted, orphan and run outcomes do not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="deleted"}'
+        values: '0+5x60'
+      - series: 'quizymode_media_cleanup_total{outcome="orphan"}'
+        values: '0+1x60'
+      - series: 'quizymode_media_cleanup_total{outcome="run"}'
+        values: '0+1x60'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts: []
+      - eval_time: 50m
+        alertname: QuizymodeMediaCleanupFailure
+        exp_alerts: []
+  # CleanupStalled: a counter that is flat from the start fires after 5 minutes
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="run"}'
+        values: '7x180'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup has not completed a run in 45 minutes"
+              description: "The cleanup worker runs every 15 minutes and counts one run outcome each time. Check it is enabled and scoped; silence this alert while Media__CleanupEnabled is false on purpose (docs/infra/MEDIA_OPERATIONS.md, Disabling cleanup)."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#disabling-cleanup"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+      - eval_time: 100m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup has not completed a run in 45 minutes"
+              description: "The cleanup worker runs every 15 minutes and counts one run outcome each time. Check it is enabled and scoped; silence this alert while Media__CleanupEnabled is false on purpose (docs/infra/MEDIA_OPERATIONS.md, Disabling cleanup)."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#disabling-cleanup"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # CleanupStalled: runs every 15 minutes, then stops after 44 minutes; fires once 45 minutes have passed without a run
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="run"}'
+        values: '0x14 1x14 2x14 3x60'
+    alert_rule_test:
+      - eval_time: 85m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts: []
+      - eval_time: 95m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup has not completed a run in 45 minutes"
+              description: "The cleanup worker runs every 15 minutes and counts one run outcome each time. Check it is enabled and scoped; silence this alert while Media__CleanupEnabled is false on purpose (docs/infra/MEDIA_OPERATIONS.md, Disabling cleanup)."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#disabling-cleanup"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # CleanupStalled: one run every 15 minutes never fires
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="run"}'
+        values: '0x14 1x14 2x14 3x14 4x14 5x14 6x14 7x14 8x14 9x14'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts: []
+      - eval_time: 60m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts: []
+      - eval_time: 120m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts: []
+  # MetricsAbsent: no backlog gauge fires after 10 minutes
+  - interval: 1m
+    input_series:
+      - series: 'some_other_metric'
+        values: '1x60'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: QuizymodeMediaMetricsAbsent
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: QuizymodeMediaMetricsAbsent
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture metrics are missing from Prometheus"
+              description: "The always-present gauge quizymode_media_cleanup_backlog is gone, so the other media alerts cannot fire. Check the API is running and exporting metrics."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # MetricsAbsent: a present backlog gauge does not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_backlog'
+        values: '0x60'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaMetricsAbsent
+        exp_alerts: []
+  # AdvisoryUnavailable: five or more Unavailable outcomes in 15 minutes fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_advisory_total{outcome="Unavailable"}'
+        values: '0+1x40'
+    alert_rule_test:
+      - eval_time: 22m
+        alertname: QuizymodeMediaAdvisoryUnavailable
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Optional picture assistance is unavailable"
+              description: "Disable assistance and continue human review; inspect only content-free failure codes."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#optional-ai-assistance"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # AdvisoryUnavailable: no failures, or other outcomes, do not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_advisory_total{outcome="Unavailable"}'
+        values: '0x40'
+      - series: 'quizymode_media_advisory_total{outcome="Ok"}'
+        values: '0+10x40'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaAdvisoryUnavailable
+        exp_alerts: []
+  # ReviewAge: a pending review older than 48 hours fires after 15 minutes
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_oldest_pending_seconds'
+        values: '200000x40'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: QuizymodeMediaReviewAge
+        exp_alerts: []
+      - eval_time: 25m
+        alertname: QuizymodeMediaReviewAge
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "A picture review has waited over 48 hours"
+              description: "Check Admin Review Board Pictures; no response-time promise is made to authors."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # ReviewAge: a younger review does not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_oldest_pending_seconds'
+        values: '100000x40'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaReviewAge
+        exp_alerts: []
+  # StorageBudget: retained bytes above 80 percent of 1 GiB fire after 15 minutes
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_retained_bytes'
+        values: '900000000x40'
+    alert_rule_test:
+      - eval_time: 25m
+        alertname: QuizymodeMediaStorageBudget
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Pictures exceed 80 percent of the default global retained-storage budget"
+              description: "Inspect scoped retention and reconcile actual configured budget before any broader deletion."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # StorageBudget: retained bytes below the budget do not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_retained_bytes'
+        values: '100000000x40'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaStorageBudget
+        exp_alerts: []
+  # Reports: five or more reports in 15 minutes fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_reports_total{category="rights"}'
+        values: '0+1x40'
+    alert_rule_test:
+      - eval_time: 22m
+        alertname: QuizymodeMediaReports
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture reports need human triage"
+              description: "Inspect current revisions; reports do not automatically remove content."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#reports-and-withdrawal"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # Reports: no reports do not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_reports_total{category="rights"}'
+        values: '0x40'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaReports
+        exp_alerts: []
+  # StorageWriteFailures: three or more storage failures in 15 minutes fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_uploads_total{outcome="Media.StorageFailed"}'
+        values: '0+1x40'
+    alert_rule_test:
+      - eval_time: 22m
+        alertname: QuizymodeMediaStorageWriteFailures
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture uploads are failing to reach storage"
+              description: "Inspect the media bucket permissions and S3 availability; uploads answer 503 Media.StorageFailed."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # StorageWriteFailures: other upload outcomes do not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_uploads_total{outcome="Media.Disabled"}'
+        values: '0+10x40'
+      - series: 'quizymode_media_uploads_total{outcome="ready"}'
+        values: '0+10x40'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaStorageWriteFailures
+        exp_alerts: []
+  # DeliveryErrors: five or more delivery errors in 15 minutes fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_deliveries_total{mode="proxy",outcome="error"}'
+        values: '0+1x40'
+    alert_rule_test:
+      - eval_time: 22m
+        alertname: QuizymodeMediaDeliveryErrors
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture delivery is failing"
+              description: "Inspect storage reads (proxy) or the CloudFront signing settings (cloudfront); readers see a missing picture."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # DeliveryErrors: successful and not-found deliveries do not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_deliveries_total{mode="proxy",outcome="ok"}'
+        values: '0+10x40'
+      - series: 'quizymode_media_deliveries_total{mode="proxy",outcome="not_found"}'
+        values: '0+10x40'
+    alert_rule_test:
+      - eval_time: 30m
+        alertname: QuizymodeMediaDeliveryErrors
+        exp_alerts: []
+  # CleanupBacklog: more than 50 withdrawn assets for 6 hours fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_backlog'
+        values: '60x450'
+    alert_rule_test:
+      - eval_time: 200m
+        alertname: QuizymodeMediaCleanupBacklog
+        exp_alerts: []
+      - eval_time: 400m
+        alertname: QuizymodeMediaCleanupBacklog
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Withdrawn pictures are not being purged"
+              description: "Check that the cleanup worker is enabled and scoped, and the delete retry backlog; follow docs/infra/MEDIA_OPERATIONS.md."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # CleanupBacklog: a small backlog does not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_backlog'
+        values: '10x450'
+    alert_rule_test:
+      - eval_time: 400m
+        alertname: QuizymodeMediaCleanupBacklog
+        exp_alerts: []
+  # Withdrawal: a withdrawal fires an informational alert
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_withdrawals_total{outcome="ok"}'
+        values: '0x4 1x30'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: QuizymodeMediaWithdrawal
+        exp_alerts:
+          - exp_labels:
+              severity: info
+            exp_annotations:
+              summary: "A picture was withdrawn"
+              description: "Verify the prior delivery grant is gone within 300 seconds (AC 3.25.14)."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#reports-and-withdrawal"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # Withdrawal: no withdrawals, or a stale outcome, do not fire
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_withdrawals_total{outcome="ok"}'
+        values: '0x40'
+      - series: 'quizymode_media_withdrawals_total{outcome="stale"}'
+        values: '0x4 1x30'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: QuizymodeMediaWithdrawal
+        exp_alerts: []
