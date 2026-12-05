@@ -137,7 +137,7 @@ tests:
       - eval_time: 50m
         alertname: QuizymodeMediaCleanupFailure
         exp_alerts: []
-  # CleanupStalled: a counter that stops fires after 45 minutes without a run
+  # CleanupStalled: a counter that is flat from the start fires after 5 minutes
   - interval: 1m
     input_series:
       - series: 'quizymode_media_cleanup_total{outcome="run"}'
@@ -154,6 +154,25 @@ tests:
               runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#disabling-cleanup"
               dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
       - eval_time: 100m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+            exp_annotations:
+              summary: "Picture cleanup has not completed a run in 45 minutes"
+              description: "The cleanup worker runs every 15 minutes and counts one run outcome each time. Check it is enabled and scoped; silence this alert while Media__CleanupEnabled is false on purpose (docs/infra/MEDIA_OPERATIONS.md, Disabling cleanup)."
+              runbook_url: "https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#disabling-cleanup"
+              dashboard_url: "https://yaniskr.grafana.net/d/quizymode-media"
+  # CleanupStalled: runs every 15 minutes, then stops after 44 minutes; fires once 45 minutes have passed without a run
+  - interval: 1m
+    input_series:
+      - series: 'quizymode_media_cleanup_total{outcome="run"}'
+        values: '0x14 1x14 2x14 3x60'
+    alert_rule_test:
+      - eval_time: 85m
+        alertname: QuizymodeMediaCleanupStalled
+        exp_alerts: []
+      - eval_time: 95m
         alertname: QuizymodeMediaCleanupStalled
         exp_alerts:
           - exp_labels:

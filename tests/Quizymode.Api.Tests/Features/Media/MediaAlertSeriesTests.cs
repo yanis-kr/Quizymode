@@ -54,19 +54,23 @@ public sealed class MediaAlertSeriesTests : DatabaseTestFixture
     {
         gate.Open();
         await worker.StartAsync(CancellationToken.None);
+        List<Sample> atFirstSample = [];
         try
         {
             DateTime deadline = DateTime.UtcNow.AddSeconds(15);
             while (DateTime.UtcNow < deadline)
             {
-                lock (seen) { if (seen.Any(s => s.Instrument == "quizymode.media.cleanup" && s.Value > 0)) break; }
+                lock (seen)
+                {
+                    if (seen.Any(s => s.Instrument == "quizymode.media.cleanup" && s.Value > 0)) { atFirstSample = [.. seen]; break; }
+                }
                 time.Advance(delay + TimeSpan.FromSeconds(1));
                 await Task.Delay(20);
             }
-            await Task.Delay(100);
         }
         finally { await worker.StopAsync(CancellationToken.None); }
-        lock (seen) { return [.. seen]; }
+        // The snapshot is taken at the first cleanup sample, so a slow first run cannot let a second timer tick add another sample.
+        return atFirstSample;
     }
 
     [Fact]

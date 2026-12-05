@@ -158,10 +158,13 @@ jobs:
           sed 's/\[35m\]/[15m]/' infra/grafana/media-alerts.rules.yml > "${RUNNER_TEMP}/mutant/media-alerts.rules.yml"
           if cmp -s infra/grafana/media-alerts.rules.yml "${RUNNER_TEMP}/mutant/media-alerts.rules.yml"; then echo "mutation did not change the rules"; exit 1; fi
           cp infra/grafana/tests/media-alerts.test.yml "${RUNNER_TEMP}/mutant/tests/"
-          if ./promtool test rules "${RUNNER_TEMP}/mutant/tests/media-alerts.test.yml"; then
+          if out="$(./promtool test rules "${RUNNER_TEMP}/mutant/tests/media-alerts.test.yml" 2>&1)"; then
             echo "promtool tests still pass with the CleanupFailure window at [15m]"
             exit 1
           fi
+          echo "${out}"
+          # A missing file or a parse error also exits non-zero; require the failure to come from the CleanupFailure rule.
+          echo "${out}" | grep -q "alertname: QuizymodeMediaCleanupFailure" || { echo "mutant failed for a reason other than the CleanupFailure rule"; exit 1; }
 
   cognito-presignup:
     runs-on: ubuntu-latest

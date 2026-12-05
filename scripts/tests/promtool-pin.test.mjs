@@ -41,7 +41,8 @@ test("the download is verified with sha256sum -c before it is unpacked", () => {
 test("the job runs the rule tests and the scripted mutation check", () => {
   assert.match(block, /promtool test rules infra\/grafana\/tests\/media-alerts\.test\.yml/);
   assert.ok(block.includes(String.raw`sed 's/\[35m\]/[15m]/'`), "rewrites the [35m] window to [15m]");
-  assert.match(block, /if \.\/promtool test rules/);
+  assert.ok(block.includes('if out="$(./promtool test rules'), "runs promtool on the mutant and expects it to fail");
+  assert.ok(block.includes("alertname: QuizymodeMediaCleanupFailure"), "the failure must come from the CleanupFailure rule");
 });
 
 test("the job gates release-ready in the workflow and the script", () => {
