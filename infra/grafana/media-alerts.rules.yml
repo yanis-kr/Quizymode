@@ -11,6 +11,8 @@ groups:
         annotations:
           summary: Picture cleanup or reconciliation needs attention
           description: Inspect scoped IAM/storage and tombstone retry backlog; follow docs/infra/MEDIA_OPERATIONS.md.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaAdvisoryUnavailable
         expr: sum(increase(quizymode_media_advisory_total{outcome="Unavailable"}[15m])) >= 5
         for: 5m
@@ -18,6 +20,8 @@ groups:
         annotations:
           summary: Optional picture assistance is unavailable
           description: Disable assistance and continue human review; inspect only content-free failure codes.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#optional-ai-assistance
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaReviewAge
         expr: quizymode_media_oldest_pending_seconds > 172800
         for: 15m
@@ -25,6 +29,8 @@ groups:
         annotations:
           summary: A picture review has waited over 48 hours
           description: Check Admin Review Board Pictures; no response-time promise is made to authors.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaStorageBudget
         expr: quizymode_media_retained_bytes > 858993459
         for: 15m
@@ -32,6 +38,8 @@ groups:
         annotations:
           summary: Pictures exceed 80 percent of the default global retained-storage budget
           description: Inspect scoped retention and reconcile actual configured budget before any broader deletion.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaReports
         expr: sum(increase(quizymode_media_reports_total[15m])) >= 5
         for: 5m
@@ -39,6 +47,8 @@ groups:
         annotations:
           summary: Picture reports need human triage
           description: Inspect current revisions; reports do not automatically remove content.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#reports-and-withdrawal
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaStorageWriteFailures
         expr: sum(increase(quizymode_media_uploads_total{outcome="Media.StorageFailed"}[15m])) >= 3
         for: 5m
@@ -46,6 +56,8 @@ groups:
         annotations:
           summary: Picture uploads are failing to reach storage
           description: Inspect the media bucket permissions and S3 availability; uploads answer 503 Media.StorageFailed.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaDeliveryErrors
         expr: sum(increase(quizymode_media_deliveries_total{outcome="error"}[15m])) >= 5
         for: 5m
@@ -53,6 +65,8 @@ groups:
         annotations:
           summary: Picture delivery is failing
           description: Inspect storage reads (proxy) or the CloudFront signing settings (cloudfront); readers see a missing picture.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaCleanupBacklog
         expr: quizymode_media_cleanup_backlog > 50
         for: 6h
@@ -60,6 +74,8 @@ groups:
         annotations:
           summary: Withdrawn pictures are not being purged
           description: Check that the cleanup worker is enabled and scoped, and the delete retry backlog; follow docs/infra/MEDIA_OPERATIONS.md.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaWithdrawal
         expr: sum(increase(quizymode_media_withdrawals_total{outcome="ok"}[15m])) > 0
         for: 1m
@@ -67,6 +83,8 @@ groups:
         annotations:
           summary: A picture was withdrawn
           description: Verify the prior delivery grant is gone within 300 seconds (AC 3.25.14).
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#reports-and-withdrawal
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaCleanupStalled
         expr: sum(increase(quizymode_media_cleanup_total{outcome="run"}[45m])) == 0
         for: 5m
@@ -74,6 +92,8 @@ groups:
         annotations:
           summary: Picture cleanup has not completed a run in 45 minutes
           description: The cleanup worker runs every 15 minutes and counts one run outcome each time. Check it is enabled and scoped; silence this alert while Media__CleanupEnabled is false on purpose (docs/infra/MEDIA_OPERATIONS.md, Disabling cleanup).
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#disabling-cleanup
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
       - alert: QuizymodeMediaMetricsAbsent
         expr: absent(quizymode_media_cleanup_backlog)
         for: 10m
@@ -81,3 +101,5 @@ groups:
         annotations:
           summary: Picture metrics are missing from Prometheus
           description: The always-present gauge quizymode_media_cleanup_backlog is gone, so the other media alerts cannot fire. Check the API is running and exporting metrics.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#metrics-and-alerts
+          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
