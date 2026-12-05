@@ -9,7 +9,7 @@ namespace Quizymode.Api.Features.Media;
 
 public static class MediaLifecycleEndpoints
 {
-    private static readonly string[] Categories = ["sexual", "violence", "hate", "harassment", "privacy", "rights", "misleading", "other"];
+    internal static readonly string[] Categories = ["sexual", "violence", "hate", "harassment", "privacy", "rights", "misleading", "other"];
     public sealed record ReportRequest(string Slot, string Category, int ExpectedRevision, Guid? CollectionId = null);
     public sealed record WithdrawRequest(Guid ItemId, int ExpectedRevision, string Category);
     public sealed record ControlRequest(bool UploadsEnabled, bool DeliveryEnabled, bool AdvisoryEnabled);

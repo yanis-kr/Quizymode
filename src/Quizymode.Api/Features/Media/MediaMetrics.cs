@@ -24,4 +24,18 @@ internal static class MediaMetrics
     internal static readonly Counter<double> AdvisoryReservedUsd = Meter.CreateCounter<double>("quizymode.media.advisory_reserved_usd");
     internal static readonly Counter<double> AdvisoryEstimatedUsd = Meter.CreateCounter<double>("quizymode.media.advisory_estimated_usd");
     internal static readonly Counter<long> Advisory = Meter.CreateCounter<long>("quizymode.media.advisory");
+    /// <summary>
+    /// Emits one zero sample for each counter series the alert rules read, so the first real event is seen by increase().
+    /// Called by the hosted worker after the host starts, because a sample added before a listener attaches is dropped.
+    /// Every tag value is from a fixed set (AC 7.9.3).
+    /// </summary>
+    internal static void InitializeAlertSeries()
+    {
+        foreach (string outcome in new[] { "retry", "failure", "missing", "run" }) Cleanup.Add(0, new KeyValuePair<string, object?>("outcome", outcome));
+        Advisory.Add(0, new KeyValuePair<string, object?>("outcome", "Unavailable"));
+        Uploads.Add(0, new KeyValuePair<string, object?>("outcome", "Media.StorageFailed"));
+        foreach (string mode in new[] { "proxy", "cloudfront" }) Deliveries.Add(0, new KeyValuePair<string, object?>("mode", mode), new KeyValuePair<string, object?>("outcome", "error"));
+        Withdrawals.Add(0, new KeyValuePair<string, object?>("outcome", "ok"));
+        foreach (string category in MediaLifecycleEndpoints.Categories) Reports.Add(0, new KeyValuePair<string, object?>("category", category));
+    }
 }

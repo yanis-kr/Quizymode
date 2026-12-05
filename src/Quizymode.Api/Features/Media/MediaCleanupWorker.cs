@@ -22,7 +22,7 @@ internal sealed class MediaCleanupWorker(IServiceScopeFactory scopes, IOptions<M
             try
             {
                 if (options.Value.CleanupEnabled && store.IsAvailable && (environment.IsDevelopment() || environment.IsEnvironment("Testing") || options.Value.CleanupAllOwnersApproved || !string.IsNullOrWhiteSpace(options.Value.CleanupOwnerUserId)))
-                { using IServiceScope scope = scopes.CreateScope(); await RunOnceAsync(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>(), store, options.Value, DateTime.UtcNow, stoppingToken, logger); }
+                { using IServiceScope scope = scopes.CreateScope(); await RunOnceAsync(scope.ServiceProvider.GetRequiredService<ApplicationDbContext>(), store, options.Value, DateTime.UtcNow, stoppingToken, logger); MediaMetrics.Cleanup.Add(1, new KeyValuePair<string, object?>("outcome", "run")); }
             }
             catch (Exception ex) when (!stoppingToken.IsCancellationRequested) { logger.LogError(ex, "Media cleanup failed; retained tombstones will retry."); MediaMetrics.Cleanup.Add(1, new KeyValuePair<string, object?>("outcome", "failure")); }
             if (!await timer.WaitForNextTickAsync(stoppingToken)) break;
