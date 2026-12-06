@@ -245,19 +245,19 @@
     "category": "exams",
     "navigationKeyword1": "anthropic",
     "navigationKeyword2": "ccar-f",
-    "question": "A project subagent and a user subagent share a name. Which one does Claude Code use?",
-    "correctAnswer": "The project subagent",
+    "question": "A developer has a personal `code-reviewer` subagent in `~/.claude/agents/`. A repository contains a checked-in subagent with the same name in `.claude/agents/`. When the developer starts Claude Code in that repository, the team's review instructions are used instead of the personal ones.\n\nNo organization-managed or session-level definition overrides either agent. The developer wants to invoke the personal reviewer without modifying the shared project definition.\n\nWhat should the developer do?",
+    "correctAnswer": "Give the personal subagent a unique frontmatter name and invoke that name in a new session",
     "incorrectAnswers": [
-      "The user subagent",
-      "The most recently edited one",
-      "Neither, startup fails"
+      "Update the modification timestamp of the personal subagent and restart Claude Code",
+      "Rename the personal agent's Markdown file while keeping its existing frontmatter name",
+      "Add instructions to the user's CLAUDE.md asking Claude to prefer the personal definition when names match"
     ],
-    "explanation": "Claude Code uses the definition from the higher-priority location, and .claude/agents/ ranks above ~/.claude/agents/. The user-level file therefore loses even though it is available in every project.",
+    "explanation": "Project subagent definitions take precedence over user definitions when their names match. Giving the personal subagent a distinct frontmatter name avoids the conflict; renaming only the Markdown file does not change the agent's identity.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://code.claude.com/docs/en/sub-agents"
+    "source": "https://code.claude.com/docs/en/sub-agents#choose-the-subagent-scope"
   },
   {
     "itemId": "be81edea-fbad-4ea7-a79b-48b17cba3e4d",
@@ -765,19 +765,19 @@
     "category": "exams",
     "navigationKeyword1": "anthropic",
     "navigationKeyword2": "ccar-f",
-    "question": "In a structured-output JSON schema, what must additionalProperties be set to on objects?",
-    "correctAnswer": "false",
+    "question": "A service extracts a product's `sku`, `name` and `category` from a supplier document. Its downstream importer expects a JSON object containing all three string fields and rejects any unexpected fields.\n\nThe developer is writing the JSON Schema submitted directly to the Claude Messages API using structured outputs, without an SDK schema transformation.\n\nWhich schema design meets the importer's requirements?",
+    "correctAnswer": "Declare all three fields in `properties`, mark them as required, and set `additionalProperties` to `false`",
     "incorrectAnswers": [
-      "true",
-      "An empty object",
-      "It must be omitted"
+      "Declare all three fields in `properties`, mark them as required, and set `additionalProperties` to `true`",
+      "Leave `properties` empty, set `additionalProperties` to `false`, and describe the expected fields in the prompt",
+      "Declare all three fields in `properties`, leave them optional, and set `additionalProperties` to `false`"
     ],
-    "explanation": "Structured outputs do not support additionalProperties set to anything other than false, and the documented schema preparation adds additionalProperties: false to every object. Omitting it is therefore not the rule for a schema you write yourself, even though SDK helpers can add it for you.",
+    "explanation": "Declaring the fields and marking them as required ensures that all three must appear in a schema-compliant response, while `additionalProperties: false` prevents extra keys. Allowing additional properties is unsupported in Claude's structured-output schemas, and leaving the fields optional would permit missing values.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
     ],
-    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#objects-with-arbitrary-keys"
   },
   {
     "itemId": "faf3acbc-6b8b-4600-94ed-d5c33d9e5827",
@@ -825,19 +825,19 @@
     "category": "exams",
     "navigationKeyword1": "anthropic",
     "navigationKeyword2": "ccar-f",
-    "question": "What does tool_choice set to any tell Claude?",
-    "correctAnswer": "It must call some tool, of its choosing",
+    "question": "A customer support application provides three read-only client tools: `lookup_order`, `lookup_shipment` and `lookup_return`.\n\nFor the next model response, the application requires Claude to request at least one tool call instead of returning only a text answer. The user's request determines which tool is appropriate, so the application must leave that choice to Claude.\n\nThe selected model and request configuration support forced tool use.\n\nWhich `tool_choice` configuration should the application send?",
+    "correctAnswer": "`{\"type\": \"any\"}`",
     "incorrectAnswers": [
-      "It may answer without calling a tool",
-      "It must call one tool you name",
-      "It may not call any of the tools"
+      "`{\"type\": \"auto\"}`",
+      "`{\"type\": \"tool\", \"name\": \"lookup_order\"}`",
+      "`{\"type\": \"none\"}`"
     ],
-    "explanation": "On models that support forced tool use, any requires Claude to call one of the provided tools while leaving the choice to Claude; newer models such as Claude Opus 5.5 and Claude Sonnet 5.5 reject any and tool with a 400 error. Requiring one named tool is the separate tool type, not any.",
+    "explanation": "On a supported model and request configuration, `any` requires a tool call while allowing Claude to select from the available tools. `auto` permits a text-only response, while `tool` forces a specific named tool.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
     ],
-    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use"
   },
   {
     "itemId": "ef7499f9-e81a-4af0-b5f9-a837c3e8b227",
