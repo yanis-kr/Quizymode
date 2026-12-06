@@ -218,5 +218,125 @@
       "stars"
     ],
     "source": "https://www.britannica.com/topic/flag-of-the-United-States-of-America"
+  },
+  {
+    "itemId": "42f5c27a-a71b-40f7-8ca8-93dc16575430",
+    "category": "geography",
+    "navigationKeyword1": "flags",
+    "navigationKeyword2": "symbols",
+    "question": "Which country has the only non-rectangular national flag?",
+    "correctAnswer": "Nepal",
+    "incorrectAnswers": [
+      "Bhutan",
+      "Japan",
+      "Denmark"
+    ],
+    "explanation": "Nepal's flag is two stacked pennants, which makes it the only national flag that is not a rectangle or square.",
+    "keywords": [
+      "nepal",
+      "shape",
+      "pennants"
+    ],
+    "source": "https://www.britannica.com/topic/flag-of-Nepal"
+  },
+  {
+    "itemId": "e6e67209-264d-44ee-b884-371201763b26",
+    "category": "geography",
+    "navigationKeyword1": "flags",
+    "navigationKeyword2": "symbols",
+    "question": "Which Asian country's flag shows a dragon?",
+    "correctAnswer": "Bhutan",
+    "incorrectAnswers": [
+      "Vietnam",
+      "Mongolia",
+      "Cambodia"
+    ],
+    "explanation": "Bhutan's flag carries the white Druk, the Thunder Dragon, over a yellow and orange field.",
+    "keywords": [
+      "bhutan",
+      "dragon",
+      "druk"
+    ],
+    "source": "https://www.britannica.com/topic/flag-of-Bhutan"
+  },
+  {
+    "itemId": "28ccf37f-ca10-4705-91cb-a77e57eaf655",
+    "category": "geography",
+    "navigationKeyword1": "flags",
+    "navigationKeyword2": "symbols",
+    "question": "Which African country's flag has an AK-47 on it?",
+    "correctAnswer": "Mozambique",
+    "incorrectAnswers": [
+      "Angola",
+      "Zimbabwe",
+      "Kenya"
+    ],
+    "explanation": "Mozambique's flag shows an AK-47 crossed with a hoe over an open book, a symbol of defence, farming and education.",
+    "keywords": [
+      "mozambique",
+      "rifle",
+      "emblem"
+    ],
+    "source": "https://www.britannica.com/topic/flag-of-Mozambique"
+  },
+  {
+    "itemId": "26411b58-7334-4c03-a8ba-2dbb4edadfc9",
+    "category": "geography",
+    "navigationKeyword1": "flags",
+    "navigationKeyword2": "symbols",
+    "question": "Which country's flag shows a cedar tree?",
+    "correctAnswer": "Lebanon",
+    "incorrectAnswers": [
+      "Jordan",
+      "Syria",
+      "Tunisia"
+    ],
+    "explanation": "Lebanon's flag has a green cedar of Lebanon at the centre between two red stripes.",
+    "keywords": [
+      "lebanon",
+      "cedar",
+      "tree"
+    ],
+    "source": "https://www.britannica.com/topic/flag-of-Lebanon"
+  },
+  {
+    "itemId": "81854e5b-1fea-41c4-968c-8d4c59be37cc",
+    "category": "geography",
+    "navigationKeyword1": "flags",
+    "navigationKeyword2": "symbols",
+    "question": "Which country's flag shows a map of its own island?",
+    "correctAnswer": "Cyprus",
+    "incorrectAnswers": [
+      "Malta",
+      "Iceland",
+      "Sri Lanka"
+    ],
+    "explanation": "Cyprus's flag has a copper-coloured silhouette of the island above two olive branches.",
+    "keywords": [
+      "cyprus",
+      "map",
+      "olive-branch"
+    ],
+    "source": "https://www.britannica.com/topic/flag-of-Cyprus"
+  },
+  {
+    "itemId": "38f64908-6313-444e-8e84-725f870a6bd9",
+    "category": "geography",
+    "navigationKeyword1": "flags",
+    "navigationKeyword2": "symbols",
+    "question": "What does the red disc on Japan's flag represent?",
+    "correctAnswer": "The sun",
+    "incorrectAnswers": [
+      "The moon",
+      "A cherry blossom",
+      "The Earth"
+    ],
+    "explanation": "The Hinomaru, or sun disc, stands for the sun; Japan's name Nihon means origin of the sun.",
+    "keywords": [
+      "japan",
+      "sun",
+      "hinomaru"
+    ],
+    "source": "https://www.britannica.com/topic/flag-of-Japan"
   }
 ]
