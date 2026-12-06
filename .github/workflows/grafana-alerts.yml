@@ -1,0 +1,52 @@
+name: Grafana alert rules
+
+# #1020: provisions infra/grafana/media-alerts.rules.yml into Grafana Cloud (folder quizymode, group quizymode-media).
+# Started by hand only (Actions UI or `gh workflow run grafana-alerts.yml`), never by a push, pull request or schedule.
+# mode=dry-run prints the diff against the live group and writes nothing; mode=check also fails the run when live rules differ
+# from the repo (drift check); mode=apply replaces the group and verifies by reading it back. Only this workflow holds the
+# Grafana write token (secret GRAFANA_ALERTING_TOKEN); the token is never printed.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: dry-run (diff only), check (fail on drift) or apply (write, then verify)
+        type: choice
+        options: [dry-run, check, apply]
+        default: dry-run
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grafana-alerts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Test the converter
+        run: node --test scripts/tests/grafana-sync.test.mjs
+
+      - name: Sync media alert rules
+        env:
+          GRAFANA_ALERTING_TOKEN: ${{ secrets.GRAFANA_ALERTING_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          case "$MODE" in
+            dry-run) flag="" ;;
+            check) flag="--check" ;;
+            apply) flag="--apply" ;;
+            *) echo "Unknown mode"; exit 2 ;;
+          esac
+          node scripts/grafana/sync-media-alerts.mjs $flag
