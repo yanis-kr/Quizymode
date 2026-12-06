@@ -1,0 +1,842 @@
+[
+  {
+    "itemId": "7e80213b-1847-5b93-bee9-41de072b03d7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|अ}}' represent?",
+    "correctAnswer": "short a (like the 'a' in 'about')",
+    "incorrectAnswers": [
+      "long ā (like the 'a' in 'father')",
+      "short i (like the 'i' in 'sit')",
+      "short u (like the 'u' in 'put')"
+    ],
+    "explanation": "{{hi-IN|अ|a|uh}}: अ is the short 'a', a neutral sound like the 'a' in 'about'. It is also the vowel every consonant carries by default.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "4951228f-884d-52a1-864a-41be7c71f642",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|आ}}' represent?",
+    "correctAnswer": "long ā (like the 'a' in 'father')",
+    "incorrectAnswers": [
+      "short a (like the 'a' in 'about')",
+      "long ī (like the 'ee' in 'feet')",
+      "o (like the 'o' in 'go', no glide)"
+    ],
+    "explanation": "{{hi-IN|आ|ā|aa}}: आ is the long ā, an open 'ah'. Its vowel sign after a consonant is the vertical stroke ा, as in का (kā).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "336010c1-8a05-5ae0-8bc9-9fc2fedec054",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|इ}}' represent?",
+    "correctAnswer": "short i (like the 'i' in 'sit')",
+    "incorrectAnswers": [
+      "long ī (like the 'ee' in 'feet')",
+      "short u (like the 'u' in 'put')",
+      "e (like the 'é' in 'café')"
+    ],
+    "explanation": "{{hi-IN|इ|i|i}}: इ is the short i. Length matters in Hindi: din (day) has a short i, while dīn (poor) has a long ī.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "e74d1ed7-77ee-55e4-b207-182fae661983",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|ई}}' represent?",
+    "correctAnswer": "long ī (like the 'ee' in 'feet')",
+    "incorrectAnswers": [
+      "short i (like the 'i' in 'sit')",
+      "long ū (like the 'oo' in 'food')",
+      "long ā (like the 'a' in 'father')"
+    ],
+    "explanation": "{{hi-IN|ई|ī|ee}}: ई is the long ī. After a consonant it is written ी on the right, as in की (kī).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "90aa5984-8894-5bf0-a431-9c33f1e099f3",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|उ}}' represent?",
+    "correctAnswer": "short u (like the 'u' in 'put')",
+    "incorrectAnswers": [
+      "long ū (like the 'oo' in 'food')",
+      "short i (like the 'i' in 'sit')",
+      "o (like the 'o' in 'go', no glide)"
+    ],
+    "explanation": "{{hi-IN|उ|u|oo (short)}}: उ is the short u, as in 'put'. After a consonant its sign hangs below: कु (ku).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "cc78a403-0b42-5360-8218-3da426007bbb",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|ऊ}}' represent?",
+    "correctAnswer": "long ū (like the 'oo' in 'food')",
+    "incorrectAnswers": [
+      "short u (like the 'u' in 'put')",
+      "long ī (like the 'ee' in 'feet')",
+      "long ā (like the 'a' in 'father')"
+    ],
+    "explanation": "{{hi-IN|ऊ|ū|oo}}: ऊ is the long ū, as in 'food'. After a consonant it is the sign ू below the letter: कू (kū).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "43f343ef-9bd5-5aca-b481-629a9ce07800",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|ए}}' represent?",
+    "correctAnswer": "e (like the 'é' in 'café')",
+    "incorrectAnswers": [
+      "ai (an open 'e', close to 'bed')",
+      "o (like the 'o' in 'go', no glide)",
+      "short i (like the 'i' in 'sit')"
+    ],
+    "explanation": "{{hi-IN|ए|e|ay}}: ए is a pure 'e', close to the vowel in 'café' or 'say' without the glide. Its sign is a stroke above: के (ke).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "046b2d96-f7fd-5ad7-857d-ced5a9bd498d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|ऐ}}' represent?",
+    "correctAnswer": "ai (an open 'e', close to 'bed')",
+    "incorrectAnswers": [
+      "e (like the 'é' in 'café')",
+      "au (like the 'aw' in 'saw')",
+      "long ā (like the 'a' in 'father')"
+    ],
+    "explanation": "{{hi-IN|ऐ|ai|eh (open)}}: ऐ is written 'ai' but in standard Hindi it is a single open 'e' sound, close to the vowel in 'bed' or 'bad', not the 'ai' of English 'aisle'.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "21a2d6b1-3ef6-5c7c-aa71-c5fbd193ec6e",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|ओ}}' represent?",
+    "correctAnswer": "o (like the 'o' in 'go', no glide)",
+    "incorrectAnswers": [
+      "au (like the 'aw' in 'saw')",
+      "short u (like the 'u' in 'put')",
+      "e (like the 'é' in 'café')"
+    ],
+    "explanation": "{{hi-IN|ओ|o|oh}}: ओ is a pure 'o' like in 'go', but held steady without sliding to 'oo'. Its sign is ो: को (ko).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "50c9a6e7-17e7-5331-9d3c-9ca9cd5760e7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which vowel sound does the Devanagari letter '{{hi-IN|औ}}' represent?",
+    "correctAnswer": "au (like the 'aw' in 'saw')",
+    "incorrectAnswers": [
+      "o (like the 'o' in 'go', no glide)",
+      "ai (an open 'e', close to 'bed')",
+      "long ū (like the 'oo' in 'food')"
+    ],
+    "explanation": "{{hi-IN|औ|au|aw}}: औ is written 'au' but in standard Hindi it is a single sound close to the 'aw' in 'saw', not the 'ow' in 'cow'. Example: नौ (nau, nine).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "vowels"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "8df99fa8-bd00-5edd-92ed-403406ef1d32",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|क}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ka (unaspirated k)",
+    "incorrectAnswers": [
+      "kha (aspirated k)",
+      "ga (unaspirated g)",
+      "gha (aspirated g)"
+    ],
+    "explanation": "{{hi-IN|क|ka|kuh}}: क is k with the inherent short a. Aspirated consonants (written with h, like kha) are said with a strong puff of air; unaspirated ones have no puff of air, unlike English k or p at the start of a word, which have one.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "9bd27b4c-b14e-5dff-8b23-2a4787e1bb1a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|ख}}' represent when read with its inherent vowel?",
+    "correctAnswer": "kha (aspirated k)",
+    "incorrectAnswers": [
+      "ka (unaspirated k)",
+      "ga (unaspirated g)",
+      "cha (unaspirated ch)"
+    ],
+    "explanation": "{{hi-IN|ख|kha|khuh}}: ख is the aspirated partner of क: a k followed by a puff of air. Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "d0b253e5-206e-50ae-aae0-44722420d682",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|ग}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ga (unaspirated g)",
+    "incorrectAnswers": [
+      "gha (aspirated g)",
+      "ka (unaspirated k)",
+      "ja (unaspirated j)"
+    ],
+    "explanation": "{{hi-IN|ग|ga|guh}}: ग is a plain g as in 'go', with the inherent short a. Aspirated consonants (written with h, like kha) are said with a strong puff of air; unaspirated ones have no puff of air, unlike English k or p at the start of a word, which have one.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "91817ffc-d471-5bd7-ab93-7602c0549e6d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|घ}}' represent when read with its inherent vowel?",
+    "correctAnswer": "gha (aspirated g)",
+    "incorrectAnswers": [
+      "ga (unaspirated g)",
+      "kha (aspirated k)",
+      "dha (aspirated dental d)"
+    ],
+    "explanation": "{{hi-IN|घ|gha|ghuh}}: घ is the aspirated (breathy) g, as in घर (ghar, house). Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "52b67af7-159b-50fc-af11-051b484bcb4f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|च}}' represent when read with its inherent vowel?",
+    "correctAnswer": "cha (unaspirated ch)",
+    "incorrectAnswers": [
+      "ja (unaspirated j)",
+      "ka (unaspirated k)",
+      "ta (dental t)"
+    ],
+    "explanation": "{{hi-IN|च|cha|chuh}}: च is 'ch' as in 'church' but without a puff of air. Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "1db436ff-4a2f-513e-af95-1b3a7a034d8d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|ज}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ja (unaspirated j)",
+    "incorrectAnswers": [
+      "cha (unaspirated ch)",
+      "ga (unaspirated g)",
+      "da (dental d)"
+    ],
+    "explanation": "{{hi-IN|ज|ja|juh}}: ज is 'j' as in 'jam'. With a dot below (ज़) it becomes z, used in loanwords such as ज़रूर (zarūr). Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "656800ad-cff6-564e-8be3-846964c8eb28",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|ट}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ṭa (retroflex t)",
+    "incorrectAnswers": [
+      "ta (dental t)",
+      "da (dental d)",
+      "na (dental n)"
+    ],
+    "explanation": "{{hi-IN|ट|ṭa|ttuh}}: ट is retroflex: curl the tongue tip back to the roof of the mouth. English t sounds closer to this than to the dental त. Hindi keeps the two apart, so they change meaning.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "3455cb0c-9898-591b-a4dd-ad2ecf188482",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|त}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ta (dental t)",
+    "incorrectAnswers": [
+      "ṭa (retroflex t)",
+      "da (dental d)",
+      "pa (unaspirated p)"
+    ],
+    "explanation": "{{hi-IN|त|ta|tuh}}: त is dental: the tongue touches the back of the upper teeth, softer than English t. Its retroflex partner is ट (ṭa). Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "6dbd157f-64a8-50c0-bd26-aa72979da0f4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|थ}}' represent when read with its inherent vowel?",
+    "correctAnswer": "tha (aspirated dental t)",
+    "incorrectAnswers": [
+      "ta (dental t)",
+      "ṭa (retroflex t)",
+      "dha (aspirated dental d)"
+    ],
+    "explanation": "{{hi-IN|थ|tha|thuh}}: थ is the aspirated dental t: त with a puff of air. Hindi th is never the English 'th' of 'think'; it is a t plus breath, as in थोड़ा (thoṛā).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "0ab56619-473d-563d-b6a0-503aaa8f9af9",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|द}}' represent when read with its inherent vowel?",
+    "correctAnswer": "da (dental d)",
+    "incorrectAnswers": [
+      "ta (dental t)",
+      "dha (aspirated dental d)",
+      "na (dental n)"
+    ],
+    "explanation": "{{hi-IN|द|da|duh}}: द is the dental d, with the tongue against the teeth, as in दो (do, two). Aspirated consonants (written with h, like kha) are said with a strong puff of air; unaspirated ones have no puff of air, unlike English k or p at the start of a word, which have one.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "e5dce804-0e84-5ddc-b330-b2823bf564f1",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|न}}' represent when read with its inherent vowel?",
+    "correctAnswer": "na (dental n)",
+    "incorrectAnswers": [
+      "ma (lips closed m)",
+      "ra (tapped r)",
+      "pa (unaspirated p)"
+    ],
+    "explanation": "{{hi-IN|न|na|nuh}}: न is n with the inherent short a, as in नाम (nām). Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "0ad215c9-6d35-5cdd-82fa-9fc94fdd64b1",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|प}}' represent when read with its inherent vowel?",
+    "correctAnswer": "pa (unaspirated p)",
+    "incorrectAnswers": [
+      "ba (unaspirated b)",
+      "ma (lips closed m)",
+      "ka (unaspirated k)"
+    ],
+    "explanation": "{{hi-IN|प|pa|puh}}: प is p without a puff of air, softer than the p in English 'pin'. Its aspirated partner फ (pha) is often said closer to f. Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "ebd785cb-7047-5444-85e0-a7dace4f1834",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|ब}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ba (unaspirated b)",
+    "incorrectAnswers": [
+      "pa (unaspirated p)",
+      "da (dental d)",
+      "ga (unaspirated g)"
+    ],
+    "explanation": "{{hi-IN|ब|ba|buh}}: ब is b as in 'bat', as in बारह (bārah, twelve). Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "6b1d3f0b-7b23-5bb9-b4c2-489862bdbb7d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|म}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ma (lips closed m)",
+    "incorrectAnswers": [
+      "na (dental n)",
+      "ba (unaspirated b)",
+      "ra (tapped r)"
+    ],
+    "explanation": "{{hi-IN|म|ma|muh}}: म is m with the inherent short a, as in माँ (mā̃, mother). Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "8a5f14b2-3b39-54b3-be65-1602942b9b82",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which syllable does the Devanagari consonant '{{hi-IN|र}}' represent when read with its inherent vowel?",
+    "correctAnswer": "ra (tapped r)",
+    "incorrectAnswers": [
+      "la (clear l)",
+      "na (dental n)",
+      "ma (lips closed m)"
+    ],
+    "explanation": "{{hi-IN|र|ra|ruh}}: र is a light tapped r, made with one quick tap of the tongue, as in रात (rāt, night). Every consonant letter carries a short 'a' unless another vowel sign is added, but that 'a' is usually dropped at the end of a word, so घर is ghar, not ghara.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "consonants"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "1ec49966-6e67-5a33-9a9e-362994abf095",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|का}}' read?",
+    "correctAnswer": "kā",
+    "incorrectAnswers": [
+      "ka",
+      "ki",
+      "kū"
+    ],
+    "explanation": "{{hi-IN|का|kā|kaa}} is read kā. The vertical stroke ा after क replaces the inherent short a with a long ā.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "ebd0ac73-6062-5737-a8a8-c25fe4523324",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|कि}}' read?",
+    "correctAnswer": "ki",
+    "incorrectAnswers": [
+      "kī",
+      "ka",
+      "ke"
+    ],
+    "explanation": "{{hi-IN|कि|ki|ki}} is read ki. The short-i sign ि is written to the left of the consonant but pronounced after it, so कि is ki, never ik.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "2f82a4aa-2706-5a4f-9402-a9845dad227a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|की}}' read?",
+    "correctAnswer": "kī",
+    "incorrectAnswers": [
+      "ki",
+      "kū",
+      "kā"
+    ],
+    "explanation": "{{hi-IN|की|kī|kee}} is read kī. The long-ī sign ी is written to the right of the consonant and pronounced after it, longer than the short i of कि.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "b9a0b9d3-3518-574e-adf9-b4c5910a00f6",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|कु}}' read?",
+    "correctAnswer": "ku",
+    "incorrectAnswers": [
+      "kū",
+      "ki",
+      "ko"
+    ],
+    "explanation": "{{hi-IN|कु|ku|koo (short)}} is read ku. The short-u sign ु hangs below the consonant and replaces the inherent a with a short u.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "0052af0a-0a53-5f36-904e-f2122405a3c3",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|कू}}' read?",
+    "correctAnswer": "kū",
+    "incorrectAnswers": [
+      "ku",
+      "kī",
+      "kā"
+    ],
+    "explanation": "{{hi-IN|कू|kū|koo}} is read kū. The long-ū sign ू also sits below the consonant; compare it with the short ु of कु.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "15ffa5bb-549a-54f7-89a1-46c32c68acf9",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|के}}' read?",
+    "correctAnswer": "ke",
+    "incorrectAnswers": [
+      "kai",
+      "ki",
+      "ko"
+    ],
+    "explanation": "{{hi-IN|के|ke|kay}} is read ke. The single stroke े above the consonant adds the vowel e, as in केला (kelā, banana).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "8eb5011c-53dd-5c57-9a19-830b6a2003dd",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|कै}}' read?",
+    "correctAnswer": "kai",
+    "incorrectAnswers": [
+      "ke",
+      "kau",
+      "kā"
+    ],
+    "explanation": "{{hi-IN|कै|kai|kae}} is read kai. Two strokes above (ै) give the vowel ai, an open 'e' sound, as in कैसे (kaise, how).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "5135b3f5-5b0e-5362-903b-91e644355c83",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|को}}' read?",
+    "correctAnswer": "ko",
+    "incorrectAnswers": [
+      "kau",
+      "ku",
+      "ke"
+    ],
+    "explanation": "{{hi-IN|को|ko|koh}} is read ko. The sign ो (a vertical stroke with one stroke above) adds o, as in को (ko), a common word meaning 'to'.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "5e4738e5-0a3a-5143-bc74-47753353f20c",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "How is the Devanagari syllable '{{hi-IN|कौ}}' read?",
+    "correctAnswer": "kau",
+    "incorrectAnswers": [
+      "ko",
+      "kai",
+      "kū"
+    ],
+    "explanation": "{{hi-IN|कौ|kau|kaw}} is read kau. The sign ौ (a vertical stroke with two strokes above) adds au, as in कौन (kaun, who).",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "matras"
+    ],
+    "source": "https://hindi.la.utexas.edu/resources/the-hindi-script/"
+  },
+  {
+    "itemId": "bea3b430-ca5c-5ec3-88d3-9b79946038c4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which Roman transliteration correctly reads the Hindi word '{{hi-IN|घर}}'?",
+    "correctAnswer": "ghar",
+    "incorrectAnswers": [
+      "gar",
+      "ghār",
+      "gher"
+    ],
+    "explanation": "{{hi-IN|घर|ghar|GHUR}} is read ghar. घर means 'house' or 'home'. घ is the aspirated g, and the final inherent a after र is not pronounced.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "reading"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%98%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "232e7a57-1a34-5670-bd64-82566d000174",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which Roman transliteration correctly reads the Hindi word '{{hi-IN|नाम}}'?",
+    "correctAnswer": "nām",
+    "incorrectAnswers": [
+      "nam",
+      "nem",
+      "nāma"
+    ],
+    "explanation": "{{hi-IN|नाम|nām|NAAM}} is read nām. नाम means 'name'. The ा sign gives a long ā, and the final म is read without its inherent a.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "reading"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%BE%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "48c6a5c1-6efe-5f26-bc8c-ee6f84dd7264",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which Roman transliteration correctly reads the Hindi word '{{hi-IN|दिन}}'?",
+    "correctAnswer": "din",
+    "incorrectAnswers": [
+      "dīn",
+      "dan",
+      "den"
+    ],
+    "explanation": "{{hi-IN|दिन|din|DIN}} is read din. दिन means 'day'. The short-i sign ि stands before द but is pronounced after it.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "reading"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A4%BF%E0%A4%A8#Hindi"
+  },
+  {
+    "itemId": "f53aac14-2cc8-5396-8324-092043f91b3c",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which Roman transliteration correctly reads the Hindi word '{{hi-IN|फूल}}'?",
+    "correctAnswer": "phūl",
+    "incorrectAnswers": [
+      "phul",
+      "phāl",
+      "phol"
+    ],
+    "explanation": "{{hi-IN|फूल|phūl|PHOOL}} is read phūl. फूल means 'flower'. ू gives a long ū; फ is an aspirated p that many speakers today say as f, so 'fool' is also heard.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "reading"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AB%E0%A5%82%E0%A4%B2#Hindi"
+  },
+  {
+    "itemId": "0adafc23-add4-513a-9090-4cdfbd579090",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which Roman transliteration correctly reads the Hindi word '{{hi-IN|काम}}'?",
+    "correctAnswer": "kām",
+    "incorrectAnswers": [
+      "kam",
+      "kim",
+      "kūm"
+    ],
+    "explanation": "{{hi-IN|काम|kām|KAAM}} is read kām. काम means 'work'. The ा sign makes the vowel long; kam (with a short a, कम) is a different word meaning 'less'.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "reading"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "95426061-6b01-59f0-8f95-e2b6963d9432",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "devanagari",
+    "question": "Which Roman transliteration correctly reads the Hindi word '{{hi-IN|किताब}}'?",
+    "correctAnswer": "kitāb",
+    "incorrectAnswers": [
+      "kītāb",
+      "kutāb",
+      "ketāb"
+    ],
+    "explanation": "{{hi-IN|किताब|kitāb|ki-TAAB}} is read kitāb. किताब means 'book'. The first syllable has the short-i sign ि (written first, said after क); the second has the long ā sign.",
+    "keywords": [
+      "hindi",
+      "devanagari",
+      "cefr-a1",
+      "reading"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%BE%E0%A4%AC#Hindi"
+  }
+]

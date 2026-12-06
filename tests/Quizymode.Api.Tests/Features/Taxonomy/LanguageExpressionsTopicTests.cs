@@ -8,7 +8,7 @@ public sealed class LanguageExpressionsTopicTests
     [Theory]
     [InlineData("german")]
     [InlineData("chinese")]
-    [InlineData("korean")]
+    [InlineData("hindi")]
     public void AC_3_11_5_LanguageDeclaresIdiomsTopicLabelledExpressions(string language)
     {
         string path = Path.Combine(AppContext.BaseDirectory, "data", "taxonomy", "quizymode_taxonomy.yaml");

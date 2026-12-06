@@ -1,0 +1,2281 @@
+[
+  {
+    "itemId": "625bf414-6e3d-55eb-b521-d4e218522a35",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|नमस्ते|namaste|nuh-mus-TAY}}' mean?",
+    "correctAnswer": "Hello",
+    "incorrectAnswers": [
+      "Thank you",
+      "Good night",
+      "Excuse me"
+    ],
+    "explanation": "Namaste works for hello and goodbye at any time of day, usually with palms pressed together. It is polite with everyone, including elders and coworkers.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "hello"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87#Hindi"
+  },
+  {
+    "itemId": "d881b6a1-1493-5f5a-982a-58d4e9fd67eb",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|धन्यवाद|dhanyavād|DHUN-yuh-vaad}}' mean?",
+    "correctAnswer": "Thank you",
+    "incorrectAnswers": [
+      "Welcome",
+      "Congratulations",
+      "Goodbye"
+    ],
+    "explanation": "Dhanyavād is the standard, slightly formal 'thank you'. Shukriyā means the same and is more conversational; both are correct, so the choice is about tone, not meaning.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "thank-you"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6#Hindi"
+  },
+  {
+    "itemId": "f2be083c-d187-5da1-8342-3da5b2540d4e",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|शुक्रिया|shukriyā|shook-REE-yaa}}' mean?",
+    "correctAnswer": "Thanks",
+    "incorrectAnswers": [
+      "Sorry",
+      "Certainly",
+      "Please wait"
+    ],
+    "explanation": "Shukriyā is an everyday 'thanks' that came into Hindi from Urdu. It means the same as dhanyavād but sounds more casual and is very common in speech.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "thanks"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "0e7598f6-abbc-5941-ab14-e811713bec3e",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|हाँ|hā̃|HAAN}}' mean?",
+    "correctAnswer": "Yes",
+    "incorrectAnswers": [
+      "No",
+      "Never",
+      "Later"
+    ],
+    "explanation": "Hā̃ is 'yes'. The dot-and-crescent sign (chandrabindu) nasalizes the long ā, so it sounds like 'haan' through the nose.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "yes"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B9%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "ddd41d52-3115-51cc-aa84-acab418733bc",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|नहीं|nahī̃|nuh-HEEN}}' mean?",
+    "correctAnswer": "No",
+    "incorrectAnswers": [
+      "Yes",
+      "Always",
+      "Here"
+    ],
+    "explanation": "Nahī̃ means 'no' or 'not' and goes before the verb to make a sentence negative, as in 'mujhe nahī̃ patā' (I don't know). The final ī is nasal.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "no"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%B9%E0%A5%80%E0%A4%82#Hindi"
+  },
+  {
+    "itemId": "dc51331a-d795-5f3b-83b2-03f3493c2d7f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|कृपया|kripayā|KRIP-uh-yaa}}' mean?",
+    "correctAnswer": "Please",
+    "incorrectAnswers": [
+      "Quickly",
+      "Yesterday",
+      "Together"
+    ],
+    "explanation": "Kripayā is 'please', common on signs and in polite requests. In speech, Hindi often shows politeness through the respectful verb ending -iye instead, as in 'baiṭhiye' (please sit).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "please"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "65572321-0e18-5681-978b-78a83bd88e50",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|ठीक है|ṭhīk hai|TTHEEK hay}}' mean?",
+    "correctAnswer": "Okay",
+    "incorrectAnswers": [
+      "Be careful",
+      "Come inside",
+      "I disagree"
+    ],
+    "explanation": "Ṭhīk hai literally means 'it is fine' and is the everyday 'okay' or 'all right'. The ṭh is a retroflex, aspirated t made with the tongue curled back.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "okay"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A0%E0%A5%80%E0%A4%95#Hindi"
+  },
+  {
+    "itemId": "945181e3-9b71-5ba7-ac55-f8ac2809ed18",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|माफ़ कीजिए|māf kījiye|MAAF KEE-jee-yay}}' mean?",
+    "correctAnswer": "Excuse me / Sorry",
+    "incorrectAnswers": [
+      "Thank you",
+      "Sit down",
+      "See you tomorrow"
+    ],
+    "explanation": "Māf kījiye literally means 'please forgive' and is used both to apologize and to get someone's attention politely. Kījiye is the respectful 'please do' form.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "excuse-me"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%AB%E0%A4%BC#Hindi"
+  },
+  {
+    "itemId": "1627d6c7-5a17-56a4-ba8b-927f078b41f1",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|ज़रूर|zarūr|zuh-ROOR}}' mean?",
+    "correctAnswer": "Certainly",
+    "incorrectAnswers": [
+      "Never",
+      "Rarely",
+      "Not yet"
+    ],
+    "explanation": "Zarūr means 'certainly' or 'of course' and is a friendly way to agree to a request. The dot under ज marks the z sound borrowed from Persian.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-greetings",
+      "cefr-a1",
+      "certainly"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9C%E0%A4%BC%E0%A4%B0%E0%A5%82%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "030a8fda-a4a8-5099-a573-cfd8094f062b",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|शायद|shāyad|SHAA-yud}}' mean?",
+    "correctAnswer": "Perhaps",
+    "incorrectAnswers": [
+      "Always",
+      "Certainly",
+      "Immediately"
+    ],
+    "explanation": "Shāyad means 'perhaps' or 'maybe' and usually starts the sentence, as in 'shāyad kal' (maybe tomorrow).",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-greetings",
+      "cefr-a1",
+      "perhaps"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A4%BE%E0%A4%AF%E0%A4%A6#Hindi"
+  },
+  {
+    "itemId": "5a3a3b7b-d6d6-540d-bdbb-a2b62e547748",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|एक|ek|AYK}}' mean?",
+    "correctAnswer": "One",
+    "incorrectAnswers": [
+      "Two",
+      "Five",
+      "Nine"
+    ],
+    "explanation": "Ek is 'one'. It also works like the English 'a' or 'an' before a noun, as in 'ek kitāb' (a book).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "one"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%8F%E0%A4%95#Hindi"
+  },
+  {
+    "itemId": "b74fa5fb-2a8a-54cb-9beb-454ed4db99ff",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|दो|do|DOH}}' mean?",
+    "correctAnswer": "Two",
+    "incorrectAnswers": [
+      "Three",
+      "Seven",
+      "Ten"
+    ],
+    "explanation": "Do is 'two'. The same spelling is also the familiar command 'give', so context tells you which is meant.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "two"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8B#Hindi"
+  },
+  {
+    "itemId": "4ba16139-1fd7-5ae4-ae88-7ab3f2a95e2e",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|तीन|tīn|TEEN}}' mean?",
+    "correctAnswer": "Three",
+    "incorrectAnswers": [
+      "One",
+      "Four",
+      "Six"
+    ],
+    "explanation": "Tīn is 'three'. Its t is dental (tongue against the teeth), softer than an English t.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "three"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A4%E0%A5%80%E0%A4%A8#Hindi"
+  },
+  {
+    "itemId": "9b816502-363b-5816-8d42-ecb6973d8fe4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|चार|chār|CHAAR}}' mean?",
+    "correctAnswer": "Four",
+    "incorrectAnswers": [
+      "Two",
+      "Six",
+      "Eight"
+    ],
+    "explanation": "Chār is 'four'. The long ā makes it sound close to English 'char' with an open 'ah'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "four"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "ecf0c3a8-e2f1-5b6f-a564-1d288b5cdbb3",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पाँच|pā̃ch|PAANCH}}' mean?",
+    "correctAnswer": "Five",
+    "incorrectAnswers": [
+      "Three",
+      "Seven",
+      "Nine"
+    ],
+    "explanation": "Pā̃ch is 'five'; the chandrabindu nasalizes the vowel. The English word 'punch' (the drink) is said to come from it, after its five ingredients.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "five"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%81%E0%A4%9A#Hindi"
+  },
+  {
+    "itemId": "ef1a86ca-11aa-58d3-8e5e-4425f20d512b",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|छह|chhah|CHHEH}}' mean?",
+    "correctAnswer": "Six",
+    "incorrectAnswers": [
+      "Four",
+      "Eight",
+      "Ten"
+    ],
+    "explanation": "Chhah is 'six', often pronounced 'chhe' in speech. Its chh is the aspirated partner of ch, with a puff of air.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "six"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9B%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "7e5f8b3d-ab7e-5e94-b67c-f6bed7e804a6",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सात|sāt|SAAT}}' mean?",
+    "correctAnswer": "Seven",
+    "incorrectAnswers": [
+      "Five",
+      "Three",
+      "Nine"
+    ],
+    "explanation": "Sāt is 'seven', with a long ā and a dental t.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "seven"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%BE%E0%A4%A4#Hindi"
+  },
+  {
+    "itemId": "40f92e4f-0a71-57d4-82ff-bd9950d1d820",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|आठ|āṭh|AATTH}}' mean?",
+    "correctAnswer": "Eight",
+    "incorrectAnswers": [
+      "Four",
+      "Six",
+      "Nine"
+    ],
+    "explanation": "Āṭh is 'eight'. It ends in the retroflex, aspirated ṭh, made with the tongue curled back and a puff of air.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "eight"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%86%E0%A4%A0#Hindi"
+  },
+  {
+    "itemId": "44b8bb02-aa31-5d7b-8ca4-14e4299db963",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|नौ|nau|NAW}}' mean?",
+    "correctAnswer": "Nine",
+    "incorrectAnswers": [
+      "Seven",
+      "Five",
+      "Ten"
+    ],
+    "explanation": "Nau is 'nine'. The au vowel sounds close to the 'aw' in 'saw', not like English 'now'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "nine"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A5%8C#Hindi"
+  },
+  {
+    "itemId": "271dcc90-c26f-5c04-b2d8-1f221d53e29f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|दस|das|DUS}}' mean?",
+    "correctAnswer": "Ten",
+    "incorrectAnswers": [
+      "Two",
+      "Eight",
+      "Twelve"
+    ],
+    "explanation": "Das is 'ten', with a dental d. Many Hindi numbers from 11 to 18 end in -rah, so learn das (ten) first as the base.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "ten"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A4%B8#Hindi"
+  },
+  {
+    "itemId": "12ec7534-1318-5d10-ae7c-d2ba474083be",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|ग्यारह|gyārah|GYAA-ruh}}' mean?",
+    "correctAnswer": "Eleven",
+    "incorrectAnswers": [
+      "Twelve",
+      "Thirteen",
+      "Nineteen"
+    ],
+    "explanation": "Gyārah is 'eleven'. Hindi numbers from 11 to 20 are separate words to memorize; they do not follow a simple 'ten plus one' pattern.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "eleven"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%97%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B0%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "04bbf111-afac-5976-8503-1a1744993560",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बारह|bārah|BAA-ruh}}' mean?",
+    "correctAnswer": "Twelve",
+    "incorrectAnswers": [
+      "Eleven",
+      "Fourteen",
+      "Eighteen"
+    ],
+    "explanation": "Bārah is 'twelve'. The final h is barely sounded in everyday speech, so it sounds like 'baa-ruh'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "twelve"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "2d6a2d4f-b897-5409-980d-7b8dd8d74d1f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|तेरह|terah|TAY-ruh}}' mean?",
+    "correctAnswer": "Thirteen",
+    "incorrectAnswers": [
+      "Twelve",
+      "Sixteen",
+      "Seventeen"
+    ],
+    "explanation": "Terah is 'thirteen'. Many of the teens end in -rah (gyārah, bārah, terah, pandrah, satrah, aṭhārah), but chaudah and solah do not.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "thirteen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A4%E0%A5%87%E0%A4%B0%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "af691398-4d64-50dd-81f1-0979d0fd66c7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|चौदह|chaudah|CHAW-duh}}' mean?",
+    "correctAnswer": "Fourteen",
+    "incorrectAnswers": [
+      "Thirteen",
+      "Fifteen",
+      "Nineteen"
+    ],
+    "explanation": "Chaudah is 'fourteen'. Its first part echoes chār (four), which helps you remember it.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "fourteen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A5%8C%E0%A4%A6%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "1bcaded6-845f-5db5-a2c7-5bdb064e951a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पंद्रह|pandrah|PUN-druh}}' mean?",
+    "correctAnswer": "Fifteen",
+    "incorrectAnswers": [
+      "Twelve",
+      "Sixteen",
+      "Eighteen"
+    ],
+    "explanation": "Pandrah is 'fifteen'. Its first part echoes pā̃ch (five).",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "fifteen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "1f5dd818-ed81-5147-a562-7f5cdebe43b5",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सोलह|solah|SOH-luh}}' mean?",
+    "correctAnswer": "Sixteen",
+    "incorrectAnswers": [
+      "Fourteen",
+      "Seventeen",
+      "Twenty"
+    ],
+    "explanation": "Solah is 'sixteen'. It does not sound like chhah (six), so it is one to memorize on its own.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "sixteen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%8B%E0%A4%B2%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "334904ad-4289-51e3-aae8-595b3504fbfb",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सत्रह|satrah|SUT-ruh}}' mean?",
+    "correctAnswer": "Seventeen",
+    "incorrectAnswers": [
+      "Thirteen",
+      "Fifteen",
+      "Nineteen"
+    ],
+    "explanation": "Satrah is 'seventeen'. Its first part echoes sāt (seven).",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "seventeen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "1e2261c0-17f0-5d48-852d-160881e26389",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|अठारह|aṭhārah|uh-TTHAA-ruh}}' mean?",
+    "correctAnswer": "Eighteen",
+    "incorrectAnswers": [
+      "Eleven",
+      "Sixteen",
+      "Twenty"
+    ],
+    "explanation": "Aṭhārah is 'eighteen'. Its retroflex ṭh echoes āṭh (eight).",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "eighteen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%A0%E0%A4%BE%E0%A4%B0%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "92139140-ac72-59fc-989a-4e0b3471ba0f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|उन्नीस|unnīs|oon-NEES}}' mean?",
+    "correctAnswer": "Nineteen",
+    "incorrectAnswers": [
+      "Eleven",
+      "Seventeen",
+      "Twenty"
+    ],
+    "explanation": "Unnīs is 'nineteen', literally 'one less than twenty' (bīs). Hindi forms 29, 39 and so on in the same way.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-numbers",
+      "cefr-a1",
+      "nineteen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%89%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A5%80%E0%A4%B8#Hindi"
+  },
+  {
+    "itemId": "7316da92-32f2-5f86-9f8d-8e0e261750c2",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बीस|bīs|BEES}}' mean?",
+    "correctAnswer": "Twenty",
+    "incorrectAnswers": [
+      "Ten",
+      "Twelve",
+      "Eighteen"
+    ],
+    "explanation": "Bīs is 'twenty'. Compare unnīs (19), which is built from it.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-numbers",
+      "cefr-a1",
+      "twenty"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%80%E0%A4%B8#Hindi"
+  },
+  {
+    "itemId": "4f826f02-ad39-54ff-a138-500d7996ac6e",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सोमवार|somvār|SOHM-vaar}}' mean?",
+    "correctAnswer": "Monday",
+    "incorrectAnswers": [
+      "Tuesday",
+      "Thursday",
+      "Sunday"
+    ],
+    "explanation": "Somvār is 'Monday'. Every Hindi weekday ends in -vār (day); som is the moon, just as Monday is the moon's day in English.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "monday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%8B%E0%A4%AE%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "384f1326-fe14-5e56-8bec-46953a32ac05",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|मंगलवार|mangalvār|MUNG-ul-vaar}}' mean?",
+    "correctAnswer": "Tuesday",
+    "incorrectAnswers": [
+      "Wednesday",
+      "Friday",
+      "Saturday"
+    ],
+    "explanation": "Mangalvār is 'Tuesday', named after Mangal, the planet Mars.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "tuesday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "79aed0ec-25db-55d2-bb3f-739147ab11a6",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बुधवार|budhvār|BOODH-vaar}}' mean?",
+    "correctAnswer": "Wednesday",
+    "incorrectAnswers": [
+      "Monday",
+      "Thursday",
+      "Sunday"
+    ],
+    "explanation": "Budhvār is 'Wednesday', named after Budh, the planet Mercury. The dh is an aspirated dental d.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "wednesday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%81%E0%A4%A7%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "4131c96b-ecd3-5843-a9e8-d2aea9eaa4a4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|गुरुवार|guruvār|GOO-roo-vaar}}' mean?",
+    "correctAnswer": "Thursday",
+    "incorrectAnswers": [
+      "Tuesday",
+      "Friday",
+      "Saturday"
+    ],
+    "explanation": "Guruvār is 'Thursday', named after Guru (Jupiter). You will also hear the synonym bṛhaspativār.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "thursday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "d9585614-1bad-5cbd-93e1-ababc59f7fff",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|शुक्रवार|shukravār|SHOOK-ruh-vaar}}' mean?",
+    "correctAnswer": "Friday",
+    "incorrectAnswers": [
+      "Monday",
+      "Wednesday",
+      "Sunday"
+    ],
+    "explanation": "Shukravār is 'Friday', named after Shukra, the planet Venus. Do not confuse it with shukriyā (thanks).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "friday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "aaea5e46-bebe-5882-b622-285ec88832c4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|शनिवार|shanivār|SHUN-ee-vaar}}' mean?",
+    "correctAnswer": "Saturday",
+    "incorrectAnswers": [
+      "Tuesday",
+      "Thursday",
+      "Friday"
+    ],
+    "explanation": "Shanivār is 'Saturday', named after Shani, the planet Saturn, just like the English name.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "saturday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "bd268ce8-8248-5f7d-8f1a-2146d48eb791",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|रविवार|ravivār|RUH-vee-vaar}}' mean?",
+    "correctAnswer": "Sunday",
+    "incorrectAnswers": [
+      "Monday",
+      "Wednesday",
+      "Saturday"
+    ],
+    "explanation": "Ravivār is 'Sunday'; ravi is a word for the sun. In speech many people also say itvār.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "sunday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "e67082d4-f5f8-5ee5-bd49-590cdab83cac",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|लाल|lāl|LAAL}}' mean?",
+    "correctAnswer": "Red",
+    "incorrectAnswers": [
+      "Green",
+      "Blue",
+      "White"
+    ],
+    "explanation": "Lāl is 'red'. It does not change for gender: 'lāl kamīz' (red shirt) and 'lāl kapṛā' (red cloth) both use lāl.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-colors",
+      "cefr-a1",
+      "red"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B2%E0%A4%BE%E0%A4%B2#Hindi"
+  },
+  {
+    "itemId": "7482df90-5054-554e-ac91-502841f85d4a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|नीला|nīlā|NEE-laa}}' mean?",
+    "correctAnswer": "Blue",
+    "incorrectAnswers": [
+      "Black",
+      "Yellow",
+      "Pink"
+    ],
+    "explanation": "Nīlā is 'blue'. Adjectives ending in -ā change with gender and number: nīlā (masculine), nīlī (feminine), nīle (plural or respectful).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-colors",
+      "cefr-a1",
+      "blue"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A5%80%E0%A4%B2%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "7a521030-9e7e-5412-af17-6d2d57f2054c",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|हरा|harā|huh-RAA}}' mean?",
+    "correctAnswer": "Green",
+    "incorrectAnswers": [
+      "Red",
+      "White",
+      "Brown"
+    ],
+    "explanation": "Harā is 'green'. Like nīlā, it changes to harī for feminine nouns, as in 'harī sabzī' (green vegetables).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-colors",
+      "cefr-a1",
+      "green"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B9%E0%A4%B0%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "64fb5c13-4169-5ebd-84cb-badda43e3c57",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पीला|pīlā|PEE-laa}}' mean?",
+    "correctAnswer": "Yellow",
+    "incorrectAnswers": [
+      "Blue",
+      "Black",
+      "Green"
+    ],
+    "explanation": "Pīlā is 'yellow'; turmeric (haldī) is the classic pīlā spice. The feminine form is pīlī.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-colors",
+      "cefr-a1",
+      "yellow"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A5%80%E0%A4%B2%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "570a2a96-1847-58d3-aa48-335fbcbb6dd5",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सफ़ेद|safed|suh-FAYD}}' mean?",
+    "correctAnswer": "White",
+    "incorrectAnswers": [
+      "Brown",
+      "Red",
+      "Blue"
+    ],
+    "explanation": "Safed is 'white' and, like lāl, it does not change for gender.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-colors",
+      "cefr-a1",
+      "white"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%AB%E0%A4%BC%E0%A5%87%E0%A4%A6#Hindi"
+  },
+  {
+    "itemId": "5f19299b-118f-543a-969e-fcb46ecd7d92",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|काला|kālā|KAA-laa}}' mean?",
+    "correctAnswer": "Black",
+    "incorrectAnswers": [
+      "Yellow",
+      "Pink",
+      "White"
+    ],
+    "explanation": "Kālā is 'black'; the feminine is kālī. You will meet it again in the idiom about something black in the lentils.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-colors",
+      "cefr-a1",
+      "black"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "0a99edb2-6b42-5fad-9209-0b139428ebfe",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|गुलाबी|gulābī|goo-LAA-bee}}' mean?",
+    "correctAnswer": "Pink",
+    "incorrectAnswers": [
+      "Green",
+      "Blue",
+      "Brown"
+    ],
+    "explanation": "Gulābī is 'pink', from gulāb (rose), so it is literally 'rose-colored'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-colors",
+      "cefr-a1",
+      "pink"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%B2%E0%A4%BE%E0%A4%AC%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "d67b1f37-7d21-527a-ae34-eff75c46d044",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|भूरा|bhūrā|BHOO-raa}}' mean?",
+    "correctAnswer": "Brown",
+    "incorrectAnswers": [
+      "Red",
+      "Yellow",
+      "Black"
+    ],
+    "explanation": "Bhūrā is 'brown'. The bh is an aspirated b with a puff of air; the feminine form is bhūrī.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-colors",
+      "cefr-a1",
+      "brown"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AD%E0%A5%82%E0%A4%B0%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "a94a63b3-27bd-5a17-82c3-178ac9b932db",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|माँ|mā̃|MAAN}}' mean?",
+    "correctAnswer": "Mother",
+    "incorrectAnswers": [
+      "Sister",
+      "Daughter",
+      "Grandmother"
+    ],
+    "explanation": "Mā̃ is the everyday word for 'mother' (more formal: mātā). The vowel is long and nasal.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "mother"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "7446388d-e17f-5c18-a990-90613a512bc1",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पिता|pitā|pi-TAA}}' mean?",
+    "correctAnswer": "Father",
+    "incorrectAnswers": [
+      "Brother",
+      "Son",
+      "Grandfather"
+    ],
+    "explanation": "Pitā is 'father'. In everyday speech children usually say pāpā or pitājī; jī adds respect.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "father"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%BF%E0%A4%A4%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "8126b7d7-03c1-5f2d-89a8-fc76ef6722a9",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|भाई|bhāī|BHAA-ee}}' mean?",
+    "correctAnswer": "Brother",
+    "incorrectAnswers": [
+      "Father",
+      "Uncle",
+      "Son"
+    ],
+    "explanation": "Bhāī is 'brother'. It is also a friendly way to address a man of similar age, a bit like 'bro'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "brother"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AD%E0%A4%BE%E0%A4%88#Hindi"
+  },
+  {
+    "itemId": "dab71146-b5a9-5d6b-8ce3-10641aa2b838",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बहन|bahan|BEH-hun}}' mean?",
+    "correctAnswer": "Sister",
+    "incorrectAnswers": [
+      "Mother",
+      "Wife",
+      "Daughter"
+    ],
+    "explanation": "Bahan is 'sister', often pronounced 'behen'. Adding jī (bahanjī) makes it a respectful way to address a woman.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "sister"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A4%B9%E0%A4%A8#Hindi"
+  },
+  {
+    "itemId": "9c72b6cd-5aa8-50a1-8fa9-d66d58d91221",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बेटा|beṭā|BAY-ttaa}}' mean?",
+    "correctAnswer": "Son",
+    "incorrectAnswers": [
+      "Brother",
+      "Husband",
+      "Father"
+    ],
+    "explanation": "Beṭā is 'son', with a retroflex ṭ. Parents and elders also say beṭā affectionately to any child, even a daughter.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "son"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%87%E0%A4%9F%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "02fcc552-a88d-51bd-a74e-adb56120bc31",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बेटी|beṭī|BAY-ttee}}' mean?",
+    "correctAnswer": "Daughter",
+    "incorrectAnswers": [
+      "Sister",
+      "Mother",
+      "Wife"
+    ],
+    "explanation": "Beṭī is 'daughter', the feminine of beṭā; the -ī ending often marks feminine nouns.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "daughter"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%87%E0%A4%9F%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "c3510d06-460f-5ece-975b-f5eb3bbb3c84",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पति|pati|PUH-tee}}' mean?",
+    "correctAnswer": "Husband",
+    "incorrectAnswers": [
+      "Brother",
+      "Father",
+      "Friend"
+    ],
+    "explanation": "Pati is 'husband'; its pair is patnī (wife). Note the short final i.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-family",
+      "cefr-a1",
+      "husband"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%A4%E0%A4%BF#Hindi"
+  },
+  {
+    "itemId": "8ffb787c-c2b9-5299-af51-b11f4eb9da6d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पत्नी|patnī|PUT-nee}}' mean?",
+    "correctAnswer": "Wife",
+    "incorrectAnswers": [
+      "Daughter",
+      "Sister",
+      "Mother"
+    ],
+    "explanation": "Patnī is 'wife', built from pati (husband) with the feminine -nī ending.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-family",
+      "cefr-a1",
+      "wife"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%A8%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "fd0151e1-c14d-58f8-92fd-a08cd2aeaa61",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|दोस्त|dost|DOHST}}' mean?",
+    "correctAnswer": "Friend",
+    "incorrectAnswers": [
+      "Teacher",
+      "Customer",
+      "Neighbor"
+    ],
+    "explanation": "Dost is the everyday word for 'friend'. It is used for men and women; mitra is a more formal synonym.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "friend"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8B%E0%A4%B8%E0%A5%8D%E0%A4%A4#Hindi"
+  },
+  {
+    "itemId": "53366258-0930-5b58-93af-89f60b9f9af6",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|परिवार|parivār|puh-ree-VAAR}}' mean?",
+    "correctAnswer": "Family",
+    "incorrectAnswers": [
+      "School",
+      "Workplace",
+      "Market"
+    ],
+    "explanation": "Parivār is 'family'. 'Mere parivār mẽ chār log haĩ' means 'there are four people in my family'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-family",
+      "cefr-a1",
+      "family"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "10764698-5696-5a45-b8af-5b80404c2f2c",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पानी|pānī|PAA-nee}}' mean?",
+    "correctAnswer": "Water",
+    "incorrectAnswers": [
+      "Milk",
+      "Tea",
+      "Juice"
+    ],
+    "explanation": "Pānī is 'water' and is masculine despite its -ī ending. 'Pānī dījiye' means 'please give me water'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "water"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "1a057bdb-28a1-5d37-8f47-a89fe180e77a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|चाय|chāy|CHAAY}}' mean?",
+    "correctAnswer": "Tea",
+    "incorrectAnswers": [
+      "Coffee",
+      "Water",
+      "Milk"
+    ],
+    "explanation": "Chāy is 'tea', usually milky, sweet and spiced. It is feminine: 'chāy garam hai' or 'acchī chāy'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "tea"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BE%E0%A4%AF#Hindi"
+  },
+  {
+    "itemId": "f12a230f-01aa-5e10-b970-3e3922f39d74",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|दूध|dūdh|DOODH}}' mean?",
+    "correctAnswer": "Milk",
+    "incorrectAnswers": [
+      "Water",
+      "Yogurt",
+      "Tea"
+    ],
+    "explanation": "Dūdh is 'milk'. It ends in the aspirated dental dh; yogurt is a different word, dahī.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "milk"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%82%E0%A4%A7#Hindi"
+  },
+  {
+    "itemId": "2f5e9680-f72c-56a5-b44d-7640eaa3f841",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|रोटी|roṭī|ROH-ttee}}' mean?",
+    "correctAnswer": "Flatbread",
+    "incorrectAnswers": [
+      "Rice",
+      "Soup",
+      "Fruit"
+    ],
+    "explanation": "Roṭī is the round whole-wheat flatbread eaten with most meals (also called chapātī). It can also mean food or a living in general.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "flatbread"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A5%8B%E0%A4%9F%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "ba2ec6d5-9d1c-5f07-9952-c738749009d9",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|चावल|chāval|CHAA-wul}}' mean?",
+    "correctAnswer": "Rice",
+    "incorrectAnswers": [
+      "Bread",
+      "Lentils",
+      "Potatoes"
+    ],
+    "explanation": "Chāval is 'rice', both raw and cooked. Rice dishes have their own names, such as pulāo and biryānī.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "rice"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BE%E0%A4%B5%E0%A4%B2#Hindi"
+  },
+  {
+    "itemId": "dbac73d7-771f-5268-8acc-c494426e0ab3",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|दाल|dāl|DAAL}}' mean?",
+    "correctAnswer": "Pulses / lentils",
+    "incorrectAnswers": [
+      "Rice",
+      "Bread",
+      "Meat"
+    ],
+    "explanation": "Dāl means split pulses such as lentils, and also the everyday dish cooked from them. 'Dāl-chāval' (lentils and rice) is a classic home meal.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "lentils"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A4%BE%E0%A4%B2#Hindi"
+  },
+  {
+    "itemId": "d2e6e3b5-b8a0-52a6-873f-eb63926f1d68",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सब्ज़ी|sabzī|SUB-zee}}' mean?",
+    "correctAnswer": "Vegetables",
+    "incorrectAnswers": [
+      "Fruit",
+      "Dessert",
+      "Drink"
+    ],
+    "explanation": "Sabzī means vegetables, and also a cooked vegetable dish served with roṭī. 'Sabzīvālā' is a vegetable seller.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "vegetables"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%AC%E0%A5%8D%E0%A4%9C%E0%A4%BC%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "ab5caeb4-4b9d-5fe7-89d9-c421f2c5ab74",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|फल|phal|PHUL}}' mean?",
+    "correctAnswer": "Fruit",
+    "incorrectAnswers": [
+      "Vegetable",
+      "Bread",
+      "Spice"
+    ],
+    "explanation": "Phal is 'fruit'. The ph is an aspirated p (a p with a puff of air); some speakers say it closer to f.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "fruit"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AB%E0%A4%B2#Hindi"
+  },
+  {
+    "itemId": "545baf83-8dc4-56a3-a15f-84e9c9f56cda",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सेब|seb|SAYB}}' mean?",
+    "correctAnswer": "Apple",
+    "incorrectAnswers": [
+      "Banana",
+      "Mango",
+      "Orange"
+    ],
+    "explanation": "Seb is 'apple'. The e is a pure long vowel, like the 'ay' in 'say' without the glide.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-food",
+      "cefr-a1",
+      "apple"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%87%E0%A4%AC#Hindi"
+  },
+  {
+    "itemId": "31848a65-8671-52e5-bf5d-77b4a7dd1709",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|केला|kelā|KAY-laa}}' mean?",
+    "correctAnswer": "Banana",
+    "incorrectAnswers": [
+      "Apple",
+      "Grapes",
+      "Mango"
+    ],
+    "explanation": "Kelā is 'banana'. Bananas are sold by the dozen (darjan) in many Indian markets.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-food",
+      "cefr-a1",
+      "banana"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A5%87%E0%A4%B2%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "2ec25ea5-2767-5f6b-868a-c8ebbe788fbd",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|आम|ām|AAM}}' mean when talking about fruit?",
+    "correctAnswer": "Mango",
+    "incorrectAnswers": [
+      "Apple",
+      "Banana",
+      "Orange"
+    ],
+    "explanation": "In a food context ām is 'mango', India's favourite fruit. The same word also means 'common' or 'ordinary', as in 'ām ādmī' (the common man).",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-food",
+      "cefr-a1",
+      "mango"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%86%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "b6f2f773-e058-587f-9a95-c97130ad8c06",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|नमक|namak|NUH-muk}}' mean?",
+    "correctAnswer": "Salt",
+    "incorrectAnswers": [
+      "Sugar",
+      "Pepper",
+      "Flour"
+    ],
+    "explanation": "Namak is 'salt'. Both a's are short, so it sounds like 'nuh-muk'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-food",
+      "cefr-a1",
+      "salt"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%AE%E0%A4%95#Hindi"
+  },
+  {
+    "itemId": "d9927e1f-1f8e-5037-bc9e-0e37fde38980",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|चीनी|chīnī|CHEE-nee}}' mean when talking about food?",
+    "correctAnswer": "Sugar",
+    "incorrectAnswers": [
+      "Salt",
+      "Butter",
+      "Rice"
+    ],
+    "explanation": "In a food context chīnī is 'sugar'. The same word also means 'Chinese' (the language or a person), so context decides.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-food",
+      "cefr-a1",
+      "sugar"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A5%80%E0%A4%A8%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "13602391-cae5-58b5-8e7d-3448fd70679a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|खाना|khānā|KHAA-naa}}' mean as a verb?",
+    "correctAnswer": "To eat",
+    "incorrectAnswers": [
+      "To drink",
+      "To cook",
+      "To sleep"
+    ],
+    "explanation": "As a verb, khānā means 'to eat'; as a noun it means 'food' or 'a meal', as in 'khānā taiyār hai' (the food is ready). Hindi verbs are listed in this -nā form.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "to-eat"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%96%E0%A4%BE%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "37ae3d28-8754-51e2-abb0-c56d2b52dd32",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पीना|pīnā|PEE-naa}}' mean?",
+    "correctAnswer": "To drink",
+    "incorrectAnswers": [
+      "To eat",
+      "To read",
+      "To write"
+    ],
+    "explanation": "Pīnā means 'to drink'. Hindi uses it for tea, water and also for smoking, which surprises English speakers.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "to-drink"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A5%80%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "dbc88e9e-dc26-5da4-aa24-5698dad4f3c7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|जाना|jānā|JAA-naa}}' mean?",
+    "correctAnswer": "To go",
+    "incorrectAnswers": [
+      "To come",
+      "To stay",
+      "To see"
+    ],
+    "explanation": "Jānā is 'to go'. 'Mujhe jānā hai' means 'I have to go' or 'I need to go'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-travel",
+      "cefr-a1",
+      "to-go"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "bb9222b6-1d2d-5b89-93a8-d3ad95ec3410",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|आना|ānā|AA-naa}}' mean?",
+    "correctAnswer": "To come",
+    "incorrectAnswers": [
+      "To leave",
+      "To sit",
+      "To sleep"
+    ],
+    "explanation": "Ānā is 'to come'. It also appears in 'mujhe hindī nahī̃ ātī' (I don't know Hindi), literally 'Hindi does not come to me'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-travel",
+      "cefr-a1",
+      "to-come"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%86%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "04a57152-01bd-561b-99a5-b3d9a1a1fb8d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|करना|karnā|KUR-naa}}' mean?",
+    "correctAnswer": "To do",
+    "incorrectAnswers": [
+      "To know",
+      "To hear",
+      "To buy"
+    ],
+    "explanation": "Karnā is 'to do' or 'to make'. It combines with nouns to make many verbs, such as 'kām karnā' (to work) and 'madad karnā' (to help).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "to-do"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "9bb966ce-f25d-5987-a1ab-099d5423efbe",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बोलना|bolnā|BOHL-naa}}' mean?",
+    "correctAnswer": "To speak",
+    "incorrectAnswers": [
+      "To listen",
+      "To read",
+      "To watch"
+    ],
+    "explanation": "Bolnā is 'to speak'. 'Dhīre boliye' is the polite request 'please speak slowly'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "to-speak"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "40e51361-fa99-5122-bb9d-1bd362b36f2f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सुनना|sunnā|SOON-naa}}' mean?",
+    "correctAnswer": "To listen / hear",
+    "incorrectAnswers": [
+      "To speak",
+      "To write",
+      "To walk"
+    ],
+    "explanation": "Sunnā covers both 'to listen' and 'to hear'. 'Suniye!' is a polite way to get someone's attention, like 'excuse me'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "to-listen"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%81%E0%A4%A8%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "1ed6db5f-eb04-567e-8b06-c331654f0de7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|देखना|dekhnā|DAYKH-naa}}' mean?",
+    "correctAnswer": "To see / look at",
+    "incorrectAnswers": [
+      "To hear",
+      "To eat",
+      "To sleep"
+    ],
+    "explanation": "Dekhnā covers 'to see', 'to look at' and 'to watch'. 'Dekhiye' (please look) is common when showing something.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "to-see"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "2e7db27f-7f26-503a-bd07-cf2c53a9088d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|पढ़ना|paṛhnā|PURH-naa}}' mean?",
+    "correctAnswer": "To read / study",
+    "incorrectAnswers": [
+      "To write",
+      "To run",
+      "To buy"
+    ],
+    "explanation": "Paṛhnā means 'to read' and also 'to study'. Its ṛh is a flapped retroflex sound with a puff of air, written with a dot under ढ.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "to-read"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "35b02737-435e-5708-b478-105bc2b5f508",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|लिखना|likhnā|LIKH-naa}}' mean?",
+    "correctAnswer": "To write",
+    "incorrectAnswers": [
+      "To read",
+      "To listen",
+      "To drink"
+    ],
+    "explanation": "Likhnā is 'to write'. The short-i sign is written before ल but pronounced after it.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "to-write"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "c56049ba-53b6-590d-8a99-19c64a62bd5b",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|समझना|samajhnā|suh-MUJH-naa}}' mean?",
+    "correctAnswer": "To understand",
+    "incorrectAnswers": [
+      "To forget",
+      "To wait",
+      "To arrive"
+    ],
+    "explanation": "Samajhnā is 'to understand'. 'Samajh gayā' means 'I got it' (male speaker); a woman says 'samajh gayī'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "to-understand"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%AE%E0%A4%9D%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "a8c8dc53-3bc1-5edb-81b2-165e18a3ca7a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सीखना|sīkhnā|SEEKH-naa}}' mean?",
+    "correctAnswer": "To learn",
+    "incorrectAnswers": [
+      "To teach",
+      "To leave",
+      "To sell"
+    ],
+    "explanation": "Sīkhnā is 'to learn'. 'Maĩ hindī sīkh rahā hū̃' means 'I am learning Hindi' (male speaker).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "to-learn"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%80%E0%A4%96%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "f7489fc7-f44b-5fd4-b3d3-5a1bd8490ae7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|मैं|maĩ|MAIN}}' mean?",
+    "correctAnswer": "I (first person)",
+    "incorrectAnswers": [
+      "You (second person)",
+      "We (first person plural)",
+      "They (third person plural)"
+    ],
+    "explanation": "Maĩ is 'I'. In many tenses the verb agrees with the speaker's gender: a man says 'maĩ gayā' (I went) and a woman 'maĩ gayī', while 'maĩ ṭhīk hū̃' (I am fine) is the same for both.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "i"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A5%88%E0%A4%82#Hindi"
+  },
+  {
+    "itemId": "95853b76-4a65-5261-9316-96fb9f1019d4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|आप|āp|AAP}}' mean?",
+    "correctAnswer": "You (respectful)",
+    "incorrectAnswers": [
+      "I (the speaker)",
+      "We (the speakers)",
+      "He (someone nearby)"
+    ],
+    "explanation": "Āp is the respectful 'you', the safe choice for adults, strangers, elders and coworkers. It always takes plural verb forms, such as 'āp kaise haĩ?'",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "you-respectful"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%86%E0%A4%AA#Hindi"
+  },
+  {
+    "itemId": "2544448b-c52c-5adf-a93c-e44f079e5ba5",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|तुम|tum|TOOM}}' mean?",
+    "correctAnswer": "You (familiar)",
+    "incorrectAnswers": [
+      "I (the speaker)",
+      "They (other people)",
+      "We (the speakers)"
+    ],
+    "explanation": "Tum is the familiar 'you', used with friends, younger people and family. Using it with a stranger or an elder can sound rude, so start with āp.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "you-familiar"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A4%E0%A5%81%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "5fefcfa4-5c41-50bc-bad0-5d7f4b30e776",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|हम|ham|HUM}}' mean?",
+    "correctAnswer": "We",
+    "incorrectAnswers": [
+      "You",
+      "He",
+      "They"
+    ],
+    "explanation": "Ham is 'we'. In some regions people also use ham to mean 'I', so listen for context.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "we"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B9%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "0b9ccf88-298b-5e46-9183-c8b16add4f83",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|यह|yah|YEH}}' mean?",
+    "correctAnswer": "This",
+    "incorrectAnswers": [
+      "That",
+      "Who",
+      "Where"
+    ],
+    "explanation": "Yah is written 'yah' but usually pronounced 'yeh' in conversation. It means 'this' (near the speaker) and also 'he', 'she' or 'it' for someone nearby.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "this"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AF%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "3a9bb87c-dbce-5f8d-8595-e0adfcc58b54",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|वह|vah|VOH}}' mean?",
+    "correctAnswer": "That",
+    "incorrectAnswers": [
+      "This",
+      "What",
+      "Here"
+    ],
+    "explanation": "Vah is written 'vah' but usually pronounced 'voh'. It means 'that' (farther away) and also 'he', 'she' or 'it' for someone not nearby.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "that"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B5%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "75604e80-44c3-55ef-ae86-5b08ddd4a987",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|कौन|kaun|KAWN}}' mean?",
+    "correctAnswer": "Who",
+    "incorrectAnswers": [
+      "Where",
+      "When",
+      "Why"
+    ],
+    "explanation": "Kaun means 'who'. 'Āp kaun haĩ?' is 'who are you?', polite because of āp.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "who"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A5%8C%E0%A4%A8#Hindi"
+  },
+  {
+    "itemId": "d9987445-d8f7-5264-8e26-085b36f29ed7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|क्या|kyā|KYAA}}' mean as a question word?",
+    "correctAnswer": "What?",
+    "incorrectAnswers": [
+      "Who?",
+      "Where?",
+      "When?"
+    ],
+    "explanation": "As a question word kyā means 'what'. At the start of a sentence it can also simply turn a statement into a yes/no question, like 'kyā āp ṭhīk haĩ?' (are you okay?).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "what"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "2a63ac4d-8114-5ac5-9af6-fdcf6b047aaa",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|कहाँ|kahā̃|kuh-HAAN}}' mean?",
+    "correctAnswer": "Where",
+    "incorrectAnswers": [
+      "Why",
+      "Who",
+      "What"
+    ],
+    "explanation": "Kahā̃ means 'where', with a nasal final vowel. 'Sṭeshan kahā̃ hai?' is 'where is the station?'",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "where"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "e550a85e-eb21-563b-98e9-1b02eab006bd",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|क्यों|kyõ|KYOHN}}' mean?",
+    "correctAnswer": "Why",
+    "incorrectAnswers": [
+      "When",
+      "Where",
+      "Who"
+    ],
+    "explanation": "Kyõ means 'why'; the final o is nasal. Do not confuse it with kyā (what).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "why"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%8B%E0%A4%82#Hindi"
+  },
+  {
+    "itemId": "c3a15544-0f90-5e4b-ba5e-b61c09ee392c",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|अच्छा|acchā|UCH-chaa}}' mean?",
+    "correctAnswer": "Good",
+    "incorrectAnswers": [
+      "Bad",
+      "Small",
+      "Cold"
+    ],
+    "explanation": "Acchā means 'good', and on its own it is the all-purpose 'okay', 'I see' or 'really?'. As an adjective it changes for gender: acchā, acchī, acche.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "good"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%9A%E0%A5%8D%E0%A4%9B%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "5744b2ae-c42a-5bb9-ad0c-6588526801ea",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बुरा|burā|boo-RAA}}' mean?",
+    "correctAnswer": "Bad",
+    "incorrectAnswers": [
+      "Good",
+      "Large",
+      "New"
+    ],
+    "explanation": "Burā means 'bad'; the feminine is burī. 'Burā mat mānie' means 'please don't take it badly'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "situation-greetings",
+      "cefr-a1",
+      "bad"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A5%81%E0%A4%B0%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "3ce88022-fc19-5190-965d-e0c8c7642842",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|बड़ा|baṛā|buh-RAA}}' mean?",
+    "correctAnswer": "Big",
+    "incorrectAnswers": [
+      "Small",
+      "Old",
+      "Cold"
+    ],
+    "explanation": "Baṛā means 'big' and also 'older' for siblings, as in 'baṛā bhāī' (elder brother). The ṛ is a flapped retroflex sound.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-shopping",
+      "cefr-a1",
+      "big"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "1ea4957c-9f1b-5acb-a8c1-977b814943ee",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|छोटा|chhoṭā|CHHOH-ttaa}}' mean?",
+    "correctAnswer": "Small",
+    "incorrectAnswers": [
+      "Big",
+      "Fast",
+      "Hot"
+    ],
+    "explanation": "Chhoṭā means 'small' and also 'younger', as in 'chhoṭī bahan' (younger sister).",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-shopping",
+      "cefr-a1",
+      "small"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9B%E0%A5%8B%E0%A4%9F%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "5c72ae53-3296-5e4f-bf83-6189f18d5f22",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|गरम|garam|GUH-rum}}' mean?",
+    "correctAnswer": "Hot / warm",
+    "incorrectAnswers": [
+      "Cold",
+      "Sweet",
+      "Dry"
+    ],
+    "explanation": "Garam means 'hot' or 'warm' for weather, food and drinks. Garam masālā is literally 'hot spice mix', named for warming spices rather than chilli heat.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-weather",
+      "cefr-a1",
+      "hot"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%97%E0%A4%B0%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "516693d1-382d-5a0d-99c8-8cc0ca037922",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|ठंडा|ṭhaṇḍā|TTHUN-daa}}' mean?",
+    "correctAnswer": "Cold",
+    "incorrectAnswers": [
+      "Hot",
+      "Heavy",
+      "Soft"
+    ],
+    "explanation": "Ṭhaṇḍā means 'cold'; 'ṭhaṇḍā' on its own is also slang for a cold soft drink. Both consonants are retroflex.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-weather",
+      "cefr-a1",
+      "cold"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A0%E0%A4%82%E0%A4%A1%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "c6fdc635-c553-5e88-b0ff-685adaa03d6e",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|आज|āj|AAJ}}' mean?",
+    "correctAnswer": "Today",
+    "incorrectAnswers": [
+      "Tomorrow",
+      "Yesterday",
+      "Always"
+    ],
+    "explanation": "Āj is 'today'. Note that kal means both 'yesterday' and 'tomorrow'; the verb tense tells you which.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "today"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%86%E0%A4%9C#Hindi"
+  },
+  {
+    "itemId": "f4756ae4-0cb0-57c0-b279-41dba0e890ff",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|अभी|abhī|uh-BHEE}}' mean?",
+    "correctAnswer": "Now",
+    "incorrectAnswers": [
+      "Yesterday",
+      "Never",
+      "Every day"
+    ],
+    "explanation": "Abhī means 'now' or 'right now', and 'abhī nahī̃' means 'not now'. 'Abhī ātā hū̃' is a common 'I'll be right there'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "now"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%AD%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "f5cac09f-24e0-5937-b30d-0160da02e669",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|सुबह|subah|SOO-buh}}' mean?",
+    "correctAnswer": "Morning",
+    "incorrectAnswers": [
+      "Evening",
+      "Midnight",
+      "Afternoon"
+    ],
+    "explanation": "Subah is 'morning'. Hindi has no everyday word-for-word 'good morning': people say namaste, 'good morning' in English, or the formal suprabhāt.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "morning"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%81%E0%A4%AC%E0%A4%B9#Hindi"
+  },
+  {
+    "itemId": "6cd1beac-f533-52fe-acae-d96479efec08",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "core",
+    "question": "What does '{{hi-IN|रात|rāt|RAAT}}' mean?",
+    "correctAnswer": "Night",
+    "incorrectAnswers": [
+      "Morning",
+      "Afternoon",
+      "Noon"
+    ],
+    "explanation": "Rāt is 'night' and is feminine. 'Shubh rātri' (good night) exists but is formal; most people simply say namaste or 'good night'.",
+    "keywords": [
+      "hindi",
+      "core",
+      "freq-100",
+      "situation-time",
+      "cefr-a1",
+      "night"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%A4#Hindi"
+  }
+]
