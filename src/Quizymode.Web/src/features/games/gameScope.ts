@@ -4,6 +4,8 @@ import { collectionNameToSlug } from "@/utils/collectionPath";
 export type GameScope =
   | { kind: "topics"; topics: readonly string[]; search?: string }
   | { kind: "collection"; collectionId: string; collectionName?: string | null; search?: string }
+  /** The admin-chosen startup collection played at the default `/games` URLs (#1013); bests share the collection key. */
+  | { kind: "startup"; collectionId: string; collectionName?: string | null; search?: string }
   | {
       kind: "category";
       category: string;
@@ -31,7 +33,7 @@ export function gameScopeSearch(input: {
 /** Identifies a scope for best times; the raw query string is not part of it. */
 export function gameScopeKey(scope: GameScope): string {
   if (scope.kind === "topics") return `topics:${[...new Set(scope.topics)].sort().join(",")}`;
-  if (scope.kind === "collection") return `collection:${scope.collectionId}`;
+  if (scope.kind === "collection" || scope.kind === "startup") return `collection:${scope.collectionId}`;
   if (scope.kind === "category") {
     return `category:${scope.category.toLowerCase()}|nav=${scope.navigationKeywords.join(",")}|kw=${scope.filterKeywords.join(",")}`;
   }
@@ -52,7 +54,7 @@ export function buildGamePath(scope: GameScope, gameId?: string): string {
 
 /** Analytics context id: `{gameId}:collection:{guid}`, `{gameId}:category:{slug}` or `{gameId}:global` (never item text). */
 export function gameContextId(gameId: string, scope: GameScope): string {
-  if (scope.kind === "collection") return `${gameId}:collection:${scope.collectionId}`;
+  if (scope.kind === "collection" || scope.kind === "startup") return `${gameId}:collection:${scope.collectionId}`;
   if (scope.kind === "category") {
     const base = `${gameId}:category:${categoryNameToSlug(scope.category)}`;
     const refined = scope.navigationKeywords[0] ? `${base}:${scope.navigationKeywords[0]}` : base;
