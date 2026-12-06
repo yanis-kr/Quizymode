@@ -79,6 +79,7 @@ async function stubApi(page: Page): Promise<Calls> {
         totalCount: 2,
       });
     }
+    if (url.pathname.endsWith("/api/admin/llm-model-findings")) return json({ findings: [] });
     if (url.pathname.endsWith("/api/users/settings")) return json({ settings: {} });
     return json({ settings: {}, keywords: [], names: [], sets: [], collections: [], items: [], categories: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 0 });
   });

@@ -88,7 +88,7 @@ test.describe("Category shuffle (#996)", () => {
       const requests = await stubApi(page);
       await page.goto(url);
       await expect(page.getByText("Shuffle question 1", { exact: true })).toBeVisible();
-      await expect(page.getByRole("button", { name: "Shuffle" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Shuffle", exact: true })).toBeVisible();
       await expect(shuffleChip(page)).toHaveCount(0);
       expect(requests.every((r) => r.shuffleSeed === null)).toBe(true);
       await page.unrouteAll({ behavior: "ignoreErrors" });
@@ -111,7 +111,7 @@ test.describe("Category shuffle (#996)", () => {
     await expect(page.getByText("Shuffle question 6", { exact: true })).toBeVisible();
 
     const shuffled = page.waitForRequest((r) => isListRequest(r) && new URL(r.url()).searchParams.has("shuffleSeed"));
-    await page.getByRole("button", { name: "Shuffle" }).click();
+    await page.getByRole("button", { name: "Shuffle", exact: true }).click();
     const request = new URL((await shuffled).url());
 
     await expect.poll(() => seedOf(page) ?? "").toMatch(SEED);
@@ -122,7 +122,7 @@ test.describe("Category shuffle (#996)", () => {
     expect(paramOf(page, "pagesize")).toBe("5");
     expect(paramOf(page, "keywords")).toBe("funny");
 
-    await page.getByRole("button", { name: "Reshuffle" }).click();
+    await page.getByRole("button", { name: "Reshuffle", exact: true }).click();
     await expect.poll(() => seedOf(page)).not.toBe(seed);
     expect(seedOf(page) ?? "").toMatch(SEED);
   });
@@ -131,7 +131,7 @@ test.describe("Category shuffle (#996)", () => {
     const requests = await stubApi(page);
     await page.goto("/categories/languages/german/idioms?view=items&pagesize=5&keywords=funny");
     await expect(page.getByText("Shuffle question 1", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Shuffle" }).click();
+    await page.getByRole("button", { name: "Shuffle", exact: true }).click();
     await expect.poll(() => seedOf(page) ?? "").toMatch(SEED);
     const seed = seedOf(page)!;
 
@@ -171,7 +171,7 @@ test.describe("Category shuffle (#996)", () => {
     await expect(page.getByText("Shuffle question 1", { exact: true })).toBeVisible();
     const before = page.url();
 
-    await page.getByRole("button", { name: "Shuffle" }).click();
+    await page.getByRole("button", { name: "Shuffle", exact: true }).click();
     await expect.poll(() => seedOf(page) ?? "").toMatch(SEED);
     const seed = seedOf(page)!;
     // Shuffle pushed a history entry: Back returns to the unseeded URL.
@@ -189,14 +189,15 @@ test.describe("Category shuffle (#996)", () => {
     expect(paramOf(page, "page")).toBe("1");
     await expect.poll(() => requests.at(-1)?.shuffleSeed).toBeNull();
 
-    await page.getByRole("button", { name: "Shuffle" }).click();
+    await page.getByRole("button", { name: "Shuffle", exact: true }).click();
     await expect.poll(() => seedOf(page) ?? "").toMatch(SEED);
     await page.getByRole("button", { name: /^Filters/ }).click();
     await page.getByRole("button", { name: "Clear all" }).click();
     await expect.poll(() => seedOf(page)).toBeNull();
     expect(paramOf(page, "page")).toBe("1");
+    await page.getByRole("button", { name: "Close filters" }).click();
 
-    await page.getByRole("button", { name: "Shuffle" }).click();
+    await page.getByRole("button", { name: "Shuffle", exact: true }).click();
     await expect.poll(() => seedOf(page) ?? "").toMatch(SEED);
     await page.getByRole("group", { name: "Active filters" }).getByRole("button", { name: "Remove filter idioms" }).click();
     await expect(page).toHaveURL(/\/categories\/languages\/german\?/);
@@ -216,7 +217,7 @@ test.describe("Category shuffle (#996)", () => {
       await page.setViewportSize({ width, height });
       await stubApi(page);
       await page.goto("/categories/languages/german/idioms?view=items&pagesize=5");
-      const button = page.getByRole("button", { name: "Shuffle" });
+      const button = page.getByRole("button", { name: "Shuffle", exact: true });
       await expect(button).toBeVisible();
       const box = await button.boundingBox();
       expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
@@ -224,7 +225,7 @@ test.describe("Category shuffle (#996)", () => {
 
       await button.focus();
       await page.keyboard.press("Enter");
-      const reshuffle = page.getByRole("button", { name: "Reshuffle" });
+      const reshuffle = page.getByRole("button", { name: "Reshuffle", exact: true });
       await expect(reshuffle).toBeFocused();
       await expect(page.getByRole("status").filter({ hasText: "Questions shuffled." })).toHaveCount(1);
       await page.screenshot({ path: path.join(SHOT_DIR, `shuffled-${width}.png`), fullPage: false });
