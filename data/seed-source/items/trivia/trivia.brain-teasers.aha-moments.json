@@ -809,7 +809,7 @@
     "incorrectAnswers": [
       "To shield the spines from sunlight",
       "To hide valuable titles from thieves",
-      "To display the owner's mark on the edge"
+      "To let damp page edges dry out"
     ],
     "explanation": "Each book is chained to a rod on the shelf. Shelving it fore-edge outward lets a reader lift it down and open it at the desk without turning it round and twisting the chain.",
     "keywords": [
@@ -864,12 +864,12 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "A café gave some customers a 10-stamp coffee card and others a 12-stamp card with two stamps already filled. Both needed ten purchases. Why did the second group finish faster?",
+    "question": "A café gave some customers a 10-stamp coffee card and others a 12-stamp card with two stamps already filled. Both cards needed ten purchases for the same free coffee. Why did the second group finish faster?",
     "correctAnswer": "They felt closer to the reward",
     "incorrectAnswers": [
-      "Their card offered a larger free drink",
+      "The longer card looked more valuable",
       "Their card had a longer expiry date",
-      "Staff gave them extra stamps"
+      "They expected a surprise bonus"
     ],
     "explanation": "Researchers call it illusionary goal progress: the two bonus stamps made the goal feel partly done, so people accelerated their purchases, even though both groups needed ten.",
     "keywords": [
@@ -885,11 +885,11 @@
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
     "question": "Early golfers noticed that their old, battered golf balls did something new smooth ones did not. What?",
-    "correctAnswer": "They flew farther",
+    "correctAnswer": "They flew farther through the air",
     "incorrectAnswers": [
       "They rolled straighter on greens",
       "They resisted cracking in the cold",
-      "They were easier to find in grass"
+      "They spun less off the clubface"
     ],
     "explanation": "Nicks and scuffs changed how air flowed around the ball. Golfers began roughening new balls on purpose, and by 1905 balls were being made with dimples.",
     "keywords": [
@@ -908,7 +908,7 @@
     "correctAnswer": "It cuts errors in routine checks",
     "incorrectAnswers": [
       "It is recorded by the control room",
-      "It keeps them awake on night runs",
+      "It reassures watching passengers",
       "It is a custom from the steam era"
     ],
     "explanation": "Known as pointing and calling, the habit makes crews confirm each item both visually and aloud. It is a widely used safety method that reduces errors in repetitive tasks.",
@@ -991,7 +991,7 @@
       "The level of ink in the ribbon",
       "The bell that marked line end"
     ],
-    "explanation": "On many early machines the type struck the page out of sight, so the typist had to look underneath to check it. The Underwood 1 was the first with a typing area fully visible to the typist.",
+    "explanation": "On many early machines the type struck the page out of sight, so the typist had to lift the carriage or look underneath to check it. The Underwood 1 set the standard for visible typing, letting typists see and correct their text as they went.",
     "keywords": [
       "chkg",
       "inventions",
@@ -1004,14 +1004,14 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "Why will a magnet pick up most American pennies dated 1943?",
-    "correctAnswer": "They were made of steel",
+    "question": "In 1943, coin-operated machines in the US began rejecting genuine new pennies. Why?",
+    "correctAnswer": "The new pennies were made of steel",
     "incorrectAnswers": [
-      "They were struck in nickel",
-      "They had a cobalt coating",
-      "They were struck in aluminium"
+      "The new pennies were slightly smaller",
+      "The new pennies were coated in wax",
+      "Machines were recalibrated for dimes"
     ],
-    "explanation": "Copper was needed for the Second World War, so the US Mint struck 1943 cents in zinc-coated steel, which made them magnetic.",
+    "explanation": "Copper was needed for the war, so 1943 cents were struck in zinc-coated steel. Vending machines held magnets to catch steel slugs, and those magnets caught the genuine steel cents too.",
     "keywords": [
       "chkg",
       "coins",
@@ -1100,24 +1100,24 @@
     "source": "https://www.nms.ac.uk/discover-catalogue/escape-and-evade-how-to-avoid-capture-in-the-second-world-war"
   },
   {
-    "itemId": "bf63ff62-4337-4ee3-8434-b7bc523d15c5",
+    "itemId": "306c7852-9999-4065-a131-fea08899ab32",
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "Why must the GPS system correct for Einstein's theories of relativity?",
-    "correctAnswer": "Satellite clocks run at a different rate",
+    "question": "During London's 1854 Broad Street cholera outbreak, none of the 70-plus men at a brewery beside the pump fell seriously ill. Why?",
+    "correctAnswer": "They drank beer instead of water",
     "incorrectAnswers": [
-      "Signals bend around Earth's curve",
-      "Satellites slowly drift out of orbit",
-      "Radio waves slow down in space"
+      "Malt fumes kept the disease away",
+      "Most of them lived outside Soho",
+      "They worked night shifts indoors"
     ],
-    "explanation": "Orbital speed slows the satellites' atomic clocks while weaker gravity speeds them up. Overall they gain about 38 microseconds a day, which must be corrected for accurate positions.",
+    "explanation": "John Snow, who traced the outbreak to the Broad Street pump, found that the brewery's men were given an allowance of malt liquor and never drew water from the pump. The brewery also had its own deep well.",
     "keywords": [
       "chkg",
-      "physics",
-      "technology"
+      "medicine",
+      "history"
     ],
-    "source": "https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test"
+    "source": "https://www.gutenberg.org/ebooks/72894"
   },
   {
     "itemId": "62e48c70-c3ee-4b0f-a5a1-c33ca2a0783d",
@@ -1144,12 +1144,12 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "Researchers found people valued simple IKEA boxes, origami and Lego models more in one situation. Which?",
-    "correctAnswer": "When they had built them",
+    "question": "Researchers found people would pay more for plain storage boxes, origami frogs and Lego models in one situation. Which?",
+    "correctAnswer": "When they had built them themselves",
     "incorrectAnswers": [
-      "When experts had made them",
-      "When few were available",
-      "When they came boxed and new"
+      "When experts had made them for them",
+      "When only a few were available",
+      "When they came boxed and brand new"
     ],
     "explanation": "Called the IKEA effect, people valued things they made themselves more highly, but only if they finished them. Destroyed or incomplete creations lost the effect.",
     "keywords": [
@@ -1180,24 +1180,24 @@
     "source": "https://sanctuaries.noaa.gov/education/teachers/ocean-mysteries/mapping-floatees.html"
   },
   {
-    "itemId": "332c1cb1-486f-4bec-baf1-2a46b29ea093",
+    "itemId": "90f12886-8dc6-41cf-8bdd-bf36c8222a77",
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "How can a flower display a nectar guide that bees can see but people cannot?",
-    "correctAnswer": "With ultraviolet patterns",
+    "question": "In late 1883, fire engines in New York and New Haven were called out to blazes that did not exist. What had people seen?",
+    "correctAnswer": "Sunsets reddened by volcanic ash",
     "incorrectAnswers": [
-      "With patterns seen only at night",
-      "With colours that fade by noon",
-      "With markings under its petals"
+      "An unusually far-south aurora",
+      "Glare from new electric lamps",
+      "Smoke from distant forest fires"
     ],
-    "explanation": "Many flowers carry markings that show up only in ultraviolet light. Bees see ultraviolet, so the patterns lead them to the nectar while staying invisible to humans.",
+    "explanation": "Ash from the August 1883 eruption of Krakatoa, in Indonesia, spread around the globe. It turned sunsets so vividly red that fire crews in New York, Poughkeepsie and New Haven turned out to fight an apparent fire.",
     "keywords": [
       "chkg",
-      "plants",
-      "insects"
+      "volcanoes",
+      "weather"
     ],
-    "source": "https://en.wikipedia.org/wiki/Nectar_guide"
+    "source": "https://web.archive.org/web/20230406193316/https://science.nasa.gov/science-news/science-at-nasa/2004/07jul_bluemoon"
   },
   {
     "itemId": "b489455c-f81f-4b32-bcd6-51eb4ef8334a",
@@ -1308,7 +1308,7 @@
     "correctAnswer": "To boost demand for tyres",
     "incorrectAnswers": [
       "To promote French food abroad",
-      "To sell advertising space",
+      "To win a state tourism contract",
       "To recruit hotels as dealers"
     ],
     "explanation": "With fewer than 3,000 cars in France, Michelin wanted motorists to travel more. More driving meant more demand for cars and tyres.",
@@ -1371,7 +1371,7 @@
       "The direction of north",
       "The mass of the spacecraft"
     ],
-    "explanation": "Ground software used English units while the spacecraft's software worked in metric. The error sent the orbiter too close to Mars, where it burned up in the atmosphere.",
+    "explanation": "The navigation team's software expected thruster data in metric units, but other ground software supplied it in imperial (English) units. The mismatch sent the orbiter too close to Mars, where it was lost.",
     "keywords": [
       "chkg",
       "space",
@@ -1387,9 +1387,9 @@
     "question": "Brain scans showed part of London taxi drivers' hippocampus grew larger the longer they had driven. Why?",
     "correctAnswer": "They had memorised the city's streets",
     "incorrectAnswers": [
-      "They breathed traffic fumes daily",
-      "They sat still for long shifts",
-      "They talked with passengers all day"
+      "They did mental arithmetic for fares",
+      "They checked mirrors constantly",
+      "They listened to the radio for hours"
     ],
     "explanation": "London cabbies must learn the Knowledge, a detailed map of the city. The hippocampus, linked to navigation, changed its structure to accommodate their navigating experience.",
     "keywords": [
@@ -1431,7 +1431,7 @@
       "Its largest moon was seen first",
       "Radio static from its direction"
     ],
-    "explanation": "Uranus did not travel exactly as predicted. Astronomers worked out that an unseen planet's gravity was tugging it, and Neptune was found by mathematical prediction in 1846.",
+    "explanation": "Uranus kept speeding up and slowing down against its predicted path. Astronomers blamed the pull of an unseen outer planet, worked out where it must be, and in 1846 Neptune was spotted close to the calculated position.",
     "keywords": [
       "chkg",
       "space",
@@ -1451,7 +1451,7 @@
       "The digital stethoscope",
       "The ECG heart monitor"
     ],
-    "explanation": "The steady electrical pulse resembled a heartbeat. Greatbatch realised it could drive a failing heart and developed the implantable cardiac pacemaker.",
+    "explanation": "The steady electrical pulse resembled a heartbeat. Greatbatch realised it could drive a failing heart and developed one of the first practical implantable pacemakers, first implanted in a patient in 1960.",
     "keywords": [
       "chkg",
       "inventions",
@@ -1511,7 +1511,7 @@
       "A bat that laps up nectar",
       "A flower that pollinates itself"
     ],
-    "explanation": "Darwin reasoned that only an insect with an extraordinarily long proboscis could reach the nectar and pollinate the flower. A sphinx moth with such a tongue was described decades later.",
+    "explanation": "Darwin pushed a probe into the spur and reasoned that only an insect with an extraordinarily long proboscis could reach the nectar and pollinate the flower. In 1903 a Madagascan hawk moth with just such a tongue was formally described.",
     "keywords": [
       "chkg",
       "darwin",
