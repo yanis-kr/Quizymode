@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
+using Quizymode.Api.Features.Collections;
 using Quizymode.Api.Features.Items.Get;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Kernel;
@@ -10,6 +11,7 @@ namespace Quizymode.Api.Features.Games.GetRoster;
 /// <summary>
 /// Per scope: every visible, eligible item id (same visibility, category and navigation rules as GET /items), shuffled.
 /// Then a round-robin merge across scopes that skips duplicates, and one load of the chosen items.
+/// Collection ids (#1018) are extra scopes after the topic scopes; one the caller cannot open is an empty scope, never an error.
 /// </summary>
 internal static class GetGameRosterHandler
 {
@@ -22,13 +24,25 @@ internal static class GetGameRosterHandler
         try
         {
             int limit = request.Limit ?? GetGameRoster.DefaultLimit;
-            List<string> scopes = NormalizeScopes(request.Scope);
+            List<Guid> collectionIds = NormalizeCollections(request.Collection);
+            List<string> scopes = NormalizeScopes(request.Scope, global: collectionIds.Count == 0);
+            Dictionary<Guid, string> visibleNames = await LoadVisibleCollectionNamesAsync(collectionIds, db, userContext, cancellationToken);
 
             List<List<Guid>> shuffled = [];
             List<int> excludedPictures = [];
             foreach (string scope in scopes)
             {
                 (List<Guid> ids, int pictures) = await LoadEligibleIdsAsync(scope, limit, db, userContext, cancellationToken);
+                Shuffle(ids);
+                shuffled.Add(ids);
+                excludedPictures.Add(pictures);
+            }
+
+            foreach (Guid collectionId in collectionIds)
+            {
+                (List<Guid> ids, int pictures) = visibleNames.ContainsKey(collectionId)
+                    ? await LoadEligibleCollectionIdsAsync(collectionId, limit, db, userContext, cancellationToken)
+                    : ([], 0);
                 Shuffle(ids);
                 shuffled.Add(ids);
                 excludedPictures.Add(pictures);
@@ -45,6 +59,19 @@ internal static class GetGameRosterHandler
                     returned[index] > 0 ? GetGameRoster.StatusOk : GetGameRoster.StatusEmpty,
                     excludedPictures[index]))
                 .ToList();
+            for (int c = 0; c < collectionIds.Count; c++)
+            {
+                int index = scopes.Count + c;
+                string id = collectionIds[c].ToString();
+                scopeResults.Add(new GetGameRoster.ScopeResult(
+                    id,
+                    shuffled[index].Count,
+                    returned[index],
+                    returned[index] > 0 ? GetGameRoster.StatusOk : GetGameRoster.StatusEmpty,
+                    excludedPictures[index],
+                    id,
+                    visibleNames.GetValueOrDefault(collectionIds[c])));
+            }
 
             return Result.Success(new GetGameRoster.Response(items, scopeResults));
         }
@@ -55,14 +82,62 @@ internal static class GetGameRosterHandler
         }
     }
 
-    /// <summary>Trims tokens and drops case-insensitive duplicates; no tokens means one global scope (empty token).</summary>
-    private static List<string> NormalizeScopes(string[]? scopes)
+    /// <summary>
+    /// Trims tokens and drops case-insensitive duplicates; no tokens means one global scope (empty token) unless
+    /// collections were requested (<paramref name="global"/> false).
+    /// </summary>
+    private static List<string> NormalizeScopes(string[]? scopes, bool global)
     {
         List<string> normalized = (scopes ?? [])
             .Select(token => string.Join('/', token.Split('/').Select(segment => segment.Trim())))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .ToList();
-        return normalized.Count == 0 ? [string.Empty] : normalized;
+        return normalized.Count == 0 && global ? [string.Empty] : normalized;
+    }
+
+    /// <summary>Parses collection ids (already validated) and drops duplicates, keeping request order.</summary>
+    private static List<Guid> NormalizeCollections(string[]? collections) =>
+        (collections ?? []).Select(id => Guid.Parse(id.Trim())).Distinct().ToList();
+
+    /// <summary>
+    /// Names of the requested collections the caller may open (public, or owned when signed in; AC 3.20.28).
+    /// A missing, deleted or private-and-not-owned collection is absent, so its scope stays empty.
+    /// </summary>
+    private static async Task<Dictionary<Guid, string>> LoadVisibleCollectionNamesAsync(
+        List<Guid> collectionIds,
+        ApplicationDbContext db,
+        IUserContext userContext,
+        CancellationToken cancellationToken)
+    {
+        if (collectionIds.Count == 0)
+        {
+            return [];
+        }
+
+        List<Collection> collections = await db.Collections
+            .AsNoTracking()
+            .Where(collection => collectionIds.Contains(collection.Id))
+            .ToListAsync(cancellationToken);
+        return collections
+            .Where(collection => GetCollectionById.CanAccess(collection, userContext))
+            .ToDictionary(collection => collection.Id, collection => collection.Name);
+    }
+
+    /// <summary>
+    /// Eligible ids of one collection with the same membership and visibility rules as <c>GET /items?collectionId=</c>
+    /// (direct and nested items, topic rows, per-membership private rule). An inaccessible collection yields nothing.
+    /// </summary>
+    private static async Task<(List<Guid> Ids, int ExcludedPictures)> LoadEligibleCollectionIdsAsync(
+        Guid collectionId,
+        int limit,
+        ApplicationDbContext db,
+        IUserContext userContext,
+        CancellationToken cancellationToken)
+    {
+        GetItems.QueryRequest queryRequest = new(null, null, null, collectionId, true, 1, limit);
+        ItemQueryBuilder builder = new(db, userContext, cancellationToken);
+        Result<IQueryable<Item>> built = await builder.BuildQueryAsync(queryRequest);
+        return built.IsFailure ? ([], 0) : await LoadEligibleAsync(built.Value, db, cancellationToken);
     }
 
     private static async Task<(List<Guid> Ids, int ExcludedPictures)> LoadEligibleIdsAsync(
@@ -85,15 +160,23 @@ internal static class GetGameRosterHandler
             return ([], 0);
         }
 
+        return await LoadEligibleAsync(built.Value, db, cancellationToken);
+    }
+
+    private static async Task<(List<Guid> Ids, int ExcludedPictures)> LoadEligibleAsync(
+        IQueryable<Item> scoped,
+        ApplicationDbContext db,
+        CancellationToken cancellationToken)
+    {
         IQueryable<Guid> eligibleIds = db.Items.FromSqlRaw(GameRosterEligibility.Sql).Select(item => item.Id);
-        List<Guid> ids = await built.Value
+        List<Guid> ids = await scoped
             .AsNoTracking()
             .Where(item => eligibleIds.Contains(item.Id))
             .Select(item => item.Id)
             .ToListAsync(cancellationToken);
 
         // Picture questions the caller can see in this scope that no game can use (#403); same visibility and scope filter as above.
-        int excludedPictures = await built.Value
+        int excludedPictures = await scoped
             .AsNoTracking()
             .Where(item => item.QuestionImageKey != null && !eligibleIds.Contains(item.Id))
             .CountAsync(cancellationToken);
