@@ -1,6 +1,6 @@
 import type { ItemResponse } from "@/types/api";
 import { seededShuffle } from "@/features/items/learn/learnRun";
-import { cycleOrder } from "../deckCycle";
+import { cycleOrder, openingOrder } from "../deckCycle";
 import {
   BUCKET_DROP_BASE_FALL_MS,
   BUCKET_DROP_LIVES,
@@ -60,7 +60,12 @@ export function getFallMs(correct: number): number {
   return Math.max(BUCKET_DROP_MIN_FALL_MS, Math.round(BUCKET_DROP_BASE_FALL_MS * BUCKET_DROP_SPEEDUP ** steps));
 }
 
-export function createBucketDropRun(items: readonly ItemResponse[], runId: string): BucketDropRunState {
+/** `openingIds` (startup scope only) become the first cards (AC 3.20.47). */
+export function createBucketDropRun(
+  items: readonly ItemResponse[],
+  runId: string,
+  openingIds: readonly string[] = [],
+): BucketDropRunState {
   const poolIds: string[] = items.map((item) => item.id);
   const data: Record<string, BucketDropItemData> = {};
   for (const item of items) {
@@ -70,7 +75,7 @@ export function createBucketDropRun(items: readonly ItemResponse[], runId: strin
       incorrectAnswers: item.incorrectAnswers ?? [],
     };
   }
-  const order: string[] = cycleOrder(poolIds, runId, 0, null);
+  const order: string[] = openingOrder(poolIds, runId, openingIds);
   return {
     runId,
     poolIds,

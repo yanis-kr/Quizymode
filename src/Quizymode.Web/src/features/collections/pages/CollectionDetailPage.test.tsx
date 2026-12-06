@@ -33,6 +33,8 @@ vi.mock("@/api/collections", () => ({
     removeItem: vi.fn(),
     update: vi.fn(),
     setRating: vi.fn(),
+    listChildCollections: vi.fn(),
+    listTopics: vi.fn(),
   },
 }));
 
@@ -59,12 +61,12 @@ const items = [
 
 const PLAN_COLLECTION_ID = "00000000-0000-4000-8000-000000000001";
 
-function renderPage(id = "c1") {
+function renderPage(id = "c1", state?: unknown) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={[`/collections/${id}`]}>
+        <MemoryRouter initialEntries={[{ pathname: `/collections/${id}`, state }]}>
           <Routes>
             <Route path="/collections/:id" element={<CollectionDetailPage />} />
           </Routes>
@@ -233,5 +235,85 @@ describe("CollectionDetailPage wording (#923)", () => {
     await user.click(screen.getByRole("button", { name: /details/i }));
     expect(screen.getByText("Questions", { selector: "dt" })).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\b(item|items|sets)\b/i);
+  });
+});
+
+describe("CollectionDetailPage section order (#1034)", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    installMemoryLocalStorage();
+    vi.mocked(collectionsApi.getById).mockResolvedValue({
+      id: "c1",
+      name: "Games starter",
+      description: null,
+      createdBy: "someone-else",
+      createdAt: "2026-01-01T00:00:00Z",
+      itemCount: 2,
+      isPublic: true,
+    } as Awaited<ReturnType<typeof collectionsApi.getById>>);
+    vi.mocked(collectionsApi.getItems).mockResolvedValue({ items } as never);
+    vi.mocked(collectionsApi.getRating).mockResolvedValue({ count: 0, averageStars: null, myStars: null } as never);
+    vi.mocked(collectionsApi.listChildCollections).mockResolvedValue({
+      children: [{ id: "c2", name: "Flag facts", isPublic: true, hiddenFromOthers: false, addedAt: "2026-01-01T00:00:00Z" }],
+      hiddenCollectionCount: 0,
+    });
+    vi.mocked(collectionsApi.listTopics).mockResolvedValue([
+      {
+        id: "t1",
+        categoryId: "cat",
+        keyword1Id: "k1",
+        keyword2Id: "k2",
+        categoryName: "geography",
+        keyword1Name: "flags",
+        keyword2Name: "colors",
+        isRemoved: false,
+        visibleItemCount: 4,
+        exceedsWarningThreshold: false,
+        addedAt: "2026-01-01T00:00:00Z",
+      },
+    ]);
+  });
+
+  const before = (a: HTMLElement, b: HTMLElement) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+  it("AC 1.17.9 lists Topics, then Collections, then Questions", async () => {
+    renderPage();
+    const topics = await screen.findByRole("heading", { name: "Topics" });
+    const collections = await screen.findByRole("heading", { name: "Collections" });
+    const questions = await screen.findByRole("heading", { name: "Questions" });
+    expect(before(topics, collections)).toBe(true);
+    expect(before(collections, questions)).toBe(true);
+  });
+
+  it("AC 1.17.9 header comes before Topics", async () => {
+    renderPage();
+    const title = await screen.findByRole("heading", { level: 1, name: "Games starter" });
+    const topics = await screen.findByRole("heading", { name: "Topics" });
+    expect(before(title, topics)).toBe(true);
+  });
+
+  it("AC 1.17.9 omits Topics when the collection has none", async () => {
+    vi.mocked(collectionsApi.listTopics).mockResolvedValue([]);
+    renderPage();
+    const collections = await screen.findByRole("heading", { name: "Collections" });
+    const questions = await screen.findByRole("heading", { name: "Questions" });
+    expect(screen.queryByRole("heading", { name: "Topics" })).toBeNull();
+    expect(before(collections, questions)).toBe(true);
+  });
+
+  it("AC 1.17.9 omits Collections when there are no children", async () => {
+    vi.mocked(collectionsApi.listChildCollections).mockResolvedValue({ children: [], hiddenCollectionCount: 0 });
+    renderPage();
+    const topics = await screen.findByRole("heading", { name: "Topics" });
+    const questions = await screen.findByRole("heading", { name: "Questions" });
+    expect(screen.queryByRole("heading", { name: "Collections" })).toBeNull();
+    expect(before(topics, questions)).toBe(true);
+  });
+
+  it("AC 1.17.9 keeps the breadcrumb above the header", async () => {
+    renderPage("c1", { trail: [{ id: "p", name: "Parent" }] });
+    const title = await screen.findByRole("heading", { level: 1, name: "Games starter" });
+    const [breadcrumb] = await screen.findAllByRole("navigation", { name: "Breadcrumb" });
+    expect(before(breadcrumb, title)).toBe(true);
   });
 });

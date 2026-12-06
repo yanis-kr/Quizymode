@@ -35,9 +35,21 @@ export type MatchRaceAction =
   | { type: "select"; kind: MatchRaceTileKind; itemId: string; nowMs: number }
   | { type: "clear-wrong" };
 
-/** Picks `pairCount` items and shuffles questions and answers independently; the same run id gives the same board. */
-export function createMatchRaceRun(poolIds: readonly string[], pairCount: number, runId: string): MatchRaceRunState {
-  const itemIds: string[] = seededShuffle(poolIds, `${runId}:pick`).slice(0, pairCount);
+/**
+ * Picks `pairCount` items and shuffles questions and answers independently; the same run id gives the same board.
+ * `openingIds` (startup scope only) that are in the pool are always on the board (AC 3.20.47, 3.20.50).
+ */
+export function createMatchRaceRun(
+  poolIds: readonly string[],
+  pairCount: number,
+  runId: string,
+  openingIds: readonly string[] = [],
+): MatchRaceRunState {
+  const pool = new Set<string>(poolIds);
+  const picks: string[] = [...new Set(openingIds)].filter((id) => pool.has(id)).slice(0, pairCount);
+  const pickSet = new Set<string>(picks);
+  const rest: string[] = poolIds.filter((id) => !pickSet.has(id));
+  const itemIds: string[] = [...picks, ...seededShuffle(rest, `${runId}:pick`)].slice(0, pairCount);
   return {
     runId,
     pairCount: itemIds.length,

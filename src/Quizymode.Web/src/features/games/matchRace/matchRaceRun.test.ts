@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { seededShuffle } from "@/features/items/learn/learnRun";
 import {
   createMatchRaceRun,
   formatGameTime,
@@ -124,5 +125,32 @@ describe("formatGameTime", () => {
     expect(formatGameTime(12345)).toBe("0:12.3");
     expect(formatGameTime(61999)).toBe("1:01.9");
     expect(formatGameTime(-5)).toBe("0:00.0");
+  });
+});
+
+describe("createMatchRaceRun opening mix (AC 3.20.47)", () => {
+  const pool = Array.from({ length: 12 }, (_, i) => `id-${i + 1}`);
+
+  it("AC 3.20.52 without picks gives exactly the old board", () => {
+    for (const runId of ["run-1", "run-2"]) {
+      const run = createMatchRaceRun(pool, 6, runId);
+      expect(createMatchRaceRun(pool, 6, runId, [])).toEqual(run);
+      expect(run.itemIds).toEqual(seededShuffle(pool, `${runId}:pick`).slice(0, 6));
+    }
+  });
+
+  it("puts every pick on the board, also on a 3-pair phone board", () => {
+    const picks = ["id-11", "id-2", "id-7"];
+    for (const pairs of [3, 6]) {
+      const run = createMatchRaceRun(pool, pairs, "run-1", picks);
+      expect(run.itemIds).toHaveLength(pairs);
+      expect(run.itemIds).toEqual(expect.arrayContaining(picks));
+      expect(new Set(run.itemIds).size).toBe(pairs);
+      expect(createMatchRaceRun(pool, pairs, "run-1", picks)).toEqual(run);
+    }
+  });
+
+  it("ignores picks that are not in the pool", () => {
+    expect(createMatchRaceRun(pool, 6, "run-1", ["missing"])).toEqual(createMatchRaceRun(pool, 6, "run-1"));
   });
 });

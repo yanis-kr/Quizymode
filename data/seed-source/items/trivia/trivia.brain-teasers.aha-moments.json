@@ -24,12 +24,12 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "A Swahili legend says the first human came down from the sky. What helped him reach Earth?",
+    "question": "In a Swahili legend, what helped the first human climb down from the sky?",
     "correctAnswer": "A giraffe",
     "incorrectAnswers": [
       "A baobab tree",
       "A mountain path",
-      "A very overqualified ladder"
+      "An overqualified ladder"
     ],
     "explanation": "The clue asks for an African image that connects sky and ground; a giraffe's long neck makes the answer click.",
     "keywords": [
@@ -64,11 +64,11 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "A person gets this twice for free, but has to pay for it the third time. What is it?",
+    "question": "A person gets this twice for free but pays for it the third time. What is it?",
     "correctAnswer": "Teeth",
     "incorrectAnswers": [
       "A driver's license photo",
-      "A haircut with suspicious confidence",
+      "A fancy haircut",
       "A college education"
     ],
     "explanation": "Baby teeth and adult teeth arrive naturally; a third set usually means dentures or implants.",
@@ -125,11 +125,11 @@
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
     "question": "Why did some Finnish Lapland villages turn off lights after 10 p.m.?",
-    "correctAnswer": "So people could see the aurora.",
+    "correctAnswer": "To see the aurora",
     "incorrectAnswers": [
-      "To let the moon handle the night shift.",
-      "To save all power for morning coffee.",
-      "To stop tourists photographing lamps."
+      "To let the moon lead",
+      "To save power for coffee",
+      "To stop lamp photos"
     ],
     "explanation": "Artificial light makes auroras harder to see, so reducing lighting improves the view of the northern lights.",
     "keywords": [
@@ -225,11 +225,11 @@
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
     "question": "Why did Brian May want a new batch of sixpence coins with his image on them?",
-    "correctAnswer": "He used sixpence coins as guitar picks.",
+    "correctAnswer": "To use as guitar picks",
     "incorrectAnswers": [
-      "He paid band fines in exact change.",
-      "He wanted tiny cymbals for tiny drums.",
-      "He used them as stage-light reflectors."
+      "To pay band fines",
+      "To make tiny cymbals",
+      "To reflect stage lights"
     ],
     "explanation": "Brian May is famous for playing guitar with a sixpence coin instead of a standard pick.",
     "keywords": [
@@ -705,11 +705,11 @@
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
     "question": "Why did Idaho wildlife officials once drop beavers from airplanes by parachute?",
-    "correctAnswer": "To repopulate remote wilderness",
+    "correctAnswer": "To repopulate wilderness",
     "incorrectAnswers": [
-      "To rescue them from a flooded valley",
-      "To test surplus military parachutes",
-      "To build dams that would stop wildfires"
+      "To escape a flood",
+      "To test old parachutes",
+      "To build firebreak dams"
     ],
     "explanation": "In the late 1940s, Idaho Fish and Game restocked backcountry areas that were hard to reach by land, dropping beavers in specially designed boxes on WWII-era parachutes.",
     "keywords": [
@@ -844,7 +844,7 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "The Eiffel Tower was due to be dismantled in 1909. What new technology helped save it?",
+    "question": "The Eiffel Tower faced demolition in 1909. What new technology saved it?",
     "correctAnswer": "Radio telegraphy",
     "incorrectAnswers": [
       "Electric street lighting",
@@ -1004,12 +1004,12 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "In 1943, coin-operated machines in the US began rejecting genuine new pennies. Why?",
-    "correctAnswer": "The new pennies were made of steel",
+    "question": "In 1943, US vending machines began rejecting genuine new pennies. Why?",
+    "correctAnswer": "They were made of steel",
     "incorrectAnswers": [
-      "The new pennies were slightly smaller",
-      "The new pennies were coated in wax",
-      "Machines were recalibrated for dimes"
+      "They were a bit smaller",
+      "They were coated in wax",
+      "Machines expected dimes"
     ],
     "explanation": "Copper was needed for the war, so 1943 cents were struck in zinc-coated steel. Vending machines held magnets to catch steel slugs, and those magnets caught the genuine steel cents too.",
     "keywords": [
@@ -1165,11 +1165,11 @@
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
     "question": "How did thousands of bath toys lost from a cargo ship in 1992 help scientists?",
-    "correctAnswer": "They revealed ocean currents",
+    "correctAnswer": "They tracked currents",
     "incorrectAnswers": [
-      "They measured ocean wave heights",
-      "They tested a new life raft design",
-      "They showed how fast plastic sinks"
+      "They measured wave height",
+      "They tested life rafts",
+      "They showed plastic sinks"
     ],
     "explanation": "Where and when the floating rubber ducks and other toys washed ashore gave scientists real-world data to check models of North Pacific currents and winds.",
     "keywords": [
@@ -1525,11 +1525,11 @@
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
     "question": "At 4:50 a.m. on 3 September 1967, all traffic in Sweden came to a stop. Why?",
-    "correctAnswer": "To switch to driving on the right",
+    "correctAnswer": "To drive on the right",
     "incorrectAnswers": [
-      "To mark a national minute of silence",
-      "To test the air-raid warning system",
-      "To film a road-safety campaign"
+      "To mark a silent minute",
+      "To test air-raid sirens",
+      "To film a safety campaign"
     ],
     "explanation": "On Dagen H, vehicles stopped, carefully moved to the other side of the road and then set off again, switching Sweden from left- to right-hand traffic.",
     "keywords": [
@@ -1545,11 +1545,11 @@
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
     "question": "Why were heavy iron cages placed over some new graves in 19th-century Britain?",
-    "correctAnswer": "To keep body snatchers out",
+    "correctAnswer": "To stop body snatchers",
     "incorrectAnswers": [
-      "To stop animals from digging",
-      "To mark the graves of plague dead",
-      "To hold memorial wreaths in place"
+      "To stop animals digging",
+      "To mark plague graves",
+      "To hold memorial wreaths"
     ],
     "explanation": "Anatomy schools paid for fresh corpses, so resurrectionists robbed new graves. A mortsafe guarded the coffin until the body had decomposed enough to be useless to them.",
     "keywords": [
