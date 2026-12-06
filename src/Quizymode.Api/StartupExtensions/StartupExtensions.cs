@@ -51,6 +51,9 @@ internal static partial class StartupExtensions
         // #933: outside Development only the listed hosts get past here (400 otherwise); /health is exempt.
         app.UseAllowedHostCheck();
 
+        // #1007: X-Quizymode-Version on /health and /alive, before the gate so its 503 carries it too.
+        app.UseVersionHeader();
+
         // #732: 503 + Retry-After for everything except the probes until migrations and seeding are done.
         app.UseMiddleware<Services.Startup.StartupGateMiddleware>();
 

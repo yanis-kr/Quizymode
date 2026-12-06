@@ -137,7 +137,10 @@ Before enabling production, verify and then record each prerequisite: the accoun
 `AuditLogs:ExcludedEmails` (#977); synthetic traffic stays out of audience reports (ordinary-traffic control on an isolated
 stack); read-only production configuration evidence. Any Actions production path additionally needs a protected environment with
 maintainer approval and serialized dispatches. Unexpected 401/403, 429 or availability failures stop production traffic at once.
-Deployed-version verification for production is not implemented yet and is part of that enablement work.
+The API now exposes the deployed version (#1007): every response of `GET /health` and `GET /alive` carries
+`X-Quizymode-Version` (major.minor.patch, no build metadata), including the startup gate's 503. That is the deployed-version
+probe a production run can use, but it is not wired into the launcher and production smoke stays disabled: the approved-origin
+list is still empty and enabling production remains the separate enablement work above.
 
 ## Traffic classification
 
