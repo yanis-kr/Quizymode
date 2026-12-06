@@ -7,8 +7,13 @@ namespace Quizymode.Api.Tests.Features.Games;
 /// <summary>#381: GET /games/roster request validation (plain unit tests, no database).</summary>
 public sealed class GameRosterValidatorTests
 {
-    private static bool IsValid(string[]? scope, int? limit = null) =>
-        new GetGameRoster.Validator().Validate(new GetGameRoster.Request(scope, limit)).IsValid;
+    private static bool IsValid(string[]? scope, int? limit = null, string[]? collection = null) =>
+        new GetGameRoster.Validator().Validate(new GetGameRoster.Request(scope, limit, collection)).IsValid;
+
+    private static string[] Topics(int count) => Enumerable.Range(0, count).Select(i => $"cat{i}").ToArray();
+
+    private static string[] CollectionIds(int count) =>
+        Enumerable.Range(0, count).Select(_ => Guid.NewGuid().ToString()).ToArray();
 
     [Fact]
     public void NoScopesAndNoLimit_IsValid() => IsValid(null).Should().BeTrue();
@@ -24,12 +29,30 @@ public sealed class GameRosterValidatorTests
     public void WellFormedTokens_AreValid(string token) => IsValid([token]).Should().BeTrue();
 
     [Fact]
-    public void TenScopes_AreValid() =>
-        IsValid(Enumerable.Range(0, 10).Select(i => $"cat{i}").ToArray()).Should().BeTrue();
+    public void TwentyScopes_AreValid() => IsValid(Topics(20)).Should().BeTrue();
 
     [Fact]
-    public void ElevenScopes_AreRejected() =>
-        IsValid(Enumerable.Range(0, 11).Select(i => $"cat{i}").ToArray()).Should().BeFalse();
+    public void TwentyOneScopes_AreRejected() => IsValid(Topics(21)).Should().BeFalse();
+
+    [Fact]
+    public void TenTopicsPlusTenCollections_AreValid() => IsValid(Topics(10), null, CollectionIds(10)).Should().BeTrue();
+
+    [Fact]
+    public void TopicsAndCollectionsOverTwentyTogether_AreRejected() =>
+        IsValid(Topics(10), null, CollectionIds(11)).Should().BeFalse();
+
+    [Fact]
+    public void TwentyOneCollections_AreRejected() => IsValid(null, null, CollectionIds(21)).Should().BeFalse();
+
+    [Fact]
+    public void CollectionIdWithSurroundingSpaces_IsValid() =>
+        IsValid(null, null, [$" {Guid.NewGuid()} "]).Should().BeTrue();
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("not-a-guid")]
+    [InlineData("12345")]
+    public void MalformedCollectionIds_AreRejected(string id) => IsValid(null, null, [id]).Should().BeFalse();
 
     [Theory]
     [InlineData("")]

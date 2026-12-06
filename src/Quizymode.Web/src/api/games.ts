@@ -3,12 +3,14 @@ import type { AdminGamesStartupResponse, GameRosterResponse, GamesStartupRespons
 
 export const gamesApi = {
   /**
-   * Random game-eligible items for 0 to 10 `category[/l1[/l2]]` scopes (none = every category). The server applies the
-   * short-text rule before sampling, so sparse scopes still return their playable items (AC 3.20.26).
+   * Random game-eligible items for `category[/l1[/l2]]` scopes and favorite collection ids, up to 20 together (no scope
+   * and no collection = every category). The server applies the short-text rule before sampling, so sparse scopes still
+   * return their playable items, and merges all scopes into one round-robin roster (AC 3.20.26, #1018).
    */
-  getRoster: async (scopes: string[], limit: number = 200): Promise<GameRosterResponse> => {
+  getRoster: async (scopes: string[], limit: number = 200, collectionIds: string[] = []): Promise<GameRosterResponse> => {
     const params = new URLSearchParams();
     for (const scope of scopes) params.append("scope", scope);
+    for (const collectionId of collectionIds) params.append("collection", collectionId);
     params.set("limit", String(limit));
     const response = await apiClient.get<GameRosterResponse>("/games/roster", { params });
     return response.data;

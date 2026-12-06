@@ -5,6 +5,7 @@ import { isTopicPath, mergeTopics } from "@/features/interests/topicPaths";
  *
  * - `quizymode.daily.v1`: dates (UTC yyyy-MM-dd) of completed daily quizzes with their score, for the streak (#119).
  * - `quizymode.interests.v2`: explicit category[/l1[/l2]] paths (v1 category-only data is still read) (#116).
+ * - `quizymode.favoriteCollections.v1`: favorite collection ids (GUIDs, lower-cased), saved order, at most 10 (#1017).
  *
  * Both are separate from `quizymode.guest.v1`, so "Clear guest history" (AC 3.0.17) keeps its meaning. Nothing here
  * identifies the visitor, and every read tolerates missing, corrupt, or oversized data by returning an empty value.
@@ -16,6 +17,9 @@ const LEGACY_INTERESTS_STORAGE_KEY = "quizymode.interests.v1";
 export const LEARNING_STATE_CHANGED_EVENT = "quizymode:learning-state-changed";
 export const DAILY_MAX_COMPLETIONS = 60;
 export const MAX_INTERESTS = 10;
+export const FAVORITE_COLLECTIONS_STORAGE_KEY = "quizymode.favoriteCollections.v1";
+export const MAX_FAVORITE_COLLECTIONS = 10;
+const GUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_DOCUMENT_LENGTH = 16 * 1024;
@@ -125,5 +129,36 @@ export function clearLocalInterests(): void {
     window.localStorage.removeItem(LEGACY_INTERESTS_STORAGE_KEY);
   } catch {
     // The empty v2 document already takes precedence.
+  }
+}
+
+/** Lower-cased, de-duplicated collection ids in saved order, capped at 10; anything that is not a GUID is dropped. */
+export function normalizeFavoriteCollectionIds(ids: readonly unknown[]): string[] {
+  const clean: string[] = [];
+  for (const value of ids) {
+    if (typeof value !== "string" || !GUID_PATTERN.test(value)) continue;
+    const id = value.toLowerCase();
+    if (!clean.includes(id)) clean.push(id);
+    if (clean.length === MAX_FAVORITE_COLLECTIONS) break;
+  }
+  return clean;
+}
+
+export function readLocalFavoriteCollections(): string[] {
+  const doc = readJson(FAVORITE_COLLECTIONS_STORAGE_KEY) as { version?: unknown; collectionIds?: unknown } | null;
+  if (!doc || doc.version !== 1 || !Array.isArray(doc.collectionIds)) return [];
+  return normalizeFavoriteCollectionIds(doc.collectionIds);
+}
+
+export function writeLocalFavoriteCollections(collectionIds: string[]): boolean {
+  return writeJson(FAVORITE_COLLECTIONS_STORAGE_KEY, { version: 1, collectionIds: normalizeFavoriteCollectionIds(collectionIds) });
+}
+
+export function clearLocalFavoriteCollections(): void {
+  try {
+    window.localStorage.removeItem(FAVORITE_COLLECTIONS_STORAGE_KEY);
+    window.dispatchEvent(new Event(LEARNING_STATE_CHANGED_EVENT));
+  } catch {
+    // The claim retries on the next page session.
   }
 }

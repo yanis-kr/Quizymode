@@ -30,6 +30,7 @@ import { ChildCollectionsSection } from "../components/ChildCollectionsSection";
 import { TopicMembersSection } from "../components/TopicMembersSection";
 import { AddToCollectionDialog } from "../components/AddToCollectionDialog";
 import { ShareCollectionButton } from "../components/ShareCollectionButton";
+import { FavoriteCollectionButton } from "../components/FavoriteCollectionButton";
 import { ReportCollectionButton } from "../components/ReportCollectionButton";
 import { CollectionExportControls } from "../components/CollectionExportControls";
 import { CollectionPrintView } from "../components/CollectionPrintView";
@@ -334,6 +335,9 @@ const CollectionDetailPage = () => {
               title={collectionData.name}
               isPublic={collectionData.isPublic ?? false}
             />
+          )}
+          {collectionData && id && (isOwner || collectionData.isPublic) && (
+            <FavoriteCollectionButton collectionId={id} />
           )}
           {id && canReport && <ReportCollectionButton key={id} collectionId={id} />}
           {collectionData && id && allItems.length > 0 && (

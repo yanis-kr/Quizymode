@@ -17,7 +17,10 @@ vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
 vi.mock("@/api/collections", () => ({ collectionsApi: { getItems: vi.fn(), getById: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
-vi.mock("@/api/learningLoop", () => ({ interestsApi: { get: vi.fn(), replace: vi.fn() } }));
+vi.mock("@/api/learningLoop", () => ({
+  interestsApi: { get: vi.fn(), replace: vi.fn() },
+  favoriteCollectionsApi: { get: vi.fn(async () => []), replace: vi.fn() },
+}));
 
 const STARTUP_ID = "33333333-3333-4333-8333-333333333333";
 const GAME_PATHS = ["/games", "/games/match-race", "/games/swipe-blitz", "/games/survival", "/games/bucket-drop", "/games/sort-it"];

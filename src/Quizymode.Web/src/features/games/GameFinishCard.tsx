@@ -83,7 +83,10 @@ export function GameFinishCard({
   );
 }
 
-/** After a startup-collection game, nudges a visitor with no saved topics to pick their own (#1013). */
+/**
+ * After a startup-collection game, nudges a visitor with no saved topics to pick their own (#1013). The Favorite
+ * collections entry opens Browse collections, where a collection page offers Add to favorites (#1017).
+ */
 export function MakeItYours() {
   const editor = useTopicEditor();
   const { interests, status } = useInterests();
@@ -104,9 +107,10 @@ export function MakeItYours() {
           to="/collections"
           className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md px-4 py-2 font-semibold text-indigo-ink underline hover:bg-indigo-100 sm:w-auto ${RING}`}
         >
-          Browse collections
+          Favorite collections
         </Link>
       </div>
+      <p className="mt-2 text-sm text-gray-700">Open a collection and choose Add to favorites.</p>
     </section>
   );
 }

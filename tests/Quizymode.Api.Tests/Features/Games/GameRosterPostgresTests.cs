@@ -58,11 +58,12 @@ public sealed class GameRosterPostgresTests(PostgresContainerFixture fixture) : 
     private async Task<GetGameRoster.Response> GetAsync(
         string[]? scope,
         int? limit = null,
-        IUserContext? user = null)
+        IUserContext? user = null,
+        string[]? collection = null)
     {
         await using ApplicationDbContext db = fixture.CreateDbContext();
         Result<GetGameRoster.Response> result = await GetGameRosterHandler.HandleAsync(
-            new GetGameRoster.Request(scope, limit), db, user ?? FakeUserContext.Anonymous, CancellationToken.None);
+            new GetGameRoster.Request(scope, limit, collection), db, user ?? FakeUserContext.Anonymous, CancellationToken.None);
         result.IsSuccess.Should().BeTrue();
         return result.Value;
     }
@@ -323,5 +324,147 @@ public sealed class GameRosterPostgresTests(PostgresContainerFixture fixture) : 
         response.Scopes.Should().ContainSingle().Which.Scope.Should().BeEmpty();
         response.Items.Should().NotBeEmpty();
         response.Items.Should().OnlyContain(i => i.Collections.Count == 0 && i.Category.Length > 0);
+    }
+
+    [SkippableFact]
+    public async Task TopicsPlusCollections_AreOneDeduplicatedRoundRobinRoster_CappedAt200()
+    {
+        RequireDatabase();
+        Category topic;
+        Collection first;
+        Collection second;
+        HashSet<string> overlap = [];
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            topic = VisibilitySeed.AddCategory(db);
+            Category elsewhere = VisibilitySeed.AddCategory(db);
+            first = VisibilitySeed.AddCollection(db, "curator", true);
+            second = VisibilitySeed.AddCollection(db, "curator", true);
+            for (int i = 0; i < 150; i++)
+            {
+                Item item = AddEligible(db, topic);
+                if (i < 30)
+                {
+                    // Also in the first collection: counted once in the roster.
+                    VisibilitySeed.Link(db, first, item);
+                    overlap.Add(item.Id.ToString());
+                }
+            }
+
+            for (int i = 0; i < 100; i++)
+            {
+                VisibilitySeed.Link(db, first, AddEligible(db, elsewhere));
+            }
+
+            for (int i = 0; i < 100; i++)
+            {
+                VisibilitySeed.Link(db, second, AddEligible(db, elsewhere));
+            }
+
+            VisibilitySeed.Link(db, second, AddIneligible(db, elsewhere));
+            await db.SaveChangesAsync();
+        }
+
+        GetGameRoster.Response response = await GetAsync(
+            [topic.Name], user: FakeUserContext.User("player"), collection: [first.Id.ToString(), second.Id.ToString()]);
+
+        response.Items.Should().HaveCount(200);
+        Ids(response).Should().HaveCount(200);
+        response.Scopes.Select(s => s.Scope).Should().Equal(topic.Name, first.Id.ToString(), second.Id.ToString());
+        response.Scopes.Select(s => s.Available).Should().Equal(150, 130, 100);
+        response.Scopes.Sum(s => s.Returned).Should().Be(200);
+        response.Scopes.Should().OnlyContain(s => s.Status == "ok" && s.Returned >= 60);
+        response.Scopes[0].CollectionId.Should().BeNull();
+        response.Scopes[0].CollectionName.Should().BeNull();
+        response.Scopes[1].CollectionId.Should().Be(first.Id.ToString());
+        response.Scopes[1].CollectionName.Should().Be(first.Name);
+        response.Scopes[2].CollectionName.Should().Be(second.Name);
+    }
+
+    [SkippableFact]
+    public async Task SmallTopicAndCollection_UnionHasEveryItemOnce()
+    {
+        RequireDatabase();
+        Category topic;
+        Collection collection;
+        HashSet<string> expected = [];
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            topic = VisibilitySeed.AddCategory(db);
+            Category elsewhere = VisibilitySeed.AddCategory(db);
+            collection = VisibilitySeed.AddCollection(db, "curator", true);
+            Item shared = AddEligible(db, topic);
+            VisibilitySeed.Link(db, collection, shared);
+            expected.Add(shared.Id.ToString());
+            expected.Add(AddEligible(db, topic).Id.ToString());
+            Item onlyInCollection = AddEligible(db, elsewhere);
+            VisibilitySeed.Link(db, collection, onlyInCollection);
+            expected.Add(onlyInCollection.Id.ToString());
+            await db.SaveChangesAsync();
+        }
+
+        GetGameRoster.Response response = await GetAsync([topic.Name], collection: [collection.Id.ToString()]);
+
+        response.Items.Select(i => i.Id).Should().BeEquivalentTo(expected);
+        response.Scopes.Sum(s => s.Returned).Should().Be(3);
+    }
+
+    [SkippableFact]
+    public async Task HiddenDeletedAndForeignCollections_AreEmpty_WhileOtherScopesStillReturn()
+    {
+        RequireDatabase();
+        Category topic;
+        Collection mine;
+        Collection foreignPrivate;
+        Item topicItem;
+        Item mineItem;
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            topic = VisibilitySeed.AddCategory(db);
+            Category elsewhere = VisibilitySeed.AddCategory(db);
+            topicItem = AddEligible(db, topic);
+            mine = VisibilitySeed.AddCollection(db, "me", false);
+            mineItem = AddEligible(db, elsewhere);
+            VisibilitySeed.Link(db, mine, mineItem);
+            foreignPrivate = VisibilitySeed.AddCollection(db, "someone-else", false);
+            VisibilitySeed.Link(db, foreignPrivate, AddEligible(db, elsewhere));
+            await db.SaveChangesAsync();
+        }
+
+        string deleted = Guid.NewGuid().ToString();
+        string[] collections = [mine.Id.ToString(), foreignPrivate.Id.ToString(), deleted];
+
+        GetGameRoster.Response owner = await GetAsync([topic.Name], user: FakeUserContext.User("me"), collection: collections);
+        owner.Items.Select(i => i.Id).Should().BeEquivalentTo([topicItem.Id.ToString(), mineItem.Id.ToString()]);
+        owner.Scopes.Select(s => s.Status).Should().Equal("ok", "ok", "empty", "empty");
+        owner.Scopes[1].CollectionName.Should().Be(mine.Name);
+        owner.Scopes.Skip(2).Should().OnlyContain(s => s.Available == 0 && s.Returned == 0 && s.CollectionName == null);
+        owner.Scopes.Skip(2).Select(s => s.CollectionId).Should().Equal(foreignPrivate.Id.ToString(), deleted);
+
+        GetGameRoster.Response guest = await GetAsync([topic.Name], collection: collections);
+        guest.Items.Select(i => i.Id).Should().BeEquivalentTo([topicItem.Id.ToString()]);
+        guest.Scopes.Select(s => s.Status).Should().Equal("ok", "empty", "empty", "empty");
+        guest.Scopes.Skip(1).Should().OnlyContain(s => s.CollectionName == null);
+    }
+
+    [SkippableFact]
+    public async Task DuplicateCollectionIds_AreCollapsed_AndCollectionsAloneHaveNoGlobalScope()
+    {
+        RequireDatabase();
+        Collection collection;
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            Category category = VisibilitySeed.AddCategory(db);
+            collection = VisibilitySeed.AddCollection(db, "curator", true);
+            VisibilitySeed.Link(db, collection, AddEligible(db, category));
+            await db.SaveChangesAsync();
+        }
+
+        string id = collection.Id.ToString();
+        GetGameRoster.Response response = await GetAsync(null, collection: [id, $" {id.ToUpperInvariant()} "]);
+
+        response.Scopes.Should().ContainSingle().Which.Should().Be(
+            new GetGameRoster.ScopeResult(id, 1, 1, "ok", 0, id, collection.Name));
+        response.Items.Should().ContainSingle();
     }
 }
