@@ -1,4 +1,4 @@
-# Provisioned in Grafana Cloud (stack yaniskr) on 2026-11-13 for #637: folder "Quizymode", group "quizymode-media", uids qm-media-1 to qm-media-11 (same order as below; qm-media-10 and qm-media-11 added 2026-12-05 for #1009). Datasource grafanacloud-prom. Grafana-only settings stay out of this file because promtool rejects unknown keys: every rule uses noDataState OK, execErrState Error, folder Quizymode and the uid above. Notifications route by label service=quizymode to the email contact point quizymode-support (support@quizymode.com). Re-apply through the Grafana API or UI if these expressions change.
+# Provisioned in Grafana Cloud (stack yaniskr) on 2026-11-13 for #637: folder "Quizymode", group "quizymode-media", uids qm-media-1 to qm-media-8 (same order as below), then qm-media-10 and qm-media-11 (added 2026-12-05 for #1009; their uid is the `# uid:` comment on the alert line); qm-media-9 (QuizymodeMediaWithdrawal) was dropped 2026-12-06 for #1024 and its uid is not reused. Datasource grafanacloud-prom. Grafana-only settings stay out of this file because promtool rejects unknown keys: every rule uses noDataState OK, execErrState Error, folder Quizymode and the uid above. Notifications route by label service=quizymode to the email contact point quizymode-support (support@quizymode.com). Re-apply through the Grafana API or UI if these expressions change.
 groups:
   - name: quizymode-media
     interval: 1m
@@ -76,16 +76,7 @@ groups:
           description: Check that the cleanup worker is enabled and scoped, and the delete retry backlog; follow docs/infra/MEDIA_OPERATIONS.md.
           runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#cleanup-and-restore
           dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
-      - alert: QuizymodeMediaWithdrawal
-        expr: sum(increase(quizymode_media_withdrawals_total{outcome="ok"}[15m])) > 0
-        for: 1m
-        labels: { severity: info }
-        annotations:
-          summary: A picture was withdrawn
-          description: Verify the prior delivery grant is gone within 300 seconds (AC 3.25.14).
-          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#reports-and-withdrawal
-          dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
-      - alert: QuizymodeMediaCleanupStalled
+      - alert: QuizymodeMediaCleanupStalled # uid: qm-media-10
         expr: sum(increase(quizymode_media_cleanup_total{outcome="run"}[45m])) == 0
         for: 5m
         labels: { severity: warning }
@@ -94,7 +85,7 @@ groups:
           description: The cleanup worker runs every 15 minutes and counts one run outcome each time. Check it is enabled and scoped; silence this alert while Media__CleanupEnabled is false on purpose (docs/infra/MEDIA_OPERATIONS.md, Disabling cleanup).
           runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/MEDIA_OPERATIONS.md#disabling-cleanup
           dashboard_url: https://yaniskr.grafana.net/d/quizymode-media
-      - alert: QuizymodeMediaMetricsAbsent
+      - alert: QuizymodeMediaMetricsAbsent # uid: qm-media-11
         expr: absent(quizymode_media_cleanup_backlog)
         for: 10m
         labels: { severity: warning }

@@ -29,7 +29,7 @@ function parseFlowMap(text) {
   return result;
 }
 
-/** Reads the single group in the rules file. Rules keep file order, which fixes their uids (qm-media-1, qm-media-2, ...). */
+/** Reads the single group in the rules file. A rule's uid is the `# uid: qm-media-<n>` comment on its alert line (promtool ignores comments), else qm-media-<position>. */
 export function parseRules(text) {
   const group = { name: null, interval: null, rules: [] };
   let current = null;
@@ -46,9 +46,9 @@ export function parseRules(text) {
       group.interval = interval[1];
       continue;
     }
-    const alert = /^\s{6}- alert:\s*(\S+)/.exec(line);
+    const alert = /^\s{6}- alert:\s*(\S+)(?:\s+#\s*uid:\s*(\S+))?/.exec(line);
     if (alert) {
-      current = { alert: alert[1], labels: {}, annotations: {} };
+      current = { alert: alert[1], uid: alert[2] ?? null, labels: {}, annotations: {} };
       group.rules.push(current);
       inAnnotations = false;
       continue;
@@ -68,6 +68,8 @@ export function parseRules(text) {
   for (const rule of group.rules) {
     if (!rule.expr || !rule.for) throw new Error(`Rule ${rule.alert} needs expr and for.`);
   }
+  const uids = group.rules.map((rule, index) => rule.uid ?? `${UID_PREFIX}${index + 1}`);
+  if (new Set(uids).size !== uids.length) throw new Error("Two rules share a uid.");
   return group;
 }
 
@@ -86,7 +88,7 @@ export function buildRule(rule, index, groupName) {
   const { expr, evaluator } = splitExpr(rule.expr);
   const relativeTimeRange = { from: 600, to: 0 };
   const result = {
-    uid: `${UID_PREFIX}${index + 1}`,
+    uid: rule.uid ?? `${UID_PREFIX}${index + 1}`,
     title: rule.alert,
     condition: "C",
     data: [
