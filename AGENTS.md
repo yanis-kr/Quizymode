@@ -202,12 +202,16 @@ These point at the local Postgres instance. The port may differ per machine and 
 
 | Variable | Purpose |
 |---|---|
-| `QM_AGENT_SUPADB_CS` | Full Supabase connection string for the production DB |
+| `QM_AGENT_SUPADB_CS` | Default agent login: dedicated `qm_agent` role on the production DB (read/write DML on `public`, no DDL, session pooler) |
+| `QM_AGENT_PROD_PG_CS` | The app's own `postgres` login, copied from SSM `/quizymode/prod/ConnectionStrings/PostgreSQL`. Only for tasks that need the app's rights |
+
+Use `QM_AGENT_SUPADB_CS` unless a task needs more. Rotate either password, and keep these variables (and SSM for the prod login) in step, with the `qm-rotate-db-credentials` skill (`scripts/db/rotate-agent-credentials.ps1`). Variables are User-scope: restart shells after a rotation.
 
 ### Rules
 
 - Never print secret values. Redact passwords, tokens, and connection strings from all output.
-- Treat `QM_AGENT_SUPADB_CS` as production-sensitive. Default to read-only queries unless the user explicitly authorizes writes.
+- Treat `QM_AGENT_SUPADB_CS` and `QM_AGENT_PROD_PG_CS` as production-sensitive. Default to read-only queries unless the user explicitly authorizes writes.
+- Do not authenticate with the API container's own AWS credentials from the Lightsail environment. Read SSM with the owner's own AWS CLI profile.
 - Prefer local repro over production whenever feasible.
 - Do not execute writes against production without explicit user confirmation, unless the bundle's authorization block or the standing envelope grants the test-data writes it names.
 - Store database snapshots, audits, and generated SQL outside the repo.
