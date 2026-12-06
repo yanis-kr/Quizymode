@@ -1,6 +1,6 @@
 // Run configuration: profiles, input validation, target allowlist, production guard and thresholds.
 // Everything here is pure: resolveConfig never touches the network, so a rejected run has made zero outbound requests.
-import { ENTRIES, RATE_LIMITS, entriesFor, totalWeight } from "../k6/catalog.js";
+import { ENTRIES, RATE_LIMITS, entriesFor, searchLimitPerMinute, totalWeight } from "../k6/catalog.js";
 
 export const PROFILES = Object.freeze(["smoke", "baseline", "load"]);
 export const E2E_TOKEN = "QuizymodeE2E/k6";
@@ -58,7 +58,7 @@ function num(value, name, min, max, { integer = false } = {}) {
 
 const OPTION_KEYS = {
   "--profile": "profile", "--target": "target", "--vus": "vus", "--rate": "rate", "--duration": "duration", "--steps": "steps",
-  "--step-duration": "stepDuration", "--p95-ms": "p95Ms", "--error-rate": "errorRate", "--max-requests": "maxRequests",
+  "--step-duration": "stepDuration", "--p95-ms": "p95Ms", "--error-rate": "errorRate", "--max-requests": "maxRequests", "--search-limit": "searchLimit",
   "--run-id": "runId", "--out-dir": "outDir", "--k6": "k6", "--redirects": "redirects",
 };
 const FLAG_KEYS = { "--allow-production": "allowProduction", "--insecure": "insecure", "--rate-limits-raised": "rateLimitsRaised", "--validate-only": "validateOnly" };
@@ -143,12 +143,16 @@ export function resolveConfig(raw, { env = {}, approvals = APPROVALS } = {}) {
   if (production) enforceProductionBounds({ vus, rate, duration, p95Ms, errorRate, maxRequests, plannedRequests, raw });
   if (plannedRequests !== null && plannedRequests > maxRequests) reject(production ? "production-bounds" : "invalid-input", "max-requests is lower than the requests the smoke profile makes");
 
+  // #1006: RateLimits:Search raised on a disposable Development stack; it is the only way a search share above 80% of 120/min is accepted.
+  const searchLimit = raw.searchLimit === undefined ? undefined : num(raw.searchLimit, "search-limit", 1, 1000000, { integer: true });
+  if (searchLimit !== undefined && production) reject("production-override", "--search-limit is not allowed against production");
+
   const rates = profile === "smoke" ? [rate] : profile === "load" ? steps : [rate];
   const iterationsPerStep = profile === "load" ? stepDuration : duration;
   if (profile !== "smoke") {
     for (const r of rates) {
       if (r * iterationsPerStep < totalWeight(entries)) reject("insufficient-samples", `rate x duration must cover at least ${totalWeight(entries)} iterations so every scenario is sampled`);
-      checkRateLimits(r, entries, Boolean(raw.rateLimitsRaised));
+      checkRateLimits(r, entries, Boolean(raw.rateLimitsRaised), searchLimit);
     }
   }
 
@@ -175,7 +179,7 @@ export function resolveConfig(raw, { env = {}, approvals = APPROVALS } = {}) {
     entryKeys: entries.map((e) => e.key),
     plannedRequests,
     maxRequests,
-    inputs: Object.freeze({ vus, rate, duration, steps, stepDuration, p95Ms, errorRate, rateLimitsRaised: Boolean(raw.rateLimitsRaised) }),
+    inputs: Object.freeze({ vus, rate, duration, steps, stepDuration, p95Ms, errorRate, rateLimitsRaised: Boolean(raw.rateLimitsRaised), searchLimit }),
     k6Path: raw.k6 ?? null,
     expectedVersion: production ? String(env.PERF_EXPECTED_VERSION ?? "").trim() : null,
     outDir: raw.outDir ?? null,
@@ -207,15 +211,16 @@ function enforceProductionBounds({ vus, rate, duration, maxRequests, plannedRequ
 }
 
 /** The profile must stay inside the limiter budget unless the operator acknowledges a disposable stack with raised limits. */
-export function checkRateLimits(iterationsPerSecond, entries, raised) {
+export function checkRateLimits(iterationsPerSecond, entries, raised, searchLimit) {
   const perMinute = iterationsPerSecond * 60;
   const safeGlobal = RATE_LIMITS.globalPerMinute * 0.8;
   if (!raised && perMinute > safeGlobal) reject("rate-limit", `${perMinute} requests/min exceeds 80% of the global limit (${RATE_LIMITS.globalPerMinute}/min); raise RateLimits on a disposable stack and pass --rate-limits-raised`);
   const total = totalWeight(entries);
   for (const e of entries) {
-    // The search limit is hard-coded (not a RateLimits setting), so raising limits on a disposable stack never lifts it.
-    if (e.search && perMinute * (e.weight / total) > RATE_LIMITS.searchPerMinute * 0.8) {
-      reject("rate-limit", "the search share would exceed 80% of the search limit (120/min)");
+    // RateLimits:Search is honoured only by a Development API (#1006), so a higher share needs the raised limit supplied (--search-limit).
+    const searchPerMinute = searchLimitPerMinute(searchLimit);
+    if (e.search && perMinute * (e.weight / total) > searchPerMinute * 0.8) {
+      reject("rate-limit", `the search share would exceed 80% of the search limit (${searchPerMinute}/min); on a disposable Development stack set RateLimits__Search__PermitLimit and pass --search-limit`);
     }
     if (e.large && perMinute * (e.weight / total) * 10 > RATE_LIMITS.largePagePer10Minutes) {
       reject("rate-limit", "large pages would exceed the large-page limit");

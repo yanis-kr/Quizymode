@@ -29,12 +29,13 @@ internal static partial class StartupExtensions
         builder.Services.AddRateLimiter(static _ => { });
         // Configured through DI so the limits come from the final application configuration.
         builder.Services.AddOptions<RateLimiterOptions>()
-            .Configure<IOptions<RateLimitSettings>>(static (options, settings) => ConfigureRateLimiter(options, settings.Value));
+            .Configure<IOptions<RateLimitSettings>, IHostEnvironment>(static (options, settings, environment) =>
+                ConfigureRateLimiter(options, settings.Value, environment.IsDevelopment()));
 
         return builder;
     }
 
-    private static void ConfigureRateLimiter(RateLimiterOptions options, RateLimitSettings settings)
+    private static void ConfigureRateLimiter(RateLimiterOptions options, RateLimitSettings settings, bool allowSearchOverride)
     {
         options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
@@ -73,8 +74,9 @@ internal static partial class StartupExtensions
             "Too many error reports. Please slow down.");
 
         // Global search (#320): anonymous and cheap, but each call can run three GIN queries. A fixed window (not
-        // sliding) so the rejection carries Retry-After.
-        AddFixedWindowPolicy(options, "search", Rule(120, TimeSpan.FromMinutes(1)),
+        // sliding) so the rejection carries Retry-After. RateLimits:Search is honoured only in Development (#1006) so a
+        // disposable perf stack can raise it; every other environment ignores it and keeps 120 per minute.
+        AddFixedWindowPolicy(options, "search", allowSearchOverride ? settings.Search : Rule(120, TimeSpan.FromMinutes(1)),
             "Too many searches. Please wait a moment and try again.");
 
         // Topic suggestion (#322): authenticated, in-memory scoring, but the SPA calls it as the user types.

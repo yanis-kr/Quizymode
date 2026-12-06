@@ -222,6 +222,8 @@ test("AC #998 AC5: the performance workflow has only workflow_dispatch and read-
   assert.match(workflow, /timeout-minutes: \d+/);
   assert.match(workflow, /K6_VERSION: "2\.4\.0"/);
   assert.match(workflow, /if: always\(\)/);
+  assert.match(workflow, /RateLimits__Search__PermitLimit: \$\{\{ env\.SEARCH_LIMIT \}\}/, "the disposable Development stack raises the search limit (#1006)");
+  assert.match(workflow, /--search-limit "\$\{SEARCH_LIMIT\}"/, "the launcher is told the same raised search limit");
   assert.ok(!/path: api\.log/.test(workflow), "the raw API log is not uploaded");
   assert.ok(!/environment:/.test(workflow), "no production environment is wired");
   assert.ok(!/api\.quizymode|quizymode\.com/i.test(workflow), "no production target is wired");
