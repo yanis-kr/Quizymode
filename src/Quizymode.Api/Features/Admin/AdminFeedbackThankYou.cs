@@ -237,7 +237,7 @@ internal static class AdminFeedbackThankYou
                     .SetProperty(submission => submission.ThankYouUpdatedAt, (DateTime?)finishedAt),
                 CancellationToken.None);
 
-        logger.LogInformation("Feedback thank-you for {FeedbackId}: {Outcome}", id, outcome);
+        logger.LogInformation("Feedback thank-you for {FeedbackId}: {State}", id, finalState);
 
         return outcome switch
         {
