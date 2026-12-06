@@ -978,6 +978,24 @@ namespace Quizymode.Api.Migrations
                     b.ToTable("FeedbackSubmissions", (string)null);
                 });
 
+            modelBuilder.Entity("Quizymode.Api.Shared.Models.GamesStartupSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("CollectionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("UpdatedUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CollectionId");
+
+                    b.ToTable("GamesStartupSettings", (string)null);
+                });
+
             modelBuilder.Entity("Quizymode.Api.Shared.Models.GenerationCandidate", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3036,6 +3054,14 @@ namespace Quizymode.Api.Migrations
                         .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Collection");
+                });
+
+            modelBuilder.Entity("Quizymode.Api.Shared.Models.GamesStartupSettings", b =>
+                {
+                    b.HasOne("Quizymode.Api.Shared.Models.Collection", null)
+                        .WithMany()
+                        .HasForeignKey("CollectionId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("Quizymode.Api.Shared.Models.GenerationCandidate", b =>
