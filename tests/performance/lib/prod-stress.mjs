@@ -24,7 +24,13 @@ export const STRESS_LIMITS = Object.freeze({
   defaultSteps: Object.freeze([5, 10, 15, 20, 25, 30]),
   defaultStepSeconds: 60,
   defaultP95Ms: 1000,
+  // Supabase Free plan: 5 GB egress per cycle. A non-local run must name a byte budget in this range (MB = 1,000,000 bytes).
+  minEgressBudgetMb: 1,
+  maxEgressBudgetMb: 500,
 });
+
+const BYTES_PER_MB = 1_000_000;
+export const EGRESS_NOTE = "client-counted response bytes (headers and body) only approximate Supabase egress; check Supabase Usage before and after the run";
 
 /** Anonymous GET workload, round-robin. No /search, no auth routes, no mutation or analytics routes, page sizes at most 50. */
 export const STRESS_WORKLOAD = Object.freeze([
@@ -48,8 +54,8 @@ export function buildStressRequest(key, fx, n) {
 }
 
 const reject = (code, message) => { throw new ConfigError(code, message); };
-const OPTIONS = { "--target": "target", "--steps": "steps", "--step-duration": "stepDuration", "--p95-ms": "p95Ms", "--run-id": "runId", "--confirm-run-id": "confirmRunId", "--out-dir": "outDir", "--profile": "profile", "--redirects": "redirects", "--max-requests": "maxRequests" };
-const FLAGS = { "--allow-production-stress": "allowProductionStress", "--validate-only": "validateOnly", "--insecure": "insecure" };
+const OPTIONS = { "--target": "target", "--steps": "steps", "--step-duration": "stepDuration", "--p95-ms": "p95Ms", "--run-id": "runId", "--confirm-run-id": "confirmRunId", "--out-dir": "outDir", "--profile": "profile", "--redirects": "redirects", "--max-requests": "maxRequests", "--egress-budget-mb": "egressBudgetMb" };
+const FLAGS = { "--allow-production-stress": "allowProductionStress", "--validate-only": "validateOnly", "--insecure": "insecure", "--acknowledge-supabase-egress": "acknowledgeSupabaseEgress" };
 
 export function parseStressArgs(argv) {
   const raw = {};
@@ -86,6 +92,12 @@ export function resolveStressConfig(raw, approvals = STRESS_APPROVALS) {
   if (!local && !approvals.origins.includes(url.origin)) reject("unknown-target", "target is not the approved prod-stress origin");
   if (local && url.protocol !== "http:" && url.protocol !== "https:") reject("invalid-input", "target must be http or https");
 
+  // Supabase Free-plan egress guard (#1029): a non-local run needs both flags; a local run needs neither.
+  if (!local && (!raw.acknowledgeSupabaseEgress || raw.egressBudgetMb === undefined)) {
+    reject("egress-not-acknowledged", "non-local prod-stress needs --acknowledge-supabase-egress and --egress-budget-mb <1..500> (Supabase Free plan: 5 GB egress per cycle)");
+  }
+  const egressBudgetMb = raw.egressBudgetMb === undefined ? null : number(raw.egressBudgetMb, "egress-budget-mb", STRESS_LIMITS.minEgressBudgetMb, STRESS_LIMITS.maxEgressBudgetMb);
+
   if (raw.runId === undefined || raw.confirmRunId === undefined) reject("run-id-confirmation", "--run-id and --confirm-run-id are both required");
   const runId = sanitizeRunId(raw.runId);
   if (runId !== raw.runId || raw.confirmRunId !== raw.runId) reject("run-id-confirmation", "--confirm-run-id must exactly equal --run-id");
@@ -107,6 +119,7 @@ export function resolveStressConfig(raw, approvals = STRESS_APPROVALS) {
     profile: "prod-stress", origin: url.origin, local, https: url.protocol === "https:", runId, steps: Object.freeze(list), stepSeconds,
     plannedPerStep: Object.freeze(planned), preflightRequests: L.preflightRequests, maxRequests, p95Ms,
     outDir: raw.outDir ?? null, validateOnly: Boolean(raw.validateOnly),
+    egressBudgetMb, egressBudgetBytes: egressBudgetMb === null ? null : Math.round(egressBudgetMb * BYTES_PER_MB),
   });
 }
 
@@ -119,7 +132,9 @@ function makeClient(config, counter) {
   const agent = new lib.Agent({ keepAlive: true, maxSockets: STRESS_LIMITS.maxInFlight });
   const send = (p, query = {}) => {
     // The hard ceiling is enforced here, before the socket is opened: no code path can send request number maxRequests + 1.
-    if (counter.sent >= config.maxRequests) return Promise.resolve({ status: 0, ms: 0, text: "", ceiling: true });
+    if (counter.sent >= config.maxRequests) return Promise.resolve({ status: 0, ms: 0, text: "", bytes: 0, ceiling: true });
+    // Likewise no request is sent once the received bytes reach the egress budget.
+    if (config.egressBudgetBytes != null && counter.bytes >= config.egressBudgetBytes) return Promise.resolve({ status: 0, ms: 0, text: "", bytes: 0, egress: true });
     counter.sent++;
     const target = new URL(p, config.origin);
     for (const [k, v] of Object.entries(query)) target.searchParams.set(k, String(v));
@@ -130,15 +145,25 @@ function makeClient(config, counter) {
         headers: { "User-Agent": USER_AGENT, Accept: "application/json", "X-Run-Id": config.runId },
       }, (res) => {
         const chunks = [];
-        res.on("data", (c) => chunks.push(c));
-        res.on("end", () => resolve({ status: res.statusCode ?? 0, ms: performance.now() - start, text: Buffer.concat(chunks).toString("utf8") }));
+        let bytes = headerBytes(res);
+        counter.bytes += bytes;
+        res.on("data", (c) => { chunks.push(c); bytes += c.length; counter.bytes += c.length; });
+        res.on("end", () => resolve({ status: res.statusCode ?? 0, ms: performance.now() - start, text: Buffer.concat(chunks).toString("utf8"), bytes }));
       });
       req.on("timeout", () => req.destroy(new Error("timeout")));
-      req.on("error", () => resolve({ status: 0, ms: performance.now() - start, text: "" }));
+      req.on("error", () => resolve({ status: 0, ms: performance.now() - start, text: "", bytes: 0 }));
       req.end();
     });
   };
   return { send, close: () => agent.destroy() };
+}
+
+/** Size of the status line and headers as received (raw names and values), the part of a response the body count misses. */
+export function headerBytes(res) {
+  let n = Buffer.byteLength(`HTTP/${res.httpVersion} ${res.statusCode} ${res.statusMessage ?? ""}\r\n\r\n`);
+  const raw = res.rawHeaders ?? [];
+  for (let i = 0; i + 1 < raw.length; i += 2) n += Buffer.byteLength(raw[i]) + Buffer.byteLength(raw[i + 1]) + 4;
+  return n;
 }
 
 function classify(status) {
@@ -152,13 +177,16 @@ function classify(status) {
 
 /** Runs the ramp. Returns the allowlisted result; never throws on target behaviour. */
 export async function runStress(config, { log = () => {} } = {}) {
-  const counter = { sent: 0 };
+  const counter = { sent: 0, bytes: 0 };
+  const budget = config.egressBudgetBytes ?? null;
+  const overBudget = () => budget !== null && counter.bytes >= budget;
   const client = makeClient(config, counter);
-  const result = { runId: config.runId, profile: "prod-stress", target: new URL(config.origin).host, window: { startUtc: new Date().toISOString(), endUtc: null }, steps: [], highestPassingStep: null, firstDegradedStep: null, abortReason: null, requestsSent: 0, maxRequests: config.maxRequests, status: "passed" };
+  const result = { runId: config.runId, profile: "prod-stress", target: new URL(config.origin).host, window: { startUtc: new Date().toISOString(), endUtc: null }, steps: [], highestPassingStep: null, firstDegradedStep: null, abortReason: null, requestsSent: 0, maxRequests: config.maxRequests, bytesReceived: 0, preflightBytes: 0, egressBudgetBytes: budget, egressNote: EGRESS_NOTE, status: "passed" };
   const finish = (reason) => {
     result.window.endUtc = new Date().toISOString();
     result.abortReason = reason;
     result.requestsSent = counter.sent;
+    result.bytesReceived = counter.bytes;
     if (reason) result.status = "aborted";
     client.close();
     return result;
@@ -166,33 +194,39 @@ export async function runStress(config, { log = () => {} } = {}) {
 
   try {
     const health = await client.send("/health");
+    if (overBudget()) return finish("egress-budget");
     if (classify(health.status) === "rate-limited-429") return finish("rate-limited-429");
     if (health.status !== 200 || !/healthy/i.test(health.text)) return finish("preflight-unhealthy");
     const cats = await client.send("/categories");
+    if (overBudget()) return finish("egress-budget");
     const catErr = classify(cats.status);
     if (catErr) return finish(`preflight-${catErr}`);
     let category;
     try { category = JSON.parse(cats.text).categories.find((c) => typeof c.category === "string" && c.count > 0)?.category; } catch { /* handled below */ }
     if (!category) return finish("preflight-no-category");
     const page = await client.send("/items", { category, page: 1, pageSize: 10 });
+    if (overBudget()) return finish("egress-budget");
     const pageErr = classify(page.status);
     if (pageErr) return finish(`preflight-${pageErr}`);
     let itemIds;
     try { itemIds = JSON.parse(page.text).items.map((i) => i.id).filter((id) => /^[0-9a-f-]{36}$/i.test(String(id))); } catch { /* handled below */ }
     if (!itemIds || itemIds.length === 0) return finish("preflight-no-items");
     const fx = { category, itemIds };
+    result.preflightBytes = counter.bytes;
 
     let n = 0;
     for (const [index, rate] of config.steps.entries()) {
       const total = config.plannedPerStep[index];
       const latencies = [];
-      const step = { step: index + 1, ratePerSecond: rate, plannedRequests: total, requests: 0, p50Ms: 0, p95Ms: 0, p99Ms: 0, errors: 0, status: "passed" };
+      const step = { step: index + 1, ratePerSecond: rate, plannedRequests: total, requests: 0, p50Ms: 0, p95Ms: 0, p99Ms: 0, errors: 0, bytes: 0, status: "passed" };
       let abort = null;
       let inFlight = 0;
       const pending = new Set();
       const onResult = (res) => {
         inFlight--;
         step.requests++;
+        step.bytes += res.bytes ?? 0;
+        if (overBudget()) abort ??= "egress-budget";
         const err = classify(res.status);
         if (err) { step.errors++; abort ??= err; }
         else latencies.push(res.ms);
@@ -212,7 +246,7 @@ export async function runStress(config, { log = () => {} } = {}) {
         const req = buildStressRequest(STRESS_WORKLOAD[n % STRESS_WORKLOAD.length], fx, n);
         n++;
         inFlight++;
-        const p = client.send(req.path, req.query).then((res) => { pending.delete(p); if (res.ceiling) { inFlight--; abort ??= "request-ceiling"; } else onResult(res); });
+        const p = client.send(req.path, req.query).then((res) => { pending.delete(p); if (res.ceiling) { inFlight--; abort ??= "request-ceiling"; } else if (res.egress) { inFlight--; abort ??= "egress-budget"; } else onResult(res); });
         pending.add(p);
       }
       await Promise.race([Promise.all(pending), sleep(16000)]);
@@ -221,6 +255,13 @@ export async function runStress(config, { log = () => {} } = {}) {
       step.p95Ms = Math.round(percentile(sorted, 95));
       step.p99Ms = Math.round(percentile(sorted, 99));
       if (!abort && step.p95Ms > config.p95Ms) abort = "p95-breach";
+      if (abort === "egress-budget") {
+        // A spent budget says nothing about the server: the step is aborted, not degraded.
+        step.status = "aborted";
+        result.steps.push(step);
+        log(`step ${step.step} (${rate}/s) aborted: egress budget reached (${counter.bytes} bytes)`);
+        return finish(abort);
+      }
       if (abort) {
         step.status = "degraded";
         result.firstDegradedStep ??= step.step;
@@ -242,9 +283,11 @@ export function renderStressMarkdown(r) {
   const lines = [
     `# prod-stress ${r.runId}`, "", `- Status: ${r.status}${r.abortReason ? ` (${r.abortReason})` : ""}`, `- Window (UTC): ${r.window.startUtc} to ${r.window.endUtc}`,
     `- Requests: ${r.requestsSent} of ${r.maxRequests}`,
+    `- Response bytes: ${r.bytesReceived} total (pre-flight ${r.preflightBytes}); budget ${r.egressBudgetBytes ?? "none"}`,
+    `- Note: ${r.egressNote ?? EGRESS_NOTE}`,
     `- Highest passing step: ${r.highestPassingStep ? `${r.highestPassingStep.ratePerSecond}/s (step ${r.highestPassingStep.step})` : "none"}`,
-    `- First degraded step: ${r.firstDegradedStep ?? "none"}`, "", "| Step | Rate/s | Requests | p50 ms | p95 ms | p99 ms | Errors | Status |", "|---|---|---|---|---|---|---|---|",
-    ...r.steps.map((s) => `| ${s.step} | ${s.ratePerSecond} | ${s.requests} | ${s.p50Ms} | ${s.p95Ms} | ${s.p99Ms} | ${s.errors} | ${s.status} |`), "",
+    `- First degraded step: ${r.firstDegradedStep ?? "none"}`, "", "| Step | Rate/s | Requests | Bytes | p50 ms | p95 ms | p99 ms | Errors | Status |", "|---|---|---|---|---|---|---|---|---|",
+    ...r.steps.map((s) => `| ${s.step} | ${s.ratePerSecond} | ${s.requests} | ${s.bytes ?? 0} | ${s.p50Ms} | ${s.p95Ms} | ${s.p99Ms} | ${s.errors} | ${s.status} |`), "",
   ];
   return lines.join("\n");
 }
@@ -266,9 +309,12 @@ export async function stressMain(argv, { log = (l) => process.stdout.write(`[per
   }
   const total = config.plannedPerStep.reduce((a, b) => a + b, 0);
   log(`run ${config.runId}: prod-stress ${config.local ? "local" : "production"} ${new URL(config.origin).host}; steps ${config.steps.join(",")} x ${config.stepSeconds}s; ${total} workload + ${config.preflightRequests} pre-flight = ${config.maxRequests} requests max`);
-  if (config.validateOnly) { log("configuration is valid (validate-only, no requests sent)"); return 0; }
+  log(`egress budget: ${config.egressBudgetMb === null ? "none (local target)" : `${config.egressBudgetMb} MB (${config.egressBudgetBytes} bytes); the run aborts with egress-budget when received bytes reach it`}`);
+  log(`note: ${EGRESS_NOTE}`);
+  if (config.validateOnly) { log(`configuration is valid (validate-only, no requests sent; planned ${config.maxRequests} requests, byte budget ${config.egressBudgetBytes ?? "none"})`); return 0; }
   const result = await runStress(config, { log });
   writeStressReports(result, config.outDir ?? path.join(repoOutBase ?? path.resolve(import.meta.dirname, ".."), "results", config.runId));
+  log(`response bytes ${result.bytesReceived}${result.egressBudgetBytes === null ? "" : ` of budget ${result.egressBudgetBytes}`}`);
   log(`window ${result.window.startUtc} to ${result.window.endUtc}; highest passing step ${result.highestPassingStep ? `${result.highestPassingStep.ratePerSecond}/s` : "none"}; first degraded step ${result.firstDegradedStep ?? "none"}; abort reason ${result.abortReason ?? "none"}`);
   if (result.abortReason?.startsWith("preflight")) return 3;
   return result.abortReason ? 1 : 0;
