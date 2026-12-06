@@ -233,6 +233,27 @@ public sealed class PublicReadCacheTests : DatabaseTestFixture
     }
 
     [Fact]
+    public async Task AC_8_5_4_AdminAddFeaturedAndCategoryCreateDelete_DropTheEntries()
+    {
+        await FeaturedAsync();
+        Result<AddFeaturedItem.Response> added = await AddFeaturedItem.HandleAsync(
+            new AddFeaturedItem.Request("Set", "Trivia", "trivia", "general", null, null), DbContext, Anonymous(), _cache, CancellationToken.None);
+        added.IsSuccess.Should().BeTrue();
+        (await FeaturedAsync()).Sets.Should().ContainSingle(s => s.DisplayName == "Trivia");
+
+        await TaxonomyAsync(Anonymous());
+        Result<CreateCategory.CreateCategoryResponse> created = await CreateCategory.HandleAsync(
+            new CreateCategory.CreateCategoryRequest("brand-new"), DbContext, "admin", _cache, CancellationToken.None);
+        created.IsSuccess.Should().BeTrue();
+        _cache.TryGetValue(PublicReadCache.TaxonomyAnon, out _).Should().BeFalse();
+
+        await TaxonomyAsync(Anonymous());
+        Result deleted = await DeleteCategory.HandleAsync(created.Value.Id, DbContext, _cache, CancellationToken.None);
+        deleted.IsSuccess.Should().BeTrue();
+        _cache.TryGetValue(PublicReadCache.TaxonomyAnon, out _).Should().BeFalse();
+    }
+
+    [Fact]
     public async Task AC_8_5_4_RejectedAdminWrite_LeavesTheCacheAlone()
     {
         await AddFeaturedSetAsync("Trivia");
