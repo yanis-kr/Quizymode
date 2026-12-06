@@ -1,6 +1,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { StarIcon } from "@heroicons/react/24/solid";
+import { useTopicEditor } from "@/features/interests/topicEditorContext";
+import { isTopicPath } from "@/features/interests/topicPaths";
+import { useInterests } from "@/features/interests/useInterests";
 import type { GhostLine } from "./ghostRun";
 
 interface GameFinishCardProps {
@@ -14,6 +17,8 @@ interface GameFinishCardProps {
   ghostLine?: GhostLine;
   hubPath: string;
   onPlayAgain: () => void;
+  /** True when the run played the Games startup collection (#1013): offers choosing topics. */
+  startupMix?: boolean;
   /** Rendered after the buttons (the misses). */
   children?: ReactNode;
 }
@@ -31,6 +36,7 @@ export function GameFinishCard({
   ghostLine,
   hubPath,
   onPlayAgain,
+  startupMix = false,
   children,
 }: GameFinishCardProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -71,7 +77,36 @@ export function GameFinishCard({
           Back to games
         </Link>
       </div>
+      {startupMix && <MakeItYours />}
       {children}
     </div>
+  );
+}
+
+/** After a startup-collection game, nudges a visitor with no saved topics to pick their own (#1013). */
+export function MakeItYours() {
+  const editor = useTopicEditor();
+  const { interests, status } = useInterests();
+  if (status !== "ready" || interests.some(isTopicPath)) return null;
+  return (
+    <section aria-labelledby="make-it-yours-heading" className="mt-6 rounded-md border border-indigo-200 bg-indigo-50 p-4">
+      <h3 id="make-it-yours-heading" className="text-base font-semibold text-gray-900">Make it yours</h3>
+      <p className="mt-1 text-sm text-gray-700">Like this mix? Pick your favorite topics.</p>
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <button
+          type="button"
+          onClick={editor.open}
+          className={`min-h-[44px] w-full rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700 sm:w-auto ${RING}`}
+        >
+          Choose topics
+        </button>
+        <Link
+          to="/collections"
+          className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md px-4 py-2 font-semibold text-indigo-ink underline hover:bg-indigo-100 sm:w-auto ${RING}`}
+        >
+          Browse collections
+        </Link>
+      </div>
+    </section>
   );
 }

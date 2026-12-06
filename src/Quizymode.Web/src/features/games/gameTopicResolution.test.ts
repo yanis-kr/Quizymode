@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { resolveGameTopics } from "./gameTopicResolution";
-import { gameContextId, gameScopeKey } from "./gameScope";
+import { applyStartupCollection, resolveGameTopics } from "./gameTopicResolution";
+import { buildGamePath, gameContextId, gameScopeKey } from "./gameScope";
 
 describe("game topic precedence and identity", () => {
   it("honors explicit scopes before All topics and preferences", () => {
@@ -27,5 +27,34 @@ describe("game topic precedence and identity", () => {
   it("attributes L1 only when every topic has the same unambiguous category/L1", () => {
     expect(gameContextId("survival", { kind: "topics", topics: ["languages/french/core", "languages/french/travel"] })).toBe("survival:category:languages:french");
     expect(gameContextId("survival", { kind: "topics", topics: ["languages/french", "history"] })).toBe("survival:topics");
+  });
+});
+
+describe("games startup collection (#1013)", () => {
+  const ready = { status: "ready", collectionId: "c-1", name: "Starter" } as const;
+
+  it("replaces only the default visit with the startup collection", () => {
+    expect(applyStartupCollection({ mode: "all", byDefault: true }, ready)).toEqual({ mode: "startup", collectionId: "c-1", name: "Starter" });
+  });
+
+  it("ignores the startup collection for saved topics, an explicit scope or ?all=1", () => {
+    expect(applyStartupCollection({ mode: "topics", topics: ["science"] }, ready)).toEqual({ mode: "topics", topics: ["science"] });
+    expect(applyStartupCollection({ mode: "explicit" }, ready)).toEqual({ mode: "explicit" });
+    expect(applyStartupCollection({ mode: "all" }, ready)).toEqual({ mode: "all" });
+    expect(applyStartupCollection({ mode: "loading" }, ready)).toEqual({ mode: "loading" });
+  });
+
+  it("waits while the lookup is pending and falls back to all topics when it is unusable", () => {
+    expect(applyStartupCollection({ mode: "all", byDefault: true }, { status: "pending" })).toEqual({ mode: "startupLoading" });
+    expect(applyStartupCollection({ mode: "all", byDefault: true }, { status: "none" })).toEqual({ mode: "all", byDefault: true });
+  });
+
+  it("keys bests as collection:{id} and keeps the default /games URLs", () => {
+    const scope = { kind: "startup", collectionId: "c-1", collectionName: "Starter", search: "" } as const;
+    expect(gameScopeKey(scope)).toBe("collection:c-1");
+    expect(gameScopeKey(scope)).not.toBe(gameScopeKey({ kind: "global", filterKeywords: [] }));
+    expect(buildGamePath(scope)).toBe("/games");
+    expect(buildGamePath(scope, "survival")).toBe("/games/survival");
+    expect(gameContextId("survival", scope)).toBe("survival:collection:c-1");
   });
 });

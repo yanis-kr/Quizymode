@@ -12,7 +12,7 @@ import { useGameRoster } from "./useGameRoster";
 
 const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: false, userId: null as string | null } }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
-vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn() } }));
+vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
 vi.mock("@/api/learningLoop", () => ({ interestsApi: { get: vi.fn(), replace: vi.fn() } }));
 
@@ -31,6 +31,7 @@ describe("game roster topic snapshot", () => {
     installMemoryLocalStorage();
     auth.value = { isAuthenticated: false, isLoading: false, userId: null };
     vi.mocked(gamesApi.getRoster).mockResolvedValue({ items: [], scopes: [] });
+    vi.mocked(gamesApi.getStartup).mockResolvedValue(null);
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [{ category: "science" }] } as never);
     vi.mocked(interestsApi.get).mockResolvedValue([]);
   });

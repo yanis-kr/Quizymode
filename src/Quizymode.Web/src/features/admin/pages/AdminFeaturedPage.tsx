@@ -5,6 +5,7 @@ import type { AdminFeaturedItemDto } from "@/api/featured";
 import { collectionsApi } from "@/api/collections";
 import { useTaxonomy } from "@/features/topics/useTaxonomy";
 import type { CollectionDiscoverItem } from "@/types/api";
+import { GamesStartupSection } from "../components/GamesStartupSection";
 import {
   TrashIcon,
   PencilSquareIcon,
@@ -251,6 +252,8 @@ const AdminFeaturedPage = () => {
           Curate the sets and collections shown on the public Featured page.
         </p>
       </div>
+
+      <GamesStartupSection />
 
       {/* Tab switcher */}
       <div className="flex w-fit gap-1 rounded-lg bg-gray-100 p-1">

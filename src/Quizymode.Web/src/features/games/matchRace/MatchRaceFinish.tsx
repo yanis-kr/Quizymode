@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { StarIcon } from "@heroicons/react/24/solid";
 import type { GhostLine } from "../ghostRun";
+import { MakeItYours } from "../GameFinishCard";
 import { formatGameTime } from "./matchRaceRun";
 
 interface MatchRaceFinishProps {
@@ -11,12 +12,14 @@ interface MatchRaceFinishProps {
   ghostLine: GhostLine;
   hubPath: string;
   onPlayAgain: () => void;
+  /** True when the run played the Games startup collection (#1013). */
+  startupMix?: boolean;
 }
 
 const RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
 
-export function MatchRaceFinish({ elapsedMs, bestMs, isNewBest, ghostLine, hubPath, onPlayAgain }: MatchRaceFinishProps) {
+export function MatchRaceFinish({ elapsedMs, bestMs, isNewBest, ghostLine, hubPath, onPlayAgain, startupMix = false }: MatchRaceFinishProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     headingRef.current?.focus();
@@ -52,6 +55,7 @@ export function MatchRaceFinish({ elapsedMs, bestMs, isNewBest, ghostLine, hubPa
           Back to games
         </Link>
       </div>
+      {startupMix && <MakeItYours />}
     </div>
   );
 }

@@ -195,6 +195,7 @@ const MatchRacePage = () => {
           ghostLine={result.ghostLine}
           hubPath={buildGamePath(scope)}
           onPlayAgain={startRun}
+          startupMix={scope.kind === "startup"}
         />
       </div>
     );
