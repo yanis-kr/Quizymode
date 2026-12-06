@@ -112,4 +112,59 @@ describe("FilterControlBar", () => {
     );
     expect(screen.getByTitle("Listen to all questions (TTS)")).toBeInTheDocument();
   });
+  describe("Shuffle (#996)", () => {
+    const renderBar = (props: { shuffleActive?: boolean; shuffleBusy?: boolean; onShuffle?: () => void }) =>
+      render(
+        <FilterControlBar
+          hasActiveFilters={false}
+          onOpenFilters={() => {}}
+          showAnswers={false}
+          onToggleShowAnswers={() => {}}
+          listenAllState="idle"
+          onListenAll={() => {}}
+          {...props}
+        />
+      );
+
+    it("AC 3.5.27 renders no Shuffle button without a handler", () => {
+      renderBar({});
+      expect(screen.queryByRole("button", { name: /shuffle/i })).not.toBeInTheDocument();
+    });
+
+    it("AC 3.5.23 places Shuffle after Show answers and before Listen All, with a 44 px target", () => {
+      renderBar({ onShuffle: () => {} });
+      const toggle = screen.getByRole("button", { name: "Show answers" });
+      const shuffle = screen.getByRole("button", { name: "Shuffle" });
+      const listen = screen.getByTitle("Listen to all questions (answers hidden)");
+      expect(toggle.compareDocumentPosition(shuffle) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(shuffle.compareDocumentPosition(listen) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(shuffle.className).toContain("min-h-[44px]");
+      expect(shuffle.className).toContain("min-w-[44px]");
+      expect(shuffle).not.toHaveAttribute("aria-pressed");
+    });
+
+    it("AC 3.5.23 reads Reshuffle with the active style while a seed is active", () => {
+      renderBar({ onShuffle: () => {}, shuffleActive: true });
+      const button = screen.getByRole("button", { name: "Reshuffle" });
+      expect(button.className).toContain("bg-indigo-50");
+      expect(button).toHaveTextContent("Reshuffle");
+    });
+
+    it("AC 3.5.27 ignores clicks while busy and stays focusable", () => {
+      const onShuffle = vi.fn();
+      renderBar({ onShuffle, shuffleBusy: true });
+      const button = screen.getByRole("button", { name: "Shuffle" });
+      expect(button).toHaveAttribute("aria-disabled", "true");
+      expect(button).not.toBeDisabled();
+      fireEvent.click(button);
+      expect(onShuffle).not.toHaveBeenCalled();
+    });
+
+    it("AC 3.5.23 calls the handler on click", () => {
+      const onShuffle = vi.fn();
+      renderBar({ onShuffle });
+      fireEvent.click(screen.getByRole("button", { name: "Shuffle" }));
+      expect(onShuffle).toHaveBeenCalledTimes(1);
+    });
+  });
 });

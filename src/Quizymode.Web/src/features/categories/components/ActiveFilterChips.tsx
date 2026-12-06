@@ -13,10 +13,12 @@ interface ActiveFilterChipsProps {
   /** Optional display name per chip, keyed by lower-case keyword slug. */
   displayNames?: Record<string, string>;
   onRemove: (chip: ActiveFilterChip) => void;
+  /** When set, a "Shuffled order" chip is shown; removing it returns to the default order (#996). */
+  onRemoveShuffle?: () => void;
 }
 
-export function ActiveFilterChips({ chips, displayNames, onRemove }: ActiveFilterChipsProps) {
-  if (chips.length === 0) return null;
+export function ActiveFilterChips({ chips, displayNames, onRemove, onRemoveShuffle }: ActiveFilterChipsProps) {
+  if (chips.length === 0 && !onRemoveShuffle) return null;
   return (
     <div role="group" aria-label="Active filters" className="mb-3 flex flex-wrap items-center gap-2">
       <span className="text-xs font-semibold uppercase tracking-wide text-gray-500">Active filters</span>
@@ -36,6 +38,18 @@ export function ActiveFilterChips({ chips, displayNames, onRemove }: ActiveFilte
           </button>
         );
       })}
+      {onRemoveShuffle && (
+        <button
+          type="button"
+          aria-label="Remove shuffle, back to default order"
+          data-kind="shuffle"
+          onClick={onRemoveShuffle}
+          className={ACTIVE_FILTER_CHIP_CLASS}
+        >
+          <span>Shuffled order</span>
+          <XMarkIcon className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }

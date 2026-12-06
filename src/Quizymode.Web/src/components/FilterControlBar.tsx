@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
  * Compact control bar that replaces the inline FilterSection header.
  * Shows a filter trigger button (with active badge) and optional secondary actions.
  */
-import { FunnelIcon, SpeakerWaveIcon, PauseIcon } from "@heroicons/react/24/outline";
+import { FunnelIcon, SpeakerWaveIcon, PauseIcon, ArrowsRightLeftIcon } from "@heroicons/react/24/outline";
 import type { ListenAllState } from "@/hooks/useListenAll";
 import { ShowAnswersToggle } from "@/components/ShowAnswersToggle";
 
@@ -32,6 +32,12 @@ interface FilterControlBarProps {
   onListenAll?: () => void;
   onStopListening?: () => void;
   listenError?: string | null;
+  /** When provided, renders a Shuffle button (an action, not a toggle) after Show answers (#996). */
+  onShuffle?: () => void;
+  /** A seed is active: the button reads "Reshuffle" and uses the active style. */
+  shuffleActive?: boolean;
+  /** Ignores clicks while the list loads; aria-disabled keeps focus on the button. */
+  shuffleBusy?: boolean;
 }
 
 export function FilterControlBar({
@@ -50,6 +56,9 @@ export function FilterControlBar({
   onListenAll,
   onStopListening,
   listenError,
+  onShuffle,
+  shuffleActive,
+  shuffleBusy,
 }: FilterControlBarProps) {
   const showSort = sortBy != null && onSortChange != null && sortOptions != null && sortOptions.length > 0;
 
@@ -80,6 +89,26 @@ export function FilterControlBar({
           onToggle={onToggleShowAnswers}
           disabled={showAnswersDisabled}
         />
+      )}
+
+      {onShuffle != null && (
+        <button
+          type="button"
+          onClick={() => {
+            if (!shuffleBusy) onShuffle();
+          }}
+          aria-label={shuffleActive ? "Reshuffle" : "Shuffle"}
+          aria-disabled={shuffleBusy ? true : undefined}
+          title={shuffleActive ? "Shuffle again" : "Shuffle the order of these questions"}
+          className={`inline-flex min-h-[44px] min-w-[44px] justify-center focus-visible:ring-2 focus-visible:ring-indigo-500 items-center gap-1 rounded-lg border px-2.5 py-1.5 text-sm font-medium transition aria-disabled:cursor-wait aria-disabled:opacity-60 ${
+            shuffleActive
+              ? "border-indigo-300 bg-indigo-50 text-indigo-ink hover:bg-indigo-100"
+              : "border-gray-200 bg-surface text-gray-500 hover:bg-gray-50"
+          }`}
+        >
+          <ArrowsRightLeftIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="hidden sm:inline">{shuffleActive ? "Reshuffle" : "Shuffle"}</span>
+        </button>
       )}
 
       {onListenAll != null && listenAllState != null && (
