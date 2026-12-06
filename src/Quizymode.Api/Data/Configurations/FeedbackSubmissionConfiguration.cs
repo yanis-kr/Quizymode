@@ -47,6 +47,9 @@ internal sealed class FeedbackSubmissionConfiguration : IEntityTypeConfiguration
         builder.Property(x => x.CreatedAt)
             .IsRequired();
 
+        builder.Property(x => x.ThankYouState)
+            .HasMaxLength(16);
+
         builder.HasIndex(x => x.CreatedAt);
         builder.HasIndex(x => x.Type);
         builder.HasIndex(x => x.UserId);

@@ -343,6 +343,7 @@ public sealed class UserUpsertMiddlewarePostgresTests(PostgresContainerFixture f
         row.Id.Should().Be(winnerId);
         row.Subject.Should().Be(subjectB);
         row.LastLogin.Should().BeAfter(PastUtc);
+        row.IsEmailVerified.Should().BeTrue("the relink after the duplicate-key race stores the flag (#978)");
         (int Collections, int Settings) after = await CountsAsync();
         after.Collections.Should().Be(before.Collections, "the losing insert is rolled back");
         after.Settings.Should().Be(before.Settings, "the losing insert is rolled back");
@@ -678,7 +679,7 @@ public sealed class UserUpsertMiddlewarePostgresTests(PostgresContainerFixture f
         return DateTime.SpecifyKind(target.AddTicks(-(target.Ticks % TimeSpan.TicksPerSecond)), DateTimeKind.Utc);
     }
 
-    private async Task<User> SeedUserAsync(string subject, string email, string? name, DateTime lastLogin)
+    private async Task<User> SeedUserAsync(string subject, string email, string? name, DateTime lastLogin, bool isEmailVerified = true)
     {
         RequireDatabase();
         User user = new()
@@ -688,7 +689,9 @@ public sealed class UserUpsertMiddlewarePostgresTests(PostgresContainerFixture f
             Email = email,
             Name = name,
             LastLogin = lastLogin,
-            CreatedAt = PastUtc
+            CreatedAt = PastUtc,
+            // The cheap-path tests send email_verified=true, so the stored flag matches unless a test says otherwise (#978).
+            IsEmailVerified = isEmailVerified
         };
         await using ApplicationDbContext db = fixture.CreateDbContext();
         db.Users.Add(user);
@@ -898,6 +901,56 @@ public sealed class UserUpsertMiddlewarePostgresTests(PostgresContainerFixture f
         AssertLocked(sql);
         (await UserByIdAsync(seeded.Id))!.LastLogin.Should().BeBefore(DateTime.UtcNow.AddMinutes(1));
         (await LoginSuccessCountAsync(seeded.Id)).Should().Be(0);
+        AssertNoUpsertFailure(scenario);
+    }
+
+    // ---- #978: the verified-email flag is stored on every upsert path and blocks the skip when it changes ----
+
+    [SkippableTheory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task AC_978_FirstSignIn_StoresTheVerifiedEmailFlag(bool emailVerified)
+    {
+        string subject = NewSubject();
+        await using Scenario scenario = await StartAsync();
+
+        WhoAmI who = await WhoAmIAsync(scenario, subject, NewEmail(), emailVerified);
+
+        (await UserByIdAsync(Guid.Parse(who.UserId!)))!.IsEmailVerified.Should().Be(emailVerified);
+        AssertNoUpsertFailure(scenario);
+    }
+
+    [SkippableFact]
+    public async Task AC_978_VerifiedFlagChange_BypassesTheSkipAndIsWritten_ThenSkips()
+    {
+        string subject = NewSubject();
+        string email = NewEmail();
+        User seeded = await SeedUserAsync(subject, email, $"custom-{Guid.NewGuid()}", WholeSecondsAgo(TimeSpan.FromMinutes(1)), isEmailVerified: false);
+        SqlCaptureInterceptor sql = new();
+        await using Scenario scenario = await StartAsync(sql);
+
+        await WhoAmIAsync(scenario, subject, email, emailVerified: true);
+
+        AssertLocked(sql);
+        (await UserByIdAsync(seeded.Id))!.IsEmailVerified.Should().BeTrue();
+        int lockedBefore = sql.Count("FOR UPDATE");
+
+        await WhoAmIAsync(scenario, subject, email, emailVerified: true);
+
+        sql.Count("FOR UPDATE").Should().Be(lockedBefore, "the stored flag now matches the claim");
+        AssertNoUpsertFailure(scenario);
+    }
+
+    [SkippableFact]
+    public async Task AC_978_VerifiedRelink_StoresTheVerifiedEmailFlag()
+    {
+        string seededEmail = "Flag." + NewEmail();
+        User seeded = await SeedUserAsync(NewSubject(), seededEmail);
+        await using Scenario scenario = await StartAsync();
+
+        await WhoAmIAsync(scenario, NewSubject(), seededEmail.ToLowerInvariant(), emailVerified: true);
+
+        (await UserByIdAsync(seeded.Id))!.IsEmailVerified.Should().BeTrue();
         AssertNoUpsertFailure(scenario);
     }
 

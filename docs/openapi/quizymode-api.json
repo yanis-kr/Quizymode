@@ -266,6 +266,82 @@
         ]
       }
     },
+    "/admin/feedback/{id}/thank-you": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Send the fixed thank-you email for a reviewed feedback submission (feedback operators and admins)",
+        "description": "Sends at most one thank-you to the signed-in submitter's verified account email, linking the public GitHub issue. Anonymous, unknown or unverified submitters are skipped. 409 when the submission is not Reviewed, a send is in progress or ambiguous (reconcile with markSent or allowResend), or the issue number differs from the claimed one.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/System.Guid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminFeedbackThankYou.ThankYouRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminFeedbackThankYou.ThankYouResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/admin/llm-providers": {
       "get": {
         "tags": [
@@ -8526,6 +8602,66 @@
         "properties": {
           "status": {
             "$ref": "#/components/schemas/System.String"
+          }
+        }
+      },
+      "Quizymode.Api.Features.Admin.AdminFeedbackThankYou.ThankYouRequest": {
+        "required": [
+          "issueNumber",
+          "kind",
+          "reconcile"
+        ],
+        "type": "object",
+        "properties": {
+          "issueNumber": {
+            "description": "Public GitHub issue the submission was opened as or linked to.",
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "`opened` or `linked`; selects the wording.",
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "reconcile": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Optional, only for a Sending or Ambiguous row: `markSent` or `allowResend`.",
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          }
+        }
+      },
+      "Quizymode.Api.Features.Admin.AdminFeedbackThankYou.ThankYouResponse": {
+        "required": [
+          "outcome",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "description": "Sent, AlreadySent, Skipped, Failed, or Ambiguous.",
+            "$ref": "#/components/schemas/System.String"
+          },
+          "reason": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Why, for Skipped, Failed, Ambiguous and reconciled results.",
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
           }
         }
       },

@@ -46,8 +46,10 @@ Keep the same profile, rate, duration, VU limit, thresholds and workload version
 Rate limits: the workload must stay inside the existing limiters, per partition (one IP for anonymous reads): global 2400/min,
 search 120/min, large pages 60/10 min. The launcher rejects a run whose iteration rate exceeds 80% of the global limit or whose
 search share exceeds 80% of the search limit (about 23 iterations/s at the current weights). On a **disposable** stack the global
-limit can be raised (`RateLimits__Global__PermitLimit`, as `performance.yml` does) and `--rate-limits-raised` passed; the search
-limit is hard-coded and cannot be raised.
+limit can be raised (`RateLimits__Global__PermitLimit`, as `performance.yml` does) and `--rate-limits-raised` passed. The search
+limit (`RateLimits:Search`, default 120 per 60 s) is honoured only when the API runs in the Development environment; Production and
+every other environment ignore it. On a disposable Development stack set `RateLimits__Search__PermitLimit` and pass the same value as
+`--search-limit <per minute>` (never accepted against production); without it a search share above 80% of 120/min is rejected.
 
 Thresholds (defaults): p95 per scenario (smoke 1500 ms, baseline 800 ms, load 1000 ms), HTTP/transport error rate (smoke 0, others 1%),
 content failures always 0, at least one sample for every scenario, dropped iterations at most 1%. Baseline, load and production runs
@@ -135,7 +137,10 @@ Before enabling production, verify and then record each prerequisite: the accoun
 `AuditLogs:ExcludedEmails` (#977); synthetic traffic stays out of audience reports (ordinary-traffic control on an isolated
 stack); read-only production configuration evidence. Any Actions production path additionally needs a protected environment with
 maintainer approval and serialized dispatches. Unexpected 401/403, 429 or availability failures stop production traffic at once.
-Deployed-version verification for production is not implemented yet and is part of that enablement work.
+The API now exposes the deployed version (#1007): every response of `GET /health` and `GET /alive` carries
+`X-Quizymode-Version` (major.minor.patch, no build metadata), including the startup gate's 503. That is the deployed-version
+probe a production run can use, but it is not wired into the launcher and production smoke stays disabled: the approved-origin
+list is still empty and enabling production remains the separate enablement work above.
 
 ## Traffic classification
 

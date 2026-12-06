@@ -43,6 +43,29 @@ internal sealed class RecordingEmailSender : IEmailSender
             return Task.FromResult(true);
         }
     }
+
+    /// <summary>Recipient sends (to, subject, body), recorded whatever <see cref="RecipientOutcome"/> is.</summary>
+    public List<(string To, string Subject, string Body)> RecipientSends { get; } = [];
+
+    public EmailSendOutcome RecipientOutcome { get; set; } = EmailSendOutcome.Sent;
+
+    /// <summary>When set, each recipient send waits for this before returning.</summary>
+    public TaskCompletionSource? RecipientGate { get; set; }
+
+    public async Task<EmailSendOutcome> SendToRecipientAsync(string recipient, string subject, string body, CancellationToken cancellationToken)
+    {
+        lock (_gate)
+        {
+            RecipientSends.Add((recipient, subject, body));
+        }
+
+        if (RecipientGate is not null)
+        {
+            await RecipientGate.Task;
+        }
+
+        return RecipientOutcome;
+    }
 }
 
 /// <summary>Seed helpers for digest tests. Day D = 2026-11-06 in America/Chicago = [2026-11-06T06:00Z, 2026-11-07T06:00Z).</summary>

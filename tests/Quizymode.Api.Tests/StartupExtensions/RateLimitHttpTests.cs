@@ -36,7 +36,10 @@ public sealed class RateLimitHttpTests
 {
     private const string GlobalMessage = "Too many requests. Please wait a moment and try again.";
 
-    private static Task<JwtHttpTestHost> StartAsync(params (string Rule, int Permits)[] limits)
+    private static Task<JwtHttpTestHost> StartAsync(params (string Rule, int Permits)[] limits) =>
+        StartInEnvironmentAsync(null, limits);
+
+    private static Task<JwtHttpTestHost> StartInEnvironmentAsync(string? environmentName, params (string Rule, int Permits)[] limits)
     {
         Dictionary<string, string?> configuration = limits.ToDictionary(
             limit => $"RateLimits:{limit.Rule}:PermitLimit",
@@ -61,7 +64,8 @@ public sealed class RateLimitHttpTests
                 }
             },
             useRateLimiting: true,
-            extraConfiguration: configuration);
+            extraConfiguration: configuration,
+            environmentName: environmentName);
     }
 
     private static readonly string[] ExistingPolicies =
@@ -196,6 +200,46 @@ public sealed class RateLimitHttpTests
         await AssertRejectedAsync(host, HttpMethod.Post, $"existing/{policy}", message);
     }
 
+    // AC 17 (#1006): RateLimits:Search is honoured only in a Development host.
+    [Fact]
+    public async Task Search_InDevelopment_UsesTheConfiguredLimit()
+    {
+        await using JwtHttpTestHost host = await StartInEnvironmentAsync("Development", ("Search", 3));
+
+        for (int call = 0; call < 3; call++)
+        {
+            (await StatusAsync(host, HttpMethod.Post, "existing/search")).Should().Be(HttpStatusCode.OK);
+        }
+
+        await AssertRejectedAsync(host, HttpMethod.Post, "existing/search", "Too many searches. Please wait a moment and try again.");
+    }
+
+    [Fact]
+    public async Task Search_InDevelopment_RaisedAbove120_AllowsRequest121()
+    {
+        await using JwtHttpTestHost host = await StartInEnvironmentAsync("Development", ("Search", 500));
+
+        for (int call = 0; call < 121; call++)
+        {
+            (await StatusAsync(host, HttpMethod.Post, "existing/search")).Should().Be(HttpStatusCode.OK);
+        }
+    }
+
+    [Theory]
+    [InlineData("Production")]
+    [InlineData("Staging")]
+    public async Task Search_OutsideDevelopment_IgnoresTheOverride(string environmentName)
+    {
+        await using JwtHttpTestHost host = await StartInEnvironmentAsync(environmentName, ("Search", 500));
+
+        for (int call = 0; call < 120; call++)
+        {
+            (await StatusAsync(host, HttpMethod.Post, "existing/search")).Should().Be(HttpStatusCode.OK);
+        }
+
+        await AssertRejectedAsync(host, HttpMethod.Post, "existing/search", "Too many searches. Please wait a moment and try again.");
+    }
+
     [Fact]
     public async Task Endpoints_CarryTheirPolicy()
     {
@@ -270,9 +314,9 @@ public sealed class RateLimitHttpTests
         RateLimitSettings limits = app.Services.GetRequiredService<IOptions<RateLimitSettings>>().Value;
         QuotaSettings quotas = app.Services.GetRequiredService<IOptions<QuotaSettings>>().Value;
 
-        new[] { limits.Global, limits.PageViews, limits.ContentWrites, limits.LargeItemPages, limits.ItemExport }
+        new[] { limits.Global, limits.PageViews, limits.ContentWrites, limits.LargeItemPages, limits.ItemExport, limits.Search }
             .Select(rule => (rule.PermitLimit, rule.WindowSeconds))
-            .Should().Equal((2400, 60), (300, 600), (120, 600), (60, 600), (10, 600));
+            .Should().Equal((2400, 60), (300, 600), (120, 600), (60, 600), (10, 600), (120, 60));
         (quotas.ItemsPerDay, quotas.CollectionsPerDay, quotas.CommentsPerDay).Should().Be((500, 50, 100));
     }
 
@@ -295,6 +339,7 @@ public sealed class RateLimitHttpTests
     [Theory]
     [InlineData("RateLimits:ContentWrites:PermitLimit")]
     [InlineData("RateLimits:Global:WindowSeconds")]
+    [InlineData("RateLimits:Search:PermitLimit")]
     [InlineData("Quotas:ItemsPerDay")]
     public async Task NonPositiveValue_FailsAtStartup(string key)
     {

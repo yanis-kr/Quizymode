@@ -5,7 +5,9 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { apply, catalog, normalizePlan, preview, resolveAdminToken, search } from '../feedback/triage.mjs';
+import {
+  apply, catalog, groupSubmissions, normalizePlan, preview, reconcileThanks, resolveAdminToken, search, thankYouKind,
+} from '../feedback/triage.mjs';
 
 const id = '12345678-1234-1234-1234-123456789012';
 const url = 'https://github.com/yanis-kr/Quizymode/issues/20';
@@ -16,11 +18,18 @@ async function fixture(t) {
   const state = await mkdtemp(join(tmpdir(), 'qm-feedback-'));
   t.after(() => rm(state, { force: true, recursive: true }));
   const calls = [];
-  const settings = { status: 'New', issue: { number: 20, html_url: url, labels: [] } };
+  const settings = { status: 'New', issue: { number: 20, html_url: url, labels: [] }, thanks: [], thankYou: { outcome: 'Sent' } };
   const deps = {
     state,
     async feedback(method, path, body) {
       calls.push([method, path]);
+      if (path.endsWith('/thank-you')) {
+        assert.equal(method, 'POST');
+        settings.thanks.push(body);
+        if (settings.thankYouThrows) throw new Error('Feedback API POST returned HTTP 409.');
+        return settings.thankYou;
+      }
+      if (settings.lostReview && method === 'GET' && settings.status === 'Reviewed') return { id, status: 'New' };
       if (path.includes('?')) {
         assert.match(path, /status=New&page=2&pageSize=3$/);
         return { totalCount: 2, items: [
@@ -91,7 +100,7 @@ test('verified issue and label precede Reviewed and retry creates only once', as
   await assert.rejects(apply(deps, create), /Update failed/);
   assert.equal(settings.status, 'New');
   settings.failUpdate = false;
-  assert.deepEqual(await apply(deps, { id, action: 'resume', number: 20 }), { url, status: 'Reviewed' });
+  assert.deepEqual(await apply(deps, { id, action: 'resume', number: 20 }), { url, status: 'Reviewed', thankYou: { state: 'Sent' } });
   assert.equal(calls.filter(([, args, input]) => input && args.includes('repos/yanis-kr/Quizymode/issues')).length, 1);
   assert.deepEqual(calls[calls.findIndex(([op]) => op === 'PUT') - 2], ['gh', ['api', 'repos/yanis-kr/Quizymode/issues/20'], undefined]);
 });
@@ -102,7 +111,7 @@ test('an existing issue is labeled before review and a label failure leaves feed
   await assert.rejects(apply(deps, { id, action: 'link', number: 20 }), /Label failed/);
   assert.equal(settings.status, 'New');
   settings.failLabel = false;
-  assert.deepEqual(await apply(deps, { id, action: 'resume', number: 20 }), { url, status: 'Reviewed' });
+  assert.deepEqual(await apply(deps, { id, action: 'resume', number: 20 }), { url, status: 'Reviewed', thankYou: { state: 'Sent' } });
 });
 
 test('overlapping applies and uncertain creation cannot replay a create', async (t) => {
@@ -114,7 +123,7 @@ test('overlapping applies and uncertain creation cannot replay a create', async 
   assert.equal(settings.status, 'New');
   await assert.rejects(apply(deps, create), /outcome unknown/);
   await assert.rejects(apply(deps, { id, action: 'resume', number: 21 }), /could not be verified/);
-  assert.deepEqual(await apply(deps, { id, action: 'resume', number: 20 }), { url, status: 'Reviewed' });
+  assert.deepEqual(await apply(deps, { id, action: 'resume', number: 20 }), { url, status: 'Reviewed', thankYou: { state: 'Sent' } });
   assert.equal(calls.filter(([, args, input]) => input && args.includes('repos/yanis-kr/Quizymode/issues')).length, 1);
 });
 
@@ -171,4 +180,154 @@ test('failed refresh never prints a Cognito error body or reads its token', asyn
     status: 400,
     json: async () => assert.fail('Cognito error body must not be read'),
   })), /Cognito refresh failed \(HTTP 400\)/);
+});
+// ---- #978: grouping and the thank-you step ----
+
+const thankYouPosts = (calls) => calls.filter(([method, path]) => method === 'POST' && String(path).endsWith('/thank-you'));
+const statusPuts = (calls) => calls.filter(([method]) => method === 'PUT');
+const issueCreates = (calls) => calls.filter(([, args, input]) => input && Array.isArray(args) && args.includes('repos/yanis-kr/Quizymode/issues'));
+
+test('groupSubmissions groups trivial variants and keeps different scope separate', () => {
+  const groups = groupSubmissions([
+    { id: 'a', type: 'reportIssue', details: 'The Daily Quiz freezes!' },
+    { id: 'b', type: 'reportIssue', details: '  the daily   quiz FREEZES ' },
+    { id: 'c', type: 'reportIssue', details: 'The Daily Quiz… freezes?!' },
+    { id: 'd', type: 'generalFeedback', details: 'The Daily Quiz freezes' },
+    { id: 'e', type: 'reportCollection', collectionId: 'col-1', details: 'Wrong answers' },
+    { id: 'f', type: 'reportCollection', collectionId: 'col-2', details: 'Wrong answers' },
+    { id: 'g', type: 'reportCollection', collectionId: 'col-1', details: 'wrong answers.' },
+    { id: 'h', type: 'reportIssue', details: 'The Daily Quiz crashes' },
+  ]);
+  assert.deepEqual(groups, [
+    { group: 1, type: 'reportIssue', count: 3, ids: ['a', 'b', 'c'] },
+    { group: 2, type: 'generalFeedback', count: 1, ids: ['d'] },
+    { group: 3, type: 'reportCollection', count: 2, ids: ['e', 'g'] },
+    { group: 4, type: 'reportCollection', count: 1, ids: ['f'] },
+    { group: 5, type: 'reportIssue', count: 1, ids: ['h'] },
+  ]);
+  assert.doesNotMatch(JSON.stringify(groups), /col-/);
+});
+
+test('preview returns groups with selectable items and makes no GitHub or thank-you call', async (t) => {
+  const { deps, calls } = await fixture(t);
+  deps.feedback = async (method, path) => {
+    calls.push([method, path]);
+    return { totalCount: 3, items: [
+      { id: 'x1', type: 'reportCollection', collectionId: 'private-col', details: 'Wrong answer!', userEmail: 'private@example.com' },
+      { id: 'x2', type: 'reportCollection', collectionId: 'private-col', details: 'wrong  answer' },
+      { id: 'x3', type: 'reportIssue', details: 'Wrong answer' },
+    ] };
+  };
+  const data = await preview(deps, 1, 3);
+  assert.deepEqual(data.groups, [
+    { group: 1, type: 'reportCollection', count: 2, ids: ['x1', 'x2'] },
+    { group: 2, type: 'reportIssue', count: 1, ids: ['x3'] },
+  ]);
+  assert.deepEqual(data.items.map((item) => item.id), ['x1', 'x2', 'x3']);
+  assert.doesNotMatch(JSON.stringify(data), /private/);
+  assert.deepEqual(calls, [['GET', '/admin/feedback?status=New&page=1&pageSize=3']]);
+});
+
+test('the plan cannot carry a recipient and the shown thank-you kind is derived', async (t) => {
+  const { deps } = await fixture(t);
+  assert.throws(() => normalizePlan({ ...create, email: 'someone@example.com' }), /Unexpected field/);
+  assert.throws(() => normalizePlan({ id, action: 'link', number: 20, recipient: 'someone@example.com' }), /Unexpected field/);
+  assert.equal(await thankYouKind(normalizePlan(create), deps.state), 'opened');
+  assert.equal(await thankYouKind(normalizePlan({ id, action: 'link', number: 20 }), deps.state), 'linked');
+  await writeFile(join(deps.state, id + '.json'), JSON.stringify({ receipt: 'r', number: 20, kind: 'opened' }));
+  assert.equal(await thankYouKind(normalizePlan({ id, action: 'resume', number: 20 }), deps.state), 'opened');
+});
+
+test('thank-you is requested after the verified issue, label and Reviewed read-back, with the derived wording', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  const result = await apply(deps, create);
+  assert.deepEqual(result, { url, status: 'Reviewed', thankYou: { state: 'Sent' } });
+  assert.deepEqual(settings.thanks, [{ issueNumber: 20, kind: 'opened' }]);
+  const post = calls.findIndex(([method, path]) => method === 'POST' && String(path).endsWith('/thank-you'));
+  assert.ok(post > calls.findIndex(([method]) => method === 'PUT'));
+  assert.deepEqual(calls[post - 1], ['GET', '/admin/feedback/' + id]);
+
+  const linked = await fixture(t);
+  await apply(linked.deps, { id, action: 'link', number: 20 });
+  assert.deepEqual(linked.settings.thanks, [{ issueNumber: 20, kind: 'linked' }]);
+  const journal = JSON.parse(await readFile(join(linked.deps.state, id + '.json'), 'utf8'));
+  assert.deepEqual(journal.thankYou, { state: 'Sent' });
+  assert.doesNotMatch(JSON.stringify(journal), /@/);
+});
+
+test('a GitHub failure or an unverified Reviewed status sends no thank-you', async (t) => {
+  const label = await fixture(t);
+  label.settings.failLabel = true;
+  await assert.rejects(apply(label.deps, { id, action: 'link', number: 20 }), /Label failed/);
+  assert.equal(thankYouPosts(label.calls).length, 0);
+
+  const review = await fixture(t);
+  review.settings.lostReview = true;
+  await assert.rejects(apply(review.deps, create), /verified as Reviewed/);
+  assert.equal(thankYouPosts(review.calls).length, 0);
+
+  const update = await fixture(t);
+  update.settings.failUpdate = true;
+  await assert.rejects(apply(update.deps, create), /Update failed/);
+  assert.equal(thankYouPosts(update.calls).length, 0);
+});
+
+test('a sent or skipped thank-you is never requested again on resume', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  settings.thankYou = { outcome: 'Skipped', reason: 'anonymous' };
+  assert.deepEqual((await apply(deps, create)).thankYou, { state: 'Skipped', reason: 'anonymous' });
+  assert.deepEqual((await apply(deps, { id, action: 'resume', number: 20 })).thankYou, { state: 'Skipped', reason: 'anonymous' });
+  assert.equal(thankYouPosts(calls).length, 1);
+  assert.equal(statusPuts(calls).length, 1);
+});
+
+test('an uncertain POST or a 409 is Ambiguous and blocks resend until reconciled', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  settings.thankYouThrows = true;
+  const first = await apply(deps, create);
+  assert.equal(first.thankYou.state, 'Ambiguous');
+  assert.match(first.thankYou.next, /reconcile-thanks/);
+  settings.thankYouThrows = false;
+
+  await assert.rejects(apply(deps, { id, action: 'resume', number: 20 }), /reconcile-thanks/);
+  assert.equal(thankYouPosts(calls).length, 1);
+  assert.equal(statusPuts(calls).length, 1);
+  assert.equal(issueCreates(calls).length, 1);
+
+  await assert.rejects(reconcileThanks(deps, id, 'maybe'), /Usage/);
+  settings.thankYou = { outcome: 'Sent', reason: 'reconciled' };
+  assert.deepEqual(await reconcileThanks(deps, id, 'sent'), { state: 'Sent', reason: 'reconciled' });
+  assert.deepEqual(settings.thanks.at(-1), { issueNumber: 20, kind: 'opened', reconcile: 'markSent' });
+  await assert.rejects(reconcileThanks(deps, id, 'resend'), /no uncertain thank-you/);
+  assert.equal((await apply(deps, { id, action: 'resume', number: 20 })).thankYou.state, 'Sent');
+  assert.equal(thankYouPosts(calls).length, 2);
+  assert.equal(statusPuts(calls).length, 1);
+});
+
+test('a server Ambiguous outcome or an interrupted request also requires reconcile, and resend asks once', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  settings.thankYou = { outcome: 'Ambiguous', reason: 'deliveryUncertain' };
+  assert.equal((await apply(deps, { id, action: 'link', number: 20 })).thankYou.state, 'Ambiguous');
+  settings.thankYou = { outcome: 'Sent' };
+  assert.deepEqual(await reconcileThanks(deps, id, 'resend'), { state: 'Sent' });
+  assert.deepEqual(settings.thanks.at(-1), { issueNumber: 20, kind: 'linked', reconcile: 'allowResend' });
+
+  const crashed = await fixture(t);
+  await writeFile(join(crashed.deps.state, id + '.json'), JSON.stringify({ number: 20, kind: 'linked', thankYou: { state: 'requested' } }));
+  crashed.settings.status = 'Reviewed';
+  await assert.rejects(apply(crashed.deps, { id, action: 'resume', number: 20 }), /reconcile-thanks/);
+  assert.equal(thankYouPosts(crashed.calls).length, 0);
+  assert.equal(thankYouPosts(calls).length, 2);
+});
+
+test('a known pre-delivery failure retries on resume without a new issue or a second status change', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  settings.thankYou = { outcome: 'Failed', reason: 'preDeliveryFailure' };
+  assert.deepEqual((await apply(deps, create)).thankYou, { state: 'Failed', reason: 'preDeliveryFailure' });
+  settings.thankYou = { outcome: 'Sent' };
+  assert.deepEqual((await apply(deps, { id, action: 'resume', number: 20 })).thankYou, { state: 'Sent' });
+  assert.deepEqual(settings.thanks, [{ issueNumber: 20, kind: 'opened' }, { issueNumber: 20, kind: 'opened' }]);
+  assert.equal(issueCreates(calls).length, 1);
+  assert.equal(statusPuts(calls).length, 1);
+  await assert.rejects(apply(deps, { id, action: 'link', number: 20 }), /use resume/);
 });

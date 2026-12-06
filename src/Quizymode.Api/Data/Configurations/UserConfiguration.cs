@@ -35,6 +35,11 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
             .IsRequired()
             .HasDefaultValue(false);
 
+        // Database DEFAULT so an older image that does not know the column can still insert (#978).
+        builder.Property(u => u.IsEmailVerified)
+            .IsRequired()
+            .HasDefaultValue(false);
+
         builder.HasIndex(u => u.Subject).IsUnique();
         
         // Unique index on Email (allows multiple nulls, but non-null emails must be unique)

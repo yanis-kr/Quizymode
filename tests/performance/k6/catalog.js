@@ -5,6 +5,11 @@ export const WORKLOAD_VERSION = 1;
 /** Rate limits the workload must respect (src/.../RateLimitingExtensions.cs, RateLimitSettings.cs), per minute per partition. */
 export const RATE_LIMITS = Object.freeze({ globalPerMinute: 2400, searchPerMinute: 120, largePagePer10Minutes: 60 });
 
+/** The search limit per minute the run may assume: the default, or the raised RateLimits:Search of a disposable Development stack (#1006). */
+export function searchLimitPerMinute(raisedLimit) {
+  return Number.isInteger(raisedLimit) && raisedLimit > 0 ? raisedLimit : RATE_LIMITS.searchPerMinute;
+}
+
 /** @type {ReadonlyArray<{key:string, weight:number, auth:boolean, smokeOnly:boolean, large:boolean, check:string, search:boolean}>} */
 export const ENTRIES = Object.freeze([
   { key: "categories", weight: 8, check: "categories" },

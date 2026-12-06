@@ -15,8 +15,11 @@ internal sealed class RateLimitSettings
 
     public RateLimitRule ItemExport { get; set; } = new() { PermitLimit = 10, WindowSeconds = 600 };
 
+    /// <summary>Search policy (#1006). Only honoured in the Development host environment; every other environment uses 120 per 60 s.</summary>
+    public RateLimitRule Search { get; set; } = new() { PermitLimit = 120, WindowSeconds = 60 };
+
     public bool IsValid() =>
-        new[] { Global, PageViews, ContentWrites, LargeItemPages, ItemExport }
+        new[] { Global, PageViews, ContentWrites, LargeItemPages, ItemExport, Search }
             .All(rule => rule is { PermitLimit: > 0, WindowSeconds: > 0 });
 }
 
