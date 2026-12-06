@@ -20,4 +20,9 @@ public sealed class User
     /// time as well as write time, so flagging a user retroactively hides their past sessions.
     /// </summary>
     public bool IsInternal { get; set; }
+
+    /// <summary>
+    /// The token's email_verified claim at the last upsert (#978). Only a verified account email receives a feedback thank-you.
+    /// </summary>
+    public bool IsEmailVerified { get; set; }
 }

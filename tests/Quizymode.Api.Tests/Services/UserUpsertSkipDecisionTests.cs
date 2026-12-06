@@ -11,11 +11,24 @@ public sealed class UserUpsertSkipDecisionTests
 
     private static readonly DateTime Now = new(2026, 10, 25, 12, 0, 0, DateTimeKind.Utc);
 
-    private static bool CanSkip(int ageSeconds, string? storedEmail, string? claimEmail, string? storedName, string claimName)
+    private static bool CanSkip(
+        int ageSeconds, string? storedEmail, string? claimEmail, string? storedName, string claimName,
+        bool storedVerified = true, bool claimVerified = true)
     {
         UserUpsertMiddleware.UserLoginSnapshot snapshot = new(
-            Guid.NewGuid(), Subject, storedEmail, storedName, Now.AddSeconds(-ageSeconds));
-        return UserUpsertMiddleware.CanSkipUpsert(snapshot, claimEmail, claimName, Now);
+            Guid.NewGuid(), Subject, storedEmail, storedName, Now.AddSeconds(-ageSeconds), storedVerified);
+        return UserUpsertMiddleware.CanSkipUpsert(snapshot, claimEmail, claimName, claimVerified, Now);
+    }
+
+    [Theory]
+    [InlineData(true, true, true)]
+    [InlineData(false, false, true)]
+    [InlineData(false, true, false)]
+    [InlineData(true, false, false)]
+    public void CanSkipUpsert_RequiresStoredVerifiedFlagToMatchTheClaim(bool storedVerified, bool claimVerified, bool expected)
+    {
+        // #978: a changed email_verified claim always takes the locked path so the flag is written.
+        CanSkip(60, "a@x.com", "a@x.com", "custom", "custom", storedVerified, claimVerified).Should().Be(expected);
     }
 
     [Theory]

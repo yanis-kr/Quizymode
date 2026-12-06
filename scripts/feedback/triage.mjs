@@ -76,16 +76,41 @@ function publicText(value, limit) {
   return value.trim();
 }
 
+// Conservative: only case, width, punctuation, symbols and spacing are ignored, so reworded reports stay separate.
+function normalizeDetails(details) {
+  return String(details ?? '').normalize('NFKC').toLowerCase()
+    .replace(/[\p{P}\p{S}]/gu, '').replace(/\s+/gu, ' ').trim();
+}
+
+// Groups repeats by type, reported collection and normalized text. The collection id is a key only, never output.
+export function groupSubmissions(items) {
+  const groups = new Map();
+  for (const { id, type, collectionId, details } of items) {
+    const key = JSON.stringify([type, collectionId ?? null, normalizeDetails(details)]);
+    if (!groups.has(key)) groups.set(key, { group: groups.size + 1, type, count: 0, ids: [] });
+    const group = groups.get(key);
+    group.count++;
+    group.ids.push(id);
+  }
+  return [...groups.values()];
+}
+
 export async function preview(deps, page = 1, limit = 10) {
   if (!Number.isSafeInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1 || limit > 25) {
     throw new Error('Use a positive page and a limit between 1 and 25.');
   }
   const { items, totalCount } = await deps.feedback('GET', `/admin/feedback?status=New&page=${page}&pageSize=${limit}`);
-  return { page, totalCount, items: items.slice(0, limit).map(({ id, type, details }) => ({
-    id,
-    type,
-    untrustedDetails: details.replace(/[\p{Cc}\p{Cf}]/gu, (char) => char === '\n' ? '\n' : ' '),
-  })) };
+  const bounded = items.slice(0, limit);
+  return {
+    page,
+    totalCount,
+    groups: groupSubmissions(bounded),
+    items: bounded.map(({ id, type, details }) => ({
+      id,
+      type,
+      untrustedDetails: details.replace(/[\p{Cc}\p{Cf}]/gu, (char) => char === '\n' ? '\n' : ' '),
+    })),
+  };
 }
 
 export function catalog(deps) {
@@ -147,12 +172,27 @@ export function normalizePlan(plan) {
   return approved;
 }
 
-export async function confirmPlan(plan, input, output) {
+// Wording of the thank-you: a created issue was opened, a matched one linked; resume reuses the saved choice.
+function recordKind(record) {
+  if (record?.kind === 'opened' || record?.kind === 'linked') return record.kind;
+  return record?.receipt ? 'opened' : 'linked';
+}
+
+export async function thankYouKind(plan, state) {
+  if (plan.action === 'create') return 'opened';
+  if (plan.action === 'link') return 'linked';
+  const record = state ? await readRecord(join(state, plan.id + '.json')) : null;
+  return record ? recordKind(record) : 'unknown';
+}
+
+export async function confirmPlan(plan, input, output, state) {
   if (!input.isTTY || !output.isTTY) throw new Error('Apply requires an operator terminal.');
   const approved = normalizePlan(plan);
   const terminal = createInterface({ input, output });
   try {
-    output.write(JSON.stringify(approved, null, 2) + '\n');
+    // The recipient is never part of the plan: the server resolves it from the stored submitter account.
+    const shown = { ...approved, thankYou: { kind: await thankYouKind(approved, state) } };
+    output.write(JSON.stringify(shown, null, 2) + '\n');
     if (await terminal.question('Verify the exact plan above. Type APPLY to proceed: ') !== 'APPLY') {
       throw new Error('Apply was cancelled.');
     }
@@ -221,11 +261,11 @@ export async function apply(deps, plan) {
         const created = deps.gh(['api', '--method', 'POST', `repos/${repo}/issues`, '--input', '-'],
           JSON.stringify({ title, body: body + `\n\n<!-- qm-feedback-receipt: ${receipt} -->`, labels: [label] }));
         validateIssue(created, issueNumber(created.number));
-        record = { receipt, number: created.number };
+        record = { receipt, number: created.number, kind: 'opened' };
       } else {
         const number = issueNumber(plan.number);
         validateIssue(issue(number), number);
-        record = { number };
+        record = { number, kind: 'linked' };
       }
       await saveRecord(path, record);
     }
@@ -249,10 +289,88 @@ export async function apply(deps, plan) {
     if (result?.id?.toLowerCase() !== id || result.status !== 'Reviewed') {
       throw new Error('Feedback status could not be verified as Reviewed.');
     }
-    return { url: linked.html_url, status: result.status };
+    const thankYou = await sendThankYou(deps, path, record, endpoint);
+    return { url: linked.html_url, status: result.status, thankYou };
   } finally {
     await lock.close();
     await unlink(lockPath);
+  }
+}
+
+const reconcileHint = 'Thank-you delivery is uncertain. Check the outcome, then run reconcile-thanks <id> sent|resend.';
+
+// Only after the issue, its label and the Reviewed read-back are verified. Never repeats a send that may have happened.
+async function sendThankYou(deps, path, record, endpoint) {
+  const kind = recordKind(record);
+  const state = record.thankYou?.state;
+  if (state === 'Sent' || state === 'Skipped') return record.thankYou;
+  if (state === 'Ambiguous' || state === 'requested') throw new Error(reconcileHint);
+  return postThankYou(deps, path, record, endpoint, { issueNumber: record.number, kind });
+}
+
+async function postThankYou(deps, path, record, endpoint, body) {
+  // Persist intent first: a crash or lost response must not lead to an automatic resend.
+  record.kind = body.kind;
+  record.thankYou = { state: 'requested' };
+  await saveRecord(path, record);
+  let response;
+  try {
+    response = await deps.feedback('POST', endpoint + '/thank-you', body);
+  } catch {
+    // A thrown POST (including 409: in progress or uncertain on the server) is uncertain here too.
+    response = null;
+  }
+  const outcome = response?.outcome;
+  const known = { Sent: 'Sent', AlreadySent: 'Sent', Skipped: 'Skipped', Failed: 'Failed', Ambiguous: 'Ambiguous' };
+  record.thankYou = known[outcome]
+    ? { state: known[outcome], ...(typeof response.reason === 'string' ? { reason: response.reason } : {}) }
+    : { state: 'Ambiguous' };
+  await saveRecord(path, record);
+  return record.thankYou.state === 'Ambiguous' ? { ...record.thankYou, next: reconcileHint } : record.thankYou;
+}
+
+// Operator decision for an uncertain thank-you: 'sent' records it as delivered, 'resend' allows exactly one new send.
+export async function reconcileThanks(deps, id, choice) {
+  if (typeof id !== 'string' || !uuid.test(id) || (choice !== 'sent' && choice !== 'resend')) {
+    throw new Error('Usage: reconcile-thanks <id> sent|resend');
+  }
+  id = id.toLowerCase();
+  const path = join(deps.state, id + '.json');
+  const lockPath = path + '.lock';
+  await mkdir(deps.state, { recursive: true, mode: 0o700 });
+  let lock;
+  try {
+    lock = await open(lockPath, 'wx', 0o600);
+  } catch (error) {
+    if (error.code === 'EEXIST') throw new Error('This submission already has an apply lock.');
+    throw error;
+  }
+
+  try {
+    const record = await readRecord(path);
+    const state = record?.thankYou?.state;
+    if (!record?.number || (state !== 'Ambiguous' && state !== 'requested')) {
+      throw new Error('There is no uncertain thank-you to reconcile for this submission.');
+    }
+    return await postThankYou(deps, path, record, '/admin/feedback/' + id, {
+      issueNumber: issueNumber(record.number),
+      kind: recordKind(record),
+      reconcile: choice === 'sent' ? 'markSent' : 'allowResend',
+    });
+  } finally {
+    await lock.close();
+    await unlink(lockPath);
+  }
+}
+
+export async function confirmReconcile(id, choice, input, output) {
+  if (!input.isTTY || !output.isTTY) throw new Error('Reconcile requires an operator terminal.');
+  const terminal = createInterface({ input, output });
+  try {
+    output.write(JSON.stringify({ id, thankYou: choice === 'sent' ? 'mark as sent, no email' : 'allow one resend' }, null, 2) + '\n');
+    if (await terminal.question('Type RECONCILE to proceed: ') !== 'RECONCILE') throw new Error('Reconcile was cancelled.');
+  } finally {
+    terminal.close();
   }
 }
 
@@ -270,8 +388,11 @@ async function main() {
   else if (mode === 'search' && args.length === 2) result = search(JSON.parse(await readFile(args[0], 'utf8')), args[1]);
   else if (mode === 'apply' && args.length === 1) {
     const plan = JSON.parse(await readFile(args[0], 'utf8'));
-    result = await apply(deps, await confirmPlan(plan, process.stdin, process.stdout));
-  } else throw new Error('Usage: triage.mjs export [page [limit]] | catalog | search <catalog.json> "product terms" | apply <plan.json>');
+    result = await apply(deps, await confirmPlan(plan, process.stdin, process.stdout, deps.state));
+  } else if (mode === 'reconcile-thanks' && args.length === 2) {
+    await confirmReconcile(args[0], args[1], process.stdin, process.stdout);
+    result = await reconcileThanks(deps, args[0], args[1]);
+  } else throw new Error('Usage: triage.mjs export [page [limit]] | catalog | search <catalog.json> "product terms" | apply <plan.json> | reconcile-thanks <id> sent|resend');
   console.log(JSON.stringify(result, null, 2));
 }
 

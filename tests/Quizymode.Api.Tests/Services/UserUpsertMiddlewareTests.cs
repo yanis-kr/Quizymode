@@ -26,7 +26,8 @@ public sealed class UserUpsertMiddlewareTests : DatabaseTestFixture
         string? sub = null,
         string? email = null,
         string? name = null,
-        bool authenticated = true)
+        bool authenticated = true,
+        string? emailVerified = null)
     {
         var httpContext = new DefaultHttpContext();
 
@@ -35,6 +36,7 @@ public sealed class UserUpsertMiddlewareTests : DatabaseTestFixture
             var claims = new List<Claim> { new("sub", sub) };
             if (email is not null) claims.Add(new("email", email));
             if (name is not null) claims.Add(new("name", name));
+            if (emailVerified is not null) claims.Add(new("email_verified", emailVerified));
             httpContext.User = new ClaimsPrincipal(new ClaimsIdentity(claims, "test"));
         }
 
@@ -191,6 +193,36 @@ public sealed class UserUpsertMiddlewareTests : DatabaseTestFixture
         ctx.Items["UserId"].Should().Be(user.Id.ToString());
         logs.Entries.Where(e => e.Level >= LogLevel.Warning).Should().BeEmpty();
         logs.Entries.Should().Contain(e => e.Message.Contains("Skipped user upsert"));
+    }
+
+    [Theory]
+    [InlineData(false, "true", false)]
+    [InlineData(true, "false", false)]
+    [InlineData(true, "true", true)]
+    [InlineData(false, null, true)]
+    public async Task AC_978_VerifiedFlagMismatch_NeverTakesTheSkipPath(bool storedVerified, string? claim, bool expectSkip)
+    {
+        // #978: a stored IsEmailVerified that differs from the token's email_verified claim must reach the locked
+        // upsert (which writes the flag; covered on PostgreSQL in UserUpsertMiddlewarePostgresTests).
+        string sub = Guid.NewGuid().ToString();
+        User user = new()
+        {
+            Id = Guid.NewGuid(), Subject = sub, Email = "flag@example.com",
+            Name = "Custom Name", LastLogin = DateTime.UtcNow.AddMinutes(-1), IsEmailVerified = storedVerified
+        };
+        DbContext.Users.Add(user);
+        await DbContext.SaveChangesAsync();
+        DbContext.ChangeTracker.Clear();
+
+        CapturingLoggerProvider logs = new();
+        using ILoggerFactory loggerFactory = LoggerFactory.Create(builder => builder.AddProvider(logs).SetMinimumLevel(LogLevel.Debug));
+        UserUpsertMiddleware middleware = new(_ => Task.CompletedTask, loggerFactory.CreateLogger<UserUpsertMiddleware>());
+        HttpContext ctx = BuildHttpContext(sub: sub, email: "flag@example.com", name: "Alice", emailVerified: claim);
+
+        await middleware.InvokeAsync(ctx);
+
+        logs.Entries.Any(e => e.Message.Contains("Skipped user upsert")).Should().Be(expectSkip);
+        ctx.Items["UserId"].Should().Be(user.Id.ToString());
     }
 
     [Fact]

@@ -40,7 +40,9 @@ public sealed class UserUpsertPgStatStatementsTests(PgStatStatementsContainerFix
             Email = email,
             Name = $"custom-{Guid.NewGuid()}",
             LastLogin = DateTime.UtcNow.AddMinutes(-1),
-            CreatedAt = DateTime.UtcNow.AddDays(-1)
+            CreatedAt = DateTime.UtcNow.AddDays(-1),
+            // Matches the token's email_verified claim, so the steady requests can skip (#978).
+            IsEmailVerified = true
         };
         await using (ApplicationDbContext seedDb = fixture.CreateDbContext())
         {

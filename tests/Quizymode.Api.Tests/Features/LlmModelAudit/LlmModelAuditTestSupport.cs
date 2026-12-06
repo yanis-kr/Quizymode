@@ -55,6 +55,29 @@ internal sealed class CountingEmailSender : IEmailSender
 
         return Task.FromResult(true);
     }
+
+    /// <summary>Recipient sends (to, subject, body), recorded whatever <see cref="RecipientOutcome"/> is.</summary>
+    public List<(string To, string Subject, string Body)> RecipientSends { get; } = [];
+
+    public EmailSendOutcome RecipientOutcome { get; set; } = EmailSendOutcome.Sent;
+
+    /// <summary>When set, each recipient send waits for this before returning.</summary>
+    public TaskCompletionSource? RecipientGate { get; set; }
+
+    public async Task<EmailSendOutcome> SendToRecipientAsync(string recipient, string subject, string body, CancellationToken cancellationToken)
+    {
+        lock (RecipientSends)
+        {
+            RecipientSends.Add((recipient, subject, body));
+        }
+
+        if (RecipientGate is not null)
+        {
+            await RecipientGate.Task;
+        }
+
+        return RecipientOutcome;
+    }
 }
 
 internal static class LlmModelAuditTestSupport
