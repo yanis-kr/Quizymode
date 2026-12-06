@@ -348,4 +348,136 @@ public sealed class AdminFeedbackThankYouTests : DatabaseTestFixture, IAsyncLife
         (await PostOkAsync(id, new { issueNumber = 5, kind = "opened", reconcile = "markSent" })).Outcome.Should().Be("Sent");
         _email.RecipientSends.Should().BeEmpty();
     }
+
+    // ---- #1030: stale window, reconcile before eligibility, problem codes ----
+
+    private async Task SetSendingAsync(Guid id, int issueNumber, DateTime? updatedAt, Guid token)
+    {
+        await DbContext.FeedbackSubmissions.Where(row => row.Id == id).ExecuteUpdateAsync(set => set
+            .SetProperty(row => row.ThankYouState, FeedbackThankYouState.Sending)
+            .SetProperty(row => row.ThankYouClaimToken, (Guid?)token)
+            .SetProperty(row => row.ThankYouIssueNumber, (int?)issueNumber)
+            .SetProperty(row => row.ThankYouAttempts, (int?)1)
+            .SetProperty(row => row.ThankYouUpdatedAt, updatedAt));
+    }
+
+    private async Task MakeIneligibleAsync(Guid id)
+    {
+        Guid userId = (await RowAsync(id)).UserId!.Value;
+        await DbContext.Users.Where(user => user.Id == userId).ExecuteUpdateAsync(set => set.SetProperty(user => user.IsEmailVerified, false));
+    }
+
+    private static async Task<string?> ProblemTitleAsync(HttpResponseMessage response)
+    {
+        using JsonDocument problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        return problem.RootElement.TryGetProperty("title", out JsonElement title) ? title.GetString() : null;
+    }
+
+    [Theory]
+    [InlineData("markSent")]
+    [InlineData("allowResend")]
+    public async Task AC_1030_ReconcileOfAFreshSendingRow_Is409ReconcileTooEarly_AndChangesNothing(string reconcile)
+    {
+        Guid id = await SeedAsync();
+        Guid token = Guid.NewGuid();
+        DateTime claimedAt = DateTime.UtcNow.AddMinutes(-1);
+        await SetSendingAsync(id, 5, claimedAt, token);
+
+        using HttpResponseMessage response = await PostAsync(id, new { issueNumber = 5, kind = "opened", reconcile });
+
+        response.StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await ProblemTitleAsync(response)).Should().Be("Admin.Feedback.ThankYou.ReconcileTooEarly");
+        FeedbackSubmission row = await RowAsync(id);
+        row.ThankYouState.Should().Be(FeedbackThankYouState.Sending);
+        row.ThankYouClaimToken.Should().Be(token, "a send still in flight must be able to write its final state");
+        row.ThankYouAttempts.Should().Be(1);
+        _email.RecipientSends.Should().BeEmpty();
+    }
+
+    [Theory]
+    [InlineData("markSent", "Sent", 0)]
+    [InlineData("allowResend", "Sent", 1)]
+    public async Task AC_1030_ReconcileOfASendingRowOlderThanTheWindow_Succeeds(string reconcile, string outcome, int sends)
+    {
+        Guid id = await SeedAsync();
+        await SetSendingAsync(id, 5, DateTime.UtcNow - AdminFeedbackThankYou.ReconcileStaleWindow - TimeSpan.FromMinutes(1), Guid.NewGuid());
+
+        (await PostOkAsync(id, new { issueNumber = 5, kind = "opened", reconcile })).Outcome.Should().Be(outcome);
+
+        _email.RecipientSends.Should().HaveCount(sends);
+        (await RowAsync(id)).ThankYouState.Should().Be(FeedbackThankYouState.Sent);
+    }
+
+    [Fact]
+    public async Task AC_1030_AnAmbiguousRowInsideTheWindow_CanStillBeReconciled()
+    {
+        Guid id = await SeedAsync();
+        _email.RecipientOutcome = EmailSendOutcome.Ambiguous;
+        await PostOkAsync(id, new { issueNumber = 9, kind = "opened" });
+
+        (await PostOkAsync(id, new { issueNumber = 9, kind = "opened", reconcile = "markSent" })).Should().Be(new ThankYouResult("Sent", "reconciled"));
+    }
+
+    [Fact]
+    public async Task AC_1030_AnInFlightSend_StillWritesItsFinalState_AfterATooEarlyReconcile()
+    {
+        Guid id = await SeedAsync();
+        Guid token = Guid.NewGuid();
+        await SetSendingAsync(id, 5, DateTime.UtcNow, token);
+
+        using (HttpResponseMessage early = await PostAsync(id, new { issueNumber = 5, kind = "opened", reconcile = "allowResend" }))
+        {
+            early.StatusCode.Should().Be(HttpStatusCode.Conflict);
+        }
+
+        // The in-flight send finishes: its final write matches on the unchanged claim token.
+        int written = await DbContext.FeedbackSubmissions
+            .Where(row => row.Id == id && row.ThankYouClaimToken == token)
+            .ExecuteUpdateAsync(set => set.SetProperty(row => row.ThankYouState, FeedbackThankYouState.Sent));
+        written.Should().Be(1);
+        (await PostOkAsync(id, new { issueNumber = 5, kind = "opened" })).Outcome.Should().Be("AlreadySent");
+        _email.RecipientSends.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task AC_1030_MarkSent_RecordsSent_WhateverTheAccountState()
+    {
+        Guid id = await SeedAsync();
+        _email.RecipientOutcome = EmailSendOutcome.Ambiguous;
+        await PostOkAsync(id, new { issueNumber = 9, kind = "opened" });
+        await MakeIneligibleAsync(id);
+
+        (await PostOkAsync(id, new { issueNumber = 9, kind = "opened", reconcile = "markSent" })).Should().Be(new ThankYouResult("Sent", "reconciled"));
+
+        (await RowAsync(id)).ThankYouState.Should().Be(FeedbackThankYouState.Sent);
+        _email.RecipientSends.Should().HaveCount(1);
+    }
+
+    [Fact]
+    public async Task AC_1030_AllowResend_OnANowIneligibleRow_MovesItToFailed_AndSkipsWithoutEmail()
+    {
+        Guid id = await SeedAsync();
+        _email.RecipientOutcome = EmailSendOutcome.Ambiguous;
+        await PostOkAsync(id, new { issueNumber = 9, kind = "opened" });
+        await MakeIneligibleAsync(id);
+        _email.RecipientOutcome = EmailSendOutcome.Sent;
+
+        (await PostOkAsync(id, new { issueNumber = 9, kind = "opened", reconcile = "allowResend" })).Should().Be(new ThankYouResult("Skipped", "emailNotVerified"));
+
+        (await RowAsync(id)).ThankYouState.Should().Be(FeedbackThankYouState.Failed);
+        _email.RecipientSends.Should().HaveCount(1, "only the original ambiguous attempt");
+        (await PostOkAsync(id, new { issueNumber = 9, kind = "opened" })).Outcome.Should().Be("Skipped");
+        _email.RecipientSends.Should().HaveCount(1);
+    }
+
+    [Fact]
+    public async Task AC_1030_ReconcileWithNothingToReconcile_Is409WithItsCode_EvenForAnIneligibleSubmitter()
+    {
+        Guid id = await SeedAsync(signedIn: false);
+
+        using HttpResponseMessage response = await PostAsync(id, new { issueNumber = 3, kind = "opened", reconcile = "markSent" });
+
+        response.StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await ProblemTitleAsync(response)).Should().Be("Admin.Feedback.ThankYou.NothingToReconcile");
+    }
 }
