@@ -14,7 +14,10 @@ const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: fal
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
-vi.mock("@/api/learningLoop", () => ({ interestsApi: { get: vi.fn(), replace: vi.fn() } }));
+vi.mock("@/api/learningLoop", () => ({
+  interestsApi: { get: vi.fn(), replace: vi.fn() },
+  favoriteCollectionsApi: { get: vi.fn(async () => []), replace: vi.fn() },
+}));
 
 function setup(path = "/games") {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

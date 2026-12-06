@@ -12,6 +12,7 @@ import { buildCollectionPath, buildCollectionStudyPath } from "@/utils/collectio
 import { getCategoryScopeModeConfig } from "@/features/categories/utils/categoryScopeMode";
 import { getStudyScopeKeywords } from "@/features/items/utils/studyScopeParams";
 import { useInterests } from "@/features/interests/useInterests";
+import { useFavoriteCollections } from "@/features/collections/useFavoriteCollections";
 import { topicNavigationSearch, topicParts } from "@/features/interests/topicPaths";
 import { GameTopicsBar, GameTopicsPrompt } from "./GameTopicsBar";
 import {
@@ -29,7 +30,8 @@ const EMPTY_ITEMS: ItemResponse[] = [];
 
 /**
  * Loads a fixed roster for explicit URL scopes or the visitor's saved topic union (AC 3.20.2) and the mode navigation shared by the Games pages.
- * A default visit (no topics, no scope, no `?all=1`) plays the admin-chosen startup collection when it is usable (#1013).
+ * Saved topics plus favorite collections play as one roster request (#1018); the favorites must be known first.
+ * A default visit (no topics, no favorites, no scope, no `?all=1`) plays the admin-chosen startup collection when it is usable (#1013).
  * Collections load every item. Category and global scopes without keyword filters ask GET /games/roster, which applies
  * the short-text rule in SQL before sampling 200 (AC 3.20.26); keyword-filtered scopes still sample 200 then filter here.
  */
@@ -50,7 +52,14 @@ export function useGameRoster() {
   const explicitScope = Boolean(collectionId || categorySlug || filterKeywords.length);
   const allTopics = searchParams.get("all") === "1";
   const preferences = useInterests({ enabled: !explicitScope && !allTopics });
-  const baseCandidate = resolveGameTopics(explicitScope, allTopics, authSettled ? preferences.status : "loading", preferences.interests);
+  const favorites = useFavoriteCollections({ enabled: !explicitScope && !allTopics });
+  const baseCandidate = resolveGameTopics(
+    explicitScope,
+    allTopics,
+    authSettled ? preferences.status : "loading",
+    preferences.interests,
+    { status: authSettled ? favorites.status : "loading", collectionIds: favorites.favoriteIds },
+  );
   const snapshotKey = `${identityKey}|${location.key}|${location.pathname}|${search}`;
   const [snapshot, setSnapshot] = useState<{ key: string; value: GameTopicResolution } | null>(null);
   const locked = snapshot?.key === snapshotKey;
@@ -86,10 +95,10 @@ export function useGameRoster() {
   const candidate = applyStartupCollection(baseCandidate, startupLookup);
 
   // Lock only a playable choice. The error prompt must still respond to Retry or choosing topics.
-  const ready = candidate.mode === "explicit" || candidate.mode === "all" || candidate.mode === "topics" || candidate.mode === "startup";
+  const ready = isPlayable(candidate);
   if (authSettled && ready && !locked) setSnapshot({ key: snapshotKey, value: candidate });
   const resolution = locked && snapshot ? snapshot.value : candidate;
-  const canLoad = resolution.mode === "explicit" || resolution.mode === "all" || resolution.mode === "topics" || resolution.mode === "startup";
+  const canLoad = isPlayable(resolution);
 
 
   const { data: categoriesData, error: categoriesError } = useQuery({
@@ -133,6 +142,8 @@ export function useGameRoster() {
         return { items: response.items, scopes: [] };
       }
       if (resolution.mode === "topics") return gamesApi.getRoster(resolution.topics, GAME_FETCH_SIZE);
+      if (resolution.mode === "favorites")
+        return gamesApi.getRoster(resolution.topics, GAME_FETCH_SIZE, resolution.collectionIds);
       if (rosterScope !== null) return gamesApi.getRoster(rosterScope ? [rosterScope] : [], GAME_FETCH_SIZE);
       const response = await itemsApi.getRandom(
         category,
@@ -166,12 +177,22 @@ export function useGameRoster() {
 
   const scope = useMemo<GameScope>(() => {
     if (resolution.mode === "topics") return { kind: "topics", topics: resolution.topics, search };
+    if (resolution.mode === "favorites")
+      return { kind: "favorites", topics: resolution.topics, collectionIds: resolution.collectionIds, search };
     if (resolution.mode === "startup")
       return { kind: "startup", collectionId: resolution.collectionId, collectionName: resolution.name, search };
     if (collectionId) return { kind: "collection", collectionId, collectionName: collectionInfo?.name, search };
     if (category) return { kind: "category", category, navigationKeywords, filterKeywords, search };
     return { kind: "global", filterKeywords, search };
   }, [collectionId, collectionInfo?.name, category, navigationKeywords, filterKeywords, search, resolution]);
+
+  // Favorite collection names from the roster's collection scopes (#1018); absent until the roster loads.
+  const collectionNames = useMemo<Record<string, string | null>>(() => {
+    const names: Record<string, string | null> = {};
+    for (const entry of rosterData?.scopes ?? [])
+      if (entry.collectionId) names[entry.collectionId.toLowerCase()] = entry.collectionName ?? null;
+    return names;
+  }, [rosterData?.scopes]);
 
   const hideSetsMode = !!category && navigationKeywords.length >= 2;
   const availableModes: ViewMode[] = collectionId
@@ -184,10 +205,11 @@ export function useGameRoster() {
 
   const studyPath = (mode: "explore" | "quiz" | "learn"): string => {
     if (collectionId) return `${buildCollectionStudyPath(mode, collectionId, collectionInfo?.name)}${search}`;
-    if (scope.kind === "topics") {
+    if ((scope.kind === "topics" || scope.kind === "favorites") && scope.topics.length > 0) {
       const first = topicParts(scope.topics[0]);
       return `/${mode}/${first.category}${topicNavigationSearch(scope.topics[0])}`;
     }
+    if (scope.kind === "favorites") return buildCollectionStudyPath(mode, scope.collectionIds[0], collectionNames[scope.collectionIds[0]]);
     if (category) return `/${mode}/${categoryNameToSlug(category)}${search}`;
     return `/${mode}${search}`;
   };
@@ -208,8 +230,15 @@ export function useGameRoster() {
   return {
     scope,
     runIdentityKey: snapshotKey,
-    topicBar: createElement(GameTopicsBar, { scope, resolution, unavailable: (rosterData?.scopes ?? []).filter(entry => entry.status === "empty").map(entry => entry.scope) }),
-    topicPrompt: resolution.mode === "error" ? createElement(GameTopicsPrompt, { onRetry: preferences.retry }) : null,
+    topicBar: createElement(GameTopicsBar, {
+      scope,
+      resolution,
+      unavailable: (rosterData?.scopes ?? []).filter(entry => entry.status === "empty").map(entry => entry.scope),
+      collectionNames,
+    }),
+    topicPrompt: resolution.mode === "error"
+      ? createElement(GameTopicsPrompt, { onRetry: () => { preferences.retry(); favorites.retry(); } })
+      : null,
     title,
     pool,
     /** The roster before the short-text game pool rules; Sort It builds its own pool from it. */
@@ -224,4 +253,9 @@ export function useGameRoster() {
     quizPath,
     excludedPictures,
   };
+}
+
+function isPlayable(resolution: GameTopicResolution): boolean {
+  return resolution.mode === "explicit" || resolution.mode === "all" || resolution.mode === "topics" ||
+    resolution.mode === "favorites" || resolution.mode === "startup";
 }
