@@ -1095,18 +1095,14 @@ languages:
         characters: Characters
         conversation: Everyday talk
         travel: Travel phrases
-    korean:
-      description: Korean
+    hindi:
+      description: Hindi
       keywords:
-        general-korean: Korean
+        general-hindi: Hindi
         core: Essential words
         phrases: Common phrases
-        grammar: Grammar rules
-        vocab: Word building
+        devanagari: Devanagari script
         idioms: Expressions
-        hangul: Hangul script
-        conversation: Everyday talk
-        travel: Travel phrases
     other-langs:
       description: Catch-all languages
       keywords:
