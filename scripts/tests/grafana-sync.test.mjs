@@ -7,12 +7,13 @@ import { buildGroup, diffGroups, durationSeconds, main, parseRules, splitExpr } 
 const text = readFileSync("infra/grafana/media-alerts.rules.yml", "utf8");
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
-test("the repo file converts to eleven rules with stable uids", () => {
+test("the repo file converts to ten rules; the dropped qm-media-9 is not reused", () => {
   const group = buildGroup(text);
   assert.equal(group.title, "quizymode-media");
   assert.equal(group.interval, 60);
-  assert.equal(group.rules.length, 11);
-  assert.deepEqual(group.rules.map((r) => r.uid), Array.from({ length: 11 }, (_, i) => `qm-media-${i + 1}`));
+  assert.equal(group.rules.length, 10);
+  assert.deepEqual(group.rules.map((r) => r.uid), [1, 2, 3, 4, 5, 6, 7, 8, 10, 11].map((n) => `qm-media-${n}`));
+  assert.ok(!group.rules.some((r) => r.title === "QuizymodeMediaWithdrawal"));
   assert.equal(group.rules[0].title, "QuizymodeMediaCleanupFailure");
   assert.equal(group.rules[0].keep_firing_for, "20m");
   for (const rule of group.rules) {
@@ -63,6 +64,13 @@ test("parseRules and durationSeconds reject malformed input", () => {
   assert.equal(durationSeconds("1m"), 60);
   assert.equal(durationSeconds("6h"), 21600);
   assert.throws(() => durationSeconds("soon"));
+});
+
+test("an explicit uid comment wins, and a duplicate uid is rejected", () => {
+  const rule = (name, suffix) => ["      - alert: " + name + suffix, "        expr: m > 1", "        for: 1m", ""].join("\n");
+  const head = ["groups:", "  - name: g", "    interval: 1m", "    rules:", ""].join("\n");
+  assert.equal(parseRules(head + rule("A", " # uid: qm-media-10")).rules[0].uid, "qm-media-10");
+  assert.throws(() => parseRules(head + rule("A", " # uid: qm-media-2") + rule("B", "")), /share a uid/);
 });
 
 test("main refuses to run without a token", async () => {
