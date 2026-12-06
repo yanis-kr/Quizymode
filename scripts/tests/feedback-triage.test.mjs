@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  apply, catalog, groupSubmissions, normalizePlan, preview, reconcileThanks, resolveAdminToken, search, thankYouKind,
+  apply, catalog, feedback, groupSubmissions, normalizePlan, preview, reconcileThanks, resolveAdminToken, search, thankYouKind,
 } from '../feedback/triage.mjs';
 
 const id = '12345678-1234-1234-1234-123456789012';
@@ -27,6 +27,7 @@ async function fixture(t) {
         assert.equal(method, 'POST');
         settings.thanks.push(body);
         if (settings.thankYouThrows) throw new Error('Feedback API POST returned HTTP 409.');
+        if (settings.thankYou409) throw Object.assign(new Error('Feedback API POST returned HTTP 409.'), { status: 409, code: settings.thankYou409 });
         return settings.thankYou;
       }
       if (settings.lostReview && method === 'GET' && settings.status === 'Reviewed') return { id, status: 'New' };
@@ -330,4 +331,80 @@ test('a known pre-delivery failure retries on resume without a new issue or a se
   assert.equal(issueCreates(calls).length, 1);
   assert.equal(statusPuts(calls).length, 1);
   await assert.rejects(apply(deps, { id, action: 'link', number: 20 }), /use resume/);
+});
+
+// ---- #1030: 409 problem codes ----
+
+const journal = async (deps) => JSON.parse(await readFile(join(deps.state, id + '.json'), 'utf8'));
+const ambiguousJournal = async (deps) => {
+  await writeFile(join(deps.state, id + '.json'), JSON.stringify({ number: 20, kind: 'opened', thankYou: { state: 'Ambiguous' } }));
+};
+
+test('AC 5.11.20 feedback() carries the status and only a known thank-you problem code', async () => {
+  const reply = (status, body) => async () => ({ ok: false, status, json: async () => body });
+  const known = await feedback('t', 'POST', '/x', {}, reply(409, { title: 'Admin.Feedback.ThankYou.NothingToReconcile', detail: 'private' }))
+    .catch((error) => error);
+  assert.equal(known.status, 409);
+  assert.equal(known.code, 'Admin.Feedback.ThankYou.NothingToReconcile');
+  assert.equal(known.message, 'Feedback API POST returned HTTP 409.');
+  const other = await feedback('t', 'POST', '/x', {}, reply(409, { title: 'Something else private@example.com' })).catch((error) => error);
+  assert.equal(other.code, undefined);
+  assert.doesNotMatch(other.message, /private/);
+  const notJson = await feedback('t', 'POST', '/x', {}, async () => ({ ok: false, status: 500, json: async () => { throw new Error('bad'); } }))
+    .catch((error) => error);
+  assert.equal(notJson.status, 500);
+  assert.equal(notJson.code, undefined);
+});
+
+test('AC 5.11.20 NeedsReconcile is saved as Ambiguous and nothing is retried', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  settings.thankYou409 = 'Admin.Feedback.ThankYou.NeedsReconcile';
+  assert.equal((await apply(deps, create)).thankYou.state, 'Ambiguous');
+  assert.equal((await journal(deps)).thankYou.state, 'Ambiguous');
+  assert.equal(thankYouPosts(calls).length, 1);
+});
+
+for (const code of ['NotReviewed', 'IssueMismatch']) {
+  test(`AC 5.11.20 ${code} keeps the previous local state with a clear message`, async (t) => {
+    const { deps, calls, settings } = await fixture(t);
+    settings.thankYou409 = `Admin.Feedback.ThankYou.${code}`;
+    await assert.rejects(apply(deps, create), /nothing was sent/);
+    assert.equal((await journal(deps)).thankYou, undefined, 'no requested or Ambiguous state is left behind');
+    assert.equal(thankYouPosts(calls).length, 1);
+  });
+}
+
+test('AC 5.11.20 NothingToReconcile after sent is saved as Sent', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  await ambiguousJournal(deps);
+  settings.thankYou409 = 'Admin.Feedback.ThankYou.NothingToReconcile';
+  assert.deepEqual(await reconcileThanks(deps, id, 'sent'), { state: 'Sent', reason: 'reconciled' });
+  assert.deepEqual((await journal(deps)).thankYou, { state: 'Sent', reason: 'reconciled' });
+  assert.equal(thankYouPosts(calls).length, 1);
+});
+
+test('AC 5.11.20 NothingToReconcile after resend and ReconcileTooEarly keep the Ambiguous record', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  await ambiguousJournal(deps);
+  settings.thankYou409 = 'Admin.Feedback.ThankYou.NothingToReconcile';
+  await assert.rejects(reconcileThanks(deps, id, 'resend'), /no uncertain thank-you to reconcile; nothing was sent/);
+  assert.equal((await journal(deps)).thankYou.state, 'Ambiguous');
+  settings.thankYou409 = 'Admin.Feedback.ThankYou.ReconcileTooEarly';
+  await assert.rejects(reconcileThanks(deps, id, 'sent'), /after 15 minutes/);
+  assert.equal((await journal(deps)).thankYou.state, 'Ambiguous');
+  assert.equal(thankYouPosts(calls).length, 2);
+});
+
+test('AC 5.11.20 ReconcileRaced keeps the record; an unknown 409 is Ambiguous', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  await ambiguousJournal(deps);
+  settings.thankYou409 = 'Admin.Feedback.ThankYou.ReconcileRaced';
+  await assert.rejects(reconcileThanks(deps, id, 'resend'), /state changed/);
+  assert.equal((await journal(deps)).thankYou.state, 'Ambiguous');
+
+  const other = await fixture(t);
+  other.settings.thankYou409 = undefined;
+  other.settings.thankYouThrows = true;
+  assert.equal((await apply(other.deps, create)).thankYou.state, 'Ambiguous');
+  assert.equal(thankYouPosts(calls).length + thankYouPosts(other.calls).length, 2);
 });
