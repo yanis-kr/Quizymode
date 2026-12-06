@@ -336,16 +336,17 @@ async function postThankYou(deps, path, record, endpoint, body) {
     // A 409 names its reason in the problem code; nothing is retried automatically.
     const code = error?.status === 409 ? error.code : undefined;
     const keepMessage = code && keepPreviousOn409[code];
+    // NothingToReconcile never proves a delivery (the row may be Failed, unclaimed or for another issue; a row already
+    // Sent for this issue answers 200 AlreadySent instead), so it keeps the previous state for sent and resend alike.
     const nothingToReconcile = code === 'Admin.Feedback.ThankYou.NothingToReconcile';
-    if (keepMessage || (nothingToReconcile && body.reconcile !== 'markSent')) {
+    if (keepMessage || nothingToReconcile) {
       if (previous === undefined) delete record.thankYou;
       else record.thankYou = previous;
       await saveRecord(path, record);
       throw new Error(keepMessage ?? 'The server has no uncertain thank-you to reconcile; nothing was sent. Check its state before acting again.');
     }
-    // markSent on a row the server already holds as Sent: the delivery is recorded.
-    // NeedsReconcile, any other 409 and any other thrown POST are uncertain here too.
-    response = nothingToReconcile ? { outcome: 'Sent', reason: 'reconciled' } : null;
+    // NeedsReconcile, any other 409 and any other thrown POST are uncertain here.
+    response = null;
   }
   const outcome = response?.outcome;
   const known = { Sent: 'Sent', AlreadySent: 'Sent', Skipped: 'Skipped', Failed: 'Failed', Ambiguous: 'Ambiguous' };

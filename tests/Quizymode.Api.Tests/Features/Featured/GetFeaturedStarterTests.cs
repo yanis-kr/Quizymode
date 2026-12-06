@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Features.Featured;
+using Quizymode.Api.Features.Games.GetStartup;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
 using Quizymode.Api.Tests.TestFixtures;
@@ -94,6 +95,26 @@ public sealed class GetFeaturedStarterTests : ItemTestFixture
         GetFeatured.Response response = await GetAsync();
 
         response.Collections.Should().ContainSingle().Which.CollectionId.Should().Be(GetFeatured.HomeSampleCollectionId);
+    }
+
+    [Fact]
+    public async Task CachedGamesStartupThatJustWentPrivate_FallsBackToHomeSample()
+    {
+        Collection startup = AddCollection("Games starter", isPublic: true);
+        AddCollection("Fun Trivia Facts", isPublic: true, GetFeatured.HomeSampleCollectionId);
+        SetGamesStartup(startup.Id);
+        await DbContext.SaveChangesAsync();
+        MemoryCache cache = new(new MemoryCacheOptions());
+        (await GetGamesStartup.GetAsync(DbContext, cache, CancellationToken.None))!.CollectionId.Should().Be(startup.Id);
+
+        startup.IsPublic = false;
+        await DbContext.SaveChangesAsync();
+        Result<GetFeatured.Response> result = await GetFeatured.HandleAsync(DbContext, cache, CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        GetFeatured.FeaturedCollectionDto card = result.Value.Collections.Should().ContainSingle().Subject;
+        card.CollectionId.Should().Be(GetFeatured.HomeSampleCollectionId);
+        card.IsStarter.Should().BeTrue();
     }
 
     [Fact]

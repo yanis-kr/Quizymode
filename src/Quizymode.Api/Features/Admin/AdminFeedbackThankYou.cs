@@ -147,6 +147,13 @@ internal static class AdminFeedbackThankYou
         // allowResend moves the row to Failed before the checks below decide whether a new send happens at all.
         if (request.Reconcile is not null)
         {
+            // Already delivered for this issue (for example a repeated markSent): report it as AlreadySent, so a caller
+            // never mistakes NothingToReconcile (Failed, no state, another issue) for a delivered thank-you.
+            if (row.ThankYouState == FeedbackThankYouState.Sent && row.ThankYouIssueNumber == issueNumber)
+            {
+                return Result.Success(new ThankYouResponse(OutcomeAlreadySent, "reconciled"));
+            }
+
             bool reconcilable = row.ThankYouState is FeedbackThankYouState.Ambiguous or FeedbackThankYouState.Sending
                 && row.ThankYouIssueNumber == issueNumber;
             if (!reconcilable)

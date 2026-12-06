@@ -219,16 +219,18 @@ public static class GetFeatured
 
     /// <summary>
     /// The Games startup collection (#1013) when set and public, else the Home sample collection when it exists and is
-    /// public, else null (#1027).
+    /// public, else null (#1027). The startup id may come from a cache entry written before the collection went private,
+    /// so one query reads both candidates and prefers the startup collection only while it is still public.
     /// </summary>
     private static async Task<Collection?> ResolveStarterAsync(ApplicationDbContext db, IMemoryCache cache, CancellationToken cancellationToken)
     {
         GetGamesStartup.Response? gamesStartup = await GetGamesStartup.GetAsync(db, cache, cancellationToken);
-        Guid starterId = gamesStartup?.CollectionId ?? HomeSampleCollectionId;
-        return await db.Collections
+        Guid startupId = gamesStartup?.CollectionId ?? HomeSampleCollectionId;
+        List<Collection> candidates = await db.Collections
             .AsNoTracking()
-            .Where(c => c.Id == starterId && c.IsPublic)
-            .FirstOrDefaultAsync(cancellationToken);
+            .Where(c => c.IsPublic && (c.Id == startupId || c.Id == HomeSampleCollectionId))
+            .ToListAsync(cancellationToken);
+        return candidates.FirstOrDefault(c => c.Id == startupId) ?? candidates.FirstOrDefault(c => c.Id == HomeSampleCollectionId);
     }
 
     /// <summary>Direct, nested and live-topic content, as the collection's roster reads it for an anonymous viewer (AC 1.16c.3).</summary>

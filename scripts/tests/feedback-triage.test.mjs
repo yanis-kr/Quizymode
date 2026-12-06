@@ -374,10 +374,19 @@ for (const code of ['NotReviewed', 'IssueMismatch']) {
   });
 }
 
-test('AC 5.11.20 NothingToReconcile after sent is saved as Sent', async (t) => {
+test('AC 5.11.20 NothingToReconcile after sent keeps the Ambiguous record and is never saved as Sent', async (t) => {
   const { deps, calls, settings } = await fixture(t);
   await ambiguousJournal(deps);
   settings.thankYou409 = 'Admin.Feedback.ThankYou.NothingToReconcile';
+  await assert.rejects(reconcileThanks(deps, id, 'sent'), /no uncertain thank-you to reconcile; nothing was sent/);
+  assert.deepEqual((await journal(deps)).thankYou, { state: 'Ambiguous' });
+  assert.equal(thankYouPosts(calls).length, 1);
+});
+
+test('AC 5.11.20 AlreadySent after sent (row already Sent on the server) is saved as Sent', async (t) => {
+  const { deps, calls, settings } = await fixture(t);
+  await ambiguousJournal(deps);
+  settings.thankYou = { outcome: 'AlreadySent', reason: 'reconciled' };
   assert.deepEqual(await reconcileThanks(deps, id, 'sent'), { state: 'Sent', reason: 'reconciled' });
   assert.deepEqual((await journal(deps)).thankYou, { state: 'Sent', reason: 'reconciled' });
   assert.equal(thankYouPosts(calls).length, 1);

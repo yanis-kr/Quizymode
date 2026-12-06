@@ -297,12 +297,46 @@ public sealed class AdminFeedbackThankYouTests : DatabaseTestFixture, IAsyncLife
         }
 
         await PostOkAsync(id, new { issueNumber = 3, kind = "opened" });
-        using (HttpResponseMessage sent = await PostAsync(id, new { issueNumber = 3, kind = "opened", reconcile = "allowResend" }))
+        (await PostOkAsync(id, new { issueNumber = 3, kind = "opened", reconcile = "allowResend" }))
+            .Should().Be(new ThankYouResult("AlreadySent", "reconciled"), "a delivered thank-you is reported, never resent");
+        using (HttpResponseMessage otherIssue = await PostAsync(id, new { issueNumber = 4, kind = "opened", reconcile = "markSent" }))
         {
-            sent.StatusCode.Should().Be(HttpStatusCode.Conflict);
+            otherIssue.StatusCode.Should().Be(HttpStatusCode.Conflict);
+            (await ProblemTitleAsync(otherIssue)).Should().Be("Admin.Feedback.ThankYou.NothingToReconcile");
         }
 
         _email.RecipientSends.Should().HaveCount(1);
+    }
+
+    [Fact]
+    public async Task AC_1030_MarkSentOnASentRow_ForTheSameIssue_IsAlreadySent_WithoutAWrite()
+    {
+        Guid id = await SeedAsync();
+        await PostOkAsync(id, new { issueNumber = 12, kind = "opened" });
+        FeedbackSubmission before = await RowAsync(id);
+
+        ThankYouResult again = await PostOkAsync(id, new { issueNumber = 12, kind = "opened", reconcile = "markSent" });
+
+        again.Should().Be(new ThankYouResult("AlreadySent", "reconciled"));
+        FeedbackSubmission after = await RowAsync(id);
+        after.ThankYouState.Should().Be(FeedbackThankYouState.Sent);
+        after.ThankYouAttempts.Should().Be(before.ThankYouAttempts);
+        after.ThankYouUpdatedAt.Should().Be(before.ThankYouUpdatedAt);
+        _email.RecipientSends.Should().HaveCount(1);
+    }
+
+    [Fact]
+    public async Task AC_1030_MarkSentOnAFailedRow_Is409NothingToReconcile_AndStaysFailed()
+    {
+        Guid id = await SeedAsync();
+        _email.RecipientOutcome = EmailSendOutcome.PreDeliveryFailure;
+        (await PostOkAsync(id, new { issueNumber = 7, kind = "opened" })).Outcome.Should().Be("Failed");
+
+        using HttpResponseMessage response = await PostAsync(id, new { issueNumber = 7, kind = "opened", reconcile = "markSent" });
+
+        response.StatusCode.Should().Be(HttpStatusCode.Conflict);
+        (await ProblemTitleAsync(response)).Should().Be("Admin.Feedback.ThankYou.NothingToReconcile");
+        (await RowAsync(id)).ThankYouState.Should().Be(FeedbackThankYouState.Failed);
     }
 
     [Theory]
