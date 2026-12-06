@@ -65,8 +65,12 @@ test("AC #998 AC2: a run must cover every scenario and stay inside the rate limi
   assert.equal(code(() => local({ profile: "baseline", rate: "1", duration: "10s" })), "insufficient-samples");
   assert.equal(code(() => local({ profile: "baseline", rate: "40", duration: "60s" })), "rate-limit");
   assert.equal(code(() => local({ profile: "load", steps: "25", stepDuration: "30s" })), "rate-limit");
-  // Raising the global limit on a disposable stack does not lift the hard-coded search limit.
+  // Raising the global limit on a disposable stack does not lift the search limit; only a supplied raised search limit does (#1006).
   assert.equal(code(() => local({ profile: "load", steps: "60", stepDuration: "30s", rateLimitsRaised: true })), "rate-limit");
+  assert.equal(code(() => local({ profile: "load", steps: "60", stepDuration: "30s", rateLimitsRaised: true, searchLimit: "120" })), "rate-limit");
+  assert.ok(local({ profile: "load", steps: "60", stepDuration: "30s", rateLimitsRaised: true, searchLimit: "600" }));
+  assert.equal(code(() => local({ profile: "baseline", rate: "35", duration: "60s", searchLimit: "600" })), "rate-limit"); // global 80% still applies
+  assert.equal(code(() => local({ profile: "baseline", rate: "10", duration: "60s", searchLimit: "0" })), "invalid-input");
   assert.ok(local({ profile: "baseline", rate: "10", duration: "60s" }));
 });
 
@@ -104,6 +108,7 @@ test("AC #998 AC3: production guard matrix", () => {
   assert.equal(code(() => prod({ k6: "/tmp/fake-k6" })), "production-override");
   assert.equal(code(() => prod({ insecure: true })), "production-override");
   assert.equal(code(() => prod({ rateLimitsRaised: true })), "production-override");
+  assert.equal(code(() => prod({ searchLimit: "600" })), "production-override");
   assert.equal(code(() => prod({}, {})), "missing-credentials");
   assert.equal(code(() => prod({}, { PERF_BEARER_TOKEN: "  ", PERF_EXPECTED_VERSION: "3.230.0" })), "missing-credentials");
   assert.equal(code(() => prod({}, { PERF_BEARER_TOKEN: "tok-0123456789" })), "missing-expected-version");

@@ -51,11 +51,14 @@ internal sealed class JwtHttpTestHost : IAsyncDisposable
         Action<IEndpointRouteBuilder> mapEndpoints,
         bool useUserUpsertMiddleware = false,
         bool useRateLimiting = false,
-        IReadOnlyDictionary<string, string?>? extraConfiguration = null)
+        IReadOnlyDictionary<string, string?>? extraConfiguration = null,
+        string? environmentName = null)
     {
         SymmetricSecurityKey signingKey = new(RandomNumberGenerator.GetBytes(32));
 
-        WebApplicationBuilder builder = WebApplication.CreateBuilder();
+        WebApplicationBuilder builder = environmentName is null
+            ? WebApplication.CreateBuilder()
+            : WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = environmentName });
         builder.WebHost.UseUrls("http://127.0.0.1:0");
         builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
         {

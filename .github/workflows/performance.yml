@@ -41,6 +41,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SEARCH_LIMIT: "1000"
+
 concurrency:
   group: performance
   cancel-in-progress: false
@@ -105,6 +108,8 @@ jobs:
           APP_Authentication__Cognito__ClientId: ci-dummy
           # The default load steps stay inside the limiter budgets; this disposable stack may raise the global limit for bigger steps.
           RateLimits__Global__PermitLimit: "100000"
+          # #1006: honoured because this stack runs in Development; the launcher is told the same value via --search-limit.
+          RateLimits__Search__PermitLimit: ${{ env.SEARCH_LIMIT }}
         run: |
           dotnet run --no-launch-profile --project src/Quizymode.Api/Quizymode.Api.csproj -c Release > api.log 2>&1 &
           for i in $(seq 1 90); do
@@ -125,7 +130,7 @@ jobs:
           PERF_RUN_ID: gha-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          args=(--profile "${PERF_PROFILE}" --target https://localhost:8082 --run-id "${PERF_RUN_ID}" --p95-ms "${PERF_P95_MS}" --out-dir perf-results)
+          args=(--search-limit "${SEARCH_LIMIT}" --profile "${PERF_PROFILE}" --target https://localhost:8082 --run-id "${PERF_RUN_ID}" --p95-ms "${PERF_P95_MS}" --out-dir perf-results)
           case "${PERF_PROFILE}" in
             baseline) args+=(--vus "${PERF_VUS}" --rate "${PERF_RATE}" --duration "${PERF_DURATION}") ;;
             load) args+=(--vus "${PERF_VUS}" --steps "${PERF_STEPS}" --step-duration "${PERF_STEP_DURATION}") ;;
