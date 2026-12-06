@@ -30,4 +30,26 @@ public sealed class FeedbackSubmission
     public string Status { get; set; } = FeedbackStatus.New;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    /// <summary>Thank-you delivery state (#978): null, Sending, Sent, Failed, or Ambiguous (see <see cref="FeedbackThankYouState"/>).</summary>
+    public string? ThankYouState { get; set; }
+
+    /// <summary>Token of the claim that owns the current send; finalization only updates the row while it still matches.</summary>
+    public Guid? ThankYouClaimToken { get; set; }
+
+    /// <summary>Public GitHub issue the thank-you links to. A later claim must use the same number.</summary>
+    public int? ThankYouIssueNumber { get; set; }
+
+    public int? ThankYouAttempts { get; set; }
+
+    public DateTime? ThankYouUpdatedAt { get; set; }
+}
+
+/// <summary>Values of <see cref="FeedbackSubmission.ThankYouState"/> (#978).</summary>
+public static class FeedbackThankYouState
+{
+    public const string Sending = "Sending";
+    public const string Sent = "Sent";
+    public const string Failed = "Failed";
+    public const string Ambiguous = "Ambiguous";
 }

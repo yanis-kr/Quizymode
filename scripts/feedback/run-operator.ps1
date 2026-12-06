@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('export', 'apply')]
+    [ValidateSet('export', 'apply', 'reconcile-thanks')]
     [string]$Operation,
     [Parameter(ValueFromRemainingArguments = $true)]
     [string[]]$Arguments

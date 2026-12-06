@@ -937,6 +937,22 @@ namespace Quizymode.Api.Migrations
                         .HasColumnType("character varying(16)")
                         .HasDefaultValue("New");
 
+                    b.Property<int?>("ThankYouAttempts")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("ThankYouClaimToken")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("ThankYouIssueNumber")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("ThankYouState")
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)");
+
+                    b.Property<DateTime?>("ThankYouUpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasMaxLength(32)
@@ -2771,6 +2787,11 @@ namespace Quizymode.Api.Migrations
                     b.Property<string>("Email")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<bool>("IsEmailVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
 
                     b.Property<bool>("IsInternal")
                         .ValueGeneratedOnAdd()

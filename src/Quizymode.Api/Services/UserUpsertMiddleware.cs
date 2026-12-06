@@ -125,7 +125,7 @@ internal sealed class UserUpsertMiddleware
     }
 
     /// <summary>The fields the cheap path needs to decide whether the locked upsert can be skipped.</summary>
-    internal sealed record UserLoginSnapshot(Guid Id, string Subject, string? Email, string? Name, DateTime LastLogin);
+    internal sealed record UserLoginSnapshot(Guid Id, string Subject, string? Email, string? Name, DateTime LastLogin, bool IsEmailVerified);
 
     /// <summary>
     /// How stale LastLogin may get before the locked upsert refreshes it. Must stay below
@@ -137,16 +137,17 @@ internal sealed class UserUpsertMiddleware
     internal static readonly TimeSpan LoginAuditDebounce = TimeSpan.FromMinutes(10);
 
     /// <summary>
-    /// True when the locked upsert would write the same Email and Name and no audit, and LastLogin is
+    /// True when the locked upsert would write the same Email, Name and verified-email flag and no audit, and LastLogin is
     /// less than <see cref="LastLoginRefreshInterval"/> old. A future LastLogin (clock skew) never skips.
     /// </summary>
-    internal static bool CanSkipUpsert(UserLoginSnapshot snapshot, string? email, string name, DateTime nowUtc)
+    internal static bool CanSkipUpsert(UserLoginSnapshot snapshot, string? email, string name, bool emailVerified, DateTime nowUtc)
     {
         bool emailUnchanged = string.Equals(snapshot.Email, email, StringComparison.Ordinal);
+        bool verifiedUnchanged = snapshot.IsEmailVerified == emailVerified;
         bool nameIsDefault = string.IsNullOrWhiteSpace(snapshot.Name) || snapshot.Name == snapshot.Subject;
         bool nameUnchanged = !nameIsDefault || string.Equals(snapshot.Name, name, StringComparison.Ordinal);
         TimeSpan age = nowUtc - snapshot.LastLogin;
-        return emailUnchanged && nameUnchanged && age >= TimeSpan.Zero && age < LastLoginRefreshInterval;
+        return emailUnchanged && verifiedUnchanged && nameUnchanged && age >= TimeSpan.Zero && age < LastLoginRefreshInterval;
     }
 
     public async Task InvokeAsync(HttpContext context)
@@ -342,6 +343,7 @@ internal sealed class UserUpsertMiddleware
         string? displayName = claimedName is null || DisplayNameRules.LooksLikeEmail(claimedName) ? null : claimedName;
 
         string name = displayName ?? subject; // Fallback to Subject if no usable name claim
+        bool emailVerified = IsEmailVerified(user);
 
         // Subject only: email and name are personal data and stay out of logs (#476).
         _logger.LogDebug("Processing user upsert for subject: {Subject}", subject);
@@ -355,9 +357,9 @@ internal sealed class UserUpsertMiddleware
         UserLoginSnapshot? snapshot = await db.Users
             .AsNoTracking()
             .Where(u => u.Subject == subject)
-            .Select(u => new UserLoginSnapshot(u.Id, u.Subject, u.Email, u.Name, u.LastLogin))
+            .Select(u => new UserLoginSnapshot(u.Id, u.Subject, u.Email, u.Name, u.LastLogin, u.IsEmailVerified))
             .FirstOrDefaultAsync(context.RequestAborted);
-        if (snapshot is not null && CanSkipUpsert(snapshot, email, name, DateTime.UtcNow))
+        if (snapshot is not null && CanSkipUpsert(snapshot, email, name, emailVerified, DateTime.UtcNow))
         {
             context.Items["UserId"] = snapshot.Id.ToString();
             _logger.LogDebug("Skipped user upsert for subject {Subject} (UserId: {UserId}): row unchanged and LastLogin is recent",
@@ -409,7 +411,6 @@ internal sealed class UserUpsertMiddleware
             Guid userId = Guid.Empty;
             bool userResolved = true;
             bool shouldLogLogin = false;
-            bool emailVerified = IsEmailVerified(user);
             
             if (lockedUser is null)
             {
@@ -453,6 +454,7 @@ internal sealed class UserUpsertMiddleware
                         // Link this identity (Subject) to the existing user - update Subject and LastLogin
                         existingByEmail.Subject = subject;
                         existingByEmail.Email = email;
+                        existingByEmail.IsEmailVerified = emailVerified;
                         if (string.IsNullOrWhiteSpace(existingByEmail.Name) || existingByEmail.Name == existingByEmail.Subject)
                             existingByEmail.Name = await ResolveAvailableNameAsync(db, name, existingByEmail.Id, context.RequestAborted);
                         existingByEmail.LastLogin = DateTime.UtcNow;
@@ -471,6 +473,7 @@ internal sealed class UserUpsertMiddleware
                         Id = newUserId,
                         Subject = subject,
                         Email = email,
+                        IsEmailVerified = emailVerified,
                         Name = await ResolveAvailableNameAsync(db, name, newUserId, context.RequestAborted),
                         CreatedAt = DateTime.UtcNow,
                         LastLogin = DateTime.UtcNow
@@ -524,6 +527,7 @@ internal sealed class UserUpsertMiddleware
                         else if (byEmail is not null)
                         {
                             byEmail.Subject = subject;
+                            byEmail.IsEmailVerified = emailVerified;
                             byEmail.LastLogin = DateTime.UtcNow;
                             await db.SaveChangesAsync(context.RequestAborted);
                             await retryTransaction.CommitAsync(context.RequestAborted);
@@ -568,6 +572,7 @@ internal sealed class UserUpsertMiddleware
                 
                 // Update user fields
                 lockedUser.Email = email;
+                lockedUser.IsEmailVerified = emailVerified;
                 if (string.IsNullOrWhiteSpace(lockedUser.Name) || lockedUser.Name == lockedUser.Subject)
                 {
                     // Update Name from claims only if user hasn't customized it
