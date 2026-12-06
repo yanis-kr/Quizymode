@@ -250,13 +250,6 @@ const CollectionDetailPage = () => {
       {collectionData && trail.length > 0 && (
         <CollectionBreadcrumb trail={trail} currentName={collectionData.name} />
       )}
-      {childCollections && (
-        <ChildCollectionsSection
-          children={childCollections.children}
-          hiddenCollectionCount={childCollections.hiddenCollectionCount}
-          trailForChildren={trailForChildren}
-        />
-      )}
       {/* #714 AC6: the tab title is the collection name. */}
       {collectionData && <SEO title={collectionData.name} />}
       {id && collectionData && (
@@ -279,6 +272,14 @@ const CollectionDetailPage = () => {
       )}
       {/* #714: the topic members sit below the title and the play buttons (AC5). */}
       {topicMembers && <TopicMembersSection topics={topicMembers} />}
+      {/* AC 1.17.9 (#1034): Topics, then Collections, then Questions. */}
+      {childCollections && (
+        <ChildCollectionsSection
+          children={childCollections.children}
+          hiddenCollectionCount={childCollections.hiddenCollectionCount}
+          trailForChildren={trailForChildren}
+        />
+      )}
       {allItems.length > 0 && (
         <ScopeSecondaryBar
           scopeType="collection"
