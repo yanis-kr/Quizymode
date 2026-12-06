@@ -207,6 +207,7 @@ const SurvivalPage = () => {
           ghostLine={result.ghostLine}
           hubPath={buildGamePath(scope)}
           onPlayAgain={startRun}
+          startupMix={scope.kind === "startup"}
         >
           <GameMisses runId={run.runId} misses={misses} />
         </GameFinishCard>

@@ -342,6 +342,81 @@
         ]
       }
     },
+    "/admin/games-startup": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get the Games startup collection (Admin only)",
+        "description": "The collection first-time Games visitors play, with its name, total item count and whether it is still public. All fields are empty when none is set.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminGamesStartup.Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Set or clear the Games startup collection (Admin only)",
+        "description": "`{collectionId}` must be an existing public collection; `{collectionId: null}` clears the setting. Returns 400 for a private, missing or non-public collection.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminGamesStartup.UpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminGamesStartup.Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/admin/llm-providers": {
       "get": {
         "tags": [
@@ -4770,6 +4845,33 @@
         ]
       }
     },
+    "/games/startup": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Get the Games startup collection for first-time visitors",
+        "description": "Returns `{collectionId, name}` for the admin-chosen public collection, or `null` when none is set or the collection is no longer public. Anonymous; identical for every caller and cached for 5 minutes.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Games.GetStartup.GetGamesStartup.Response"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          { },
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/items": {
       "post": {
         "tags": [
@@ -4874,6 +4976,13 @@
             "schema": {
               "default": false,
               "$ref": "#/components/schemas/System.Boolean"
+            }
+          },
+          {
+            "name": "shuffleSeed",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
             }
           },
           {
@@ -6376,6 +6485,75 @@
                 }
               }
             }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/users/me/favorite-collections": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get the current user's favorite collections",
+        "description": "Collection ids in saved order. Only collections that still exist and are public or owned by the caller are returned; a hidden favorite reappears if the collection becomes visible again. Requires authentication.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Personalization.FavoriteCollections.FavoriteCollectionsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Replace the current user's favorite collections",
+        "description": "At most 10 unique collection ids, each public or owned by the caller. Order is kept; an empty list clears favorites. Returns 400 for more than 10, duplicates, or an unknown, deleted or private-not-owned collection. Requires authentication.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.Personalization.FavoriteCollections.UpdateFavoriteCollectionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Personalization.FavoriteCollections.FavoriteCollectionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
           }
         },
         "security": [
@@ -8660,6 +8838,62 @@
               {
                 "description": "Why, for Skipped, Failed, Ambiguous and reconciled results.",
                 "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          }
+        }
+      },
+      "Quizymode.Api.Features.Admin.AdminGamesStartup.Response": {
+        "required": [
+          "collectionId",
+          "name",
+          "itemCount",
+          "isPublic"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
+              }
+            ]
+          },
+          "name": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "itemCount": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "isPublic": {
+            "$ref": "#/components/schemas/System.Boolean"
+          }
+        },
+        "description": "The current selection. All fields are null/zero/false when nothing is set (or the collection was deleted).\nItemCount is the total item count, not the Games-playable count."
+      },
+      "Quizymode.Api.Features.Admin.AdminGamesStartup.UpdateRequest": {
+        "required": [
+          "collectionId"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
               }
             ]
           }
@@ -16071,6 +16305,21 @@
         },
         "description": "One requested scope: its eligible count, how many of those made it into the roster, ok/empty status, and how many\nvisible picture questions in scope are not playable as games (#403)."
       },
+      "Quizymode.Api.Features.Games.GetStartup.GetGamesStartup.Response": {
+        "required": [
+          "collectionId",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionId": {
+            "$ref": "#/components/schemas/System.Guid"
+          },
+          "name": {
+            "$ref": "#/components/schemas/System.String"
+          }
+        }
+      },
       "Quizymode.Api.Features.Items.Add.AddItem.KeywordRequest": {
         "required": [
           "name",
@@ -18716,6 +18965,28 @@
           },
           "createdAt": {
             "$ref": "#/components/schemas/System.DateTime"
+          }
+        }
+      },
+      "Quizymode.Api.Features.Personalization.FavoriteCollections.FavoriteCollectionsResponse": {
+        "required": [
+          "collectionIds"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionIds": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfSystem.Guid"
+          }
+        }
+      },
+      "Quizymode.Api.Features.Personalization.FavoriteCollections.UpdateFavoriteCollectionsRequest": {
+        "required": [
+          "collectionIds"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionIds": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfSystem.Guid"
           }
         }
       },

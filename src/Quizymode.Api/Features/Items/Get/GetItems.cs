@@ -22,6 +22,7 @@ public static class GetItems
     /// IsRandom: If true, returns random selection; if false or null, returns paginated ordered results.
     /// Page: 1-based page number for pagination.
     /// PageSize: Number of items per page (must be between 1 and 1000).
+    /// ShuffleSeed: Optional seed (^[A-Za-z0-9]{6,32}$) for a reproducible shuffled order of the whole filtered set; IsRandom wins (#996).
     /// </summary>
     public sealed record QueryRequest(
         string? Category,
@@ -32,7 +33,8 @@ public static class GetItems
         int Page = 1,
         int PageSize = 10,
         List<string>? NavigationKeywords = null,
-        bool ExcludeQuestionPictures = false);
+        bool ExcludeQuestionPictures = false,
+        string? ShuffleSeed = null);
 
     public sealed record Response(
         List<ItemResponse> Items,
@@ -106,6 +108,7 @@ public static class GetItems
             Guid? collectionId,
             bool? isRandom,
             bool excludeQuestionPictures = false,
+            string? shuffleSeed = null,
             int page = 1,
             int pageSize = 10,
             ApplicationDbContext db = null!,
@@ -120,6 +123,13 @@ public static class GetItems
             if (pageSize < 1 || pageSize > 1000)
             {
                 return CustomResults.BadRequest("PageSize must be between 1 and 1000");
+            }
+
+            // Absent or empty means the default order; a malformed seed is rejected (#996).
+            string? seed = string.IsNullOrEmpty(shuffleSeed) ? null : shuffleSeed;
+            if (seed is not null && !ShuffleSeed.IsValid(seed))
+            {
+                return CustomResults.BadRequest("ShuffleSeed must be 6 to 32 letters or digits");
             }
 
             List<string>? keywordList = null;
@@ -138,7 +148,7 @@ public static class GetItems
                     .ToList();
             }
 
-            var request = new QueryRequest(category, isPrivate, keywordList, collectionId, isRandom, page, pageSize, navigationKeywordList, excludeQuestionPictures);
+            var request = new QueryRequest(category, isPrivate, keywordList, collectionId, isRandom, page, pageSize, navigationKeywordList, excludeQuestionPictures, seed);
             Result<Response> result = await GetItemsHandler.HandleAsync(request, db, userContext, cancellationToken);
 
             return result.Match(

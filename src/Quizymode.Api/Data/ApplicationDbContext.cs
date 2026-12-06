@@ -89,6 +89,8 @@ public sealed class ApplicationDbContext : DbContext
 
     public DbSet<FeaturedItem> FeaturedItems => Set<FeaturedItem>();
 
+    public DbSet<GamesStartupSettings> GamesStartupSettings => Set<GamesStartupSettings>();
+
     public DbSet<ReviewQueueEntry> ReviewQueueEntries => Set<ReviewQueueEntry>();
 
     public DbSet<UserItemProgress> UserItemProgress => Set<UserItemProgress>();
@@ -100,6 +102,8 @@ public sealed class ApplicationDbContext : DbContext
     public DbSet<DailyQuizCompletion> DailyQuizCompletions => Set<DailyQuizCompletion>();
 
     public DbSet<UserInterest> UserInterests => Set<UserInterest>();
+
+    public DbSet<UserFavoriteCollection> UserFavoriteCollections => Set<UserFavoriteCollection>();
 
     public DbSet<StudyPlan> StudyPlans => Set<StudyPlan>();
 
@@ -120,6 +124,7 @@ public sealed class ApplicationDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+        modelBuilder.HasDbFunction(typeof(PostgresFunctions).GetMethod(nameof(PostgresFunctions.Md5))!).HasName("md5").IsBuiltIn();
         
         base.OnModelCreating(modelBuilder);
     }

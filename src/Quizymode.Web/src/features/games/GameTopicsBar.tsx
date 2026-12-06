@@ -17,17 +17,23 @@ export function GameTopicsBar({ scope, resolution, unavailable }: { scope: GameS
   const label = scope.kind === "topics" ? `My topics: ${scope.topics.map(path => topicLabel(path, names)).join(", ")}` :
     scope.kind === "category" ? `${topicLabel([scope.category, ...scope.navigationKeywords].join("/"), names)}${scope.filterKeywords.length ? ` · Keywords: ${scope.filterKeywords.join(", ")}` : ""}` :
     scope.kind === "collection" ? (scope.collectionName ?? "Collection") :
+    scope.kind === "startup" ? (scope.collectionName ? `Starter mix: ${scope.collectionName}` : "Starter mix") :
+    resolution.mode === "startupLoading" ? "Loading games…" :
     resolution.mode === "loading" ? "Loading your topics…" : resolution.mode === "error" ? "My topics unavailable" :
     scope.kind === "global" && scope.filterKeywords.length ? `Keywords: ${scope.filterKeywords.join(", ")}` : "All topics";
   // With no chosen topics there is nothing to switch to, so only Change topics shows (AC 3.20.30).
-  const byDefault = resolution.mode === "all" && resolution.byDefault === true;
+  const byDefault = (resolution.mode === "all" && resolution.byDefault === true) || resolution.mode === "startupLoading";
+  // The startup collection is a default too, but it also offers All topics so the old mix stays reachable (#1013).
+  const startup = scope.kind === "startup";
   return (
     <section aria-label="Game topics" className="mx-auto mt-4 max-w-4xl rounded-lg bg-surface px-4 py-3 text-sm shadow">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="min-w-0 break-words font-medium text-gray-900">{label}</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={editor.open} className={buttonClass}>Change topics</button>
-          {!byDefault && (
+          {startup ? (
+            <Link to={allPath} className={buttonClass}>All topics</Link>
+          ) : !byDefault && (
             <>
               <Link to={buildGamePath({ kind: "global", filterKeywords: [] }, gameId)} className={buttonClass}>Play My topics</Link>
               <Link to={allPath} className={buttonClass}>All topics</Link>
@@ -35,7 +41,8 @@ export function GameTopicsBar({ scope, resolution, unavailable }: { scope: GameS
           )}
         </div>
       </div>
-      {!byDefault && (
+      {startup && <p className="mt-1 text-xs text-gray-600">Picked to get you started. Choose topics to play your own mix.</p>}
+      {!byDefault && !startup && (
         <p className="mt-1 text-xs text-gray-600">{resolution.mode === "explicit" ? "This link uses its own scope. Open My topics to play your saved choices." : "Topic edits apply when you open another game. This game's topics stay fixed."}</p>
       )}
       {unavailable.length > 0 && <p role="status" className="mt-2 text-sm text-amber-800">No playable questions in: {unavailable.map(path => topicLabel(path, names)).join(", ")}.{scope.kind === "topics" && unavailable.length < scope.topics.length ? " Other selected topics are still available." : " Choose different topics or explicitly play all topics."}</p>}

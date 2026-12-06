@@ -14,15 +14,22 @@ import { getStudyScopeKeywords } from "@/features/items/utils/studyScopeParams";
 import { useInterests } from "@/features/interests/useInterests";
 import { topicNavigationSearch, topicParts } from "@/features/interests/topicPaths";
 import { GameTopicsBar, GameTopicsPrompt } from "./GameTopicsBar";
-import { resolveGameTopics, type GameTopicResolution } from "./gameTopicResolution";
+import {
+  applyStartupCollection,
+  isDefaultVisit,
+  resolveGameTopics,
+  type GameTopicResolution,
+  type StartupLookup,
+} from "./gameTopicResolution";
 import type { GameRosterResponse, ItemResponse } from "@/types/api";
-import { GAME_FETCH_SIZE, buildGamePool } from "./gameRoster";
+import { GAME_FETCH_SIZE, GAME_MIN_ITEMS, buildGamePool } from "./gameRoster";
 import { buildGamePath, type GameScope } from "./gameScope";
 
 const EMPTY_ITEMS: ItemResponse[] = [];
 
 /**
  * Loads a fixed roster for explicit URL scopes or the visitor's saved topic union (AC 3.20.2) and the mode navigation shared by the Games pages.
+ * A default visit (no topics, no scope, no `?all=1`) plays the admin-chosen startup collection when it is usable (#1013).
  * Collections load every item. Category and global scopes without keyword filters ask GET /games/roster, which applies
  * the short-text rule in SQL before sampling 200 (AC 3.20.26); keyword-filtered scopes still sample 200 then filter here.
  */
@@ -43,14 +50,46 @@ export function useGameRoster() {
   const explicitScope = Boolean(collectionId || categorySlug || filterKeywords.length);
   const allTopics = searchParams.get("all") === "1";
   const preferences = useInterests({ enabled: !explicitScope && !allTopics });
-  const candidate = resolveGameTopics(explicitScope, allTopics, authSettled ? preferences.status : "loading", preferences.interests);
+  const baseCandidate = resolveGameTopics(explicitScope, allTopics, authSettled ? preferences.status : "loading", preferences.interests);
   const snapshotKey = `${identityKey}|${location.key}|${location.pathname}|${search}`;
   const [snapshot, setSnapshot] = useState<{ key: string; value: GameTopicResolution } | null>(null);
+  const locked = snapshot?.key === snapshotKey;
+
+  // The startup collection is asked for only by an unlocked default visit; once locked, the visit never changes (#1013).
+  const startupWanted = authSettled && !locked && isDefaultVisit(baseCandidate);
+  const startupQuery = useQuery({
+    queryKey: ["gamesStartup"],
+    queryFn: () => gamesApi.getStartup(),
+    enabled: startupWanted,
+    retry: false,
+    staleTime: 5 * 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+  const startupId = startupQuery.data?.collectionId ?? null;
+  const startupRosterQuery = useQuery<GameRosterResponse>({
+    queryKey: ["gameStartupRoster", startupId, identityKey],
+    queryFn: async () => {
+      const response = await collectionsApi.getItems(startupId!, true);
+      return { items: response.items, scopes: [] };
+    },
+    enabled: startupWanted && !!startupId,
+    retry: false,
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+  });
+  const startupLookup: StartupLookup =
+    startupQuery.isPending ? { status: "pending" } :
+    startupQuery.isError || !startupQuery.data ? { status: "none" } :
+    startupRosterQuery.isPending ? { status: "pending" } :
+    startupRosterQuery.isError || buildGamePool(startupRosterQuery.data?.items ?? []).length < GAME_MIN_ITEMS ? { status: "none" } :
+    { status: "ready", collectionId: startupQuery.data.collectionId, name: startupQuery.data.name || null };
+  const candidate = applyStartupCollection(baseCandidate, startupLookup);
+
   // Lock only a playable choice. The error prompt must still respond to Retry or choosing topics.
-  const ready = candidate.mode === "explicit" || candidate.mode === "all" || candidate.mode === "topics";
-  if (authSettled && ready && snapshot?.key !== snapshotKey) setSnapshot({ key: snapshotKey, value: candidate });
-  const resolution = snapshot?.key === snapshotKey ? snapshot.value : candidate;
-  const canLoad = resolution.mode === "explicit" || resolution.mode === "all" || resolution.mode === "topics";
+  const ready = candidate.mode === "explicit" || candidate.mode === "all" || candidate.mode === "topics" || candidate.mode === "startup";
+  if (authSettled && ready && !locked) setSnapshot({ key: snapshotKey, value: candidate });
+  const resolution = locked && snapshot ? snapshot.value : candidate;
+  const canLoad = resolution.mode === "explicit" || resolution.mode === "all" || resolution.mode === "topics" || resolution.mode === "startup";
 
 
   const { data: categoriesData, error: categoriesError } = useQuery({
@@ -103,16 +142,18 @@ export function useGameRoster() {
       );
       return { items: response.items, scopes: [] };
     },
-    enabled: authSettled && categoryReady && canLoad,
+    // The startup roster was already loaded to check it has enough playable items.
+    enabled: authSettled && categoryReady && canLoad && resolution.mode !== "startup",
     retry: false,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
 
+  const loadedRoster = resolution.mode === "startup" ? startupRosterQuery.data : fetchedRoster;
   const [rosterSnapshot, setRosterSnapshot] = useState<{ key: string; data: GameRosterResponse } | null>(null);
-  if (authSettled && canLoad && fetchedRoster && rosterSnapshot?.key !== snapshotKey)
-    setRosterSnapshot({ key: snapshotKey, data: fetchedRoster });
-  const rosterData = rosterSnapshot?.key === snapshotKey ? rosterSnapshot.data : fetchedRoster;
+  if (authSettled && canLoad && loadedRoster && rosterSnapshot?.key !== snapshotKey)
+    setRosterSnapshot({ key: snapshotKey, data: loadedRoster });
+  const rosterData = rosterSnapshot?.key === snapshotKey ? rosterSnapshot.data : loadedRoster;
   const rosterItems = rosterData?.items;
   const pool = useMemo<ItemResponse[]>(() => buildGamePool(rosterItems ?? []), [rosterItems]);
 
@@ -125,6 +166,8 @@ export function useGameRoster() {
 
   const scope = useMemo<GameScope>(() => {
     if (resolution.mode === "topics") return { kind: "topics", topics: resolution.topics, search };
+    if (resolution.mode === "startup")
+      return { kind: "startup", collectionId: resolution.collectionId, collectionName: resolution.name, search };
     if (collectionId) return { kind: "collection", collectionId, collectionName: collectionInfo?.name, search };
     if (category) return { kind: "category", category, navigationKeywords, filterKeywords, search };
     return { kind: "global", filterKeywords, search };
@@ -171,7 +214,9 @@ export function useGameRoster() {
     pool,
     /** The roster before the short-text game pool rules; Sort It builds its own pool from it. */
     rawItems: rosterItems ?? EMPTY_ITEMS,
-    isPending: !authSettled || resolution.mode === "loading" || (canLoad && isPending),
+    isPending:
+      !authSettled || resolution.mode === "loading" || resolution.mode === "startupLoading" ||
+      (canLoad && resolution.mode !== "startup" && isPending),
     error: error && !rosterItems ? error : null,
     refetch: () => void refetch(),
     availableModes,
