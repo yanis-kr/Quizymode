@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using System.Data.Common;
 using System.Net;
 using System.Text;
@@ -307,7 +308,7 @@ public sealed class ItemImageReviewPostgresTests(PostgresContainerFixture fixtur
         db.FeaturedItems.AddRange(set, featuredCollection);
         await db.SaveChangesAsync();
 
-        var result = await GetFeatured.HandleAsync(db, CancellationToken.None);
+        var result = await GetFeatured.HandleAsync(db, new MemoryCache(new MemoryCacheOptions()), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value.Sets.Single(s => s.Id == set.Id).ItemCount.Should().Be(2, "approved and text-only; pending and rejected are hidden");
