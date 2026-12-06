@@ -1,6 +1,8 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Features;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
@@ -50,6 +52,7 @@ public static class UpdateCategory
             UpdateCategoryRequest request,
             IValidator<UpdateCategoryRequest> validator,
             ApplicationDbContext db,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
@@ -58,7 +61,7 @@ public static class UpdateCategory
                 return Results.BadRequest(validationResult.Errors);
             }
 
-            Result<UpdateCategoryResponse> result = await HandleAsync(id, request, db, cancellationToken);
+            Result<UpdateCategoryResponse> result = await HandleAsync(id, request, db, cache, cancellationToken);
 
             return result.Match(
                 value => Results.Ok(value),
@@ -80,6 +83,7 @@ public static class UpdateCategory
         Guid id,
         UpdateCategoryRequest request,
         ApplicationDbContext db,
+        IMemoryCache cache,
         CancellationToken cancellationToken)
     {
         Category? category = await db.Categories
@@ -111,6 +115,7 @@ public static class UpdateCategory
             category.ShortDescription = string.IsNullOrWhiteSpace(request.ShortDescription) ? null : request.ShortDescription.Trim();
         }
         await db.SaveChangesAsync(cancellationToken);
+        PublicReadCache.InvalidateAll(cache);
 
         return Result.Success(new UpdateCategoryResponse(category.Id, category.Name, category.Description, category.ShortDescription));
     }

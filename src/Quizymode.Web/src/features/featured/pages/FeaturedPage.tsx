@@ -109,6 +109,9 @@ const FeaturedPage = () => {
   const sortedCollections = useMemo(() => {
     const cols = data?.collections ?? [];
     return [...cols].sort((a, b) => {
+      // #1027: manually featured cards first, the starter collection last, under either sort.
+      const starterOrder = Number(a.isStarter ?? false) - Number(b.isStarter ?? false);
+      if (starterOrder !== 0) return starterOrder;
       if (sortBy === "name") return a.displayName.localeCompare(b.displayName);
       const ta = a.lastModifiedAt ? new Date(a.lastModifiedAt).getTime() : 0;
       const tb = b.lastModifiedAt ? new Date(b.lastModifiedAt).getTime() : 0;

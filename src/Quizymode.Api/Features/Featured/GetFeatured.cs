@@ -1,6 +1,9 @@
 using Quizymode.Api.Shared.Helpers;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Features.Games.GetStartup;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
@@ -26,7 +29,14 @@ public static class GetFeatured
         string? Description,
         int ItemCount,
         DateTime? LastModifiedAt,
-        int SortOrder);
+        int SortOrder,
+        bool IsStarter = false);
+
+    /// <summary>
+    /// The seeded Home sample collection "Fun Trivia Facts" (#1027), the starter fallback when no Games startup collection
+    /// is set. Keep in step with HOME_SAMPLE_COLLECTION_ID in src/Quizymode.Web/src/features/home/homePageData.ts.
+    /// </summary>
+    internal static readonly Guid HomeSampleCollectionId = new("8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511");
 
     public sealed record Response(
         List<FeaturedSetDto> Sets,
@@ -46,9 +56,10 @@ public static class GetFeatured
 
         private static async Task<IResult> Handler(
             ApplicationDbContext db,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
-            Result<Response> result = await HandleAsync(db, cancellationToken);
+            Result<Response> result = await HandleAsync(db, cache, cancellationToken);
             return result.Match(
                 value => Results.Ok(value),
                 _ => CustomResults.Problem(result));
@@ -57,8 +68,15 @@ public static class GetFeatured
 
     public static async Task<Result<Response>> HandleAsync(
         ApplicationDbContext db,
+        IMemoryCache cache,
         CancellationToken cancellationToken)
     {
+        // #1005: the response never depends on the caller, so one cached copy serves everyone.
+        if (PublicReadCache.TryGet(cache, PublicReadCache.Featured, out Response cachedResponse))
+        {
+            return Result.Success(cachedResponse);
+        }
+
         try
         {
             List<FeaturedItem> items = await db.FeaturedItems
@@ -143,9 +161,18 @@ public static class GetFeatured
                 .Select(fi => fi.CollectionId!.Value)
                 .Distinct()
                 .ToList();
-            Dictionary<Guid, CollectionCardCounts.Counts> leadCounts = featuredCollectionIds.Count == 0
+
+            // #1027: the starter collection is always listed after the manual entries, unless it is already featured.
+            Collection? starter = await ResolveStarterAsync(db, cache, cancellationToken);
+            if (starter is not null && featuredCollectionIds.Contains(starter.Id))
+            {
+                starter = null;
+            }
+
+            List<Guid> countedCollectionIds = starter is null ? featuredCollectionIds : [.. featuredCollectionIds, starter.Id];
+            Dictionary<Guid, CollectionCardCounts.Counts> leadCounts = countedCollectionIds.Count == 0
                 ? []
-                : await CollectionCardCounts.ForCollectionsAsync(db, featuredCollectionIds, null, cancellationToken);
+                : await CollectionCardCounts.ForCollectionsAsync(db, countedCollectionIds, null, cancellationToken);
 
             List<FeaturedCollectionDto> collections = [];
             foreach (FeaturedItem fi in collectionItems)
@@ -156,15 +183,7 @@ public static class GetFeatured
                     continue;
                 }
 
-                // Direct, nested and live-topic content, as the collection's roster reads it for an anonymous viewer (AC 1.16c.3).
-                IQueryable<Guid> memberIds = CollectionScope.AccessibleMemberItemIds(db, fi.CollectionId.Value, null);
-                DateTime? lastMod = await db.Items
-                    .AsNoTracking()
-                    .Where(ItemVisibility.MediaEligible)
-                    // memberIds already applies the per-row private rule (#589), so no root-owner check is repeated here.
-                    .Where(i => memberIds.Contains(i.Id))
-                    .Select(i => (DateTime?)(i.UpdatedAt ?? i.CreatedAt))
-                    .MaxAsync(cancellationToken);
+                DateTime? lastMod = await LastModifiedAsync(db, fi.CollectionId.Value, cancellationToken);
 
                 int itemCount = leadCounts.TryGetValue(fi.CollectionId.Value, out CollectionCardCounts.Counts? counts) ? counts.ItemCount : 0;
 
@@ -174,7 +193,18 @@ public static class GetFeatured
                 collections.Add(new FeaturedCollectionDto(fi.Id, fi.CollectionId, displayName, description, itemCount, lastMod, fi.SortOrder));
             }
 
-            return Result.Success(new Response(sets, collections));
+            if (starter is not null)
+            {
+                int starterSortOrder = collectionItems.Count == 0 ? 0 : collectionItems.Max(fi => fi.SortOrder) + 1;
+                int starterCount = leadCounts.TryGetValue(starter.Id, out CollectionCardCounts.Counts? starterCounts) ? starterCounts.ItemCount : 0;
+                DateTime? starterLastMod = await LastModifiedAsync(db, starter.Id, cancellationToken);
+                collections.Add(new FeaturedCollectionDto(
+                    starter.Id, starter.Id, starter.Name, starter.Description, starterCount, starterLastMod, starterSortOrder, IsStarter: true));
+            }
+
+            Response response = new(sets, collections);
+            PublicReadCache.Set(cache, PublicReadCache.Featured, response);
+            return Result.Success(response);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -185,6 +215,33 @@ public static class GetFeatured
             return Result.Failure<Response>(
                 RequestFailureError.FromException("Featured.GetFailed", "Failed to retrieve featured items.", ex, "featured.read"));
         }
+    }
+
+    /// <summary>
+    /// The Games startup collection (#1013) when set and public, else the Home sample collection when it exists and is
+    /// public, else null (#1027).
+    /// </summary>
+    private static async Task<Collection?> ResolveStarterAsync(ApplicationDbContext db, IMemoryCache cache, CancellationToken cancellationToken)
+    {
+        GetGamesStartup.Response? gamesStartup = await GetGamesStartup.GetAsync(db, cache, cancellationToken);
+        Guid starterId = gamesStartup?.CollectionId ?? HomeSampleCollectionId;
+        return await db.Collections
+            .AsNoTracking()
+            .Where(c => c.Id == starterId && c.IsPublic)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    /// <summary>Direct, nested and live-topic content, as the collection's roster reads it for an anonymous viewer (AC 1.16c.3).</summary>
+    private static async Task<DateTime?> LastModifiedAsync(ApplicationDbContext db, Guid collectionId, CancellationToken cancellationToken)
+    {
+        IQueryable<Guid> memberIds = CollectionScope.AccessibleMemberItemIds(db, collectionId, null);
+        return await db.Items
+            .AsNoTracking()
+            .Where(ItemVisibility.MediaEligible)
+            // memberIds already applies the per-row private rule (#589), so no root-owner check is repeated here.
+            .Where(i => memberIds.Contains(i.Id))
+            .Select(i => (DateTime?)(i.UpdatedAt ?? i.CreatedAt))
+            .MaxAsync(cancellationToken);
     }
 
     public sealed class FeatureRegistration : IFeatureRegistration

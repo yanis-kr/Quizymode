@@ -9,6 +9,12 @@ import FeaturedPage from "./FeaturedPage";
 
 vi.mock("@/api/featured", () => ({ featuredApi: { get: vi.fn() } }));
 
+const mockNavigate = vi.fn();
+vi.mock("react-router-dom", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("react-router-dom")>()),
+  useNavigate: () => mockNavigate,
+}));
+
 const topic = (id: string, displayName: string, itemCount: number) => ({
   id,
   displayName,
@@ -84,5 +90,54 @@ describe("FeaturedPage questions and topics wording (#922)", () => {
 
     await user.click(await screen.findByRole("button", { name: "Collections" }));
     expect(screen.getByRole("button", { name: /Aha Trivia/ })).toHaveTextContent("1 question");
+  });
+});
+
+describe("FeaturedPage starter collection (#1027)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  const collection = (id: string, displayName: string, lastModifiedAt: string, isStarter: boolean) => ({
+    id,
+    collectionId: id,
+    displayName,
+    description: null,
+    itemCount: 5,
+    lastModifiedAt,
+    sortOrder: isStarter ? 9 : 1,
+    isStarter,
+  });
+
+  it("AC 10.4.8 renders the starter as a collection card last under both sorts and links to the collection", async () => {
+    const user = userEvent.setup();
+    vi.mocked(featuredApi.get).mockResolvedValue({
+      sets: [],
+      collections: [
+        collection("8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511", "Aardvark Starter", "2026-12-01T00:00:00Z", true),
+        collection("22222222-2222-4222-8222-222222222222", "Zebra Facts", "2026-01-01T00:00:00Z", false),
+        collection("33333333-3333-4333-8333-333333333333", "Mango Trivia", "2026-02-01T00:00:00Z", false),
+      ],
+    } as never);
+    renderPage();
+
+    await user.click(await screen.findByRole("button", { name: "Collections" }));
+    const names = () =>
+      screen.getAllByRole("button", { name: /Aardvark Starter|Zebra Facts|Mango Trivia/ }).map((b) => b.textContent ?? "");
+    let order = names();
+    expect(order[0]).toContain("Mango Trivia");
+    expect(order[1]).toContain("Zebra Facts");
+    expect(order[2]).toContain("Aardvark Starter");
+
+    await user.click(screen.getByRole("button", { name: "Name" }));
+    order = names();
+    expect(order[0]).toContain("Mango Trivia");
+    expect(order[1]).toContain("Zebra Facts");
+    expect(order[2]).toContain("Aardvark Starter");
+
+    await user.click(screen.getByRole("button", { name: /Aardvark Starter/ }));
+    expect(mockNavigate).toHaveBeenCalledWith(
+      expect.stringMatching(/^\/collections\/8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511\/.*\?from=featured$/)
+    );
   });
 });

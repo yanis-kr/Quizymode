@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using FluentAssertions;
 using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Shared.Kernel;
@@ -9,10 +10,12 @@ namespace Quizymode.Api.Tests.Features.Admin;
 
 public sealed class DeleteCategoryTests : DatabaseTestFixture
 {
+    private readonly IMemoryCache Cache = new MemoryCache(new MemoryCacheOptions());
+
     [Fact]
     public async Task HandleAsync_CategoryNotFound_ReturnsNotFound()
     {
-        var result = await DeleteCategory.HandleAsync(Guid.NewGuid(), DbContext, CancellationToken.None);
+        var result = await DeleteCategory.HandleAsync(Guid.NewGuid(), DbContext, Cache, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Admin.CategoryNotFound");
@@ -39,7 +42,7 @@ public sealed class DeleteCategoryTests : DatabaseTestFixture
         });
         await DbContext.SaveChangesAsync();
 
-        var result = await DeleteCategory.HandleAsync(category.Id, DbContext, CancellationToken.None);
+        var result = await DeleteCategory.HandleAsync(category.Id, DbContext, Cache, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Admin.CategoryHasItems");
@@ -63,7 +66,7 @@ public sealed class DeleteCategoryTests : DatabaseTestFixture
         });
         await DbContext.SaveChangesAsync();
 
-        var result = await DeleteCategory.HandleAsync(category.Id, DbContext, CancellationToken.None);
+        var result = await DeleteCategory.HandleAsync(category.Id, DbContext, Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         DbContext.Categories.Should().NotContain(c => c.Id == category.Id);
@@ -79,7 +82,7 @@ public sealed class DeleteCategoryTests : DatabaseTestFixture
         DbContext.Categories.Add(category);
         await DbContext.SaveChangesAsync();
 
-        var result = await DeleteCategory.HandleAsync(category.Id, DbContext, CancellationToken.None);
+        var result = await DeleteCategory.HandleAsync(category.Id, DbContext, Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         DbContext.Categories.Should().BeEmpty();

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using FluentAssertions;
 using Quizymode.Api.Features.Featured;
 using Quizymode.Api.Shared.Kernel;
@@ -37,7 +38,7 @@ public sealed class GetFeaturedCountTests : ItemTestFixture
         });
         await DbContext.SaveChangesAsync();
 
-        Result<GetFeatured.Response> result = await GetFeatured.HandleAsync(DbContext, CancellationToken.None);
+        Result<GetFeatured.Response> result = await GetFeatured.HandleAsync(DbContext, new MemoryCache(new MemoryCacheOptions()), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         GetFeatured.FeaturedCollectionDto card = result.Value.Collections.Single(c => c.CollectionId == parent.Id);
@@ -68,7 +69,7 @@ public sealed class GetFeaturedCountTests : ItemTestFixture
         });
         await DbContext.SaveChangesAsync();
 
-        Result<GetFeatured.Response> result = await GetFeatured.HandleAsync(DbContext, CancellationToken.None);
+        Result<GetFeatured.Response> result = await GetFeatured.HandleAsync(DbContext, new MemoryCache(new MemoryCacheOptions()), CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value.Collections.Single(c => c.CollectionId == parent.Id).LastModifiedAt.Should().Be(newer);

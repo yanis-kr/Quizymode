@@ -6,6 +6,8 @@ using Quizymode.Api.Shared.Helpers;
 using Quizymode.Api.Shared.Taxonomy;
 using Quizymode.Api.Shared.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
+using Quizymode.Api.Shared.Caching;
 
 namespace Quizymode.Api.Features.Taxonomy;
 
@@ -52,9 +54,10 @@ public static class GetTaxonomy
             ITaxonomyRegistry registry,
             ApplicationDbContext db,
             IUserContext userContext,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
-            Response response = await BuildResponseAsync(registry, db, userContext, cancellationToken);
+            Response response = await GetCachedAsync(registry, db, userContext, cache, cancellationToken);
             return Results.Ok(response);
         }
     }
@@ -64,6 +67,33 @@ public static class GetTaxonomy
         public void AddToServiceCollection(IServiceCollection services, IConfiguration configuration)
         {
         }
+    }
+
+    /// <summary>
+    /// #1005: anonymous callers share one cached response; a signed-in caller (own private categories and items) always
+    /// reads the database and never touches the anonymous entry. An exception propagates and caches nothing.
+    /// </summary>
+    internal static async Task<Response> GetCachedAsync(
+        ITaxonomyRegistry registry,
+        ApplicationDbContext db,
+        IUserContext userContext,
+        IMemoryCache cache,
+        CancellationToken cancellationToken)
+    {
+        bool isAuthenticated = userContext.IsAuthenticated && !string.IsNullOrEmpty(userContext.UserId);
+        if (isAuthenticated)
+        {
+            return await BuildResponseAsync(registry, db, userContext, cancellationToken);
+        }
+
+        if (PublicReadCache.TryGet(cache, PublicReadCache.TaxonomyAnon, out Response cachedResponse))
+        {
+            return cachedResponse;
+        }
+
+        Response response = await BuildResponseAsync(registry, db, userContext, cancellationToken);
+        PublicReadCache.Set(cache, PublicReadCache.TaxonomyAnon, response);
+        return response;
     }
 
     internal static async Task<Response> BuildResponseAsync(
