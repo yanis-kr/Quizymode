@@ -23,6 +23,7 @@ import {
 } from "../ghostRun";
 import { GhostTrack } from "../GhostTrack";
 import { useGameRoster } from "../useGameRoster";
+import { buildStartupOpening } from "../startupOpening";
 import { GamesEmptyState } from "../GamesEmptyState";
 import { GameFinishCard } from "../GameFinishCard";
 import { GameMisses, type GameMiss } from "../GameMisses";
@@ -69,7 +70,10 @@ const SurvivalPage = () => {
   const announce = (text: string) => setAnnouncement((current) => ({ id: current.id + 1, text }));
 
   const startRun = () => {
-    setRunBox({ runKey, state: createSurvivalRun(pool, createAnalyticsId()) });
+    const newRunId: string = createAnalyticsId();
+    // AC 3.20.47: the startup scope opens with one geography, one funny and one aha item plus random fill.
+    const openingIds: string[] = scope.kind === "startup" ? buildStartupOpening(pool, newRunId) : [];
+    setRunBox({ runKey, state: createSurvivalRun(pool, newRunId, openingIds) });
     setGhostMarks(readGhost(survivalGhostKey(scopeKey)));
     announce("");
     setFinishResult(null);

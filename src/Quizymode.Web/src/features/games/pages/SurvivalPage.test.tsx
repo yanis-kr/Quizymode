@@ -14,6 +14,7 @@ import { GUEST_HISTORY_STORAGE_KEY } from "@/features/guestHistory/guestHistoryS
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import { readGameBest, resetGameBestForTests, survivalBestKey } from "../gameBest";
 import { readGhost, resetGhostForTests, survivalGhostKey, writeSurvivalGhostIfBetter } from "../ghostRun";
+import { cycleOrder } from "../deckCycle";
 import type { ItemResponse } from "@/types/api";
 
 const { mockTrackEventOnce, runCounter } = vi.hoisted(() => ({
@@ -38,7 +39,7 @@ vi.mock("@/features/studySessions/recordStudySession", async (importOriginal) =>
 });
 
 vi.mock("@/api/items", () => ({ itemsApi: { getRandom: vi.fn(), getById: vi.fn() } }));
-vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn() } }));
+vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
 vi.mock("@/api/collections", () => ({ collectionsApi: { getItems: vi.fn(), getById: vi.fn() } }));
 vi.mock("@/api/learningLoop", () => ({ reviewQueueApi: { enqueue: vi.fn() } }));
@@ -460,6 +461,46 @@ describe("SurvivalPage", () => {
       await playToResults(2);
       expect(screen.getByText(/^3 answers behind your ghost at 0:0\d\.$/)).toBeInTheDocument();
       expect(readGhost(ghostKey)).toEqual(strong);
+    });
+  });
+
+  describe("startup opening mix (#1033)", () => {
+    const keywords = (...names: string[]) => names.map((name) => ({ id: name, name, isPrivate: false }));
+    const mixItems = (): ItemResponse[] => [
+      makeItem(1, { category: "geography", keywords: keywords("flags", "colors") }),
+      makeItem(2, { category: "languages", keywords: keywords("french", "idioms", "funny") }),
+      makeItem(3, { category: "trivia", keywords: keywords("brain-teasers", "aha-moments") }),
+      ...Array.from({ length: 9 }, (_, index) => makeItem(index + 4)),
+    ];
+
+    async function firstCards(count: number): Promise<number[]> {
+      const seen: number[] = [];
+      for (let step = 0; step < count; step += 1) {
+        seen.push(currentN());
+        pickRight();
+        await advance(700);
+      }
+      return seen;
+    }
+
+    it("AC 3.20.47 a startup visit opens with a geography, a funny and an aha question among the first five", async () => {
+      vi.mocked(gamesApi.getStartup).mockResolvedValue({ collectionId: "22222222-2222-4222-8222-222222222222", name: "Games starter" });
+      vi.mocked(collectionsApi.getItems).mockResolvedValue({ items: mixItems() } as never);
+      await openPage("/games/survival");
+      expect(collectionsApi.getItems).toHaveBeenCalledWith("22222222-2222-4222-8222-222222222222", true);
+      const first = await firstCards(5);
+      expect(new Set(first).size).toBe(5);
+      expect(first).toEqual(expect.arrayContaining([1, 2, 3]));
+    });
+
+    it("AC 3.20.51 a topic scope ignores the opening mix and keeps the usual order", async () => {
+      vi.mocked(gamesApi.getRoster).mockResolvedValue({ items: mixItems() } as never);
+      await openPage();
+      const runId = `run-${runCounter.value}`;
+      const ids = mixItems().map((item) => item.id);
+      const expected = cycleOrder(ids, runId, 0, null).slice(0, 5).map((id) => Number(id.slice(-12)));
+      expect(await firstCards(5)).toEqual(expected);
+      expect(gamesApi.getStartup).not.toHaveBeenCalled();
     });
   });
 });

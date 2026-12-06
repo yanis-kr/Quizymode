@@ -195,14 +195,14 @@
     "category": "languages",
     "navigationKeyword1": "english",
     "navigationKeyword2": "idioms",
-    "question": "What does the English idiom 'cat got your tongue' (literally: \"has a cat taken your tongue\") actually mean?",
-    "correctAnswer": "Why are you suddenly so quiet?",
+    "question": "What does \"cat got your tongue?\" ask?",
+    "correctAnswer": "Why so quiet?",
     "incorrectAnswers": [
-      "Why did you change what you were saying?",
-      "Why are you speaking for someone else?",
-      "Why did you say that in front of everyone?"
+      "Why change your story?",
+      "Why speak for others?",
+      "Why say that aloud?"
     ],
-    "explanation": "This informal question teases someone who’s unusually silent. It can sound impatient if the other person is already uncomfortable. Example: “You had plenty of opinions on the drive over. Cat got your tongue?”",
+    "explanation": "Literally: \"has a cat taken your tongue\". This informal question teases someone who’s unusually silent. It can sound impatient if the other person is already uncomfortable. Example: “You had plenty of opinions on the drive over. Cat got your tongue?”",
     "keywords": [
       "english",
       "cat-got-your-tongue",
@@ -235,14 +235,14 @@
     "category": "languages",
     "navigationKeyword1": "english",
     "navigationKeyword2": "idioms",
-    "question": "What does the English idiom 'like herding cats' (literally: \"like trying to move a group of cats together\") actually mean?",
-    "correctAnswer": "Trying to coordinate people who insist on doing their own thing.",
+    "question": "What does \"like herding cats\" describe?",
+    "correctAnswer": "Hard-to-manage people",
     "incorrectAnswers": [
-      "Trying to decide whether a large group should be split into teams.",
-      "Trying to make the same unpopular decision twice.",
-      "Trying to manage a job with too little information."
+      "A very noisy room",
+      "A job with no info",
+      "Splitting up a team"
     ],
-    "explanation": "The joke is that cats famously go their own way. Use it for a coordination problem, especially when the people involved have their own priorities. Example: “Getting six freelance musicians to agree on a rehearsal time was like herding cats.”",
+    "explanation": "Literally: \"like trying to move a group of cats together\". The joke is that cats famously go their own way. Use it for a coordination problem, especially when the people involved have their own priorities. Example: “Getting six freelance musicians to agree on a rehearsal time was like herding cats.”",
     "keywords": [
       "english",
       "like-herding-cats",
@@ -410,14 +410,14 @@
     "category": "languages",
     "navigationKeyword1": "english",
     "navigationKeyword2": "idioms",
-    "question": "What does the English idiom 'have bats in the belfry' (literally: \"have bats living in a bell tower\") actually mean?",
-    "correctAnswer": "Be eccentric or act irrationally.",
+    "question": "What does \"bats in the belfry\" mean?",
+    "correctAnswer": "Acting a bit crazy",
     "incorrectAnswers": [
-      "Be absentminded about names and dates.",
-      "Be easily alarmed by unfamiliar sounds.",
-      "Be secretive about what goes on at home."
+      "Forgetting names",
+      "Being easily scared",
+      "Being very secretive"
     ],
-    "explanation": "This dated, jokey insult imagines bats in the bell tower as an image for eccentricity. It can sound dismissive when aimed at a person. Example: “My neighbors think I have bats in the belfry because I throw my dog a birthday party.”",
+    "explanation": "Literally: \"have bats living in a bell tower\". This dated, jokey insult imagines bats in the bell tower as an image for eccentricity. It can sound dismissive when aimed at a person. Example: “My neighbors think I have bats in the belfry because I throw my dog a birthday party.”",
     "keywords": [
       "english",
       "have-bats-in-the-belfry",
@@ -448,14 +448,14 @@
     "category": "languages",
     "navigationKeyword1": "english",
     "navigationKeyword2": "idioms",
-    "question": "What does the English idiom 'go over like a lead balloon' (literally: \"go over the way a balloon made of lead would\") actually mean?",
-    "correctAnswer": "Get a distinctly bad reception.",
+    "question": "What does \"go over like a lead balloon\" mean?",
+    "correctAnswer": "Fail badly",
     "incorrectAnswers": [
-      "Get noticed briefly and then be forgotten.",
-      "Get approved but prove costly to carry out.",
-      "Get repeated until the audience understands it."
+      "Be forgotten fast",
+      "Cost too much",
+      "Be repeated often"
     ],
-    "explanation": "The heavy balloon supplies a comic image for an idea, remark, or joke that falls flat with an audience. Example: “My suggestion to hold the reunion at six in the morning went over like a lead balloon.”",
+    "explanation": "Literally: \"go over the way a balloon made of lead would\". The heavy balloon supplies a comic image for an idea, remark, or joke that falls flat with an audience. Example: “My suggestion to hold the reunion at six in the morning went over like a lead balloon.”",
     "keywords": [
       "english",
       "go-over-like-a-lead-balloon",
@@ -602,14 +602,14 @@
     "category": "languages",
     "navigationKeyword1": "english",
     "navigationKeyword2": "idioms",
-    "question": "What does the English idiom 'put a sock in it' (literally: \"put a sock into it\") actually mean?",
-    "correctAnswer": "Stop talking or making noise.",
+    "question": "What does \"put a sock in it\" mean?",
+    "correctAnswer": "Be quiet",
     "incorrectAnswers": [
-      "Lower your voice so people nearby can't hear.",
-      "Keep a surprise to yourself until the right moment.",
-      "Wait for the other person to finish before answering."
+      "Speak more softly",
+      "Keep a secret",
+      "Wait your turn"
     ],
-    "explanation": "This blunt, informal command can be rude. Friends may use it jokingly, but it still tells someone to be quiet. Example: “When my brother started singing the jingle for the fourth time, I told him to put a sock in it.”",
+    "explanation": "Literally: \"put a sock into it\". This blunt, informal command can be rude. Friends may use it jokingly, but it still tells someone to be quiet. Example: “When my brother started singing the jingle for the fourth time, I told him to put a sock in it.”",
     "keywords": [
       "english",
       "put-a-sock-in-it",
@@ -792,14 +792,14 @@
     "category": "languages",
     "navigationKeyword1": "english",
     "navigationKeyword2": "idioms",
-    "question": "What does the English idiom 'the bee's knees' (literally: \"the knees of a bee\") actually mean?",
-    "correctAnswer": "Someone or something exceptionally good.",
+    "question": "What are \"the bee's knees\"?",
+    "correctAnswer": "The very best",
     "incorrectAnswers": [
-      "Someone or something difficult to please.",
-      "Someone or something needlessly elaborate.",
-      "Someone or something enjoying brief popularity."
+      "The hardest to please",
+      "Needlessly fancy",
+      "Briefly popular"
     ],
-    "explanation": "This playful American slang was fashionable in the 1920s. Today the dated sound is often part of the joke. Example: “My grandpa thinks the new electric snowblower is the bee's knees.”",
+    "explanation": "Literally: \"the knees of a bee\". This playful American slang was fashionable in the 1920s. Today the dated sound is often part of the joke. Example: “My grandpa thinks the new electric snowblower is the bee's knees.”",
     "keywords": [
       "english",
       "the-bees-knees",

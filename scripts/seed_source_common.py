@@ -321,6 +321,35 @@ def load_public_collections(collections_root: Path = SOURCE_COLLECTIONS_ROOT) ->
     return collections
 
 
+# AC 3.36.4 (#1033): the short game form, e.g. What does "break a leg" really mean?
+FUNNY_SHORT_QUESTION = re.compile(r'^What (?:does|is|are) "[^"]+"[^"]*\?$')
+FUNNY_SHORT_MAX_QUESTION_CHARS = 80
+FUNNY_SHORT_MAX_ANSWER_CHARS = 25
+FUNNY_SHORT_MIN_DISTRACTORS = 2
+
+
+def is_funny_long_question(question: str) -> bool:
+    """The long template of AC 3.36.3."""
+    return '(literally: "' in question and question.endswith("actually mean?")
+
+
+def funny_short_form_errors(item: SourceItem) -> list[str] | None:
+    """None when the question is not the short form; otherwise the game-limit errors (AC 3.36.4), possibly empty."""
+    question: str = item.question or ""
+    if len(question) > FUNNY_SHORT_MAX_QUESTION_CHARS or FUNNY_SHORT_QUESTION.match(question) is None:
+        return None
+    errors: list[str] = []
+    if len(item.correct_answer or "") > FUNNY_SHORT_MAX_ANSWER_CHARS:
+        errors.append(f"{item.path} item {item.index}: short 'funny' answer must be at most {FUNNY_SHORT_MAX_ANSWER_CHARS} characters.")
+    distractors: list[str] = list(item.incorrect_answers or [])
+    if len(distractors) < FUNNY_SHORT_MIN_DISTRACTORS or any(len(d) > FUNNY_SHORT_MAX_ANSWER_CHARS for d in distractors):
+        errors.append(
+            f"{item.path} item {item.index}: short 'funny' items need at least {FUNNY_SHORT_MIN_DISTRACTORS} distractors "
+            f"of at most {FUNNY_SHORT_MAX_ANSWER_CHARS} characters."
+        )
+    return errors
+
+
 def validate_funny_keyword(item: SourceItem) -> list[str]:
     """AC 3.36.2: only primary languages/idioms items may carry `funny`; idiom-practice items never do."""
     keywords = [k.lower() for k in (item.keywords or [])]
@@ -332,12 +361,16 @@ def validate_funny_keyword(item: SourceItem) -> list[str]:
             f"(languages/<language>/idioms, never idiom-practice)."
         ]
     question: str = item.question or ""
-    if '(literally: "' not in question or not question.endswith("actually mean?"):
-        return [
-            f"{item.path} item {item.index}: 'funny' items must use the question pattern "
-            f"What does the <Language> idiom '...' (literally: \"...\") actually mean?"
-        ]
-    return []
+    if is_funny_long_question(question):
+        return []
+    short_errors: list[str] | None = funny_short_form_errors(item)
+    if short_errors is not None:
+        return short_errors
+    return [
+        f"{item.path} item {item.index}: 'funny' items must use the question pattern "
+        f"What does the <Language> idiom '...' (literally: \"...\") actually mean? "
+        f"or the short form What does \"...\" really mean? (at most {FUNNY_SHORT_MAX_QUESTION_CHARS} characters)"
+    ]
 
 
 def validate_source(

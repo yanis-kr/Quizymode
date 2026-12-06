@@ -1,6 +1,6 @@
 import { seededShuffle } from "@/features/items/learn/learnRun";
 import type { ItemResponse } from "@/types/api";
-import { cycleOrder } from "../deckCycle";
+import { cycleOrder, openingOrder } from "../deckCycle";
 import { SWIPE_BLITZ_ROUND_MS, getGameDistractors } from "../gameRoster";
 
 export type SwipeBlitzStatus = "ready" | "playing" | "finished";
@@ -54,12 +54,19 @@ function buildCard(state: Pick<SwipeBlitzRunState, "runId" | "items">, itemId: s
   return { itemId, shownAnswer, isTrue };
 }
 
-/** Starts a run over `items` (each must have a short distractor; see isGameEligible). */
-export function createSwipeBlitzRun(items: readonly ItemResponse[], runId: string): SwipeBlitzRunState {
+/**
+ * Starts a run over `items` (each must have a short distractor; see isGameEligible). `openingIds` (startup scope only)
+ * become the first cards (AC 3.20.47).
+ */
+export function createSwipeBlitzRun(
+  items: readonly ItemResponse[],
+  runId: string,
+  openingIds: readonly string[] = [],
+): SwipeBlitzRunState {
   const poolIds: string[] = items.map((item) => item.id);
   const data: Record<string, SwipeItemData> = {};
   for (const item of items) data[item.id] = { correctAnswer: item.correctAnswer, distractors: getGameDistractors(item) };
-  const order: string[] = cycleOrder(poolIds, runId, 0, null);
+  const order: string[] = openingOrder(poolIds, runId, openingIds);
   return {
     runId,
     poolIds,
