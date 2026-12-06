@@ -1,3 +1,5 @@
+using Quizymode.Api.Shared.Caching;
+using Microsoft.Extensions.Caching.Memory;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -28,6 +30,7 @@ namespace Quizymode.Api.Tests.Features.Items;
 public sealed class PictureEligibilityRoutesHttpTests : ItemTestFixture, IAsyncLifetime
 {
     private JwtHttpTestHost _host = null!;
+    private readonly MemoryCache _cache = new(new MemoryCacheOptions());
     private Guid _ownerId;
     private Guid _otherId;
     private Category _category = null!;
@@ -46,6 +49,7 @@ public sealed class PictureEligibilityRoutesHttpTests : ItemTestFixture, IAsyncL
                 services.AddSingleton(TimeProvider.System);
                 services.AddScoped<IValidator<Plans.UpsertRequest>, Plans.UpsertValidator>();
                 services.AddMemoryCache();
+                services.AddSingleton<IMemoryCache>(_cache);
                 services.AddScoped<IValidator<AddComment.Request>, AddComment.Validator>();
                 services.AddScoped<IValidator<GetComments.QueryRequest>, GetComments.Validator>();
                 services.AddScoped<IValidator<AddOrUpdateRating.Request>, AddOrUpdateRating.Validator>();
@@ -246,6 +250,7 @@ public sealed class PictureEligibilityRoutesHttpTests : ItemTestFixture, IAsyncL
         Counts(owner).Should().Be((3, 3), "featured cards are the anonymous view, the same for everyone");
 
         await SetPendingStateAsync(ItemImageReviewState.Approved);
+        PublicReadCache.InvalidateAll(_cache); // #1005: GET /featured is cached for 60 s; an item review does not invalidate it.
         Counts(await GetAsync("/featured", null)).Should().Be((4, 4));
 
         (int Set, int Collection) Counts(JsonElement body) => (

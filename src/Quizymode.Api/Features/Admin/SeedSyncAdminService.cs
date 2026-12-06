@@ -2,8 +2,10 @@ using System.Diagnostics;
 using FluentValidation.Results;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
 using Quizymode.Api.Services;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Services.Taxonomy;
 using Quizymode.Api.Services.Taxonomy.Suggestions;
 using Quizymode.Api.Shared.Helpers;
@@ -19,7 +21,8 @@ internal sealed class SeedSyncAdminService(
     IGitHubSeedSource gitHubSeedSource,
     LocalSeedLoader localSeedLoader,
     IUserContext userContext,
-    ITopicSuggestionInvalidator? topicSuggestionInvalidator = null)
+    ITopicSuggestionInvalidator? topicSuggestionInvalidator = null,
+    IMemoryCache? publicReadCache = null)
 {
     private const string SeederUserId = "seeder";
     private readonly IGitHubSeedSource _gitHubSeedSource = gitHubSeedSource;
@@ -219,6 +222,11 @@ internal sealed class SeedSyncAdminService(
 
             // Public items changed: topic suggestion reloads its profiles lazily (still bounded by its daily cap).
             topicSuggestionInvalidator?.Invalidate();
+            // #1005: anonymous categories, taxonomy and featured read fresh data on the next call.
+            if (publicReadCache is not null)
+            {
+                PublicReadCache.InvalidateAll(publicReadCache);
+            }
 
             return Result.Success(ToApplyResponse(plan, sourceContext, manifest.DeltaPreviewLimit, historyRun));
         }

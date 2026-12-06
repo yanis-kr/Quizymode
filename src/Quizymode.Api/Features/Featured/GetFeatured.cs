@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
 using Quizymode.Api.Features.Games.GetStartup;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
@@ -70,6 +71,12 @@ public static class GetFeatured
         IMemoryCache cache,
         CancellationToken cancellationToken)
     {
+        // #1005: the response never depends on the caller, so one cached copy serves everyone.
+        if (PublicReadCache.TryGet(cache, PublicReadCache.Featured, out Response cachedResponse))
+        {
+            return Result.Success(cachedResponse);
+        }
+
         try
         {
             List<FeaturedItem> items = await db.FeaturedItems
@@ -195,7 +202,9 @@ public static class GetFeatured
                     starter.Id, starter.Id, starter.Name, starter.Description, starterCount, starterLastMod, starterSortOrder, IsStarter: true));
             }
 
-            return Result.Success(new Response(sets, collections));
+            Response response = new(sets, collections);
+            PublicReadCache.Set(cache, PublicReadCache.Featured, response);
+            return Result.Success(response);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

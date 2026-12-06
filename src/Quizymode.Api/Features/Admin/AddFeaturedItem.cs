@@ -1,6 +1,8 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
@@ -76,13 +78,14 @@ public static class AddFeaturedItem
             IValidator<Request> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
             if (!validationResult.IsValid)
                 return Results.BadRequest(validationResult.Errors);
 
-            Result<Response> result = await HandleAsync(request, db, userContext, cancellationToken);
+            Result<Response> result = await HandleAsync(request, db, userContext, cache, cancellationToken);
             return result.Match(
                 value => Results.Created($"/admin/featured/{value.Id}", value),
                 _ => CustomResults.Problem(result));
@@ -93,6 +96,7 @@ public static class AddFeaturedItem
         Request request,
         ApplicationDbContext db,
         IUserContext userContext,
+        IMemoryCache cache,
         CancellationToken cancellationToken)
     {
         try
@@ -153,6 +157,7 @@ public static class AddFeaturedItem
 
             db.FeaturedItems.Add(item);
             await db.SaveChangesAsync(cancellationToken);
+            PublicReadCache.InvalidateAll(cache);
 
             return Result.Success(new Response(item.Id));
         }

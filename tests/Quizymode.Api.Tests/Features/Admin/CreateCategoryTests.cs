@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using FluentAssertions;
 using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Shared.Kernel;
@@ -9,12 +10,14 @@ namespace Quizymode.Api.Tests.Features.Admin;
 
 public sealed class CreateCategoryTests : DatabaseTestFixture
 {
+    private readonly IMemoryCache Cache = new MemoryCache(new MemoryCacheOptions());
+
     [Fact]
     public async Task HandleAsync_UniqueName_CreatesCategory()
     {
         var request = new CreateCategory.CreateCategoryRequest("Science", "All about science");
 
-        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", CancellationToken.None);
+        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Name.Should().Be("Science");
@@ -30,7 +33,7 @@ public sealed class CreateCategoryTests : DatabaseTestFixture
 
         var request = new CreateCategory.CreateCategoryRequest("Science");
 
-        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", CancellationToken.None);
+        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", Cache, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Admin.CategoryNameExists");
@@ -45,7 +48,7 @@ public sealed class CreateCategoryTests : DatabaseTestFixture
 
         var request = new CreateCategory.CreateCategoryRequest("SCIENCE");
 
-        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", CancellationToken.None);
+        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", Cache, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Admin.CategoryNameExists");
@@ -56,7 +59,7 @@ public sealed class CreateCategoryTests : DatabaseTestFixture
     {
         var request = new CreateCategory.CreateCategoryRequest("  History  ");
 
-        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", CancellationToken.None);
+        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Name.Should().Be("History");
@@ -67,7 +70,7 @@ public sealed class CreateCategoryTests : DatabaseTestFixture
     {
         var request = new CreateCategory.CreateCategoryRequest("Math");
 
-        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", CancellationToken.None);
+        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Description.Should().BeNull();
@@ -79,7 +82,7 @@ public sealed class CreateCategoryTests : DatabaseTestFixture
     {
         var request = new CreateCategory.CreateCategoryRequest("Art", ShortDescription: "Art topics");
 
-        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", CancellationToken.None);
+        var result = await CreateCategory.HandleAsync(request, DbContext, "admin-user", Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.ShortDescription.Should().Be("Art topics");

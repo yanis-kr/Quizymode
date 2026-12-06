@@ -70,7 +70,7 @@ The bottleneck is the database path, not the app CPU: a Npgsql pool capped at 5 
 
 ### Follow-ups to evaluate (hypotheses until measured)
 1. Raise the Npgsql max pool size, checking the Supabase pooler and connection limits first.
-2. Reduce queries per request (batching, caching of taxonomy/categories/featured, which are near-static).
+2. Reduce queries per request (batching, caching of taxonomy/categories/featured, which are near-static). **Done in part (#1005):** anonymous `GET /categories` (no search), anonymous `GET /taxonomy` and `GET /featured` are cached for 60 s per process (AC 8.5). Pool size stays 5; see `docs/infra/SUPABASE.md` § Pool size recommendation. The owner re-runs `prod-stress` after release (with the #1029 egress guard) and records the result here.
 3. Check the Supabase Query Performance and pool dashboards for the same window (not available to this run).
 4. Re-run the same `prod-stress` profile after each change and compare steps like for like.
 

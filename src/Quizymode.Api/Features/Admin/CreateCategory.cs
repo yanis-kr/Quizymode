@@ -1,6 +1,8 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Features;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Services;
@@ -57,6 +59,7 @@ public static class CreateCategory
             IValidator<CreateCategoryRequest> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
             if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
@@ -70,7 +73,7 @@ public static class CreateCategory
                 return Results.BadRequest(validationResult.Errors);
             }
 
-            Result<CreateCategoryResponse> result = await HandleAsync(request, db, userContext.UserId, cancellationToken);
+            Result<CreateCategoryResponse> result = await HandleAsync(request, db, userContext.UserId, cache, cancellationToken);
 
             return result.Match(
                 value => Results.Created($"/admin/categories/{value.Id}", value),
@@ -84,6 +87,7 @@ public static class CreateCategory
         CreateCategoryRequest request,
         ApplicationDbContext db,
         string createdBy,
+        IMemoryCache cache,
         CancellationToken cancellationToken)
     {
         string name = request.Name.Trim();
@@ -109,6 +113,7 @@ public static class CreateCategory
 
         db.Categories.Add(entity);
         await db.SaveChangesAsync(cancellationToken);
+        PublicReadCache.InvalidateAll(cache);
 
         return Result.Success(new CreateCategoryResponse(
             entity.Id,

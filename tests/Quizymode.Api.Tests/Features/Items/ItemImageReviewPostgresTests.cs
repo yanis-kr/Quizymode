@@ -254,7 +254,7 @@ public sealed class ItemImageReviewPostgresTests(PostgresContainerFixture fixtur
         async Task<int> CountAsync(IUserContext caller)
         {
             Quizymode.Api.Shared.Kernel.Result<GetCategories.Response> result = await GetCategories.HandleAsync(
-                new GetCategories.QueryRequest(category.Name), db, caller, NullLogger<GetCategories.Endpoint>.Instance, CancellationToken.None);
+                new GetCategories.QueryRequest(category.Name), db, caller, NullLogger<GetCategories.Endpoint>.Instance, new MemoryCache(new MemoryCacheOptions()), CancellationToken.None);
             result.IsSuccess.Should().BeTrue();
             return result.Value.Categories.Single(c => c.Id == category.Id).Count;
         }

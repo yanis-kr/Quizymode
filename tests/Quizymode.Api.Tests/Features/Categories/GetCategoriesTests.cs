@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
@@ -40,7 +41,7 @@ public sealed class GetCategoriesTests : DatabaseTestFixture
         var logger = NullLogger<GetCategories.Endpoint>.Instance;
 
         var result = await GetCategories.HandleAsync(
-            request, DbContext, AnonymousUser().Object, logger, CancellationToken.None);
+            request, DbContext, AnonymousUser().Object, logger, new MemoryCache(new MemoryCacheOptions()), CancellationToken.None);
 
         // Either success (if SQLite can run the query) or graceful failure — never throws
         result.Should().NotBeNull();
