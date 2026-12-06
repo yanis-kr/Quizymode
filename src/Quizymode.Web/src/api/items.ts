@@ -38,6 +38,8 @@ export const itemsApi = {
     options?: {
       navigationKeywords?: string[];
       excludeQuestionPictures?: boolean;
+      /** Seed for a reproducible shuffled order of the whole filtered set (#996). */
+      shuffleSeed?: string;
     }
   ): Promise<ItemsResponse> => {
     const params: Record<string, string | number | boolean> = {
@@ -53,6 +55,7 @@ export const itemsApi = {
     }
     if (collectionId) params.collectionId = collectionId;
     if (isRandom !== undefined) params.isRandom = isRandom;
+    if (options?.shuffleSeed) params.shuffleSeed = options.shuffleSeed;
     const response = await apiClient.get<ItemsResponse>("/items", { params });
     return response.data;
   },

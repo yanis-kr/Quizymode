@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useNavigate, useSearchParams, useParams, Link, useLocation } from "react-router-dom";
 import { categoriesApi } from "@/api/categories";
 import { keywordsApi } from "@/api/keywords";
@@ -18,6 +18,7 @@ import {
   removeActiveFilterChip,
   type ActiveFilterChip,
 } from "../utils/activeFilterChips";
+import { SHUFFLE_SEED_PARAM, generateShuffleSeed, isValidShuffleSeed } from "../utils/shuffleSeed";
 import { BucketGridView } from "@/components/BucketGridView";
 import { useAuth } from "@/contexts/AuthContext";
 import { categorySetKey } from "@/features/progress/knownItems";
@@ -99,6 +100,11 @@ const CategoriesPage = () => {
   const [exportError, setExportError] = useState<string | null>(null);
   const { pageSize: userPageSize } = usePageSize();
   const pageSize = searchParams.has("pagesize") ? pageSizeFromUrl : userPageSize;
+  // Shuffle seed (#996): only a valid seed reaches the API; an invalid or empty one is dropped from the URL below.
+  const shuffleSeedParam = searchParams.get(SHUFFLE_SEED_PARAM);
+  const shuffleSeed = isValidShuffleSeed(shuffleSeedParam) ? shuffleSeedParam : undefined;
+  const [shuffleAnnouncement, setShuffleAnnouncement] = useState("");
+  const pendingShuffleAnnouncementRef = useRef<string | null>(null);
   const showAnswersParam = searchParams.get("showAnswers");
   const showAnswersOverride = showAnswersParam === "true" ? true : showAnswersParam === "false" ? false : undefined;
   const {
@@ -202,6 +208,13 @@ const CategoriesPage = () => {
     }
   }, [categorySlugParam, kw1Param, kw2Param, pathKey, filterTypeFromUrl, scopeSearchFromUrl, scopeRatingMinFromUrlNum, scopeRatingMaxFromUrlNum, scopeRatingIncludeUnratedFromUrl, scopeRatingOnlyUnratedFromUrlBool]); // eslint-disable-line react-hooks/exhaustive-deps -- searchParams intentionally not in deps
 
+  useEffect(() => {
+    if (shuffleSeedParam === null || isValidShuffleSeed(shuffleSeedParam)) return;
+    const p = new URLSearchParams(searchParams);
+    p.delete(SHUFFLE_SEED_PARAM);
+    setSearchParams(p, { replace: true });
+  }, [shuffleSeedParam]); // eslint-disable-line react-hooks/exhaustive-deps -- runs only when the seed value changes
+
   const hasActiveScopeFilters =
     scopeFilterType !== "all" || scopeSearchText !== "" || scopeRatingMin !== null || scopeRatingMax !== null || scopeRatingIncludeUnrated || scopeRatingOnlyUnrated;
   const itemDetailSearch = useMemo(() => {
@@ -249,6 +262,8 @@ const CategoriesPage = () => {
     if (scopeRatingOnlyUnrated) params.set("ratingOnlyUnrated", "1");
     if (filterKeywordsFromQuery.length > 0) params.set("keywords", filterKeywordsFromQuery.join(","));
     else params.delete("keywords");
+    // Applying filters keeps the shuffle; a change of scope path drops it (#996).
+    if (shuffleSeed && path === currentScopePath) params.set(SHUFFLE_SEED_PARAM, shuffleSeed);
     navigate(`${path}?${params.toString()}`);
     setShowFilters(false);
   };
@@ -506,7 +521,13 @@ const CategoriesPage = () => {
   const scopeQueryPageSize = hasClientSideScopeFilters ? 1000 : pageSize;
   const scopeQueryPage = hasClientSideScopeFilters ? 1 : itemsPage;
 
-  const { data: itemsData, isLoading: isLoadingItems, error: itemsError, refetch: refetchItems } = useQuery({
+  const {
+    data: itemsData,
+    isLoading: isLoadingItems,
+    isFetching: isFetchingItems,
+    error: itemsError,
+    refetch: refetchItems,
+  } = useQuery({
     queryKey: [
       "categoryItems",
       categoryName,
@@ -515,6 +536,7 @@ const CategoriesPage = () => {
       scopeQueryPage,
       scopeQueryPageSize,
       scopeIsPrivate,
+      shuffleSeed,
     ],
     queryFn: () =>
       itemsApi.getAll(
@@ -527,10 +549,21 @@ const CategoriesPage = () => {
         scopeQueryPageSize,
         {
           navigationKeywords: navigationKeywordsForScope.length > 0 ? navigationKeywordsForScope : undefined,
+          // Sent on the server-paged and the client-filtered request alike; local filtering keeps the server order.
+          shuffleSeed,
         }
       ),
     enabled: isItemsViewAllowed,
+    // Keep the current list while a shuffle or page loads, so the Shuffle button and its focus stay mounted.
+    placeholderData: keepPreviousData,
   });
+
+  // Announce a shuffle or restore once its list has loaded (#996).
+  useEffect(() => {
+    if (isFetchingItems || pendingShuffleAnnouncementRef.current === null) return;
+    setShuffleAnnouncement(pendingShuffleAnnouncementRef.current);
+    pendingShuffleAnnouncementRef.current = null;
+  }, [isFetchingItems, shuffleSeed]);
 
   const itemIds = (itemsData?.items ?? []).map((i) => i.id);
   const {
@@ -720,6 +753,8 @@ const CategoriesPage = () => {
     p.delete("ratingMax");
     p.delete("ratingUnrated");
     p.delete("ratingOnlyUnrated");
+    // A scope change and Clear all drop the shuffle too (#996).
+    p.delete(SHUFFLE_SEED_PARAM);
   };
 
   const navigateToSets = (path: string) => {
@@ -919,6 +954,30 @@ const CategoriesPage = () => {
     navigate(`${path}?${p.toString()}`);
   };
 
+  const queueShuffleAnnouncement = (message: string) => {
+    pendingShuffleAnnouncementRef.current = message;
+    // Clearing first makes a repeated message ("Questions shuffled." twice) announce again.
+    setShuffleAnnouncement("");
+  };
+
+  // Shuffle and Reshuffle push a history entry with a fresh seed, back on page 1 with filters and page size kept (#996).
+  const handleShuffle = () => {
+    if (isFetchingItems) return;
+    setItemsPage(1);
+    const p = buildItemsViewSearchParams(1, pageSize);
+    p.set(SHUFFLE_SEED_PARAM, generateShuffleSeed());
+    queueShuffleAnnouncement("Questions shuffled.");
+    navigate(`${buildItemsViewPath()}?${p.toString()}`);
+  };
+
+  const handleRemoveShuffle = () => {
+    setItemsPage(1);
+    const p = buildItemsViewSearchParams(1, pageSize);
+    p.delete(SHUFFLE_SEED_PARAM);
+    queueShuffleAnnouncement("Default order restored.");
+    navigate(`${buildItemsViewPath()}?${p.toString()}`);
+  };
+
   const listItemsReturnUrl = (categoryName || isAllCategoriesSlug(categorySlugParam))
     ? `${buildItemsViewPath()}?${buildItemsViewSearchParams(itemsPage, pageSize).toString()}`
     : undefined;
@@ -1092,6 +1151,9 @@ const CategoriesPage = () => {
               onListenAll={ttsSupported ? handleListenAll : undefined}
               onStopListening={stopListening}
               listenError={listenError}
+              onShuffle={scopeTotalCount >= 2 ? handleShuffle : undefined}
+              shuffleActive={!!shuffleSeed}
+              shuffleBusy={isFetchingItems}
               middleSlot={
                 isAuthenticated && categoryName ? (
                   <div className="inline-flex items-center gap-2 sm:hidden">
@@ -1123,6 +1185,9 @@ const CategoriesPage = () => {
               }
               onOpenMap={() => setShowMapModal(true)}
             />
+            <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+              {shuffleAnnouncement}
+            </div>
             {exportErrorMessage}
             {hasRatingFilter && ratingsError && (
               <div role="alert">
@@ -1161,6 +1226,10 @@ const CategoriesPage = () => {
                   clearedParams.delete("pagesize");
                 } else {
                   clearedParams.set("page", "1");
+                }
+                if (shuffleSeed) {
+                  setItemsPage(1);
+                  queueShuffleAnnouncement("Default order restored.");
                 }
                 navigate(`${buildCategoryPath(categorySlugParam ?? getAllCategoriesSlug(), pathKeywordsFromUrl)}?${clearedParams.toString()}`);
               }}
@@ -1322,8 +1391,10 @@ const CategoriesPage = () => {
               chips={activeFilterChips}
               displayNames={activeFilterDisplayNames}
               onRemove={handleRemoveActiveFilter}
+              onRemoveShuffle={shuffleSeed ? handleRemoveShuffle : undefined}
             />
 
+            <div aria-busy={isFetchingItems ? true : undefined}>
             {scopeDisplayItems.length === 0 ? (
               <div className="py-12 text-center">
                 {itemTagKeywords.length > 0 ? (
@@ -1404,6 +1475,7 @@ const CategoriesPage = () => {
                 )}
               />
             )}
+            </div>
             {manageCollectionsItemId && (
               <ItemCollectionsModal
                 isOpen={!!manageCollectionsItemId}

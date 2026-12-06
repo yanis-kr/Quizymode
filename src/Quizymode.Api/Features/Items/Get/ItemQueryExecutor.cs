@@ -22,6 +22,14 @@ internal sealed class ItemQueryExecutor
         GetItems.QueryRequest request)
     {
         bool isRandom = request.IsRandom == true;
+        // isRandom wins over a seed (#996).
+        string? shuffleSeed = isRandom ? null : request.ShuffleSeed;
+
+        // md5 and COLLATE "C" are PostgreSQL-only; other providers (tests) use the same key in memory.
+        if (shuffleSeed is not null && !_db.Database.IsNpgsql())
+        {
+            return await ExecuteQueryInMemoryAsync(query, request, isRandom, shuffleSeed);
+        }
 
         try
         {
@@ -32,6 +40,10 @@ internal sealed class ItemQueryExecutor
             {
                 items = await ExecuteRandomQueryAsync(query, request);
             }
+            else if (shuffleSeed is not null)
+            {
+                items = await ExecuteSeededQueryAsync(query, request, shuffleSeed);
+            }
             else
             {
                 items = await ExecutePagedQueryAsync(query, request);
@@ -41,7 +53,7 @@ internal sealed class ItemQueryExecutor
         }
         catch (Exception ex) when ((ex is NotSupportedException || ex is InvalidOperationException) && !string.IsNullOrEmpty(request.Category))
         {
-            return await ExecuteQueryInMemoryAsync(query, request, isRandom);
+            return await ExecuteQueryInMemoryAsync(query, request, isRandom, shuffleSeed);
         }
     }
 
@@ -58,6 +70,30 @@ internal sealed class ItemQueryExecutor
             .Take(request.PageSize)
             .ToListAsync(_cancellationToken);
 
+        return await LoadInOrderAsync(ids);
+    }
+
+    private async Task<List<Item>> ExecuteSeededQueryAsync(
+        IQueryable<Item> query,
+        GetItems.QueryRequest request,
+        string shuffleSeed)
+    {
+        // A seeded shuffle of the whole filtered set (#996): order the ids by md5(seed || Id::text) byte-wise, page them,
+        // then load only those rows with their keywords, like the random path.
+        List<Guid> ids = await query
+            .AsNoTracking()
+            .OrderBy(i => EF.Functions.Collate(PostgresFunctions.Md5(shuffleSeed + i.Id.ToString()), "C"))
+            .ThenBy(i => i.Id)
+            .Select(i => i.Id)
+            .Skip((request.Page - 1) * request.PageSize)
+            .Take(request.PageSize)
+            .ToListAsync(_cancellationToken);
+
+        return await LoadInOrderAsync(ids);
+    }
+
+    private async Task<List<Item>> LoadInOrderAsync(List<Guid> ids)
+    {
         List<Item> items = await _db.Items
             .AsNoTracking()
             .Where(i => ids.Contains(i.Id))
@@ -91,7 +127,8 @@ internal sealed class ItemQueryExecutor
     private async Task<(int TotalCount, List<Item> Items)> ExecuteQueryInMemoryAsync(
         IQueryable<Item> query,
         GetItems.QueryRequest request,
-        bool isRandom)
+        bool isRandom,
+        string? shuffleSeed)
     {
         List<Item> allItems = await query
             .AsNoTracking()
@@ -113,7 +150,11 @@ internal sealed class ItemQueryExecutor
         }
         else
         {
-            items = allItems
+            // The same orders as the SQL paths: a seeded shuffle (#996) or creation order with an Id tiebreaker (#490).
+            IOrderedEnumerable<Item> ordered = shuffleSeed is not null
+                ? allItems.OrderBy(i => ShuffleSeed.SortKey(shuffleSeed, i.Id), StringComparer.Ordinal).ThenBy(i => i.Id)
+                : allItems.OrderBy(i => i.CreatedAt).ThenBy(i => i.Id);
+            items = ordered
                 .Skip((request.Page - 1) * request.PageSize)
                 .Take(request.PageSize)
                 .ToList();
