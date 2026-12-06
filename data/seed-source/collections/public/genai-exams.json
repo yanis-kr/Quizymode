@@ -1,11 +1,17 @@
 {
   "collectionId": "13a16730-649b-4adc-a2b3-fee79a5a8393",
   "name": "GenAI Exams",
-  "description": "Generative AI certification prep: AWS AIF-C01, Azure AI-103, Google Gen AI Leader and Anthropic Claude Architect (CCAR-F), with each exam's topic.",
+  "description": "Generative AI certification and course prep: AWS AIF-C01, Azure AI-900 and AI-103, Google Gen AI Leader, Gen AI Fundamentals and Professional Cloud AI Engineer, OpenAI AI Foundations, IBM AI Fundamentals, and Anthropic CCAR-F and AI Fluency.",
   "keywordPaths": [
     { "category": "exams", "keyword1": "aws", "keyword2": "aif-c01" },
     { "category": "exams", "keyword1": "azure", "keyword2": "ai-103" },
     { "category": "exams", "keyword1": "gcp", "keyword2": "genai-leader" },
-    { "category": "exams", "keyword1": "anthropic", "keyword2": "ccar-f" }
+    { "category": "exams", "keyword1": "anthropic", "keyword2": "ccar-f" },
+    { "category": "exams", "keyword1": "azure", "keyword2": "ai-900" },
+    { "category": "exams", "keyword1": "gcp", "keyword2": "pcai" },
+    { "category": "exams", "keyword1": "gcp", "keyword2": "genai-fundamentals" },
+    { "category": "exams", "keyword1": "openai", "keyword2": "ai-foundations" },
+    { "category": "exams", "keyword1": "ibm", "keyword2": "ai-fundamentals" },
+    { "category": "exams", "keyword1": "anthropic", "keyword2": "ai-fluency" }
   ]
 }
