@@ -123,7 +123,7 @@ public sealed class ItemShufflePostgresTests(PostgresContainerFixture fixture) :
     {
         RequireDatabase();
         string owner = Guid.NewGuid().ToString();
-        string keywordName = $"kw{Guid.NewGuid():N}";
+        string keywordName = $"kw{Guid.NewGuid().ToString("N")[..12]}";
         Category category;
         List<Guid> tagged = [];
         Guid untagged;
