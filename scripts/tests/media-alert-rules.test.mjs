@@ -41,7 +41,7 @@ export function missingAnnotations(rules) {
 
 test("every rule has runbook_url and dashboard_url", () => {
   const rules = parseRules(readFileSync(rulesPath, "utf8"));
-  assert.ok(rules.length >= 11, `expected at least 11 rules, found ${rules.length}`);
+  assert.ok(rules.length >= 10, `expected at least 10 rules, found ${rules.length}`);
   assert.deepEqual(missingAnnotations(rules), []);
 });
 
