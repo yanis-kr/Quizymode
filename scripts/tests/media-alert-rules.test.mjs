@@ -66,3 +66,37 @@ test("every dashboard_url points at the quizymode-media dashboard", () => {
     assert.match(rule.annotations.dashboard_url ?? "", /^https:\/\/yaniskr\.grafana\.net\/d\/quizymode-media$/, rule.name);
   }
 });
+
+// AC 7.9.23: MEDIA_OPERATIONS.md states the live rule count and does not list qm-media-9 as live.
+const numberWords = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15 };
+
+export function docRuleProblems(docText, ruleCount) {
+  const problems = [];
+  const counts = [...docText.matchAll(/\b(\w+) rules in the Grafana folder\b/gi)].map((m) => numberWords[m[1].toLowerCase()] ?? Number(m[1]));
+  if (counts.length === 0) problems.push("no rule count stated");
+  for (const count of counts) if (count !== ruleCount) problems.push(`doc states ${count} rules, file has ${ruleCount}`);
+  for (const sentence of docText.split(/(?<=\.)\s+/)) {
+    if (/qm-media-9\b/.test(sentence) && !/retired|dropped|not reused/i.test(sentence)) problems.push("qm-media-9 named as a live rule");
+  }
+  if (/qm-media-1`? to `?qm-media-11\b/.test(docText)) problems.push("uid range qm-media-1 to qm-media-11 includes retired qm-media-9");
+  return problems;
+}
+
+test("MEDIA_OPERATIONS.md rule count matches the rules file and qm-media-9 is retired", () => {
+  const ruleCount = parseRules(readFileSync(rulesPath, "utf8")).length;
+  assert.deepEqual(docRuleProblems(readFileSync(opsPath, "utf8"), ruleCount), []);
+});
+
+test("the doc check fails on a stale count or a live qm-media-9", () => {
+  const stale = "Provisioned: eleven rules in the Grafana folder `Quizymode`, uids `qm-media-1` to `qm-media-11`.";
+  assert.deepEqual(docRuleProblems(stale, 10), ["doc states 11 rules, file has 10", "uid range qm-media-1 to qm-media-11 includes retired qm-media-9"]);
+  const live = "ten rules in the Grafana folder `Quizymode`. Rule `qm-media-9` alerts on withdrawals.";
+  assert.deepEqual(docRuleProblems(live, 10), ["qm-media-9 named as a live rule"]);
+});
+
+// AC 7.9.24: the rules file header points at the grafana-alerts.yml workflow, not a hand edit.
+test("rules file header points at the grafana-alerts.yml workflow", () => {
+  const header = readFileSync(rulesPath, "utf8").split(/\r?\n/).filter((l) => l.startsWith("#")).join("\n");
+  assert.match(header, /grafana-alerts\.yml/);
+  assert.doesNotMatch(header, /Re-apply through the Grafana API or UI/);
+});

@@ -1,3 +1,5 @@
+using Quizymode.Api.Shared.Caching;
+using Microsoft.Extensions.Caching.Memory;
 using FluentAssertions;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +19,7 @@ public sealed class SeedSyncAdminTests : ItemTestFixture
     private readonly FakeGitHubSeedSource _gitHubSeedSource = new();
     private readonly SeedSyncAdminService _service;
     private readonly RecordingInvalidator _topicSuggestionInvalidator = new();
+    private readonly MemoryCache _publicReadCache = new(new MemoryCacheOptions());
 
     private sealed class RecordingInvalidator : Quizymode.Api.Services.Taxonomy.Suggestions.ITopicSuggestionInvalidator
     {
@@ -40,7 +43,8 @@ public sealed class SeedSyncAdminTests : ItemTestFixture
             _gitHubSeedSource,
             localSeedLoader,
             userContext.Object,
-            _topicSuggestionInvalidator);
+            _topicSuggestionInvalidator,
+            _publicReadCache);
     }
 
     [Fact]
@@ -138,14 +142,23 @@ public sealed class SeedSyncAdminTests : ItemTestFixture
                 BuildItem(Guid.Parse("33333333-3333-3333-3333-333333333335"), "What is the capital of Spain?", "Madrid", ["Lisbon"])
             ]);
 
+        PublicReadCache.Set(_publicReadCache, PublicReadCache.Featured, new object());
+        PublicReadCache.Set(_publicReadCache, PublicReadCache.CategoriesAnon, new object());
+        PublicReadCache.Set(_publicReadCache, PublicReadCache.TaxonomyAnon, new object());
+
         Result<SeedSyncAdmin.PreviewResponse> preview = await _service.PreviewAsync(request, CancellationToken.None);
         preview.IsSuccess.Should().BeTrue();
         _topicSuggestionInvalidator.Calls.Should().Be(0, "a preview changes nothing");
+        _publicReadCache.TryGetValue(PublicReadCache.Featured, out _).Should().BeTrue("a preview leaves the public-read cache alone");
 
         Result<SeedSyncAdmin.ApplyResponse> result = await _service.ApplyAsync(request, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         _topicSuggestionInvalidator.Calls.Should().Be(1);
+        // AC 8.5.4 (#1005): a successful apply drops the anonymous categories, taxonomy and featured entries.
+        _publicReadCache.TryGetValue(PublicReadCache.Featured, out _).Should().BeFalse();
+        _publicReadCache.TryGetValue(PublicReadCache.CategoriesAnon, out _).Should().BeFalse();
+        _publicReadCache.TryGetValue(PublicReadCache.TaxonomyAnon, out _).Should().BeFalse();
     }
 
     [Fact]

@@ -1,6 +1,8 @@
 using Dapper;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Kernel;
@@ -51,11 +53,12 @@ public static class GetCategories
             ApplicationDbContext db,
             IUserContext userContext,
             ILogger<Endpoint> logger,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
             QueryRequest request = new(search);
 
-            Result<Response> result = await HandleAsync(request, db, userContext, logger, cancellationToken);
+            Result<Response> result = await HandleAsync(request, db, userContext, logger, cache, cancellationToken);
 
             return result.Match(
                 value => Results.Ok(value),
@@ -68,8 +71,17 @@ public static class GetCategories
         ApplicationDbContext db,
         IUserContext userContext,
         ILogger<Endpoint> logger,
+        IMemoryCache cache,
         CancellationToken cancellationToken)
     {
+        // #1005: only the anonymous, unfiltered list is shared; a search or a signed-in caller always reads the database.
+        bool useAnonymousCache = !(userContext.IsAuthenticated && !string.IsNullOrEmpty(userContext.UserId))
+            && string.IsNullOrWhiteSpace(request.Search);
+        if (useAnonymousCache && PublicReadCache.TryGet(cache, PublicReadCache.CategoriesAnon, out Response cachedResponse))
+        {
+            return Result.Success(cachedResponse);
+        }
+
         try
         {
             // Get database connection
@@ -149,6 +161,10 @@ public static class GetCategories
                 .ToList();
 
             Response response = new(categoryResponses);
+            if (useAnonymousCache)
+            {
+                PublicReadCache.Set(cache, PublicReadCache.CategoriesAnon, response);
+            }
 
             return Result.Success(response);
         }

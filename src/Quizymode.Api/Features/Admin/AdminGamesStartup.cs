@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
 using Quizymode.Api.Features.Games.GetStartup;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
@@ -124,6 +125,8 @@ public static class AdminGamesStartup
         settings.UpdatedUtc = DateTime.UtcNow;
         await db.SaveChangesAsync(cancellationToken);
         GetGamesStartup.Invalidate(cache);
+        // #1027/#1005: the starter collection is part of GET /featured.
+        PublicReadCache.InvalidateAll(cache);
         return Result.Success(await GetAsync(db, cancellationToken));
     }
 

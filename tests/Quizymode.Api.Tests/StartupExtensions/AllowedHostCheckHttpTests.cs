@@ -62,6 +62,7 @@ public sealed class AllowedHostCheckHttpTests
         using HttpResponseMessage response = await host.Client.SendAsync(Get(path, ProbeHost));
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        response.Headers.Contains("X-Quizymode-Version").Should().BeFalse("the host check runs before the version header (AC 7.12.13)");
     }
 
     [Theory]

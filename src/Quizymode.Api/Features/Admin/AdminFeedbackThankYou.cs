@@ -31,6 +31,12 @@ internal static class AdminFeedbackThankYou
     public const string OutcomeFailed = "Failed";
     public const string OutcomeAmbiguous = "Ambiguous";
 
+    /// <summary>
+    /// A Sending row younger than this may still be inside its SMTP call (60 s timeout), so a reconcile is refused until it
+    /// is older (#1030). A Sending row with no timestamp counts as stale.
+    /// </summary>
+    public static readonly TimeSpan ReconcileStaleWindow = TimeSpan.FromMinutes(15);
+
     /// <param name="IssueNumber">Public GitHub issue the submission was opened as or linked to.</param>
     /// <param name="Kind"><c>opened</c> or <c>linked</c>; selects the wording.</param>
     /// <param name="Reconcile">Optional, only for a Sending or Ambiguous row: <c>markSent</c> or <c>allowResend</c>.</param>
@@ -122,7 +128,7 @@ internal static class AdminFeedbackThankYou
         var row = await db.FeedbackSubmissions
             .AsNoTracking()
             .Where(submission => submission.Id == id)
-            .Select(submission => new { submission.Status, submission.UserId, submission.ThankYouState, submission.ThankYouIssueNumber })
+            .Select(submission => new { submission.Status, submission.UserId, submission.ThankYouState, submission.ThankYouIssueNumber, submission.ThankYouUpdatedAt })
             .FirstOrDefaultAsync(cancellationToken);
         if (row is null)
         {
@@ -132,6 +138,62 @@ internal static class AdminFeedbackThankYou
         if (row.Status != FeedbackStatus.Reviewed)
         {
             return Conflict("Admin.Feedback.ThankYou.NotReviewed", "The submission must be Reviewed before a thank-you is sent.");
+        }
+
+        int issueNumber = request.IssueNumber;
+        DateTime now = DateTime.UtcNow;
+
+        // Reconcile runs before the eligibility checks (#1030): markSent records Sent whatever the account state, and
+        // allowResend moves the row to Failed before the checks below decide whether a new send happens at all.
+        if (request.Reconcile is not null)
+        {
+            // Already delivered for this issue (for example a repeated markSent): report it as AlreadySent, so a caller
+            // never mistakes NothingToReconcile (Failed, no state, another issue) for a delivered thank-you.
+            if (row.ThankYouState == FeedbackThankYouState.Sent && row.ThankYouIssueNumber == issueNumber)
+            {
+                return Result.Success(new ThankYouResponse(OutcomeAlreadySent, "reconciled"));
+            }
+
+            bool reconcilable = row.ThankYouState is FeedbackThankYouState.Ambiguous or FeedbackThankYouState.Sending
+                && row.ThankYouIssueNumber == issueNumber;
+            if (!reconcilable)
+            {
+                return Conflict(
+                    "Admin.Feedback.ThankYou.NothingToReconcile",
+                    "Only a Sending or Ambiguous thank-you for the same issue number can be reconciled.");
+            }
+
+            DateTime staleBefore = now - ReconcileStaleWindow;
+            if (row.ThankYouState == FeedbackThankYouState.Sending && row.ThankYouUpdatedAt is { } claimedAt && claimedAt > staleBefore)
+            {
+                return Conflict(
+                    "Admin.Feedback.ThankYou.ReconcileTooEarly",
+                    "A thank-you send may still be in progress. Reconcile after 15 minutes if it is still Sending.");
+            }
+
+            string reconciledState = request.Reconcile == ReconcileMarkSent ? FeedbackThankYouState.Sent : FeedbackThankYouState.Failed;
+            int reconciled = await db.FeedbackSubmissions
+                .Where(submission => submission.Id == id
+                    && submission.ThankYouIssueNumber == issueNumber
+                    && (submission.ThankYouState == FeedbackThankYouState.Ambiguous
+                        || (submission.ThankYouState == FeedbackThankYouState.Sending
+                            && (submission.ThankYouUpdatedAt == null || submission.ThankYouUpdatedAt <= staleBefore))))
+                .ExecuteUpdateAsync(
+                    set => set
+                        .SetProperty(submission => submission.ThankYouState, reconciledState)
+                        .SetProperty(submission => submission.ThankYouClaimToken, (Guid?)null)
+                        .SetProperty(submission => submission.ThankYouUpdatedAt, (DateTime?)now),
+                    cancellationToken);
+            if (reconciled == 0)
+            {
+                return Conflict("Admin.Feedback.ThankYou.ReconcileRaced", "The thank-you state changed; read it again before reconciling.");
+            }
+
+            logger.LogInformation("Feedback thank-you for {FeedbackId} reconciled as {State}", id, reconciledState);
+            if (request.Reconcile == ReconcileMarkSent)
+            {
+                return Result.Success(new ThankYouResponse(OutcomeSent, "reconciled"));
+            }
         }
 
         // Recipient: only the stored submitter's account email, and only when the token said it was verified.
@@ -158,43 +220,6 @@ internal static class AdminFeedbackThankYou
         if (string.IsNullOrWhiteSpace(account.Email))
         {
             return Skipped("noEmail");
-        }
-
-        int issueNumber = request.IssueNumber;
-        DateTime now = DateTime.UtcNow;
-
-        if (request.Reconcile is not null)
-        {
-            bool reconcilable = row.ThankYouState is FeedbackThankYouState.Ambiguous or FeedbackThankYouState.Sending
-                && row.ThankYouIssueNumber == issueNumber;
-            if (!reconcilable)
-            {
-                return Conflict(
-                    "Admin.Feedback.ThankYou.NothingToReconcile",
-                    "Only a Sending or Ambiguous thank-you for the same issue number can be reconciled.");
-            }
-
-            string reconciledState = request.Reconcile == ReconcileMarkSent ? FeedbackThankYouState.Sent : FeedbackThankYouState.Failed;
-            int reconciled = await db.FeedbackSubmissions
-                .Where(submission => submission.Id == id
-                    && (submission.ThankYouState == FeedbackThankYouState.Ambiguous || submission.ThankYouState == FeedbackThankYouState.Sending)
-                    && submission.ThankYouIssueNumber == issueNumber)
-                .ExecuteUpdateAsync(
-                    set => set
-                        .SetProperty(submission => submission.ThankYouState, reconciledState)
-                        .SetProperty(submission => submission.ThankYouClaimToken, (Guid?)null)
-                        .SetProperty(submission => submission.ThankYouUpdatedAt, (DateTime?)now),
-                    cancellationToken);
-            if (reconciled == 0)
-            {
-                return Conflict("Admin.Feedback.ThankYou.ReconcileRaced", "The thank-you state changed; read it again before reconciling.");
-            }
-
-            logger.LogInformation("Feedback thank-you for {FeedbackId} reconciled as {State}", id, reconciledState);
-            if (request.Reconcile == ReconcileMarkSent)
-            {
-                return Result.Success(new ThankYouResponse(OutcomeSent, "reconciled"));
-            }
         }
 
         // One atomic claim: only a never-tried or known-failed row for this issue number moves to Sending.

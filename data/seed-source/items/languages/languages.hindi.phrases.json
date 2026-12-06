@@ -1,0 +1,1372 @@
+[
+  {
+    "itemId": "e6d3846b-9206-5737-abdf-2bd1c629c5d7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|आप कैसे हैं?|āp kaise haĩ?|AAP KAI-say HAIN}}' mean?",
+    "correctAnswer": "How are you?",
+    "incorrectAnswers": [
+      "Where are you from?",
+      "What is your name?",
+      "Where are you going?"
+    ],
+    "explanation": "This is the respectful way to ask a man how he is. To a woman you say 'āp kaisī haĩ?', because kaisā (how) agrees with the gender of the person asked.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "how-are-you"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A5%88%E0%A4%B8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "a49a7367-0cc5-5c53-b84c-411f76f76ad5",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मैं ठीक हूँ।|maĩ ṭhīk hū̃|MAIN TTHEEK HOON}}' mean?",
+    "correctAnswer": "I am fine.",
+    "incorrectAnswers": [
+      "I am busy.",
+      "I am tired.",
+      "I am hungry."
+    ],
+    "explanation": "The standard reply to 'āp kaise haĩ?'. Ṭhīk does not change for gender, so men and women say exactly the same thing.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "i-am-fine"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A0%E0%A5%80%E0%A4%95#Hindi"
+  },
+  {
+    "itemId": "2770032c-ebfb-57c9-a8cb-10e58b3ed294",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|और आप?|aur āp?|OR AAP}}' mean?",
+    "correctAnswer": "And you?",
+    "incorrectAnswers": [
+      "Where are you?",
+      "Who are you?",
+      "Are you ready?"
+    ],
+    "explanation": "Aur means 'and'; adding āp turns the question back to the other person politely, just like 'and you?' after 'I'm fine'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "and-you"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%94%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "47557c9f-8f6c-5ec3-a188-e1046c4b6806",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|आपका नाम क्या है?|āpkā nām kyā hai?|AAP-kaa NAAM KYAA hay}}' mean?",
+    "correctAnswer": "What is your name?",
+    "incorrectAnswers": [
+      "What is your job?",
+      "Where do you live?",
+      "How old are you?"
+    ],
+    "explanation": "Literally 'your name what is?'. Hindi puts the verb (hai) at the end, and āpkā is the respectful 'your'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "your-name"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%BE%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "f3cbae7a-9a74-5104-a643-6a58e7825ee3",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मेरा नाम राहुल है।|merā nām rāhul hai|MAY-raa NAAM RAA-hool hay}}' mean?",
+    "correctAnswer": "My name is Rahul.",
+    "incorrectAnswers": [
+      "My friend is Rahul.",
+      "I am looking for Rahul.",
+      "Rahul is my brother."
+    ],
+    "explanation": "Merā nām ... hai is how you introduce yourself; replace Rahul with your own name. Merā (my) agrees with nām, which is masculine, so a woman says merā nām too.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "my-name-is"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "bf90f8d7-5eaa-5804-8b2d-40610b2a7cfd",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|आप कहाँ से हैं?|āp kahā̃ se haĩ?|AAP kuh-HAAN say HAIN}}' mean?",
+    "correctAnswer": "Where are you from?",
+    "incorrectAnswers": [
+      "Where are you going?",
+      "Where do you work?",
+      "What do you do?"
+    ],
+    "explanation": "Se means 'from', and it comes after the word it belongs to, so kahā̃ se is literally 'where from'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "where-from"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "70ea1c56-2fdc-5f39-b15e-457902581ccd",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मैं अमेरिका से हूँ।|maĩ amerikā se hū̃|MAIN uh-MAY-ri-kaa say HOON}}' mean?",
+    "correctAnswer": "I am from America.",
+    "incorrectAnswers": [
+      "I am going to America.",
+      "I live near America.",
+      "I am studying America."
+    ],
+    "explanation": "Maĩ ... se hū̃ is the pattern for saying where you are from: put your country before se (from).",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "i-am-from"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%87#Hindi"
+  },
+  {
+    "itemId": "e8bdca39-2591-57df-9cd5-dc2ab1a39db1",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|आपसे मिलकर अच्छा लगा।|āpse milkar acchā lagā|AAP-say MIL-kur UCH-chaa luh-GAA}}' mean?",
+    "correctAnswer": "Nice to meet you.",
+    "incorrectAnswers": [
+      "I missed you.",
+      "Welcome home.",
+      "Thank you for calling."
+    ],
+    "explanation": "Literally 'having met you, it felt good'. Acchā lagā (it felt good) stays the same whoever says it, so it is safe for men and women.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-intro",
+      "cefr-a1",
+      "nice-to-meet-you"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "7faebd37-f31d-5abd-a73c-419ba3ef4c04",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|फिर मिलेंगे।|phir milẽge|PHIR mi-LEN-gay}}' mean?",
+    "correctAnswer": "See you again.",
+    "incorrectAnswers": [
+      "Come inside.",
+      "Please sit down.",
+      "Good morning."
+    ],
+    "explanation": "Literally 'we will meet again'. It is a warm, informal goodbye between friends and coworkers.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "see-you-again"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AB%E0%A4%BF%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "cf1708ff-e845-57b4-a1d0-0d988aa78f5a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|अपना ख़याल रखिए।|apnā khayāl rakhiye|UP-naa khuh-YAAL RUKH-ee-yay}}' mean?",
+    "correctAnswer": "Take care of yourself.",
+    "incorrectAnswers": [
+      "Introduce yourself.",
+      "Help yourself.",
+      "Make yourself comfortable."
+    ],
+    "explanation": "A caring goodbye. Rakhiye is the respectful 'please keep'; with a close friend you would say 'apnā khayāl rakhnā'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "take-care"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%96%E0%A4%BC%E0%A4%AF%E0%A4%BE%E0%A4%B2#Hindi"
+  },
+  {
+    "itemId": "0d311be3-cbd0-5187-ae9b-abbe3a1dc4ff",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|क्या आप अंग्रेज़ी बोलते हैं?|kyā āp angrezī bolte haĩ?|KYAA AAP un-GRAY-zee BOHL-tay HAIN}}' mean?",
+    "correctAnswer": "Do you speak English?",
+    "incorrectAnswers": [
+      "Do you understand Hindi?",
+      "Are you from England?",
+      "Can you read this?"
+    ],
+    "explanation": "Kyā at the start makes this a yes/no question. Bolte haĩ is the respectful masculine form; to a woman you say 'boltī haĩ'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "do-you-speak-english"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%85%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A4%BC%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "e196105e-0316-5baa-9539-97661d639ab8",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे हिंदी नहीं आती।|mujhe hindī nahī̃ ātī|MOO-jhay HIN-dee nuh-HEEN AA-tee}}' mean?",
+    "correctAnswer": "I don't know Hindi.",
+    "incorrectAnswers": [
+      "I don't like Hindi.",
+      "I don't teach Hindi.",
+      "I don't need Hindi."
+    ],
+    "explanation": "Literally 'Hindi does not come to me'. The verb ātī agrees with Hindi (feminine), not with the speaker, so men and women say it the same way.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "i-dont-know-hindi"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%86%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "f9ba9c9c-6c97-5b95-90e1-6bdb853102e5",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे समझ नहीं आया।|mujhe samajh nahī̃ āyā|MOO-jhay suh-MUJH nuh-HEEN AA-yaa}}' mean?",
+    "correctAnswer": "I didn't understand.",
+    "incorrectAnswers": [
+      "I didn't hear anything.",
+      "I didn't come.",
+      "I didn't know you."
+    ],
+    "explanation": "Literally 'understanding did not come to me'. It is the most useful phrase for a learner, and it is the same for men and women.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "i-didnt-understand"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%AE%E0%A4%9D#Hindi"
+  },
+  {
+    "itemId": "d11c205b-96d0-598b-ad05-bd79ed2b019f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|थोड़ा धीरे बोलिए।|thoṛā dhīre boliye|THOH-rraa DHEE-ray BOH-lee-yay}}' mean?",
+    "correctAnswer": "Please speak a little more slowly.",
+    "incorrectAnswers": [
+      "Please speak a bit louder.",
+      "Please stop talking now.",
+      "Please come back quickly."
+    ],
+    "explanation": "Thoṛā means 'a little' and dhīre 'slowly'. The -iye ending of boliye makes the request polite without needing a separate 'please'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "speak-slowly"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A7%E0%A5%80%E0%A4%B0%E0%A5%87#Hindi"
+  },
+  {
+    "itemId": "a57f04ce-4ed9-57b3-ad02-3d7a852fb76f",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|फिर से कहिए।|phir se kahiye|PHIR say KUH-hee-yay}}' mean?",
+    "correctAnswer": "Please say it again.",
+    "incorrectAnswers": [
+      "Please write it down.",
+      "Please translate this.",
+      "Please listen carefully."
+    ],
+    "explanation": "Phir se means 'again'. Kahiye is the polite form of kahnā (to say), so the whole phrase is a polite 'could you repeat that?'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "say-again"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B9%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "f51d97d6-0cb1-5aba-81a6-392e79131711",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|इसका क्या मतलब है?|iskā kyā matlab hai?|IS-kaa KYAA MUT-lub hay}}' mean?",
+    "correctAnswer": "What does this mean?",
+    "incorrectAnswers": [
+      "How much does this cost?",
+      "Who owns this?",
+      "Where did this come from?"
+    ],
+    "explanation": "Matlab means 'meaning'. Iskā (of this) comes from yah (this); point at a word or sign and ask this.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "what-does-it-mean"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%A4%E0%A4%B2%E0%A4%AC#Hindi"
+  },
+  {
+    "itemId": "6347bb13-5007-5908-ba17-d33c709d59f1",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|इसे हिंदी में क्या कहते हैं?|ise hindī mẽ kyā kahte haĩ?|I-say HIN-dee MAIN KYAA KUH-tay HAIN}}' mean?",
+    "correctAnswer": "What is this called in Hindi?",
+    "incorrectAnswers": [
+      "Is this written in Hindi?",
+      "Can you teach me English?",
+      "Where can I learn Hindi?"
+    ],
+    "explanation": "Literally 'what do they call this in Hindi?'. Point at an object and ask; it is a quick way to grow your vocabulary.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "what-is-it-called"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B9%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "2d9ed3c4-38bd-5104-a61b-e01e8624d1b1",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|क्या मैंने सही कहा?|kyā maĩne sahī kahā?|KYAA MAIN-nay suh-HEE kuh-HAA}}' mean?",
+    "correctAnswer": "Did I say that correctly?",
+    "incorrectAnswers": [
+      "Did I hear that correctly?",
+      "Did you finish reading?",
+      "Did you understand me?"
+    ],
+    "explanation": "Sahī means 'correct'. Maĩne is 'I' with the ergative ending -ne used in the past tense of verbs like kahnā; the phrase is the same for men and women.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-school",
+      "cefr-a1",
+      "did-i-say-it-right"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%B9%E0%A5%80#Hindi"
+  },
+  {
+    "itemId": "9d00b9f8-5601-5188-a4da-3caff337a227",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|कृपया लिख दीजिए।|kripayā likh dījiye|KRI-puh-yaa LIKH DEE-jee-yay}}' mean?",
+    "correctAnswer": "Please write it down.",
+    "incorrectAnswers": [
+      "Please read it aloud.",
+      "Please say it again.",
+      "Please show me the way."
+    ],
+    "explanation": "Likh dījiye combines likh (write) with dījiye (please give) to make a polite request: 'please write it for me'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-school",
+      "cefr-a1",
+      "write-it-down"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "ae194a15-b52c-5863-b887-de107663c8d3",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मैं हिंदी सीख रहा हूँ।|maĩ hindī sīkh rahā hū̃|MAIN HIN-dee SEEKH ruh-HAA HOON}}' mean?",
+    "correctAnswer": "I am learning Hindi.",
+    "incorrectAnswers": [
+      "I am teaching Hindi.",
+      "I already know Hindi.",
+      "I am forgetting Hindi."
+    ],
+    "explanation": "Rahā hū̃ marks an action in progress, said by a man. A woman says 'maĩ hindī sīkh rahī hū̃'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-school",
+      "cefr-a1",
+      "i-am-learning"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%80%E0%A4%96%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "53b0712d-533a-5ac5-b8d7-bd91582dfa98",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|कोई बात नहीं।|koī bāt nahī̃|KOH-ee BAAT nuh-HEEN}}' mean?",
+    "correctAnswer": "No problem.",
+    "incorrectAnswers": [
+      "I have no time.",
+      "I disagree.",
+      "There is no answer."
+    ],
+    "explanation": "Literally 'it is no matter'. Use it to reply to an apology or to thanks, like 'no worries'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "no-problem"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A4%BE%E0%A4%A4#Hindi"
+  },
+  {
+    "itemId": "0ccd45b0-4824-5ffa-896f-d442fb273bfa",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|बहुत अच्छा!|bahut acchā!|buh-HOOT UCH-chaa}}' mean?",
+    "correctAnswer": "Very good!",
+    "incorrectAnswers": [
+      "Very difficult!",
+      "Very expensive!",
+      "Very late!"
+    ],
+    "explanation": "Bahut means 'very' or 'a lot'. Bahut acchā praises something or agrees warmly.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "very-good"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A4%B9%E0%A5%81%E0%A4%A4#Hindi"
+  },
+  {
+    "itemId": "e398c46a-41a5-5234-9dcb-5d97dbdb103b",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|शाबाश!|shābāsh!|shaa-BAASH}}' mean?",
+    "correctAnswer": "Well done!",
+    "incorrectAnswers": [
+      "Be quiet!",
+      "Come here!",
+      "Hurry up!"
+    ],
+    "explanation": "Shābāsh is praise for an achievement, often from a teacher, parent or senior colleague to someone younger.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-work",
+      "cefr-a1",
+      "well-done"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%B6#Hindi"
+  },
+  {
+    "itemId": "3f68594c-7a96-537e-8318-a25fb231c188",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|बहुत बढ़िया!|bahut baṛhiyā!|buh-HOOT BURH-ee-yaa}}' mean?",
+    "correctAnswer": "Excellent!",
+    "incorrectAnswers": [
+      "Too much!",
+      "Very big!",
+      "Not enough!"
+    ],
+    "explanation": "Baṛhiyā means 'great' or 'excellent' and is very common in casual speech; with bahut it means 'really great!'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "excellent"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A4%A2%E0%A4%BC%E0%A4%BF%E0%A4%AF%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "952a19ff-a625-5dd7-80cf-87a45215bcbc",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|बहुत-बहुत धन्यवाद।|bahut-bahut dhanyavād|buh-HOOT buh-HOOT DHUN-yuh-vaad}}' mean?",
+    "correctAnswer": "Thank you very much.",
+    "incorrectAnswers": [
+      "Congratulations to you.",
+      "Welcome back.",
+      "I am very sorry."
+    ],
+    "explanation": "Repeating bahut intensifies it: 'very, very' thanks. It is warm and polite in any setting.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "thank-you-very-much"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6#Hindi"
+  },
+  {
+    "itemId": "83641764-4c30-5049-9cf2-7461865578bf",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|आपका स्वागत है।|āpkā svāgat hai|AAP-kaa SWAA-gut hay}}' mean?",
+    "correctAnswer": "Welcome.",
+    "incorrectAnswers": [
+      "Take care.",
+      "Good luck.",
+      "Excuse me."
+    ],
+    "explanation": "Literally 'your welcome is'. It greets a guest or visitor; it is not the reply to 'thank you' as in English.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "welcome"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%97%E0%A4%A4#Hindi"
+  },
+  {
+    "itemId": "3b993ce9-5ac9-5f6f-b261-ea5a3892d458",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|जन्मदिन मुबारक हो!|janmadin mubārak ho!|JUN-mud-in moo-BAA-ruk HOH}}' mean?",
+    "correctAnswer": "Happy birthday!",
+    "incorrectAnswers": [
+      "Happy New Year!",
+      "Congratulations on your wedding!",
+      "Have a nice weekend!"
+    ],
+    "explanation": "Janmadin is 'birthday' and mubārak 'blessed' or 'congratulations'. Many people also simply say 'happy birthday' in English.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-greetings",
+      "cefr-a1",
+      "happy-birthday"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9C%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A4%A6%E0%A4%BF%E0%A4%A8#Hindi"
+  },
+  {
+    "itemId": "c7919962-caa2-56b8-9177-583ffeb6dd3e",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|बहुत दिनों बाद!|bahut dinõ bād!|buh-HOOT di-NON BAAD}}' mean?",
+    "correctAnswer": "After such a long time!",
+    "incorrectAnswers": [
+      "See you in a few days!",
+      "Have a good day!",
+      "It's getting late!"
+    ],
+    "explanation": "Literally 'after many days'. It is the Hindi way to say 'long time no see' when you meet someone again.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-greetings",
+      "cefr-a1",
+      "long-time-no-see"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A4%BF%E0%A4%A8#Hindi"
+  },
+  {
+    "itemId": "c4582b46-5724-5d60-9315-463d09e82206",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|सब ठीक है?|sab ṭhīk hai?|SUB TTHEEK hay}}' mean?",
+    "correctAnswer": "Is everything okay?",
+    "incorrectAnswers": [
+      "Is everyone here?",
+      "Is everything ready?",
+      "Is this yours?"
+    ],
+    "explanation": "Sab means 'all' or 'everything'. Said as a statement, 'sab ṭhīk hai' means 'everything is fine'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "is-everything-okay"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%AC#Hindi"
+  },
+  {
+    "itemId": "5c043160-8c1d-5afb-9060-a932dff489b5",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|चिंता मत कीजिए।|chintā mat kījiye|CHIN-taa MUT KEE-jee-yay}}' mean?",
+    "correctAnswer": "Don't worry.",
+    "incorrectAnswers": [
+      "Don't wait.",
+      "Don't forget.",
+      "Don't leave."
+    ],
+    "explanation": "Chintā is 'worry' and mat 'don't'. With a friend you can shorten it to 'chintā mat karo'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-greetings",
+      "cefr-a1",
+      "dont-worry"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BF%E0%A4%82%E0%A4%A4%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "9a966895-eb4d-5169-ad7e-059df1cf9fa7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मेरे पास एक सवाल है।|mere pās ek savāl hai|MAY-ray PAAS AYK suh-VAAL hay}}' mean?",
+    "correctAnswer": "I have a question.",
+    "incorrectAnswers": [
+      "I have an answer.",
+      "I have a meeting.",
+      "I have a problem."
+    ],
+    "explanation": "Hindi has no verb 'to have': mere pās means 'near me', so the phrase is literally 'near me is a question'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "i-have-a-question"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%B2#Hindi"
+  },
+  {
+    "itemId": "5ebc4fa2-ca62-574d-ae70-c7d64147c0ac",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|क्या आप मेरी मदद कर सकते हैं?|kyā āp merī madad kar sakte haĩ?|KYAA AAP MAY-ree MUD-ud KUR SUK-tay HAIN}}' mean?",
+    "correctAnswer": "Can you help me?",
+    "incorrectAnswers": [
+      "Can you call me?",
+      "Can you meet me?",
+      "Can you hear me?"
+    ],
+    "explanation": "Madad karnā is 'to help' and sakte haĩ 'can', in the respectful masculine form. To a woman you say 'kar saktī haĩ'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "can-you-help-me"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%A6%E0%A4%A6#Hindi"
+  },
+  {
+    "itemId": "14b26697-92ed-53b8-bf82-9d9df73f2080",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|एक मिनट रुकिए।|ek minaṭ rukiye|AYK mi-NUTT ROO-kee-yay}}' mean?",
+    "correctAnswer": "Please wait a minute.",
+    "incorrectAnswers": [
+      "Please come in a minute.",
+      "Please speak for a minute.",
+      "Please leave immediately."
+    ],
+    "explanation": "Rukiye is the polite form of ruknā (to stop or wait). Minaṭ is the English word 'minute', fully at home in Hindi.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "wait-a-minute"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A5%81%E0%A4%95%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "e25ad235-bf5b-5763-8d11-c74084b8e7c9",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मैं तैयार हूँ।|maĩ taiyār hū̃|MAIN tai-YAAR HOON}}' mean?",
+    "correctAnswer": "I am ready.",
+    "incorrectAnswers": [
+      "I am tired.",
+      "I am late.",
+      "I am confused."
+    ],
+    "explanation": "Taiyār means 'ready' and does not change for gender, so men and women say the same thing.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "i-am-ready"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A4%E0%A5%88%E0%A4%AF%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "aad84307-fef4-5d5f-af5f-54fe3ea92e97",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|चलिए, शुरू करते हैं।|chaliye, shurū karte haĩ|CHUL-ee-yay shoo-ROO KUR-tay HAIN}}' mean?",
+    "correctAnswer": "Let's get started.",
+    "incorrectAnswers": [
+      "Let's take a break.",
+      "Let's go home.",
+      "Let's finish for today."
+    ],
+    "explanation": "Chaliye means 'come on' or 'let's go' and shurū karnā 'to start'. It is a common way to open a meeting or class.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "lets-start"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A5%82#Hindi"
+  },
+  {
+    "itemId": "f59499c2-a63b-530a-a830-249f414e28b7",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे थोड़ा समय चाहिए।|mujhe thoṛā samay chāhiye|MOO-jhay THOH-rraa SUH-muy CHAA-hee-yay}}' mean?",
+    "correctAnswer": "I need a little time.",
+    "incorrectAnswers": [
+      "I have plenty of time.",
+      "I don't have time.",
+      "I know what time it is."
+    ],
+    "explanation": "Mujhe ... chāhiye means 'I need' or 'I want': literally '... is needed to me'. It is the same for men and women.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "i-need-time"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F#Hindi"
+  },
+  {
+    "itemId": "a56a1dc8-f31e-5904-ae66-d39a4efff661",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मैं आपसे सहमत हूँ।|maĩ āpse sahmat hū̃|MAIN AAP-say SUH-mut HOON}}' mean?",
+    "correctAnswer": "I agree with you.",
+    "incorrectAnswers": [
+      "I am waiting for you.",
+      "I am worried about you.",
+      "I am talking about you."
+    ],
+    "explanation": "Sahmat means 'in agreement' and takes se (with). It is a polite, slightly formal phrase that fits meetings well.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-work",
+      "cefr-a1",
+      "i-agree"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%B9%E0%A4%AE%E0%A4%A4#Hindi"
+  },
+  {
+    "itemId": "2e3277ea-d09d-5ae9-8932-0654f83ee74a",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे नहीं पता।|mujhe nahī̃ patā|MOO-jhay nuh-HEEN puh-TAA}}' mean?",
+    "correctAnswer": "I don't know.",
+    "incorrectAnswers": [
+      "I don't care.",
+      "I don't agree.",
+      "I don't remember."
+    ],
+    "explanation": "Patā means 'knowledge' or 'awareness': literally 'to me there is no knowing'. It is the everyday 'I don't know' for facts.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "i-dont-know"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%A4%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "f83ba48c-6c14-5b83-a768-ff46211a0738",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|यह अच्छा विचार है।|yah acchā vichār hai|YEH UCH-chaa vi-CHAAR hay}}' mean?",
+    "correctAnswer": "This is a good idea.",
+    "incorrectAnswers": [
+      "This is a difficult question.",
+      "This is a new problem.",
+      "This is an old mistake."
+    ],
+    "explanation": "Vichār means 'idea' or 'thought'. In casual office talk people often say 'acchā idea hai', mixing in English.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-work",
+      "cefr-a1",
+      "good-idea"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%9A%E0%A4%BE%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "13f845e1-8342-5b4c-97a4-3c95c12a4bf2",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|काम हो गया।|kām ho gayā|KAAM HOH guh-YAA}}' mean?",
+    "correctAnswer": "The work is done.",
+    "incorrectAnswers": [
+      "The work has started.",
+      "The work is difficult.",
+      "The work is delayed."
+    ],
+    "explanation": "Ho gayā means 'has become' or 'got done'. 'Ho gayā!' on its own is a common 'done!' or 'finished!'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-work",
+      "cefr-a1",
+      "work-is-done"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%AE#Hindi"
+  },
+  {
+    "itemId": "c2a07b21-3b36-5ac1-807e-fee224575970",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|स्टेशन कहाँ है?|sṭeshan kahā̃ hai?|STAY-shun kuh-HAAN hay}}' mean?",
+    "correctAnswer": "Where is the station?",
+    "incorrectAnswers": [
+      "Where is the airport?",
+      "Where is the hotel?",
+      "Where is the restaurant?"
+    ],
+    "explanation": "Sṭeshan is the English word 'station'. Swap in any place name: '... kahā̃ hai?' means 'where is ...?'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "where-is-the-station"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "a55bc262-0b03-5f17-8758-10e37cad18ba",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|बाथरूम कहाँ है?|bāthrūm kahā̃ hai?|BAATH-room kuh-HAAN hay}}' mean?",
+    "correctAnswer": "Where is the bathroom?",
+    "incorrectAnswers": [
+      "Where is the kitchen?",
+      "Where is the entrance?",
+      "Where is the bedroom?"
+    ],
+    "explanation": "Bāthrūm and ṭoyleṭ are both understood everywhere; it is one of many everyday English loanwords in Hindi.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "where-is-the-bathroom"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%B9%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "510fd894-c354-5b75-9da4-73cb2213901b",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|सीधे जाइए।|sīdhe jāiye|SEE-dhay JAA-ee-yay}}' mean?",
+    "correctAnswer": "Go straight ahead.",
+    "incorrectAnswers": [
+      "Turn left.",
+      "Turn right.",
+      "Come back."
+    ],
+    "explanation": "Sīdhe means 'straight' and jāiye is the polite 'please go'. You will hear it from anyone giving directions.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "go-straight"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%80%E0%A4%A7%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "9814b0c2-ecf4-5654-ab22-5d3f29869065",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|बाएँ मुड़िए।|bāẽ muṛiye|BAA-ayn MOO-rree-yay}}' mean?",
+    "correctAnswer": "Turn left.",
+    "incorrectAnswers": [
+      "Turn right.",
+      "Go straight.",
+      "Stop here."
+    ],
+    "explanation": "Bāẽ means 'to the left' and muṛiye is the polite 'please turn'. Its pair is dāẽ (right), so listen for the first sound.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "turn-left"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AC%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "8971e6fa-ed1c-5713-a347-8bb66fc144f4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|दाएँ मुड़िए।|dāẽ muṛiye|DAA-ayn MOO-rree-yay}}' mean?",
+    "correctAnswer": "Turn right.",
+    "incorrectAnswers": [
+      "Turn left.",
+      "Go upstairs.",
+      "Come back."
+    ],
+    "explanation": "Dāẽ means 'to the right'. Bāẽ (left) and dāẽ (right) differ only in the first consonant, so practise them together.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "turn-right"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A4%BE%E0%A4%AF%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "3c06d8c4-c933-5aa2-a8ab-135d071947dc",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|क्या यह पास में है?|kyā yah pās mẽ hai?|KYAA YEH PAAS MAIN hay}}' mean?",
+    "correctAnswer": "Is it nearby?",
+    "incorrectAnswers": [
+      "Is it expensive?",
+      "Is it open?",
+      "Is it crowded?"
+    ],
+    "explanation": "Pās mẽ means 'nearby'. The opposite is dūr (far): 'kyā yah dūr hai?' means 'is it far?'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "is-it-nearby"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%B8#Hindi"
+  },
+  {
+    "itemId": "46a0381e-c9c0-52e2-913c-f14c027230c4",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|यहाँ रुकिए।|yahā̃ rukiye|yuh-HAAN ROO-kee-yay}}' mean?",
+    "correctAnswer": "Stop here.",
+    "incorrectAnswers": [
+      "Go there.",
+      "Turn around.",
+      "Come tomorrow."
+    ],
+    "explanation": "Yahā̃ is 'here' and rukiye 'please stop'. It is the phrase to tell a taxi or auto-rickshaw driver where to stop.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-transport",
+      "cefr-a1",
+      "stop-here"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AF%E0%A4%B9%E0%A4%BE%E0%A4%81#Hindi"
+  },
+  {
+    "itemId": "1c3a3ed5-55e4-5bf8-b0c7-50acd6264bdc",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे रास्ता नहीं पता।|mujhe rāstā nahī̃ patā|MOO-jhay RAAS-taa nuh-HEEN puh-TAA}}' mean?",
+    "correctAnswer": "I don't know the way.",
+    "incorrectAnswers": [
+      "I don't have a ticket.",
+      "I don't have money.",
+      "I don't know the time."
+    ],
+    "explanation": "Rāstā means 'way', 'road' or 'route'. It is the same pattern as 'mujhe nahī̃ patā' with the thing you don't know added.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-directions",
+      "cefr-a1",
+      "i-dont-know-the-way"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "06a26429-8678-515c-a3fd-1739f62b2f90",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|कितनी देर लगेगी?|kitnī der lagegī?|KIT-nee DAYR luh-GAY-gee}}' mean?",
+    "correctAnswer": "How long will it take?",
+    "incorrectAnswers": [
+      "How much will it cost?",
+      "How far is it?",
+      "When did it start?"
+    ],
+    "explanation": "Der means 'a while' or 'delay' and is feminine, so kitnī and lagegī take feminine endings.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-transport",
+      "cefr-a1",
+      "how-long"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%B0#Hindi"
+  },
+  {
+    "itemId": "b0c455f6-c6c8-53c0-adc3-529e4499dd00",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे एयरपोर्ट जाना है।|mujhe eyarporṭ jānā hai|MOO-jhay AIR-port JAA-naa hay}}' mean?",
+    "correctAnswer": "I need to go to the airport.",
+    "incorrectAnswers": [
+      "I need to leave the hotel.",
+      "I need to find a restaurant.",
+      "I need to buy a ticket."
+    ],
+    "explanation": "Mujhe ... jānā hai means 'I have to go' or 'I need to go'; put the destination before jānā. No word for 'to' is needed here.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-transport",
+      "cefr-a1",
+      "i-need-to-go"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "510c6d87-184c-5e2d-82c6-9e6d3100e497",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|यह कितने का है?|yah kitne kā hai?|YEH KIT-nay KAA hay}}' mean?",
+    "correctAnswer": "How much does this cost?",
+    "incorrectAnswers": [
+      "How old is this?",
+      "How heavy is this?",
+      "How far is this?"
+    ],
+    "explanation": "Literally 'this is of how much?'. It is the standard market question about price.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-shopping",
+      "cefr-a1",
+      "how-much"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%95%E0%A4%BF%E0%A4%A4%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "902b1e20-8053-563e-afff-4c435a94f37d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|यह बहुत महँगा है।|yah bahut mahãgā hai|YEH buh-HOOT muh-HUN-gaa hay}}' mean?",
+    "correctAnswer": "This is very expensive.",
+    "incorrectAnswers": [
+      "This is very cheap.",
+      "This is very heavy.",
+      "This is very tasty."
+    ],
+    "explanation": "Mahãgā means 'expensive' (feminine: mahãgī); the opposite is sastā (cheap). It is a natural opener for bargaining.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-shopping",
+      "cefr-a1",
+      "too-expensive"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%B9%E0%A4%81%E0%A4%97%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "96828795-1ae9-592c-b400-da5fbf2dc439",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे यह पसंद है।|mujhe yah pasand hai|MOO-jhay YEH puh-SUND hay}}' mean?",
+    "correctAnswer": "I like this.",
+    "incorrectAnswers": [
+      "I already have this.",
+      "I made this.",
+      "I don't need this."
+    ],
+    "explanation": "Literally 'this is pleasing to me'. The thing you like is the subject, so the phrase is the same for men and women.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-shopping",
+      "cefr-a1",
+      "i-like-this"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A4%B8%E0%A4%82%E0%A4%A6#Hindi"
+  },
+  {
+    "itemId": "bb881f0e-a9e2-51d9-8972-160c50740adf",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे पानी चाहिए।|mujhe pānī chāhiye|MOO-jhay PAA-nee CHAA-hee-yay}}' mean?",
+    "correctAnswer": "I need water.",
+    "incorrectAnswers": [
+      "I need tea.",
+      "I need food.",
+      "I need medicine."
+    ],
+    "explanation": "Mujhe ... chāhiye is 'I need' or 'I would like'; put the thing before chāhiye.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "i-need-water"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F#Hindi"
+  },
+  {
+    "itemId": "74b4d6ed-bdc5-50a5-8380-4c0cefb2aa2d",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे भूख लगी है।|mujhe bhūkh lagī hai|MOO-jhay BHOOKH luh-GEE hay}}' mean?",
+    "correctAnswer": "I am hungry.",
+    "incorrectAnswers": [
+      "I am thirsty.",
+      "I am sleepy.",
+      "I am cold."
+    ],
+    "explanation": "Literally 'hunger has struck me'. Bhūkh (hunger) is feminine, which is why the verb is lagī.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "i-am-hungry"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AD%E0%A5%82%E0%A4%96#Hindi"
+  },
+  {
+    "itemId": "067d2bcc-249c-5811-9dcf-7a85cf148bff",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे प्यास लगी है।|mujhe pyās lagī hai|MOO-jhay PYAAS luh-GEE hay}}' mean?",
+    "correctAnswer": "I am thirsty.",
+    "incorrectAnswers": [
+      "I am hungry.",
+      "I am tired.",
+      "I am worried."
+    ],
+    "explanation": "Literally 'thirst has struck me', built like the hunger phrase. Pyās (thirst) is also feminine.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "i-am-thirsty"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B8#Hindi"
+  },
+  {
+    "itemId": "81bef2df-5f39-58c8-8a6e-ddc8267e28fd",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|मुझे मिर्च नहीं चाहिए।|mujhe mirch nahī̃ chāhiye|MOO-jhay MIRCH nuh-HEEN CHAA-hee-yay}}' mean?",
+    "correctAnswer": "I don't want chili peppers.",
+    "incorrectAnswers": [
+      "I don't want any sugar.",
+      "I don't want any rice.",
+      "I don't want any onions."
+    ],
+    "explanation": "Mirch means chili pepper. To ask for less heat rather than none, say 'kam mirch' (less chili).",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-food",
+      "cefr-a1",
+      "no-chili"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%9A#Hindi"
+  },
+  {
+    "itemId": "6ecc2ace-9393-5377-acc1-e22ab2ec4ffa",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|क्या इसमें मांस है?|kyā ismẽ mā̃s hai?|KYAA is-MAIN MAANS hay}}' mean?",
+    "correctAnswer": "Does this contain meat?",
+    "incorrectAnswers": [
+      "Does this contain milk?",
+      "Does this contain sugar?",
+      "Does this contain nuts?"
+    ],
+    "explanation": "Ismẽ means 'in this' and mā̃s 'meat'. Many restaurants mark dishes as shākāhārī (vegetarian) or mā̃sāhārī (non-vegetarian).",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-food",
+      "cefr-a1",
+      "does-it-have-meat"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%82%E0%A4%B8#Hindi"
+  },
+  {
+    "itemId": "377043b1-c786-5937-96da-8b97c957fc19",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|बिल दीजिए।|bil dījiye|BILL DEE-jee-yay}}' mean?",
+    "correctAnswer": "Please give me the bill.",
+    "incorrectAnswers": [
+      "Please bring the menu.",
+      "Please bring some water.",
+      "Please reserve a table."
+    ],
+    "explanation": "Bil is the English word 'bill' and dījiye the polite 'please give'. It is the simplest way to ask for the check.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "freq-100",
+      "situation-food",
+      "cefr-a1",
+      "the-bill"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%A8%E0%A4%BE#Hindi"
+  },
+  {
+    "itemId": "e52eeac2-bbc6-5025-b94a-205288741a12",
+    "category": "languages",
+    "navigationKeyword1": "hindi",
+    "navigationKeyword2": "phrases",
+    "question": "What does '{{hi-IN|खाना बहुत स्वादिष्ट है।|khānā bahut svādiṣṭ hai|KHAA-naa buh-HOOT swaa-DISHT hay}}' mean?",
+    "correctAnswer": "The food is delicious.",
+    "incorrectAnswers": [
+      "The food is cold.",
+      "The food is expensive.",
+      "The food is ready."
+    ],
+    "explanation": "Here khānā is the noun 'food'. Svādiṣṭ means 'delicious'; in casual speech people also say 'bahut ṭesṭī hai'.",
+    "keywords": [
+      "hindi",
+      "phrases",
+      "situation-food",
+      "cefr-a1",
+      "delicious"
+    ],
+    "source": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%9F#Hindi"
+  }
+]

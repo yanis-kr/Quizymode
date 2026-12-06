@@ -985,10 +985,28 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.quizymode.com/categories/languages/korean</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://www.quizymode.com/categories/languages/hindi</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.quizymode.com/categories/languages/hindi/core</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.quizymode.com/categories/languages/hindi/phrases</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.quizymode.com/categories/languages/hindi/devanagari</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.quizymode.com/categories/languages/other-langs</loc>

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using FluentAssertions;
 using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Shared.Kernel;
@@ -9,6 +10,8 @@ namespace Quizymode.Api.Tests.Features.Admin;
 
 public sealed class UpdateCategoryTests : DatabaseTestFixture
 {
+    private readonly IMemoryCache Cache = new MemoryCache(new MemoryCacheOptions());
+
     private async Task<Category> CreateCategoryAsync(string name = "Science")
     {
         Category cat = new() { Id = Guid.NewGuid(), Name = name, IsPrivate = false, CreatedBy = "admin", CreatedAt = DateTime.UtcNow };
@@ -22,7 +25,7 @@ public sealed class UpdateCategoryTests : DatabaseTestFixture
     {
         var request = new UpdateCategory.UpdateCategoryRequest("New Name");
 
-        var result = await UpdateCategory.HandleAsync(Guid.NewGuid(), request, DbContext, CancellationToken.None);
+        var result = await UpdateCategory.HandleAsync(Guid.NewGuid(), request, DbContext, Cache, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Type.Should().Be(ErrorType.NotFound);
@@ -37,7 +40,7 @@ public sealed class UpdateCategoryTests : DatabaseTestFixture
 
         var request = new UpdateCategory.UpdateCategoryRequest("Math");
 
-        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, CancellationToken.None);
+        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, Cache, CancellationToken.None);
 
         result.IsFailure.Should().BeTrue();
         result.Error!.Code.Should().Be("Admin.CategoryNameExists");
@@ -51,7 +54,7 @@ public sealed class UpdateCategoryTests : DatabaseTestFixture
 
         var request = new UpdateCategory.UpdateCategoryRequest("Science");
 
-        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, CancellationToken.None);
+        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Name.Should().Be("Science");
@@ -64,7 +67,7 @@ public sealed class UpdateCategoryTests : DatabaseTestFixture
 
         var request = new UpdateCategory.UpdateCategoryRequest("New Name");
 
-        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, CancellationToken.None);
+        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Name.Should().Be("New Name");
@@ -80,7 +83,7 @@ public sealed class UpdateCategoryTests : DatabaseTestFixture
 
         var request = new UpdateCategory.UpdateCategoryRequest(cat.Name, "Updated description");
 
-        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, CancellationToken.None);
+        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Description.Should().Be("Updated description");
@@ -93,7 +96,7 @@ public sealed class UpdateCategoryTests : DatabaseTestFixture
 
         var request = new UpdateCategory.UpdateCategoryRequest(cat.Name, ShortDescription: "Short desc");
 
-        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, CancellationToken.None);
+        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.ShortDescription.Should().Be("Short desc");
@@ -106,7 +109,7 @@ public sealed class UpdateCategoryTests : DatabaseTestFixture
 
         var request = new UpdateCategory.UpdateCategoryRequest(cat.Name, "   ");
 
-        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, CancellationToken.None);
+        var result = await UpdateCategory.HandleAsync(cat.Id, request, DbContext, Cache, CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
         result.Value!.Description.Should().BeNull();

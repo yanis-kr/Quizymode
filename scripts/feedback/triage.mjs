@@ -45,17 +45,24 @@ export async function resolveAdminToken(env, fetchImpl = fetch) {
   return token;
 }
 
-async function feedback(token, method, path, data) {
-  const response = await fetch(api + path, {
+export async function feedback(token, method, path, data, fetchImpl = fetch) {
+  const response = await fetchImpl(api + path, {
     method,
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: data && JSON.stringify(data),
     redirect: 'error',
     signal: AbortSignal.timeout(30_000),
   });
-  if (!response.ok) throw new Error(`Feedback API ${method} returned HTTP ${response.status}.`);
+  if (!response.ok) {
+    // Only a known thank-you problem code is read from the body; nothing else from it reaches the message (#1030).
+    const problem = await response.json().catch(() => null);
+    const code = typeof problem?.title === 'string' && thankYouCode.test(problem.title) ? problem.title : undefined;
+    throw Object.assign(new Error(`Feedback API ${method} returned HTTP ${response.status}.`), { status: response.status, code });
+  }
   return response.json();
 }
+
+const thankYouCode = /^Admin\.Feedback\.ThankYou\.\w+$/;
 
 function gh(args, input) {
   const env = { ...process.env };
@@ -308,16 +315,37 @@ async function sendThankYou(deps, path, record, endpoint) {
   return postThankYou(deps, path, record, endpoint, { issueNumber: record.number, kind });
 }
 
+// 409 codes that prove nothing was sent by this request: the local record keeps its previous state (#1030).
+const keepPreviousOn409 = {
+  'Admin.Feedback.ThankYou.NotReviewed': 'The submission is not Reviewed on the server; nothing was sent.',
+  'Admin.Feedback.ThankYou.IssueMismatch': 'The server holds a thank-you for a different issue number; nothing was sent.',
+  'Admin.Feedback.ThankYou.ReconcileTooEarly': 'The send may still be in progress on the server. Reconcile again after 15 minutes.',
+  'Admin.Feedback.ThankYou.ReconcileRaced': 'The thank-you state changed on the server during the reconcile; nothing was sent. Check it and reconcile again.',
+};
+
 async function postThankYou(deps, path, record, endpoint, body) {
   // Persist intent first: a crash or lost response must not lead to an automatic resend.
+  const previous = record.thankYou;
   record.kind = body.kind;
   record.thankYou = { state: 'requested' };
   await saveRecord(path, record);
   let response;
   try {
     response = await deps.feedback('POST', endpoint + '/thank-you', body);
-  } catch {
-    // A thrown POST (including 409: in progress or uncertain on the server) is uncertain here too.
+  } catch (error) {
+    // A 409 names its reason in the problem code; nothing is retried automatically.
+    const code = error?.status === 409 ? error.code : undefined;
+    const keepMessage = code && keepPreviousOn409[code];
+    // NothingToReconcile never proves a delivery (the row may be Failed, unclaimed or for another issue; a row already
+    // Sent for this issue answers 200 AlreadySent instead), so it keeps the previous state for sent and resend alike.
+    const nothingToReconcile = code === 'Admin.Feedback.ThankYou.NothingToReconcile';
+    if (keepMessage || nothingToReconcile) {
+      if (previous === undefined) delete record.thankYou;
+      else record.thankYou = previous;
+      await saveRecord(path, record);
+      throw new Error(keepMessage ?? 'The server has no uncertain thank-you to reconcile; nothing was sent. Check its state before acting again.');
+    }
+    // NeedsReconcile, any other 409 and any other thrown POST are uncertain here.
     response = null;
   }
   const outcome = response?.outcome;

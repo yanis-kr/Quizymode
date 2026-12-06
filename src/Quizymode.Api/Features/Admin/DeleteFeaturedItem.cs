@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
@@ -23,9 +25,10 @@ public static class DeleteFeaturedItem
         private static async Task<IResult> Handler(
             Guid id,
             ApplicationDbContext db,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
-            Result result = await HandleAsync(id, db, cancellationToken);
+            Result result = await HandleAsync(id, db, cache, cancellationToken);
             return result.Match(
                 () => Results.NoContent(),
                 failure => failure.Error.Type == ErrorType.NotFound
@@ -37,6 +40,7 @@ public static class DeleteFeaturedItem
     public static async Task<Result> HandleAsync(
         Guid id,
         ApplicationDbContext db,
+        IMemoryCache cache,
         CancellationToken cancellationToken)
     {
         try
@@ -49,6 +53,7 @@ public static class DeleteFeaturedItem
 
             db.FeaturedItems.Remove(item);
             await db.SaveChangesAsync(cancellationToken);
+            PublicReadCache.InvalidateAll(cache);
             return Result.Success();
         }
         catch (Exception ex)

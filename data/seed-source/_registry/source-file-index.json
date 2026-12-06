@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T03:22:13.206037+00:00",
-  "totalItems": 14744,
+  "generatedAt": "2026-12-06T14:10:05.979520+00:00",
+  "totalItems": 14958,
   "files": [
     {
       "path": "data/seed-source/items/business/business.accounting.audit.json",
@@ -3587,6 +3587,38 @@
       "modifiedAt": "2026-04-30T07:58:56-05:00"
     },
     {
+      "path": "data/seed-source/items/languages/languages.hindi.core.json",
+      "category": "languages",
+      "nav1": "hindi",
+      "nav2": "core",
+      "itemCount": 100,
+      "modifiedAt": "2026-12-06T14:10:05.979520+00:00"
+    },
+    {
+      "path": "data/seed-source/items/languages/languages.hindi.devanagari.json",
+      "category": "languages",
+      "nav1": "hindi",
+      "nav2": "devanagari",
+      "itemCount": 40,
+      "modifiedAt": "2026-12-06T14:10:05.979520+00:00"
+    },
+    {
+      "path": "data/seed-source/items/languages/languages.hindi.idioms.json",
+      "category": "languages",
+      "nav1": "hindi",
+      "nav2": "idioms",
+      "itemCount": 20,
+      "modifiedAt": "2026-12-06T14:10:05.979520+00:00"
+    },
+    {
+      "path": "data/seed-source/items/languages/languages.hindi.phrases.json",
+      "category": "languages",
+      "nav1": "hindi",
+      "nav2": "phrases",
+      "itemCount": 60,
+      "modifiedAt": "2026-12-06T14:10:05.979520+00:00"
+    },
+    {
       "path": "data/seed-source/items/languages/languages.italian.core.001.json",
       "category": "languages",
       "nav1": "italian",
@@ -3696,14 +3728,6 @@
       "nav1": "japanese",
       "nav2": "phrases",
       "itemCount": 100,
-      "modifiedAt": "2026-04-30T07:58:56-05:00"
-    },
-    {
-      "path": "data/seed-source/items/languages/languages.korean.core.json",
-      "category": "languages",
-      "nav1": "korean",
-      "nav2": "core",
-      "itemCount": 6,
       "modifiedAt": "2026-04-30T07:58:56-05:00"
     },
     {

@@ -1,6 +1,8 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
@@ -39,13 +41,14 @@ public static class UpdateFeaturedItem
             Request request,
             IValidator<Request> validator,
             ApplicationDbContext db,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
             if (!validationResult.IsValid)
                 return Results.BadRequest(validationResult.Errors);
 
-            Result result = await HandleAsync(id, request, db, cancellationToken);
+            Result result = await HandleAsync(id, request, db, cache, cancellationToken);
             return result.Match(
                 () => Results.NoContent(),
                 failure => failure.Error.Type == ErrorType.NotFound
@@ -58,6 +61,7 @@ public static class UpdateFeaturedItem
         Guid id,
         Request request,
         ApplicationDbContext db,
+        IMemoryCache cache,
         CancellationToken cancellationToken)
     {
         try
@@ -75,6 +79,7 @@ public static class UpdateFeaturedItem
                 item.SortOrder = request.SortOrder.Value;
 
             await db.SaveChangesAsync(cancellationToken);
+            PublicReadCache.InvalidateAll(cache);
             return Result.Success();
         }
         catch (Exception ex)

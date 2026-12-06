@@ -121,10 +121,29 @@ unexpected status, or p95 above `--p95-ms` (default 1000). The report lists the 
 degraded step and abort reason. Exit: 0 all steps passed, 1 aborted, 2 rejected, 3 pre-flight failed.
 
 ```powershell
-./tests/performance/Run-PerfTest.ps1 --profile prod-stress --target https://container-service-1.g3tzw2psg9dm4.us-east-1.cs.amazonlightsail.com --allow-production-stress --run-id stress-20261205a --confirm-run-id stress-20261205a
+./tests/performance/Run-PerfTest.ps1 --profile prod-stress --target https://container-service-1.g3tzw2psg9dm4.us-east-1.cs.amazonlightsail.com --allow-production-stress --run-id stress-20261205a --confirm-run-id stress-20261205a --acknowledge-supabase-egress --egress-budget-mb 200
 ```
 
-Add `--validate-only` to check the guards without sending anything. Rehearse against a local API first by changing `--target`.
+Add `--validate-only` to check the guards without sending anything: it prints the planned request count, the byte budget and the
+egress note. Rehearse against a local API first by changing `--target`.
+
+### Supabase egress (Free plan)
+
+Production runs on the Supabase Free plan: 5 GB of egress per billing cycle. A project over quota can be restricted, and its
+requests then return HTTP 402, which takes the whole site down, not just the test. The 2026-12 cycle used about 5.6 GB (112%), with a
+daily peak near 1.1 GB, and prod-stress is the only high-volume production traffic (#1029).
+
+- A non-local target is rejected (exit 2, zero requests) unless both `--acknowledge-supabase-egress` and `--egress-budget-mb <1..500>`
+  are passed (MB = 1,000,000 bytes). No environment variable stands in for either. Local targets need neither.
+- The runner counts response bytes (status line, headers and body) per step and for the run. When the total reaches the budget it
+  aborts at once with reason `egress-budget` (the step is reported as `aborted`, not degraded). `summary.json` and `summary.md` show
+  bytes per step, pre-flight bytes and the total.
+- Client bytes only approximate Supabase egress: what the API reads from the database differs from what it returns to the client,
+  and Supabase counts database, pooler and storage egress separately. Treat the budget as a guard, not a measurement.
+- Before a run, open Supabase Dashboard, Usage, and check the cycle's egress so far and the days left. Do not run in the last week of
+  a cycle or when the cycle is already above about 60%. After the run, check Usage again and record both readings in FINDINGS.md.
+- Prefer non-production targets: the local Aspire stack (`--target https://localhost:8082`) or the runner-local `performance.yml`
+  workflow (which has no production option, AC 7.20.9). Use production only when the question needs production.
 
 ## Production guardrails (production is DISABLED)
 
@@ -137,8 +156,10 @@ Before enabling production, verify and then record each prerequisite: the accoun
 `AuditLogs:ExcludedEmails` (#977); synthetic traffic stays out of audience reports (ordinary-traffic control on an isolated
 stack); read-only production configuration evidence. Any Actions production path additionally needs a protected environment with
 maintainer approval and serialized dispatches. Unexpected 401/403, 429 or availability failures stop production traffic at once.
-The API now exposes the deployed version (#1007): every response of `GET /health` and `GET /alive` carries
-`X-Quizymode-Version` (major.minor.patch, no build metadata), including the startup gate's 503. That is the deployed-version
+The API now exposes the deployed version (#1007): every response of `GET /health` and `GET /alive` that passes
+the host filter carries `X-Quizymode-Version` (major.minor.patch, no build metadata), including the startup gate's 503. A request
+the host filter refuses (for example `/alive` on an unlisted host) gets 400 with no header, because the host check runs first
+(AC 7.12.13). That is the deployed-version
 probe a production run can use, but it is not wired into the launcher and production smoke stays disabled: the approved-origin
 list is still empty and enabling production remains the separate enablement work above.
 
