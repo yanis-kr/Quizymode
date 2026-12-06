@@ -29,5 +29,24 @@ describe("gamesApi", () => {
     const [, options] = mockGet.mock.calls[0];
     expect(options.params.has("scope")).toBe(false);
     expect(options.params.get("limit")).toBe("200");
+    expect(options.params.has("collection")).toBe(false);
+  });
+
+  it("getRoster sends one collection param per favorite collection after the scopes (#1018)", async () => {
+    const data = {
+      items: [],
+      scopes: [
+        { scope: "science", available: 1, returned: 1, status: "ok", excludedPictures: 0, collectionId: null, collectionName: null },
+        { scope: "c-1", available: 2, returned: 2, status: "ok", excludedPictures: 0, collectionId: "c-1", collectionName: "Capitals" },
+      ],
+    };
+    mockGet.mockResolvedValueOnce({ data });
+
+    const result = await gamesApi.getRoster(["science"], 200, ["c-1", "c-2"]);
+
+    expect(result).toEqual(data);
+    const [, options] = mockGet.mock.calls[0];
+    expect(options.params.getAll("scope")).toEqual(["science"]);
+    expect(options.params.getAll("collection")).toEqual(["c-1", "c-2"]);
   });
 });

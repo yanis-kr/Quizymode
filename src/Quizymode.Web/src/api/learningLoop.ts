@@ -1,3 +1,4 @@
+import { z } from "@/utils/zodConfig";
 import { apiClient } from "./client";
 import type { ItemImageReference, ItemResponse } from "@/types/api";
 
@@ -116,4 +117,15 @@ export const interestsApi = {
     (await apiClient.put<{ categories: string[] }>("/users/me/interests", { categories })).data.categories,
   popularCategories: async (): Promise<string[]> =>
     (await apiClient.get<{ categories: string[] }>("/home/popular-categories")).data.categories,
+};
+
+/** Favorite collections of the signed-in user (#1016, #1017); validated so a malformed response never becomes a list. */
+const favoriteCollectionsSchema = z.object({ collectionIds: z.array(z.string()) });
+
+export const favoriteCollectionsApi = {
+  get: async (): Promise<string[]> =>
+    favoriteCollectionsSchema.parse((await apiClient.get<unknown>("/users/me/favorite-collections")).data).collectionIds,
+  replace: async (collectionIds: string[]): Promise<string[]> =>
+    favoriteCollectionsSchema.parse((await apiClient.put<unknown>("/users/me/favorite-collections", { collectionIds })).data)
+      .collectionIds,
 };

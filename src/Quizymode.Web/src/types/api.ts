@@ -127,6 +127,10 @@ export interface GameRosterScope {
   status: "ok" | "empty";
   /** Visible picture questions in this scope that no game can use (#403). */
   excludedPictures?: number;
+  /** A collection scope's id (lowercase GUID, equal to `scope`); null or absent for topic scopes (#1018). */
+  collectionId?: string | null;
+  /** A collection scope's name when the caller can open it, otherwise null or absent (#1018). */
+  collectionName?: string | null;
 }
 
 export interface GameRosterResponse {

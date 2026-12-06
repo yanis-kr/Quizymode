@@ -3,6 +3,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
 import { INTERESTS_QUERY_KEY } from "@/features/interests/useInterests";
 import { claimLocalInterests } from "@/features/learningLoop/claimLocalInterests";
+import { claimLocalFavoriteCollections } from "@/features/learningLoop/claimLocalFavoriteCollections";
+import { FAVORITE_COLLECTIONS_QUERY_KEY } from "@/features/collections/useFavoriteCollections";
 import { claimLocalStudyPlans } from "@/features/studyPlans/claimLocalStudyPlans";
 import { claimLocalBookmarks } from "@/features/collections/claimLocalBookmarks";
 import { claimLocalReviewList } from "@/features/learningLoop/claimLocalReviewList";
@@ -39,6 +41,16 @@ export function GuestProgressClaim() {
         if (claimed) void queryClient.invalidateQueries({ queryKey: ["interests"] });
       })
       // A failed topic claim keeps the local copy for the next page session; it must not surface as an unhandled rejection.
+      .catch(() => undefined);
+    // Favorite collections saved while anonymous (#1017) merge the same way: seeded, then refetched; a failure keeps them local.
+    void queryClient
+      .cancelQueries({ queryKey: FAVORITE_COLLECTIONS_QUERY_KEY(userId) })
+      .then(() =>
+        claimLocalFavoriteCollections((merged) => queryClient.setQueryData(FAVORITE_COLLECTIONS_QUERY_KEY(userId), merged)),
+      )
+      .then((claimed) => {
+        if (claimed) void queryClient.invalidateQueries({ queryKey: ["favorite-collections"] });
+      })
       .catch(() => undefined);
     // Test-date plans made while anonymous (#364) are claimed in their own chain; plans refetch once both claims settle
     // (guest runs imported by run() count towards a plan's activity).

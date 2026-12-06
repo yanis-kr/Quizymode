@@ -58,3 +58,47 @@ describe("games startup collection (#1013)", () => {
     expect(gameContextId("survival", scope)).toBe("survival:collection:c-1");
   });
 });
+
+describe("saved topics plus favorite collections (#1018)", () => {
+  const ready = { status: "ready", collectionIds: ["C-2", "c-1"] } as const;
+  const startup = { status: "ready", collectionId: "s-1", name: "Starter" } as const;
+
+  it("resolves saved topics and favorite collections as one union", () => {
+    expect(resolveGameTopics(false, false, "ready", ["science", "history"], ready)).toEqual({
+      mode: "favorites",
+      topics: ["science", "history"],
+      collectionIds: ["c-2", "c-1"],
+    });
+    expect(resolveGameTopics(false, false, "ready", [], ready)).toEqual({ mode: "favorites", topics: [], collectionIds: ["c-2", "c-1"] });
+    expect(resolveGameTopics(false, false, "ready", ["science"], { status: "ready", collectionIds: [] })).toEqual({ mode: "topics", topics: ["science"] });
+  });
+
+  it("an explicit scope or ?all=1 ignores saved topics and favorite collections", () => {
+    expect(resolveGameTopics(true, false, "ready", ["science"], ready)).toEqual({ mode: "explicit" });
+    expect(resolveGameTopics(false, true, "ready", ["science"], ready)).toEqual({ mode: "all" });
+    expect(resolveGameTopics(false, true, "ready", [], { status: "loading", collectionIds: [] })).toEqual({ mode: "all" });
+  });
+
+  it("waits for favorites and never broadens when they fail to load", () => {
+    expect(resolveGameTopics(false, false, "ready", ["science"], { status: "loading", collectionIds: [] })).toEqual({ mode: "loading" });
+    expect(resolveGameTopics(false, false, "ready", [], { status: "error", collectionIds: [] })).toEqual({ mode: "error" });
+  });
+
+  it("never uses the startup collection when any topic or favorite collection is saved", () => {
+    const onlyCollection = resolveGameTopics(false, false, "ready", [], ready);
+    expect(applyStartupCollection(onlyCollection, startup)).toEqual(onlyCollection);
+    expect(applyStartupCollection(onlyCollection, { status: "pending" })).toEqual(onlyCollection);
+  });
+
+  it("keys bests as favorites:<sorted topics>|<sorted collection ids>, never collection:{id}", () => {
+    const key = gameScopeKey({ kind: "favorites", topics: ["science", "history"], collectionIds: ["c-2", "C-1"] });
+    expect(key).toBe("favorites:history,science|c-1,c-2");
+    expect(key).toBe(gameScopeKey({ kind: "favorites", topics: ["history", "science"], collectionIds: ["c-1", "c-2"] }));
+    const onlyCollection = gameScopeKey({ kind: "favorites", topics: [], collectionIds: ["c-1"] });
+    expect(onlyCollection).toBe("favorites:|c-1");
+    expect(onlyCollection).not.toBe(gameScopeKey({ kind: "collection", collectionId: "c-1" }));
+    expect(gameScopeKey({ kind: "topics", topics: ["science", "history"] })).toBe("topics:history,science");
+    expect(buildGamePath({ kind: "favorites", topics: [], collectionIds: ["c-1"], search: "" }, "survival")).toBe("/games/survival");
+    expect(gameContextId("survival", { kind: "favorites", topics: ["science"], collectionIds: ["c-1"] })).toBe("survival:favorites");
+  });
+});

@@ -4798,7 +4798,7 @@
           "Games"
         ],
         "summary": "Get a random roster of game-eligible items for one or more scopes",
-        "description": "Each `scope` is `category[/l1[/l2]]` (up to 10; none means every category). Items are filtered to the Games short-text rule in SQL before random sampling, then merged round-robin across scopes up to `limit`. Public items plus the caller's own when signed in. Unknown scopes report status `empty`.",
+        "description": "Each `scope` is `category[/l1[/l2]]` and each `collection` a collection id; up to 20 scopes and collections together, and none of either means every category. Items are filtered to the Games short-text rule in SQL before random sampling, then merged round-robin across topic scopes and then collection scopes up to `limit`. Public items plus the caller's own when signed in. Unknown scopes and missing, deleted or inaccessible collections report status `empty` (never 403); a collection scope carries `collectionId` and, when the caller can open it, `collectionName`.",
         "parameters": [
           {
             "name": "scope",
@@ -4812,6 +4812,13 @@
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/System.NullableOfSystem.Int32"
+            }
+          },
+          {
+            "name": "collection",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String[]"
             }
           }
         ],
@@ -16301,9 +16308,29 @@
           },
           "excludedPictures": {
             "$ref": "#/components/schemas/System.Int32"
+          },
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "collectionName": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
           }
         },
-        "description": "One requested scope: its eligible count, how many of those made it into the roster, ok/empty status, and how many\nvisible picture questions in scope are not playable as games (#403)."
+        "description": "One requested scope: its eligible count, how many of those made it into the roster, ok/empty status, and how many\nvisible picture questions in scope are not playable as games (#403). A collection scope (#1018) has\n`Scope` and `CollectionId` set to the collection id, and `CollectionName` only when the caller can open it."
       },
       "Quizymode.Api.Features.Games.GetStartup.GetGamesStartup.Response": {
         "required": [
