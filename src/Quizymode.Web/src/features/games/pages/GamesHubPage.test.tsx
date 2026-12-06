@@ -20,7 +20,10 @@ const { mockAuth } = vi.hoisted(() => ({
 }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => mockAuth }));
 
-vi.mock("@/api/learningLoop", () => ({ interestsApi: { get: vi.fn(), replace: vi.fn() } }));
+vi.mock("@/api/learningLoop", () => ({
+  interestsApi: { get: vi.fn(), replace: vi.fn() },
+  favoriteCollectionsApi: { get: vi.fn(async () => []), replace: vi.fn() },
+}));
 vi.mock("@/api/items", () => ({ itemsApi: { getRandom: vi.fn(), getById: vi.fn() } }));
 vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));

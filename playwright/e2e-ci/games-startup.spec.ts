@@ -115,7 +115,7 @@ test.describe("Games startup collection (#1013)", () => {
 
     const block = page.getByRole("region", { name: "Make it yours" });
     await expect(block.getByText("Like this mix? Pick your favorite topics.")).toBeVisible();
-    await expect(block.getByRole("link", { name: "Browse collections" })).toHaveAttribute("href", "/collections");
+    await expect(block.getByRole("link", { name: "Favorite collections" })).toHaveAttribute("href", "/collections");
     await block.getByRole("button", { name: "Choose topics" }).click();
     const dialog = page.getByRole("dialog", { name: "My topics" });
     await dialog.getByText("Geography", { exact: true }).click();

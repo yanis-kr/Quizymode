@@ -54,12 +54,77 @@ public sealed class GameRosterHttpTests(PostgresContainerFixture fixture) : ICla
     [InlineData("/games/roster?scope=a/b/c/d")]
     [InlineData("/games/roster?scope=a//c")]
     [InlineData("/games/roster?scope=")]
-    [InlineData("/games/roster?scope=a&scope=b&scope=c&scope=d&scope=e&scope=f&scope=g&scope=h&scope=i&scope=j&scope=k")]
+    [InlineData("/games/roster?collection=not-a-guid")]
+    [InlineData("/games/roster?scope=a&collection=12345")]
+    [InlineData("/games/roster?collection=")]
     public async Task InvalidRequests_Return400(string url)
     {
         await using JwtHttpTestHost host = await StartAsync();
 
         await GetJsonAsync(host, url, null, HttpStatusCode.BadRequest);
+    }
+
+    private static string ScopeQuery(int topics, int collections) =>
+        "/games/roster?" + string.Join('&',
+            Enumerable.Range(0, topics).Select(i => $"scope=cat{i}")
+                .Concat(Enumerable.Range(0, collections).Select(_ => $"collection={Guid.NewGuid()}")));
+
+    [SkippableTheory]
+    [InlineData(20, 0)]
+    [InlineData(10, 10)]
+    [InlineData(0, 20)]
+    public async Task TwentyScopesAndCollectionsTogether_AreAccepted(int topics, int collections)
+    {
+        await using JwtHttpTestHost host = await StartAsync();
+
+        JsonElement body = await GetJsonAsync(host, ScopeQuery(topics, collections), null, HttpStatusCode.OK);
+
+        body.GetProperty("scopes").GetArrayLength().Should().Be(topics + collections);
+    }
+
+    [SkippableTheory]
+    [InlineData(21, 0)]
+    [InlineData(10, 11)]
+    [InlineData(0, 21)]
+    public async Task TwentyOneScopesAndCollectionsTogether_Return400(int topics, int collections)
+    {
+        await using JwtHttpTestHost host = await StartAsync();
+
+        await GetJsonAsync(host, ScopeQuery(topics, collections), null, HttpStatusCode.BadRequest);
+    }
+
+    [SkippableFact]
+    public async Task Anonymous_PublicCollection_ReturnsItsItemsWithIdAndName_PrivateCollectionIsEmptyNot403()
+    {
+        await using JwtHttpTestHost host = await StartAsync();
+        Collection publicCollection;
+        Collection privateCollection;
+        Item inPublic;
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            Category category = VisibilitySeed.AddCategory(db);
+            publicCollection = VisibilitySeed.AddCollection(db, "someone", true);
+            privateCollection = VisibilitySeed.AddCollection(db, "someone", false);
+            inPublic = VisibilitySeed.AddItem(db, category, "someone", false);
+            VisibilitySeed.Link(db, publicCollection, inPublic);
+            VisibilitySeed.Link(db, privateCollection, VisibilitySeed.AddItem(db, category, "someone", false));
+            await db.SaveChangesAsync();
+        }
+
+        JsonElement body = await GetJsonAsync(
+            host, $"/games/roster?collection={publicCollection.Id}&collection={privateCollection.Id}", null, HttpStatusCode.OK);
+
+        ItemIds(body).Should().BeEquivalentTo([inPublic.Id.ToString()]);
+        JsonElement[] scopes = body.GetProperty("scopes").EnumerateArray().ToArray();
+        scopes.Should().HaveCount(2);
+        scopes[0].GetProperty("scope").GetString().Should().Be(publicCollection.Id.ToString());
+        scopes[0].GetProperty("collectionId").GetString().Should().Be(publicCollection.Id.ToString());
+        scopes[0].GetProperty("collectionName").GetString().Should().Be(publicCollection.Name);
+        scopes[0].GetProperty("status").GetString().Should().Be("ok");
+        scopes[1].GetProperty("collectionId").GetString().Should().Be(privateCollection.Id.ToString());
+        scopes[1].GetProperty("collectionName").ValueKind.Should().Be(JsonValueKind.Null);
+        scopes[1].GetProperty("status").GetString().Should().Be("empty");
+        scopes[1].GetProperty("available").GetInt32().Should().Be(0);
     }
 
     [SkippableFact]

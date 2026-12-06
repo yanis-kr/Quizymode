@@ -27,11 +27,12 @@ describe("GameFinishCard Make it yours (#1013)", () => {
   beforeEach(() => installMemoryLocalStorage());
   afterEach(() => cleanup());
 
-  it("offers Choose topics and Browse collections after a startup-collection game", () => {
+  it("offers Choose topics and Favorite collections (to Browse collections, #1017) after a startup-collection game", () => {
     const open = renderCard(true);
     expect(screen.getByRole("heading", { name: "Make it yours" })).toBeInTheDocument();
     expect(screen.getByText("Like this mix? Pick your favorite topics.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Browse collections" })).toHaveAttribute("href", "/collections");
+    expect(screen.getByRole("link", { name: "Favorite collections" })).toHaveAttribute("href", "/collections");
+    expect(screen.getByText("Open a collection and choose Add to favorites.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Choose topics" }));
     expect(open).toHaveBeenCalledTimes(1);
   });
@@ -46,6 +47,6 @@ describe("GameFinishCard Make it yours (#1013)", () => {
     writeLocalInterests(["science"]);
     renderCard(true);
     expect(screen.queryByText("Make it yours")).toBeNull();
-    expect(screen.queryByRole("link", { name: "Browse collections" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Favorite collections" })).toBeNull();
   });
 });

@@ -3,16 +3,21 @@ import { render as rtlRender, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
 import { INTERESTS_QUERY_KEY } from "@/features/interests/useInterests";
+import { FAVORITE_COLLECTIONS_QUERY_KEY } from "@/features/collections/useFavoriteCollections";
 import { GuestProgressClaim } from "./GuestProgressClaim";
 
-const { mockClaim, mockAuth, mockClaimInterests, mockClaimPlans } = vi.hoisted(() => ({
+const { mockClaim, mockAuth, mockClaimInterests, mockClaimPlans, mockClaimFavorites } = vi.hoisted(() => ({
   mockClaim: vi.fn(),
+  mockClaimFavorites: vi.fn(),
   mockClaimPlans: vi.fn(),
   mockAuth: vi.fn(),
   mockClaimInterests: vi.fn(),
 }));
 vi.mock("./claimGuestProgress", () => ({ claimGuestProgress: mockClaim }));
 vi.mock("@/features/learningLoop/claimLocalInterests", () => ({ claimLocalInterests: mockClaimInterests }));
+vi.mock("@/features/learningLoop/claimLocalFavoriteCollections", () => ({
+  claimLocalFavoriteCollections: mockClaimFavorites,
+}));
 vi.mock("@/features/studyPlans/claimLocalStudyPlans", () => ({ claimLocalStudyPlans: mockClaimPlans }));
 
 let queryClient: QueryClient;
@@ -25,6 +30,7 @@ describe("GuestProgressClaim", () => {
     queryClient = new QueryClient();
     mockClaimInterests.mockResolvedValue(false);
     mockClaimPlans.mockResolvedValue(false);
+    mockClaimFavorites.mockResolvedValue(false);
     mockAuth.mockReturnValue({ isAuthenticated: true, isLoading: false, userId: "user-1" });
   });
 
@@ -68,6 +74,30 @@ describe("GuestProgressClaim", () => {
 
     await waitFor(() => expect(invalidate).toHaveBeenCalledWith({ queryKey: ["interests"] }));
     expect(queryClient.getQueryData(INTERESTS_QUERY_KEY("user-1"))).toEqual(["history", "trivia"]);
+  });
+
+  it("#1017: a successful favorite collections claim seeds its cache with the merged list and refetches it", async () => {
+    mockClaim.mockResolvedValue({ status: "none" });
+    const merged = ["11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"];
+    mockClaimFavorites.mockImplementation(async (onMerged: (ids: string[]) => void) => {
+      onMerged(merged);
+      return true;
+    });
+    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+    render(<GuestProgressClaim />);
+
+    await waitFor(() => expect(invalidate).toHaveBeenCalledWith({ queryKey: ["favorite-collections"] }));
+    expect(queryClient.getQueryData(FAVORITE_COLLECTIONS_QUERY_KEY("user-1"))).toEqual(merged);
+  });
+
+  it("#1017: a failed favorite collections claim leaves its cache alone", async () => {
+    mockClaim.mockResolvedValue({ status: "none" });
+    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+    render(<GuestProgressClaim />);
+
+    await waitFor(() => expect(mockClaimFavorites).toHaveBeenCalledTimes(1));
+    expect(invalidate).not.toHaveBeenCalledWith({ queryKey: ["favorite-collections"] });
+    expect(queryClient.getQueryData(FAVORITE_COLLECTIONS_QUERY_KEY("user-1"))).toBeUndefined();
   });
 
   it("#382: a failed topics claim leaves the interests cache alone", async () => {
