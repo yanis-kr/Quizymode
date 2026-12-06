@@ -10,7 +10,7 @@ import type { Page, Route } from "@playwright/test";
 const STARTUP = { collectionId: "44444444-4444-4444-8444-444444444444", name: "E2E Starter Mix" };
 
 const keyword = (name: string) => ({ id: `kw-${name}`, name, isPrivate: false });
-/** Category and keywords per item: item 1 is a flag, 2 a funny expression, 3 an aha moment, the rest plain geography. */
+/** Category and keywords per item: item 1 is a flag, 2 a funny expression, 3 an aha moment, the rest plain science, so only item 1 can fill the geography slot. */
 const SLOT_TAGS: Record<number, { category: string; keywords: ReturnType<typeof keyword>[] }> = {
   1: { category: "geography", keywords: [keyword("flags"), keyword("colors")] },
   2: { category: "languages", keywords: [keyword("french"), keyword("idioms"), keyword("funny")] },
@@ -19,7 +19,7 @@ const SLOT_TAGS: Record<number, { category: string; keywords: ReturnType<typeof 
 
 const items = Array.from({ length: 8 }, (_, index) => ({
   id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
-  category: SLOT_TAGS[index + 1]?.category ?? "geography",
+  category: SLOT_TAGS[index + 1]?.category ?? "science",
   isPrivate: false,
   question: `Which city is the capital of country ${index + 1}?`,
   correctAnswer: `City ${index + 1}`,
