@@ -2826,6 +2826,37 @@ namespace Quizymode.Api.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
+            modelBuilder.Entity("Quizymode.Api.Shared.Models.UserFavoriteCollection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<Guid>("CollectionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CollectionId");
+
+                    b.HasIndex("UserId", "CollectionId")
+                        .IsUnique();
+
+                    b.ToTable("UserFavoriteCollections", (string)null);
+                });
+
             modelBuilder.Entity("Quizymode.Api.Shared.Models.UserInterest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3127,6 +3158,15 @@ namespace Quizymode.Api.Migrations
                     b.HasOne("Quizymode.Api.Shared.Models.StudySession", null)
                         .WithMany("MissedItems")
                         .HasForeignKey("StudySessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Quizymode.Api.Shared.Models.UserFavoriteCollection", b =>
+                {
+                    b.HasOne("Quizymode.Api.Shared.Models.Collection", null)
+                        .WithMany()
+                        .HasForeignKey("CollectionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

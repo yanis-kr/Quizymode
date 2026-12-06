@@ -101,6 +101,8 @@ public sealed class ApplicationDbContext : DbContext
 
     public DbSet<UserInterest> UserInterests => Set<UserInterest>();
 
+    public DbSet<UserFavoriteCollection> UserFavoriteCollections => Set<UserFavoriteCollection>();
+
     public DbSet<StudyPlan> StudyPlans => Set<StudyPlan>();
 
     internal DbSet<MediaIngressAttempt> MediaIngressAttempts => Set<MediaIngressAttempt>();
