@@ -6,6 +6,8 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import { starterApi } from "@/api/starter";
+import { gamesApi } from "@/api/games";
+import { collectionsApi } from "@/api/collections";
 import { recordAuthenticatedCompletion } from "@/features/studySessions/recordStudySession";
 import { trackEventOnce } from "@/features/analytics/analyticsEvents";
 import {
@@ -16,7 +18,7 @@ import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
 import StarterQuizPage from "./StarterQuizPage";
 import { readStarterSeen } from "./starterSeen";
 import { STARTER_RUN_STORAGE_KEY as STORAGE_KEY } from "./starterRunStorage";
-import { fullPool } from "./starterTestUtils";
+import { fullPool, guid } from "./starterTestUtils";
 
 const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: false, userId: null as string | null } }));
 
@@ -27,6 +29,8 @@ vi.mock("@/api/starter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/starter")>()),
   starterApi: { getPool: vi.fn() },
 }));
+vi.mock("@/api/games", () => ({ gamesApi: { getStartup: vi.fn() } }));
+vi.mock("@/api/collections", () => ({ collectionsApi: { getItems: vi.fn() } }));
 vi.mock("@/features/studySessions/recordStudySession", () => ({
   recordAuthenticatedCompletion: vi.fn().mockResolvedValue(true),
   saveStudySession: vi.fn().mockResolvedValue(true),
@@ -88,6 +92,34 @@ describe("StarterQuizPage", () => {
     resetGuestHistoryMemoryForTests();
     auth.value = { isAuthenticated: false, isLoading: false, userId: null };
     vi.mocked(starterApi.getPool).mockResolvedValue({ version: "v1", items: pool });
+    // No startup collection by default, so the starter-pool fallback is exercised.
+    vi.mocked(gamesApi.getStartup).mockResolvedValue(null);
+  });
+
+  it("AC 3.0.2 plays five questions from the startup collection with geography, funny and aha, and no Gen AI", async () => {
+    const ids: Record<string, number> = { geo: 1, funny: 2, aha: 3, other1: 4, other2: 5 };
+    const make = (name: string, category: string, keyword: string) => ({
+      ...pool[0]!.item,
+      id: guid(ids[name]!),
+      category,
+      question: `Collection ${name}`,
+      correctAnswer: `Right ${name}`,
+      incorrectAnswers: [`Wrong ${name}`],
+      keywords: [{ id: `k-${name}`, name: keyword, isPrivate: false }],
+    });
+    const items = [
+      make("geo", "geography", "flags"),
+      make("funny", "languages", "funny"),
+      make("aha", "trivia", "aha-moments"),
+      ...[1, 2].map((n) => make(`other${n}`, "trivia", "general")),
+    ];
+    vi.mocked(gamesApi.getStartup).mockResolvedValue({ collectionId: "c1", name: "Starter" });
+    vi.mocked(collectionsApi.getItems).mockResolvedValue({ items } as never);
+    renderPage();
+    await finishRun();
+
+    expect([...readStarterSeen()].sort()).toEqual([1, 2, 3, 4, 5].map(guid));
+    expect(screen.queryByText(/Gen AI|AI questions/)).not.toBeInTheDocument();
   });
 
   it("AC 3.0.35 has exactly one h1 while loading, on the question view, and on the results view", async () => {

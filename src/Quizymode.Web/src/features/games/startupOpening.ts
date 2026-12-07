@@ -4,16 +4,16 @@ import type { ItemResponse } from "@/types/api";
 /** Questions in the opening mix of a Games startup visit. */
 export const STARTUP_OPENING_SIZE = 5;
 
-type OpeningType = "geography" | "funny" | "aha";
+export type OpeningType = "geography" | "funny" | "aha";
 
 /** Classifies by existing metadata, case-insensitively: category `geography`, keyword `funny`, keyword `aha-moments`. */
-function isOfType(item: ItemResponse, type: OpeningType): boolean {
+export function isOfType(item: ItemResponse, type: OpeningType): boolean {
   if (type === "geography") return (item.category ?? "").trim().toLowerCase() === "geography";
   const keyword: string = type === "funny" ? "funny" : "aha-moments";
   return (item.keywords ?? []).some((entry) => (entry.name ?? "").trim().toLowerCase() === keyword);
 }
 
-const OPENING_TYPES: readonly OpeningType[] = ["geography", "funny", "aha"];
+export const OPENING_TYPES: readonly OpeningType[] = ["geography", "funny", "aha"];
 
 /**
  * Item ids for the opening of a startup run (AC 3.20.47-3.20.49): one random geography/flag, one funny and one aha item

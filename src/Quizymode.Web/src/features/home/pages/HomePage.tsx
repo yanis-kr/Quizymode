@@ -374,7 +374,7 @@ const HomePage = () => {
                 </h1>
                 {!focused && (
                   <p className="mt-1.5 max-w-2xl text-xs leading-5 text-on-panel-muted lg:text-sm">
-                    Five quick questions, from flags to space to AI. Then pick what to explore next.
+                    Five quick questions, from flags to brain teasers. Then pick what to explore next.
                   </p>
                 )}
                 {!isAuthenticated && <p className="mt-1 text-xs font-semibold text-sky-ink">No account needed.</p>}
