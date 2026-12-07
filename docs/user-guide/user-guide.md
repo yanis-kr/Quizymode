@@ -20,7 +20,7 @@ _Screenshots are captured from the live site and published to [GitHub Pages](htt
 
 ### Home
 
-The home page is the main entry point for Quizymode. Its primary action starts a five-question quiz of quick questions from flags to space to AI, with no account or intermediate page; after each answer a short "Did you know?" card appears, and at the end you can pick what to explore next. Category cards remain available immediately, while featured topics and recently added public collections add more ways to browse when those services are available. The footer provides access to the User Guide, Feedback, Categories Map, and About from anywhere in the app.
+The home page is the main entry point for Quizymode. Its primary action starts a five-question quiz of quick questions from flags to brain teasers, with no account or intermediate page; after each answer a short "Did you know?" card appears, and at the end you can pick what to explore next. Category cards remain available immediately, while featured topics and recently added public collections add more ways to browse when those services are available. The footer provides access to the User Guide, Feedback, Categories Map, and About from anywhere in the app.
 
 ![Home](https://yanis-kr.github.io/Quizymode/assets/dark/desktop/01.home.png "Home")
 

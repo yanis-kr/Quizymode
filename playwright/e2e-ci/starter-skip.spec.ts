@@ -1,7 +1,7 @@
 import { test, expect } from "../fixtures";
 import type { Page, Route } from "@playwright/test";
 
-const entries = ["flags", "genai", "space", "animals", "food"].map((world, index) => ({
+const entries = ["flags", "places", "space", "animals", "food"].map((world, index) => ({
   world,
   wowLine: `A fact about ${world}.`,
   item: {

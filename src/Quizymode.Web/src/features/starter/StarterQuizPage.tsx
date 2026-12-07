@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SEO } from "@/components/SEO";
+import { collectionsApi } from "@/api/collections";
+import { gamesApi } from "@/api/games";
 import { STARTER_POOL_QUERY_KEY, starterApi, type StarterPoolEntry } from "@/api/starter";
 import { useAuth } from "@/contexts/AuthContext";
 import { HOME_SAMPLE_COLLECTION_ID, HOME_SAMPLE_COLLECTION_NAME } from "@/features/home/homePageData";
@@ -14,6 +16,7 @@ import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { FixedSetQuiz } from "@/features/learningLoop/FixedSetQuiz";
 import { buildCollectionStudyPath } from "@/utils/collectionPath";
 import { composeStarterRun, STARTER_RUN_SIZE } from "./composeStarterRun";
+import { composeCollectionRun, toStarterEntry } from "./composeCollectionRun";
 import { readStarterSeen, markStarterSeen } from "./starterSeen";
 import { clearStoredStarterRun, readStoredStarterRun, writeStoredStarterRun, type StoredStarterRun } from "./starterRunStorage";
 import { StarterEndCards } from "./StarterEndCards";
@@ -24,10 +27,21 @@ const GIVE_UP_MS = 8000;
 /** Run history keeps no browsable source (the five questions are a random mix, AC 3.0.29): a non-GUID collection id has none. */
 const STARTER_HISTORY_SCOPE = { kind: "collection", collectionId: "starter" } as const;
 
+/** The startup collection's questions, or null when none is set or it cannot be read (the starter pool is used then). */
+async function loadStartupItems() {
+  try {
+    const startup = await gamesApi.getStartup();
+    if (!startup) return null;
+    return (await collectionsApi.getItems(startup.collectionId, true)).items;
+  } catch {
+    return null;
+  }
+}
+
 /**
- * /start (#462, AC 3.0.2): a five-question quiz composed in the browser from the seed-managed starter pool, with a short
- * "did you know" card after each answer and explore-next cards at the end. Any problem with the pool (request failure,
- * invalid body, fewer than five usable questions, or more than 8 seconds) sends the visitor to the legacy quick quiz.
+ * /start (#462, #1033, AC 3.0.2): a five-question quiz from the admin-chosen startup collection, with a short "did you
+ * know" card after each answer and explore-next cards at the end. When that collection is not usable the run comes from
+ * the seed-managed starter pool; when that fails too (or after 8 seconds) the visitor gets the legacy quick quiz.
  */
 const StarterQuizPage = () => {
   const navigate = useNavigate();
@@ -47,23 +61,39 @@ const StarterQuizPage = () => {
     staleTime: 5 * 60 * 1000,
   });
 
+  const startupQuery = useQuery({
+    queryKey: ["starter-startup-items"],
+    queryFn: loadStartupItems,
+    retry: 0,
+    staleTime: 5 * 60 * 1000,
+  });
+
   // Reads the seen list when the run is composed, so a new run avoids what the last one showed.
   const run = useMemo((): StarterPoolEntry[] | null => {
-    if (!query.data) return null;
+    // Both sources must have settled, so the source and the fact lines do not change under a run.
+    if (startupQuery.isPending || query.isPending) return null;
+    const pool = query.data ?? null;
+    const items = startupQuery.data ?? [];
     if (storedRun && nonce === storedRun.nonce) {
-      const byId = new Map(query.data.items.map((entry) => [entry.item.id, entry] as const));
+      const byId = new Map<string, StarterPoolEntry>([
+        ...(pool?.items ?? []).map((entry) => [entry.item.id, entry] as const),
+        ...items.map((item) => [item.id, toStarterEntry(item, pool)] as const),
+      ]);
       const restored = storedRun.itemIds.map((id) => byId.get(id)).filter((entry): entry is StarterPoolEntry => Boolean(entry));
       if (restored.length === STARTER_RUN_SIZE) return restored;
     }
-    return composeStarterRun(query.data.items, readStarterSeen(), nonce);
-  }, [query.data, nonce, storedRun]);
+    const seen = readStarterSeen();
+    const fromCollection = composeCollectionRun(items, seen, nonce, pool);
+    if (fromCollection.length === STARTER_RUN_SIZE) return fromCollection;
+    return pool ? composeStarterRun(pool.items, seen, nonce) : [];
+  }, [startupQuery.isPending, startupQuery.data, query.isPending, query.data, nonce, storedRun]);
 
   useEffect(() => {
     if (!run || run.length < STARTER_RUN_SIZE) return;
     writeStoredStarterRun({ nonce, itemIds: run.map((entry) => entry.item.id) });
   }, [run, nonce]);
 
-  const fallbackNeeded = query.isError || (run !== null && run.length < STARTER_RUN_SIZE);
+  const fallbackNeeded = run !== null && run.length < STARTER_RUN_SIZE;
   useEffect(() => {
     if (!fallbackNeeded || fallenBack.current) return;
     fallenBack.current = true;
@@ -135,7 +165,7 @@ const StarterQuizPage = () => {
     <>
       <SEO
         title="Play a 5-question quiz"
-        description="Five quick questions, from flags to space to AI. Then pick what to explore next."
+        description="Five quick questions, from flags to brain teasers. Then pick what to explore next."
         canonical="https://www.quizymode.com/start"
         noindex
       />

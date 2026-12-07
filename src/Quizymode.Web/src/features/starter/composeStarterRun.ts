@@ -21,9 +21,10 @@ function seededRandom(seed: string): () => number {
 }
 
 /**
- * Composes a five-question starter run from the pool (#462, AC 3.0.2): question 1 is a flag with a picture when one
- * exists, one question is Gen AI, and the rest come from other distinct worlds; when the pool allows, a second picture question replaces the last other-world pick. Items never shown before come first,
- * then the least recently shown. Worlds the web app does not know are skipped. Returns [] when fewer than five usable
+ * Composes the fallback five-question run from the starter pool (#462, AC 3.0.2), used when the startup collection is
+ * not usable: question 1 is a flag with a picture when one exists, Gen AI is never included (#1033), and the rest come
+ * from other distinct worlds; when the pool allows, a second picture question replaces the last other-world pick. Items never shown before come first,
+ * then the least recently shown. Worlds the web app does not know are skipped, as is `genai`. Returns [] when fewer than five usable
  * items exist, so the caller can fall back to the legacy quick quiz.
  */
 export function composeStarterRun(pool: StarterPoolEntry[], seenIds: string[], seed: string): StarterPoolEntry[] {
@@ -34,7 +35,7 @@ export function composeStarterRun(pool: StarterPoolEntry[], seenIds: string[], s
   const usable: StarterPoolEntry[] = [];
   const knownIds = new Set<string>();
   for (const entry of pool) {
-    if (!getStarterWorld(entry.world) || knownIds.has(entry.item.id)) continue;
+    if (entry.world === "genai" || !getStarterWorld(entry.world) || knownIds.has(entry.item.id)) continue;
     knownIds.add(entry.item.id);
     usable.push(entry);
   }
@@ -60,7 +61,6 @@ export function composeStarterRun(pool: StarterPoolEntry[], seenIds: string[], s
   const flags = byWorld.get("flags") ?? [];
   const pictureFlags = flags.filter((entry) => Boolean(entry.item.questionImage));
   take(bestOf(pictureFlags.length > 0 ? pictureFlags : flags));
-  take(bestOf(byWorld.get("genai") ?? []));
 
   // Other distinct worlds: the ones holding the least recently shown item first.
   const otherWorlds = withJitter(
@@ -80,14 +80,14 @@ export function composeStarterRun(pool: StarterPoolEntry[], seenIds: string[], s
     }
   }
 
-  // Pictures (#650): when fewer than two picked items have one, the last other-world pick (never the Gen AI pick and
-  // never the opening flag) is swapped for the best remaining picture item, so a run can show two picture questions.
+  // Pictures (#650): when fewer than two picked items have one, the last other-world pick (never the
+  // opening flag) is swapped for the best remaining picture item, so a run can show two picture questions.
   const hasPicture = (entry: StarterPoolEntry): boolean => Boolean(entry.item.questionImage);
   if (chosen.length === STARTER_RUN_SIZE && chosen.filter(hasPicture).length < 2) {
     const extraPicture = bestOf(usable.filter((entry) => hasPicture(entry) && !chosen.includes(entry)));
     let replaceAt = -1;
     for (let i = chosen.length - 1; i > 0; i -= 1) {
-      if (chosen[i]!.world !== "genai" && !hasPicture(chosen[i]!)) {
+      if (!hasPicture(chosen[i]!)) {
         replaceAt = i;
         break;
       }
@@ -96,18 +96,21 @@ export function composeStarterRun(pool: StarterPoolEntry[], seenIds: string[], s
     if (extraPicture && replaceAt > 0 && rankOf(extraPicture) <= rankOf(chosen[replaceAt]!)) chosen[replaceAt] = extraPicture;
   }
 
-  // The first pick stays first (the flag hook); the rest are shuffled so Gen AI is not always second.
+  // The first pick stays first (the flag hook); the rest are shuffled.
   const [first, ...rest] = chosen;
   const shuffled = withJitter(rest, () => 0);
   return first ? [first, ...shuffled] : [];
 }
 
-/** Up to three distinct world ids for the end cards, in run order (so a flag question puts Flags first). */
+/** Cards shown when the run's own questions map to fewer than three worlds, in preference order. Never Gen AI. */
+const DEFAULT_EXPLORE_WORLDS: readonly string[] = ["flags", "space", "animals", "food", "time", "body", "places"];
+
+/** Three distinct world ids for the end cards: the run's worlds in run order, topped up with defaults. Never Gen AI. */
 export function pickExploreWorlds(run: StarterPoolEntry[], count = 3): string[] {
   const worlds: string[] = [];
-  for (const entry of run) {
-    if (!worlds.includes(entry.world)) worlds.push(entry.world);
+  for (const id of [...run.map((entry) => entry.world), ...DEFAULT_EXPLORE_WORLDS]) {
     if (worlds.length === count) break;
+    if (id !== "genai" && getStarterWorld(id) && !worlds.includes(id)) worlds.push(id);
   }
   return worlds;
 }
