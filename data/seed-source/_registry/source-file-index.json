@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T21:32:09.582821+00:00",
-  "totalItems": 14964,
+  "generatedAt": "2026-12-08T14:34:17.200987+00:00",
+  "totalItems": 14984,
   "files": [
     {
       "path": "data/seed-source/items/business/business.accounting.audit.json",
@@ -6567,8 +6567,8 @@
       "category": "trivia",
       "nav1": "brain-teasers",
       "nav2": "aha-moments",
-      "itemCount": 83,
-      "modifiedAt": "2026-12-06T21:32:09.582821+00:00"
+      "itemCount": 103,
+      "modifiedAt": "2026-12-08T14:34:17.200987+00:00"
     },
     {
       "path": "data/seed-source/items/trivia/trivia.brands.companies.json",

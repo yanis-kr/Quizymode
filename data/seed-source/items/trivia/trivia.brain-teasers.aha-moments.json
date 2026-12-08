@@ -664,17 +664,18 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "Researchers in Botswana painted large eyes on the rumps of some cattle. What were they trying to prevent?",
-    "correctAnswer": "Lions and leopards attacking them",
+    "question": "Why did Botswana researchers paint large eyes on the rear ends of cows?",
+    "correctAnswer": "To deter ambush predators",
     "incorrectAnswers": [
-      "Cattle straying from the herd at night",
-      "Biting flies landing on their backs",
-      "Calves losing sight of their mothers"
+      "To track cows by drone",
+      "To keep calves following",
+      "To deter cattle thieves"
     ],
-    "explanation": "Ambush predators rely on surprise. In a field study, cattle with painted eyespots on their rumps survived attacks better, as if lions and leopards felt they had been spotted.",
+    "explanation": "Cattle with painted eyespots survived better against lions and leopards. A predator that relies on surprise may behave as if it has already been seen.",
     "keywords": [
       "chkg",
       "animals",
+      "botswana",
       "conservation"
     ],
     "source": "https://www.nature.com/articles/s42003-020-01156-0"
@@ -684,20 +685,21 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "Why did scientists glue tiny stilts onto the legs of desert ants?",
-    "correctAnswer": "To test how ants measure distance",
+    "question": "Why did scientists attach tiny stilts to the legs of desert ants?",
+    "correctAnswer": "To test step counting",
     "incorrectAnswers": [
-      "To lift them off the scorching sand",
-      "To see whether they could carry more",
-      "To mark which ants had left the nest"
+      "To keep them off hot sand",
+      "To test load carrying",
+      "To track them from above"
     ],
-    "explanation": "Ants on stilts overshot their nest, while ants with shortened legs stopped short of it. The ants were finding their way home partly by counting their steps.",
+    "explanation": "Ants given longer legs after reaching food walked too far on the way home. Their sense of distance depends on counting strides of a familiar length.",
     "keywords": [
       "chkg",
       "animals",
-      "experiments"
+      "experiments",
+      "navigation"
     ],
-    "source": "https://en.wikipedia.org/wiki/Cataglyphis_fortis"
+    "source": "https://pubmed.ncbi.nlm.nih.gov/16809544/"
   },
   {
     "itemId": "88624db1-755f-4e17-a227-9309628deda4",
@@ -904,17 +906,18 @@
     "category": "trivia",
     "navigationKeyword1": "brain-teasers",
     "navigationKeyword2": "aha-moments",
-    "question": "Japanese train drivers point at signals and call out their status, even when alone in the cab. Why?",
-    "correctAnswer": "It cuts errors in routine checks",
+    "question": "Why do Japanese train drivers point at signals and say what they see?",
+    "correctAnswer": "To reduce human error",
     "incorrectAnswers": [
-      "It is recorded by the control room",
-      "It reassures watching passengers",
-      "It is a ritual for good luck"
+      "To alert the passengers",
+      "To report to control",
+      "To honour an old ritual"
     ],
-    "explanation": "Known as pointing and calling, the habit makes crews confirm each item both visually and aloud. It is a widely used safety method that reduces errors in repetitive tasks.",
+    "explanation": "Pointing and calling combines looking, gesturing and speaking, so a routine check is harder to do on autopilot. It reduces mistakes in repetitive tasks.",
     "keywords": [
       "chkg",
       "japan",
+      "transportation",
       "safety"
     ],
     "source": "https://www.nippon.com/en/articles/-/16478"
@@ -1658,5 +1661,426 @@
       "history"
     ],
     "source": "https://en.wikipedia.org/wiki/Ignaz_Semmelweis"
+  },
+  {
+    "itemId": "913c57cf-db50-4648-a452-f9988543a7d3",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did Japanese researchers paint cows to look like zebras?",
+    "correctAnswer": "To deter biting flies",
+    "incorrectAnswers": [
+      "To keep the cows cooler",
+      "To scare off predators",
+      "To tell the herds apart"
+    ],
+    "explanation": "In a 2019 Japanese experiment, cows painted with zebra-like stripes had about half as many biting flies land on them as unpainted cows.",
+    "keywords": [
+      "chkg",
+      "animals",
+      "agriculture",
+      "experiments"
+    ],
+    "source": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0223447"
+  },
+  {
+    "itemId": "32bf471b-a304-45c5-8256-322d63a572cc",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "How can spraying water on fruit trees protect them during a freeze?",
+    "correctAnswer": "Freezing releases heat",
+    "incorrectAnswers": [
+      "Ice blocks the cold wind",
+      "Water washes frost away",
+      "Wet bark soaks up heat"
+    ],
+    "explanation": "Water gives off heat as it turns to ice. Growers must keep spraying throughout the freeze, so that this heat keeps replacing what the trees lose.",
+    "keywords": [
+      "chkg",
+      "agriculture",
+      "physics",
+      "weather"
+    ],
+    "source": "https://ask.ifas.ufl.edu/publication/HS1316"
+  },
+  {
+    "itemId": "73b8641f-5593-4dc8-8c45-09df90df932c",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did a Norwegian town install giant mirrors on a nearby mountain?",
+    "correctAnswer": "To bring winter sunlight",
+    "incorrectAnswers": [
+      "To power solar panels",
+      "To melt snow on the roads",
+      "To warn of avalanches"
+    ],
+    "explanation": "Mountains keep Rjukan's centre in shadow for about five months a year. Computer-controlled mirrors track the sun and reflect its light onto the town square.",
+    "keywords": [
+      "chkg",
+      "engineering",
+      "norway",
+      "sunlight"
+    ],
+    "source": "https://visitrjukan.com/en/things-to-do/the-sun-mirror/"
+  },
+  {
+    "itemId": "04326ad4-44c5-4176-9414-6300d61e9446",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did researchers paint just one blade of a wind turbine black?",
+    "correctAnswer": "To help birds see blades",
+    "incorrectAnswers": [
+      "To keep ice off the blade",
+      "To cut glare for drivers",
+      "To check wear and cracks"
+    ],
+    "explanation": "A single dark blade makes the spinning rotor easier to see. At a Norwegian wind farm, bird deaths fell by over 70% at painted turbines compared with unpainted ones.",
+    "keywords": [
+      "chkg",
+      "birds",
+      "conservation",
+      "engineering"
+    ],
+    "source": "https://doi.org/10.1002/ece3.6592"
+  },
+  {
+    "itemId": "9160becf-9f69-4852-8b05-965475e01bb7",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why might a library put flood-damaged books in a freezer?",
+    "correctAnswer": "To stop mold growth",
+    "incorrectAnswers": [
+      "To flatten warped pages",
+      "To make the ink darker",
+      "To loosen stuck-on mud"
+    ],
+    "explanation": "Freezing wet books halts mold and further water damage, buying time until preservation specialists can dry them properly.",
+    "keywords": [
+      "chkg",
+      "books",
+      "preservation",
+      "libraries"
+    ],
+    "source": "https://guides.loc.gov/wet-collections/freezing"
+  },
+  {
+    "itemId": "032be676-b972-4ca4-b4d4-64d38fde3571",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "How can discarded cigarette butts benefit birds that put them in nests?",
+    "correctAnswer": "Fewer parasites",
+    "incorrectAnswers": [
+      "Warmer eggs",
+      "Fewer predators",
+      "Stronger nests"
+    ],
+    "explanation": "Urban nests with more cigarette-filter fibre held fewer parasites, probably because leftover nicotine repels them. A later study also found genetic damage in the birds.",
+    "keywords": [
+      "chkg",
+      "birds",
+      "animals",
+      "experiments"
+    ],
+    "source": "https://pubmed.ncbi.nlm.nih.gov/23221874/"
+  },
+  {
+    "itemId": "c7e30f8d-ca4b-420a-8056-029ce424cfb2",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why do some Japanese train stations play recordings of birds chirping?",
+    "correctAnswer": "To guide blind passengers",
+    "incorrectAnswers": [
+      "To calm rushing crowds",
+      "To scare away pigeons",
+      "To mask the train noise"
+    ],
+    "explanation": "The chirps are a sound sign: they tell visually impaired passengers where to find the stairs to the platform.",
+    "keywords": [
+      "chkg",
+      "japan",
+      "transportation",
+      "accessibility"
+    ],
+    "source": "https://www.onosokki.com/en/library/measurement-around-us/station-sound-sign"
+  },
+  {
+    "itemId": "b3f9ad04-6563-4b0f-8835-ba790bbeaf49",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why do some airports install crushable concrete beyond their runways?",
+    "correctAnswer": "To stop runaway aircraft",
+    "incorrectAnswers": [
+      "To soak up rainwater",
+      "To muffle engine noise",
+      "To block wildlife"
+    ],
+    "explanation": "If a plane overruns, its wheels sink into the lightweight blocks, which crush and slow it quickly where there is no room for a long safety area.",
+    "keywords": [
+      "chkg",
+      "aviation",
+      "engineering",
+      "safety"
+    ],
+    "source": "https://www.faa.gov/newsroom/engineered-material-arresting-system-emas-0"
+  },
+  {
+    "itemId": "2ff83110-e3dd-405a-a6db-813814ef9b4f",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why do some Kenyan farmers surround their crops with beehives?",
+    "correctAnswer": "To scare off elephants",
+    "incorrectAnswers": [
+      "To trap crop-eating bugs",
+      "To deter thieving monkeys",
+      "To mark land boundaries"
+    ],
+    "explanation": "Elephants avoid honeybees despite their size. In a nine-year Kenyan study, beehive fences kept out about 76% of approaching elephants, and up to 86% in peak crop seasons.",
+    "keywords": [
+      "chkg",
+      "animals",
+      "agriculture",
+      "kenya",
+      "conservation"
+    ],
+    "source": "https://www.ox.ac.uk/news/2024-10-30-new-study-confirms-beehive-fences-are-highly-effective-reducing-human-elephant"
+  },
+  {
+    "itemId": "78a445a8-10f9-4dfd-b92f-57c97737db6b",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did Finnish reindeer herders spray antlers with reflective paint?",
+    "correctAnswer": "To prevent road accidents",
+    "incorrectAnswers": [
+      "To help herders count",
+      "To deter wolf attacks",
+      "To mark who owns them"
+    ],
+    "explanation": "In 2014, Finland's reindeer herders tested reflective sprays so that motorists could spot the animals sooner on dark winter roads.",
+    "keywords": [
+      "chkg",
+      "animals",
+      "finland",
+      "safety"
+    ],
+    "source": "https://yle.fi/a/3-7094020"
+  },
+  {
+    "itemId": "9bf015f4-a96f-4c5c-946e-1031bceff102",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did scientists install underwater speakers near damaged coral reefs?",
+    "correctAnswer": "To attract fish",
+    "incorrectAnswers": [
+      "To repel sharks",
+      "To make coral spawn",
+      "To scare off starfish"
+    ],
+    "explanation": "Playing the sounds of a healthy reef drew more fish to degraded patches. In a six-week trial, fish numbers doubled compared with silent patches.",
+    "keywords": [
+      "chkg",
+      "marine-life",
+      "conservation",
+      "sound"
+    ],
+    "source": "https://www.nature.com/articles/s41467-019-13186-2"
+  },
+  {
+    "itemId": "eaf3d56c-98d2-42b4-bde7-74fa4a36d148",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did a British historic mansion deliberately release tiny wasps?",
+    "correctAnswer": "To fight clothes moths",
+    "incorrectAnswers": [
+      "To pollinate old orchards",
+      "To kill woodworm beetles",
+      "To drive away house flies"
+    ],
+    "explanation": "Blickling Hall trialled barely visible wasps that lay their eggs in moth eggs. The National Trust found they did no better than pheromone treatment alone.",
+    "keywords": [
+      "chkg",
+      "insects",
+      "preservation",
+      "experiments"
+    ],
+    "source": "https://www.nationaltrust.org.uk/visit/norfolk/blickling-estate/our-work-in-the-house-at-blickling"
+  },
+  {
+    "itemId": "352c122b-43fc-4bdc-aef4-f2379163e8a6",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why have some zoos installed large mirrors in flamingo enclosures?",
+    "correctAnswer": "To encourage breeding",
+    "incorrectAnswers": [
+      "To stop birds fighting",
+      "To let keepers watch",
+      "To brighten pink feathers"
+    ],
+    "explanation": "Flamingos are more inclined to breed in big flocks, and mirrors may make a small group look larger. Some keepers report that the effect does not last.",
+    "keywords": [
+      "chkg",
+      "birds",
+      "animals",
+      "behavior"
+    ],
+    "source": "https://jzar.org/jzar/article/view/109"
+  },
+  {
+    "itemId": "43a9e6cd-e59e-41c5-bf72-f75789e63c5c",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why do some skyscrapers have enormous tanks of water near their roofs?",
+    "correctAnswer": "To reduce swaying",
+    "incorrectAnswers": [
+      "To cool the elevators",
+      "To attract lightning",
+      "To anchor window cranes"
+    ],
+    "explanation": "In these tuned liquid dampers, water sloshes in time with the building but against its motion, soaking up energy from wind-driven sway.",
+    "keywords": [
+      "chkg",
+      "engineering",
+      "architecture",
+      "physics"
+    ],
+    "source": "https://practical.engineering/blog/2025/7/1/the-hidden-engineering-of-liquid-dampers-in-skyscrapers"
+  },
+  {
+    "itemId": "a0723f7c-6d61-4e43-9999-eae3ee02c4b3",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why do some ski resorts cover piles of snow with sawdust in summer?",
+    "correctAnswer": "To preserve the snow",
+    "incorrectAnswers": [
+      "To keep the snow clean",
+      "To add grip for skiers",
+      "To soak up meltwater"
+    ],
+    "explanation": "A thick layer of sawdust insulates the pile from summer heat. Davos saves snow this way to open a cross-country trail in late October.",
+    "keywords": [
+      "chkg",
+      "weather",
+      "physics",
+      "skiing"
+    ],
+    "source": "https://www.slf.ch/en/snow/snow-sports/schnee-und-ressourcenmanagement/snowfarming-preserving-snow-over-the-summer/"
+  },
+  {
+    "itemId": "0ab03a6b-1c01-4847-9fcb-47092bdc2fc4",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did Amsterdam's airport bring pigs into fields near its runways?",
+    "correctAnswer": "To keep birds away",
+    "incorrectAnswers": [
+      "To sniff out explosives",
+      "To keep the grass short",
+      "To hunt burrowing voles"
+    ],
+    "explanation": "Harvest leftovers attract birds, a collision risk for aircraft. In a 2021 pilot, Schiphol let 20 pigs forage on a harvested beet field to clear the food.",
+    "keywords": [
+      "chkg",
+      "aviation",
+      "animals",
+      "safety"
+    ],
+    "source": "https://news.schiphol.com/pilot-project-with-pigs-to-ward-off-birds-around-amsterdam-airport-schiphol/"
+  },
+  {
+    "itemId": "c74fd439-aa63-4ed5-a41d-b9004e82f823",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why were millions of black plastic balls dumped into an LA reservoir?",
+    "correctAnswer": "To block sunlight",
+    "incorrectAnswers": [
+      "To weigh down a liner",
+      "To filter out sediment",
+      "To soak up chemicals"
+    ],
+    "explanation": "Sunlight can drive a reaction that forms bromate in treated drinking water. The floating shade balls block it, and also limit algae and evaporation.",
+    "keywords": [
+      "chkg",
+      "engineering",
+      "water",
+      "environment"
+    ],
+    "source": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets"
+  },
+  {
+    "itemId": "a3aa5b40-41f9-4c22-a21e-eb28eff85cc6",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why did a Dutch village install red streetlights instead of white ones?",
+    "correctAnswer": "To protect bats",
+    "incorrectAnswers": [
+      "To mark a cycle route",
+      "To help drivers in fog",
+      "To calm night traffic"
+    ],
+    "explanation": "Local bats are far less disturbed by this specially designed red light than by white light, so Zuidhoek-Nieuwkoop could light its streets without driving them away.",
+    "keywords": [
+      "chkg",
+      "animals",
+      "conservation",
+      "lighting"
+    ],
+    "source": "https://www.signify.com/global/our-company/news/press-releases/2018/20180605-going-bats-dutch-town-is-first-in-world-to-install-bat-friendly-led-street-lights"
+  },
+  {
+    "itemId": "6f90b598-aa56-43bb-b833-e06531920c20",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "In one study, how did classical music affect restaurant customers' bills?",
+    "correctAnswer": "Customers spent more",
+    "incorrectAnswers": [
+      "Customers spent less",
+      "Bills stayed the same",
+      "Only tips went up"
+    ],
+    "explanation": "In a 2003 study over 18 evenings in a British restaurant, diners spent more with classical music than with pop or no music. It is one study, not a universal rule.",
+    "keywords": [
+      "chkg",
+      "psychology",
+      "music",
+      "experiments"
+    ],
+    "source": "https://journals.sagepub.com/doi/10.1177/0013916503254749"
+  },
+  {
+    "itemId": "a01a01ab-8835-4839-b320-ce27529b9995",
+    "category": "trivia",
+    "navigationKeyword1": "brain-teasers",
+    "navigationKeyword2": "aha-moments",
+    "question": "Why are reefs made of discarded oyster shells built near eroding shores?",
+    "correctAnswer": "To reduce wave energy",
+    "incorrectAnswers": [
+      "To keep jellyfish away",
+      "To trap floating litter",
+      "To warm the shallows"
+    ],
+    "explanation": "Shell held in bags or cages can form a reef that weakens incoming waves and shelters marine life. Loose shell usually does little against waves except in very calm water.",
+    "keywords": [
+      "chkg",
+      "marine-life",
+      "conservation",
+      "engineering"
+    ],
+    "source": "https://www.vims.edu/ccrm/outreach/living_shorelines/design/reefs/shell/"
   }
 ]
