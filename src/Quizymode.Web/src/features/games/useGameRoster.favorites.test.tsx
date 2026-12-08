@@ -13,7 +13,7 @@ import { useGameRoster } from "./useGameRoster";
 
 const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: false, userId: null as string | null } }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
-vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
+vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartupQuestions: vi.fn() } }));
 vi.mock("@/api/collections", () => ({ collectionsApi: { getItems: vi.fn(), getById: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
 vi.mock("@/api/learningLoop", () => ({
@@ -39,7 +39,7 @@ describe("game roster with favorite collections (#1018)", () => {
     installMemoryLocalStorage();
     auth.value = { isAuthenticated: false, isLoading: false, userId: null };
     vi.mocked(gamesApi.getRoster).mockResolvedValue({ items: [], scopes: [] });
-    vi.mocked(gamesApi.getStartup).mockResolvedValue({ collectionId: "33333333-3333-4333-8333-333333333333", name: "Starter" });
+    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue({ collectionId: "33333333-3333-4333-8333-333333333333", name: "Starter", items: [] });
     vi.mocked(collectionsApi.getById).mockResolvedValue({ id: FAVORITE, name: "Capitals" } as never);
     vi.mocked(collectionsApi.getItems).mockResolvedValue({ items: [] } as never);
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [{ category: "science" }] } as never);
@@ -60,7 +60,7 @@ describe("game roster with favorite collections (#1018)", () => {
     writeLocalFavoriteCollections([FAVORITE]);
     const current = setup();
     await waitFor(() => expect(gamesApi.getRoster).toHaveBeenCalledWith([], 200, [FAVORITE]));
-    expect(gamesApi.getStartup).not.toHaveBeenCalled();
+    expect(gamesApi.getStartupQuestions).not.toHaveBeenCalled();
     expect(collectionsApi.getItems).not.toHaveBeenCalled();
     expect(current.result.current.scope).toMatchObject({ kind: "favorites", topics: [], collectionIds: [FAVORITE] });
   });

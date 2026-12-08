@@ -25,7 +25,7 @@ vi.mock("@/api/learningLoop", () => ({
   favoriteCollectionsApi: { get: vi.fn(async () => []), replace: vi.fn() },
 }));
 vi.mock("@/api/items", () => ({ itemsApi: { getRandom: vi.fn(), getById: vi.fn() } }));
-vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
+vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartupQuestions: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
 vi.mock("@/api/collections", () => ({ collectionsApi: { getItems: vi.fn(), getById: vi.fn() } }));
 
@@ -92,7 +92,7 @@ describe("GamesHubPage", () => {
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [{ category: "science" }] } as never);
     vi.mocked(itemsApi.getRandom).mockResolvedValue({ items: makeItems(5) } as never);
     vi.mocked(gamesApi.getRoster).mockResolvedValue({ items: makeItems(5), scopes: [] });
-    vi.mocked(gamesApi.getStartup).mockResolvedValue(null);
+    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue({ collectionId: null, name: null, items: [] });
     vi.mocked(collectionsApi.getItems).mockResolvedValue({ items: makeItems(5) } as never);
     vi.mocked(collectionsApi.getById).mockResolvedValue({ id: COLLECTION_ID, name: "Practice Set" } as never);
   });
@@ -366,11 +366,11 @@ describe("GamesHubPage", () => {
     const STARTUP_ID = "22222222-2222-4222-8222-222222222222";
 
     it("shows Starter mix with its helper text, Change topics and All topics, and keys bests as collection:{id}", async () => {
-      vi.mocked(gamesApi.getStartup).mockResolvedValue({ collectionId: STARTUP_ID, name: "Fun Facts" });
+      vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue({ collectionId: STARTUP_ID, name: "Fun Facts", items: makeItems(5) });
       writeBestIfHigher(swipeBlitzBestKey(`collection:${STARTUP_ID}`), 17);
       renderPage("/games");
       await screen.findByRole("heading", { name: "Games" });
-      expect(collectionsApi.getItems).toHaveBeenCalledWith(STARTUP_ID, true);
+      expect(gamesApi.getStartupQuestions).toHaveBeenCalledWith({ mode: "game" });
       expect(gamesApi.getRoster).not.toHaveBeenCalled();
       const bar = screen.getByRole("region", { name: "Game topics" });
       expect(within(bar).getByText("Starter mix: Fun Facts")).toBeInTheDocument();
@@ -383,16 +383,16 @@ describe("GamesHubPage", () => {
     });
 
     it("shows Starter mix without a name when the collection has none", async () => {
-      vi.mocked(gamesApi.getStartup).mockResolvedValue({ collectionId: STARTUP_ID, name: "" });
+      vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue({ collectionId: STARTUP_ID, name: "", items: makeItems(5) });
       renderPage("/games");
       await screen.findByRole("heading", { name: "Games" });
       expect(within(screen.getByRole("region", { name: "Game topics" })).getByText("Starter mix")).toBeInTheDocument();
     });
 
     it("shows the spinner and Loading games while the startup lookup is pending, with no roster request", async () => {
-      vi.mocked(gamesApi.getStartup).mockReturnValue(new Promise(() => {}));
+      vi.mocked(gamesApi.getStartupQuestions).mockReturnValue(new Promise(() => {}));
       renderPage("/games");
-      await waitFor(() => expect(gamesApi.getStartup).toHaveBeenCalled());
+      await waitFor(() => expect(gamesApi.getStartupQuestions).toHaveBeenCalled());
       expect(screen.getByRole("region", { name: "Game topics" })).toHaveTextContent("Loading games…");
       expect(screen.getAllByText("Loading...").length).toBeGreaterThan(0);
       expect(gamesApi.getRoster).not.toHaveBeenCalled();
@@ -400,7 +400,7 @@ describe("GamesHubPage", () => {
     });
 
     it("silently falls back to the all-topics mix when the lookup fails", async () => {
-      vi.mocked(gamesApi.getStartup).mockRejectedValue(new Error("down"));
+      vi.mocked(gamesApi.getStartupQuestions).mockRejectedValue(new Error("down"));
       renderPage("/games");
       await screen.findByRole("heading", { name: "Games" });
       expect(gamesApi.getRoster).toHaveBeenCalledWith([], 200);
@@ -409,12 +409,12 @@ describe("GamesHubPage", () => {
     });
 
     it("shows My topics and does not ask for the startup collection once topics are saved", async () => {
-      vi.mocked(gamesApi.getStartup).mockResolvedValue({ collectionId: STARTUP_ID, name: "Fun Facts" });
+      vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue({ collectionId: STARTUP_ID, name: "Fun Facts", items: makeItems(5) });
       writeLocalInterests(["science"]);
       renderPage("/games");
       await screen.findByRole("heading", { name: "Games" });
       expect(screen.getByText("My topics: Science")).toBeInTheDocument();
-      expect(gamesApi.getStartup).not.toHaveBeenCalled();
+      expect(gamesApi.getStartupQuestions).not.toHaveBeenCalled();
       expect(collectionsApi.getItems).not.toHaveBeenCalled();
     });
   });

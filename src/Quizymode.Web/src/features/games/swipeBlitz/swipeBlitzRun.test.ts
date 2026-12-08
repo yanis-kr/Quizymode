@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { ItemResponse } from "@/types/api";
-import { cycleOrder } from "../deckCycle";
 import { SWIPE_BLITZ_ROUND_MS } from "../gameRoster";
 import {
   createSwipeBlitzRun,
@@ -164,24 +163,5 @@ describe("formatCountdown", () => {
     expect(formatCountdown(1)).toBe("0:01");
     expect(formatCountdown(0)).toBe("0:00");
     expect(formatCountdown(-5)).toBe("0:00");
-  });
-});
-
-describe("createSwipeBlitzRun opening mix (AC 3.20.47)", () => {
-  it("AC 3.20.52 without picks gives exactly the old cycle-0 run", () => {
-    const pool = Array.from({ length: 8 }, (_, i) => makeItem(i + 1));
-    const run = createSwipeBlitzRun(pool, "run-1");
-    expect(createSwipeBlitzRun(pool, "run-1", [])).toEqual(run);
-    expect(run.order).toEqual(cycleOrder(run.poolIds, "run-1", 0, null));
-  });
-
-  it("shows the picks as cards 1..k and keeps the rest of the deck", () => {
-    const pool = Array.from({ length: 8 }, (_, i) => makeItem(i + 1));
-    const picks = ["id-7", "id-3", "id-5"];
-    const run = createSwipeBlitzRun(pool, "run-1", picks);
-    expect([...run.order.slice(0, 3)].sort()).toEqual([...picks].sort());
-    expect(run.card.itemId).toBe(run.order[0]);
-    expect([...run.order].sort()).toEqual([...run.poolIds].sort());
-    expect(createSwipeBlitzRun(pool, "run-1", picks)).toEqual(run);
   });
 });

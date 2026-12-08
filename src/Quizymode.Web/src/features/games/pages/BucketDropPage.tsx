@@ -14,7 +14,6 @@ import { buildGamePath, gameScopeKey } from "../gameScope";
 import { trackGameCompleted, trackGameStarted } from "../gameAnalytics";
 import { bucketDropBestKey, writeBestIfHigher } from "../gameBest";
 import { useGameRoster } from "../useGameRoster";
-import { buildStartupOpening } from "../startupOpening";
 import { GamesEmptyState } from "../GamesEmptyState";
 import { GameFinishCard } from "../GameFinishCard";
 import { isGameKeyIgnored } from "../gameKeys";
@@ -72,9 +71,7 @@ const BucketDropPage = () => {
 
   const startRun = () => {
     const newRunId: string = createAnalyticsId();
-    // AC 3.20.47: picks come from the Bucket Drop pool, so every pick can be played.
-    const openingIds: string[] = scope.kind === "startup" ? buildStartupOpening(pool, newRunId) : [];
-    commit(createBucketDropRun(pool, newRunId, openingIds));
+    commit(createBucketDropRun(pool, newRunId));
     announce("");
     setFinishResult(null);
   };

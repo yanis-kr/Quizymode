@@ -66,32 +66,26 @@ export function useGameRoster() {
 
   // The startup collection is asked for only by an unlocked default visit; once locked, the visit never changes (#1013).
   const startupWanted = authSettled && !locked && isDefaultVisit(baseCandidate);
+  // One request returns the collection's id, name and game-eligible questions (#1044).
   const startupQuery = useQuery({
-    queryKey: ["gamesStartup"],
-    queryFn: () => gamesApi.getStartup(),
+    queryKey: ["gamesStartupQuestions"],
+    queryFn: () => gamesApi.getStartupQuestions({ mode: "game" }),
     enabled: startupWanted,
     retry: false,
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
-  const startupId = startupQuery.data?.collectionId ?? null;
-  const startupRosterQuery = useQuery<GameRosterResponse>({
-    queryKey: ["gameStartupRoster", startupId, identityKey],
-    queryFn: async () => {
-      const response = await collectionsApi.getItems(startupId!, true);
-      return { items: response.items, scopes: [] };
-    },
-    enabled: startupWanted && !!startupId,
-    retry: false,
-    staleTime: Infinity,
-    refetchOnWindowFocus: false,
-  });
+  const startupData = startupQuery.data;
+  const startupRoster = useMemo<GameRosterResponse | undefined>(
+    () => (startupData ? { items: startupData.items, scopes: [] } : undefined),
+    [startupData],
+  );
   const startupLookup: StartupLookup =
     startupQuery.isPending ? { status: "pending" } :
-    startupQuery.isError || !startupQuery.data ? { status: "none" } :
-    startupRosterQuery.isPending ? { status: "pending" } :
-    startupRosterQuery.isError || buildGamePool(startupRosterQuery.data?.items ?? []).length < GAME_MIN_ITEMS ? { status: "none" } :
-    { status: "ready", collectionId: startupQuery.data.collectionId, name: startupQuery.data.name || null };
+    startupQuery.isError || !startupData?.collectionId || buildGamePool(startupData.items).length < GAME_MIN_ITEMS
+      ? { status: "none" }
+      : { status: "ready", collectionId: startupData.collectionId, name: startupData.name || null };
   const candidate = applyStartupCollection(baseCandidate, startupLookup);
 
   // Lock only a playable choice. The error prompt must still respond to Retry or choosing topics.
@@ -153,14 +147,14 @@ export function useGameRoster() {
       );
       return { items: response.items, scopes: [] };
     },
-    // The startup roster was already loaded to check it has enough playable items.
+    // The startup questions were already loaded to check there are enough playable ones.
     enabled: authSettled && categoryReady && canLoad && resolution.mode !== "startup",
     retry: false,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
 
-  const loadedRoster = resolution.mode === "startup" ? startupRosterQuery.data : fetchedRoster;
+  const loadedRoster = resolution.mode === "startup" ? startupRoster : fetchedRoster;
   const [rosterSnapshot, setRosterSnapshot] = useState<{ key: string; data: GameRosterResponse } | null>(null);
   if (authSettled && canLoad && loadedRoster && rosterSnapshot?.key !== snapshotKey)
     setRosterSnapshot({ key: snapshotKey, data: loadedRoster });

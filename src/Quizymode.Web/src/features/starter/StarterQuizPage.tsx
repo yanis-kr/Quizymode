@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SEO } from "@/components/SEO";
-import { collectionsApi } from "@/api/collections";
 import { gamesApi } from "@/api/games";
 import { STARTER_POOL_QUERY_KEY, starterApi, type StarterPoolEntry } from "@/api/starter";
 import { useAuth } from "@/contexts/AuthContext";
@@ -16,7 +15,7 @@ import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { FixedSetQuiz } from "@/features/learningLoop/FixedSetQuiz";
 import { buildCollectionStudyPath } from "@/utils/collectionPath";
 import { composeStarterRun, STARTER_RUN_SIZE } from "./composeStarterRun";
-import { composeCollectionRun, toStarterEntry } from "./composeCollectionRun";
+import { toStarterEntry } from "./toStarterEntry";
 import { readStarterSeen, markStarterSeen } from "./starterSeen";
 import { clearStoredStarterRun, readStoredStarterRun, writeStoredStarterRun, type StoredStarterRun } from "./starterRunStorage";
 import { StarterEndCards } from "./StarterEndCards";
@@ -27,21 +26,11 @@ const GIVE_UP_MS = 8000;
 /** Run history keeps no browsable source (the five questions are a random mix, AC 3.0.29): a non-GUID collection id has none. */
 const STARTER_HISTORY_SCOPE = { kind: "collection", collectionId: "starter" } as const;
 
-/** The startup collection's questions, or null when none is set or it cannot be read (the starter pool is used then). */
-async function loadStartupItems() {
-  try {
-    const startup = await gamesApi.getStartup();
-    if (!startup) return null;
-    return (await collectionsApi.getItems(startup.collectionId, true)).items;
-  } catch {
-    return null;
-  }
-}
-
 /**
- * /start (#462, #1033, AC 3.0.2): a five-question quiz from the admin-chosen startup collection, with a short "did you
- * know" card after each answer and explore-next cards at the end. When that collection is not usable the run comes from
- * the seed-managed starter pool; when that fails too (or after 8 seconds) the visitor gets the legacy quick quiz.
+ * /start (#462, #1044, AC 3.0.2): a five-question quiz picked by the server from the admin-chosen startup collection,
+ * with a short "did you know" card after each answer and explore-next cards at the end. When that request fails or
+ * returns fewer than five, the run comes from the seed-managed starter pool; when that fails too (or after 8 seconds)
+ * the visitor gets the legacy quick quiz.
  */
 const StarterQuizPage = () => {
   const navigate = useNavigate();
@@ -54,43 +43,41 @@ const StarterQuizPage = () => {
   const [stillLoading, setStillLoading] = useState(false);
   const fallenBack = useRef(false);
 
-  const query = useQuery({
+  // A restored run needs no request.
+  const restored = storedRun && nonce === storedRun.nonce ? storedRun.entries : null;
+  const startupQuery = useQuery({
+    queryKey: ["starter-startup-questions", nonce],
+    // The seen list is read at request time, so a new run avoids what the last one showed.
+    queryFn: () => gamesApi.getStartupQuestions({ seen: readStarterSeen() }),
+    enabled: !restored,
+    retry: 0,
+    staleTime: Infinity,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
+  const startupShort = startupQuery.isError || (startupQuery.data?.items.length ?? STARTER_RUN_SIZE) < STARTER_RUN_SIZE;
+
+  // The starter pool is downloaded only when it is needed.
+  const poolQuery = useQuery({
     queryKey: STARTER_POOL_QUERY_KEY,
     queryFn: () => starterApi.getPool(),
+    enabled: !restored && startupShort,
     retry: 0,
     staleTime: 5 * 60 * 1000,
   });
 
-  const startupQuery = useQuery({
-    queryKey: ["starter-startup-items"],
-    queryFn: loadStartupItems,
-    retry: 0,
-    staleTime: 5 * 60 * 1000,
-  });
-
-  // Reads the seen list when the run is composed, so a new run avoids what the last one showed.
   const run = useMemo((): StarterPoolEntry[] | null => {
-    // Both sources must have settled, so the source and the fact lines do not change under a run.
-    if (startupQuery.isPending || query.isPending) return null;
-    const pool = query.data ?? null;
-    const items = startupQuery.data ?? [];
-    if (storedRun && nonce === storedRun.nonce) {
-      const byId = new Map<string, StarterPoolEntry>([
-        ...(pool?.items ?? []).map((entry) => [entry.item.id, entry] as const),
-        ...items.map((item) => [item.id, toStarterEntry(item, pool)] as const),
-      ]);
-      const restored = storedRun.itemIds.map((id) => byId.get(id)).filter((entry): entry is StarterPoolEntry => Boolean(entry));
-      if (restored.length === STARTER_RUN_SIZE) return restored;
-    }
-    const seen = readStarterSeen();
-    const fromCollection = composeCollectionRun(items, seen, nonce, pool);
-    if (fromCollection.length === STARTER_RUN_SIZE) return fromCollection;
-    return pool ? composeStarterRun(pool.items, seen, nonce) : [];
-  }, [startupQuery.isPending, startupQuery.data, query.isPending, query.data, nonce, storedRun]);
+    if (restored) return restored;
+    if (startupQuery.isPending) return null;
+    if (!startupShort) return (startupQuery.data?.items ?? []).slice(0, STARTER_RUN_SIZE).map(toStarterEntry);
+    if (poolQuery.isPending) return null;
+    return poolQuery.data ? composeStarterRun(poolQuery.data.items, readStarterSeen(), nonce) : [];
+  }, [restored, startupShort, startupQuery.isPending, startupQuery.data, poolQuery.isPending, poolQuery.data, nonce]);
 
   useEffect(() => {
     if (!run || run.length < STARTER_RUN_SIZE) return;
-    writeStoredStarterRun({ nonce, itemIds: run.map((entry) => entry.item.id) });
+    writeStoredStarterRun({ nonce, entries: run });
   }, [run, nonce]);
 
   const fallbackNeeded = run !== null && run.length < STARTER_RUN_SIZE;
