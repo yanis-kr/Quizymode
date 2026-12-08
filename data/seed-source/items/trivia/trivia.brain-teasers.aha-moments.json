@@ -667,7 +667,7 @@
     "question": "Why did Botswana researchers paint large eyes on the rear ends of cows?",
     "correctAnswer": "To deter ambush predators",
     "incorrectAnswers": [
-      "To keep biting flies away",
+      "To track cows by drone",
       "To keep calves following",
       "To deter cattle thieves"
     ],
@@ -910,7 +910,7 @@
     "correctAnswer": "To reduce human error",
     "incorrectAnswers": [
       "To alert the passengers",
-      "To record it for control",
+      "To report to control",
       "To honour an old ritual"
     ],
     "explanation": "Pointing and calling combines looking, gesturing and speaking, so a routine check is harder to do on autopilot. It reduces mistakes in repetitive tasks.",
@@ -1716,7 +1716,7 @@
       "To melt snow on the roads",
       "To warn of avalanches"
     ],
-    "explanation": "Mountains keep Rjukan's centre in shadow for about half the year. Computer-controlled mirrors follow the sun and reflect its light onto the town square.",
+    "explanation": "Mountains keep Rjukan's centre in shadow for about five months a year. Computer-controlled mirrors track the sun and reflect its light onto the town square.",
     "keywords": [
       "chkg",
       "engineering",
@@ -1842,7 +1842,7 @@
       "To deter thieving monkeys",
       "To mark land boundaries"
     ],
-    "explanation": "Elephants avoid honeybees despite their size. In a nine-year Kenyan study, beehive fences deterred about 86% of approaching elephants in peak crop seasons.",
+    "explanation": "Elephants avoid honeybees despite their size. In a nine-year Kenyan study, beehive fences kept out about 76% of approaching elephants, and up to 86% in peak crop seasons.",
     "keywords": [
       "chkg",
       "animals",
@@ -1906,7 +1906,7 @@
       "To kill woodworm beetles",
       "To drive away house flies"
     ],
-    "explanation": "Blickling Hall trialled microscopic wasps that seek out moth eggs. The National Trust later found they added little beyond the pheromone treatment used alongside them.",
+    "explanation": "Blickling Hall trialled barely visible wasps that lay their eggs in moth eggs. The National Trust found they did no better than pheromone treatment alone.",
     "keywords": [
       "chkg",
       "insects",
@@ -1969,7 +1969,7 @@
       "To add grip for skiers",
       "To soak up meltwater"
     ],
-    "explanation": "A thick layer of sawdust insulates the pile from summer heat. Davos saves snow this way to open a cross-country trail in late autumn.",
+    "explanation": "A thick layer of sawdust insulates the pile from summer heat. Davos saves snow this way to open a cross-country trail in late October.",
     "keywords": [
       "chkg",
       "weather",
@@ -1990,7 +1990,7 @@
       "To keep the grass short",
       "To hunt burrowing voles"
     ],
-    "explanation": "Harvest leftovers attracted birds, a collision risk for aircraft. In a 2021 pilot, Schiphol let pigs forage on the fields to clear the food and deter the birds.",
+    "explanation": "Harvest leftovers attract birds, a collision risk for aircraft. In a 2021 pilot, Schiphol let 20 pigs forage on a harvested beet field to clear the food.",
     "keywords": [
       "chkg",
       "aviation",
@@ -2007,7 +2007,7 @@
     "question": "Why were millions of black plastic balls dumped into an LA reservoir?",
     "correctAnswer": "To block sunlight",
     "incorrectAnswers": [
-      "To stop water freezing",
+      "To weigh down a liner",
       "To filter out sediment",
       "To soak up chemicals"
     ],
@@ -2028,7 +2028,7 @@
     "question": "Why did a Dutch village install red streetlights instead of white ones?",
     "correctAnswer": "To protect bats",
     "incorrectAnswers": [
-      "To save the dark sky",
+      "To mark a cycle route",
       "To help drivers in fog",
       "To calm night traffic"
     ],
@@ -2070,17 +2070,17 @@
     "question": "Why are reefs made of discarded oyster shells built near eroding shores?",
     "correctAnswer": "To reduce wave energy",
     "incorrectAnswers": [
-      "To raise the beach level",
+      "To keep jellyfish away",
       "To trap floating litter",
       "To warm the shallows"
     ],
-    "explanation": "A properly built reef, often with shells held in bags or cages, weakens incoming waves and shelters marine life. Loose shell scattered on a shore does little.",
+    "explanation": "Shell held in bags or cages can form a reef that weakens incoming waves and shelters marine life. Loose shell usually does little against waves except in very calm water.",
     "keywords": [
       "chkg",
       "marine-life",
       "conservation",
       "engineering"
     ],
-    "source": "https://www.fisheries.noaa.gov/insight/understanding-living-shorelines"
+    "source": "https://www.vims.edu/ccrm/outreach/living_shorelines/design/reefs/shell/"
   }
 ]
