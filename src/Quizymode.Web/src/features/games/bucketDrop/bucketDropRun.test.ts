@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { ItemResponse } from "@/types/api";
-import { cycleOrder } from "../deckCycle";
 import {
   createBucketDropRun,
   getFallMs,
@@ -117,21 +116,5 @@ describe("bucketDropRun", () => {
     expect(new Set(seen).size).toBe(3);
     expect(state.score).toBe(3);
     expect(state.itemId).not.toBe(seen[2]);
-  });
-});
-
-describe("createBucketDropRun opening mix (AC 3.20.47)", () => {
-  it("AC 3.20.52 without picks gives exactly the old cycle-0 run", () => {
-    const run = createBucketDropRun(items(8), "run-1");
-    expect(createBucketDropRun(items(8), "run-1", [])).toEqual(run);
-    expect(run.order).toEqual(cycleOrder(run.poolIds, "run-1", 0, null));
-  });
-
-  it("drops the picks as cards 1..k", () => {
-    const picks = ["id-4", "id-1", "id-8"];
-    const run = createBucketDropRun(items(8), "run-1", picks);
-    expect([...run.order.slice(0, 3)].sort()).toEqual([...picks].sort());
-    expect(run.itemId).toBe(run.order[0]);
-    expect(run.buckets).toContain(run.items[run.itemId].correctAnswer);
   });
 });

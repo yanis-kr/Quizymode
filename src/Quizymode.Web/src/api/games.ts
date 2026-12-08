@@ -1,5 +1,5 @@
 import { apiClient } from "./client";
-import type { AdminGamesStartupResponse, GameRosterResponse, GamesStartupResponse } from "@/types/api";
+import type { AdminGamesStartupResponse, GameRosterResponse, StartupQuestionsResponse } from "@/types/api";
 
 export const gamesApi = {
   /**
@@ -16,11 +16,21 @@ export const gamesApi = {
     return response.data;
   },
 
-  /** The Games startup collection for first-time visitors, or null when none is set (#1013). */
-  getStartup: async (): Promise<GamesStartupResponse | null> => {
-    const response = await apiClient.get<GamesStartupResponse | null>("/games/startup");
-    const data = response.data;
-    return data && typeof data === "object" && data.collectionId ? data : null;
+  /**
+   * Questions from the startup collection (#1044). `quiz` (default) returns `count` (1-10, default 5) with one flag
+   * picture; `game` returns every game-eligible question. `seen` is newest last; unseen questions are preferred.
+   */
+  getStartupQuestions: async (
+    options: { mode?: "quiz" | "game"; count?: number; seen?: string[] } = {},
+  ): Promise<StartupQuestionsResponse> => {
+    const params = new URLSearchParams();
+    if (options.mode) params.set("mode", options.mode);
+    if (options.count) params.set("count", String(options.count));
+    if (options.seen?.length) params.set("seen", options.seen.slice(-100).join(","));
+    const response = await apiClient.get<StartupQuestionsResponse>("/games/startup/questions", { params });
+    // A body without an item list (for example an HTML page) counts as a failure, so callers fall back.
+    if (!Array.isArray(response.data?.items)) throw new Error("Unexpected startup questions response");
+    return response.data;
   },
 
   getAdminStartup: async (): Promise<AdminGamesStartupResponse> => {

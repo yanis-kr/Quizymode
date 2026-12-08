@@ -3,43 +3,21 @@ import { composeStarterRun, pickExploreWorlds } from "./composeStarterRun";
 import { fullPool, poolEntry } from "./starterTestUtils";
 
 describe("composeStarterRun", () => {
-  it("opens with a flag that has a picture, never includes Gen AI (#1033), and uses at least four distinct worlds", () => {
+  it("has exactly one flag picture in a random position, no Gen AI, and at least four distinct worlds (#1044)", () => {
     const pool = fullPool();
+    const positions = new Set<number>();
     for (let seed = 0; seed < 25; seed += 1) {
       const run = composeStarterRun(pool, [], `seed-${seed}`);
       expect(run).toHaveLength(5);
-      expect(run[0]?.world).toBe("flags");
-      expect(run[0]?.item.questionImage).toBeTruthy();
-      expect(run.some((entry) => entry.world === "genai")).toBe(false);
-      expect(pickExploreWorlds(run)).not.toContain("genai");
-      expect(new Set(run.map((entry) => entry.world)).size).toBeGreaterThanOrEqual(4);
-    }
-  });
-
-  it("includes two picture questions when the pool allows, keeps a flag first, and leaves three explore worlds", () => {
-    const pool = fullPool();
-    for (let seed = 0; seed < 25; seed += 1) {
-      const run = composeStarterRun(pool, [], `pic-${seed}`);
-      expect(run).toHaveLength(5);
-      expect(run.filter((entry) => entry.item.questionImage)).toHaveLength(2);
-      expect(run[0]?.world).toBe("flags");
-      expect(run.some((entry) => entry.world === "genai")).toBe(false);
-      expect(pickExploreWorlds(run)).not.toContain("genai");
-      expect(new Set(run.map((entry) => entry.item.id)).size).toBe(5);
-      expect(pickExploreWorlds(run)).toHaveLength(3);
-    }
-  });
-
-  it("keeps a run with only one picture item unchanged", () => {
-    const pool = fullPool().map((entry, index) =>
-      entry.world === "flags" && index > 0 ? { ...entry, item: { ...entry.item, questionImage: undefined } } : entry,
-    );
-    expect(pool.filter((entry) => entry.item.questionImage)).toHaveLength(1);
-    for (let seed = 0; seed < 10; seed += 1) {
-      const run = composeStarterRun(pool, [], `one-${seed}`);
       expect(run.filter((entry) => entry.item.questionImage)).toHaveLength(1);
-      expect(new Set(run.map((entry) => entry.world)).size).toBe(5);
+      positions.add(run.findIndex((entry) => entry.item.questionImage));
+      expect(run.some((entry) => entry.world === "genai")).toBe(false);
+      expect(new Set(run.map((entry) => entry.item.id)).size).toBe(5);
+      expect(new Set(run.map((entry) => entry.world)).size).toBeGreaterThanOrEqual(4);
+      expect(pickExploreWorlds(run)).toHaveLength(3);
+      expect(pickExploreWorlds(run)).not.toContain("genai");
     }
+    expect(positions.size).toBeGreaterThan(1);
   });
 
   it("is deterministic for one seed", () => {
@@ -61,12 +39,12 @@ describe("composeStarterRun", () => {
   it("falls back to the least recently seen item once every item has been seen", () => {
     const pool = fullPool(2);
     const flags = pool.filter((entry) => entry.world === "flags");
-    // Every item seen; flags[0] was seen before flags[1], so it is the least recently seen and leads.
+    // Every item seen; flags[0] was seen before flags[1], so it is the least recently seen and is picked.
     const others = pool.map((entry) => entry.item.id).filter((id) => id !== flags[0]?.item.id && id !== flags[1]?.item.id);
     const seen = [flags[0]!.item.id, ...others, flags[1]!.item.id];
     const run = composeStarterRun(pool, seen, "x");
     expect(run).toHaveLength(5);
-    expect(run[0]?.item.id).toBe(flags[0]?.item.id);
+    expect(run.filter((entry) => entry.world === "flags").map((entry) => entry.item.id)).toEqual([flags[0]?.item.id]);
   });
 
   it("skips worlds the web app does not know and returns [] when fewer than five usable items remain", () => {
@@ -88,11 +66,11 @@ describe("composeStarterRun", () => {
 });
 
 describe("pickExploreWorlds", () => {
-  it("returns up to three distinct worlds in run order, flags first", () => {
+  it("returns up to three distinct worlds in run order", () => {
     const run = composeStarterRun(fullPool(), [], "seed");
     const worlds = pickExploreWorlds(run);
     expect(worlds).toHaveLength(3);
-    expect(worlds[0]).toBe("flags");
+    expect(worlds[0]).toBe(run[0]?.world);
     expect(new Set(worlds).size).toBe(3);
   });
 });

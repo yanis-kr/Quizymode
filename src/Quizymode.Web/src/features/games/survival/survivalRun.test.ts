@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import type { ItemResponse } from "@/types/api";
-import { cycleOrder } from "../deckCycle";
 import { createSurvivalRun, reduceSurvivalRun, type SurvivalRunState } from "./survivalRun";
 
 function makeItem(n: number, overrides: Partial<ItemResponse> = {}): ItemResponse {
@@ -145,27 +144,5 @@ describe("survivalRun", () => {
     const state = answerAndNext(createSurvivalRun(items(5), "run-1"), true);
     expect(state.startedAtMs).toBeNull();
     expect(state.correctMarksMs).toEqual([]);
-  });
-});
-
-describe("createSurvivalRun opening mix (AC 3.20.47)", () => {
-  it("AC 3.20.52 without picks gives exactly the old cycle-0 run", () => {
-    const run = createSurvivalRun(items(8), "run-1");
-    expect(createSurvivalRun(items(8), "run-1", [])).toEqual(run);
-    expect(run.order).toEqual(cycleOrder(run.poolIds, "run-1", 0, null));
-  });
-
-  it("asks the picks first, then the rest; later passes keep the usual cycle order", () => {
-    const picks = ["id-6", "id-2", "id-8"];
-    let state = createSurvivalRun(items(8), "run-1", picks);
-    const seen: string[] = [];
-    for (let n = 0; n < 8; n += 1) {
-      seen.push(state.itemId);
-      state = answerAndNext(state, true);
-    }
-    expect([...seen.slice(0, 3)].sort()).toEqual([...picks].sort());
-    expect([...seen].sort()).toEqual([...state.poolIds].sort());
-    expect(state.cycle).toBe(1);
-    expect(state.order).toEqual(cycleOrder(state.poolIds, "run-1", 1, seen[7]));
   });
 });

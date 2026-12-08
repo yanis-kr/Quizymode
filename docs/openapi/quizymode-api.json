@@ -4879,6 +4879,66 @@
         ]
       }
     },
+    "/games/startup/questions": {
+      "get": {
+        "tags": [
+          "Games"
+        ],
+        "summary": "Get questions from the startup collection",
+        "description": "`mode=quiz` (default) returns `count` questions (1-10, default 5) in random order: one flag picture question when the collection has one, the rest text questions. `mode=game` returns every game-eligible text question and ignores `count`. `seen` is an optional comma-separated list of item ids, newest last (only the newest 100 count): unseen questions are preferred. Anonymous; public items only.",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.NullableOfSystem.Int32"
+            }
+          },
+          {
+            "name": "seen",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Games.GetStartupQuestions.GetStartupQuestions.Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          { },
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/items": {
       "post": {
         "tags": [
@@ -16349,6 +16409,40 @@
             "$ref": "#/components/schemas/System.String"
           }
         }
+      },
+      "Quizymode.Api.Features.Games.GetStartupQuestions.GetStartupQuestions.Response": {
+        "required": [
+          "collectionId",
+          "name",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
+              }
+            ]
+          },
+          "name": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "items": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Items.Get.GetItems.ItemResponse"
+          }
+        },
+        "description": "`collectionId` and `name` are null, and `items` empty, when no usable startup collection is set."
       },
       "Quizymode.Api.Features.Items.Add.AddItem.KeywordRequest": {
         "required": [

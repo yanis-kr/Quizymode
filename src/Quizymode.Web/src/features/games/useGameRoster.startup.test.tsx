@@ -14,7 +14,7 @@ import { useGameRoster } from "./useGameRoster";
 
 const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: false, userId: null as string | null } }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
-vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartup: vi.fn() } }));
+vi.mock("@/api/games", () => ({ gamesApi: { getRoster: vi.fn(), getStartupQuestions: vi.fn() } }));
 vi.mock("@/api/collections", () => ({ collectionsApi: { getItems: vi.fn(), getById: vi.fn() } }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
 vi.mock("@/api/learningLoop", () => ({
@@ -50,14 +50,15 @@ function setup(path = "/games") {
   return renderHook(() => useGameRoster(), { wrapper });
 }
 
-describe("games startup collection (#1013)", () => {
+const startup = (count: number) => ({ collectionId: STARTUP_ID, name: "Fun Facts", items: makeItems(count) });
+
+describe("games startup collection (#1013, #1044)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     installMemoryLocalStorage();
     auth.value = { isAuthenticated: false, isLoading: false, userId: null };
     vi.mocked(gamesApi.getRoster).mockResolvedValue({ items: makeItems(5), scopes: [] });
-    vi.mocked(gamesApi.getStartup).mockResolvedValue({ collectionId: STARTUP_ID, name: "Fun Facts" });
-    vi.mocked(collectionsApi.getItems).mockResolvedValue({ items: makeItems(4) });
+    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(startup(4));
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [{ category: "science" }] } as never);
     vi.mocked(interestsApi.get).mockResolvedValue([]);
   });
@@ -65,7 +66,8 @@ describe("games startup collection (#1013)", () => {
   it.each(GAME_PATHS)("plays the startup collection on %s with no /games/roster call", async (path) => {
     const current = setup(path);
     await waitFor(() => expect(current.result.current.scope).toEqual({ kind: "startup", collectionId: STARTUP_ID, collectionName: "Fun Facts", search: "" }));
-    expect(collectionsApi.getItems).toHaveBeenCalledWith(STARTUP_ID, true);
+    expect(gamesApi.getStartupQuestions).toHaveBeenCalledWith({ mode: "game" });
+    expect(collectionsApi.getItems).not.toHaveBeenCalled();
     expect(current.result.current.pool).toHaveLength(4);
     expect(current.result.current.isPending).toBe(false);
     expect(gamesApi.getRoster).not.toHaveBeenCalled();
@@ -86,15 +88,14 @@ describe("games startup collection (#1013)", () => {
     writeLocalInterests(saved);
     setup(path);
     await waitFor(() => expect(gamesApi.getRoster).toHaveBeenCalledWith(expected, 200));
-    expect(gamesApi.getStartup).not.toHaveBeenCalled();
+    expect(gamesApi.getStartupQuestions).not.toHaveBeenCalled();
     expect(collectionsApi.getItems).not.toHaveBeenCalled();
   });
 
   it.each([
-    ["the setting is null", () => vi.mocked(gamesApi.getStartup).mockResolvedValue(null)],
-    ["/games/startup fails", () => vi.mocked(gamesApi.getStartup).mockRejectedValue(new Error("down"))],
-    ["the collection has too few playable items", () => vi.mocked(collectionsApi.getItems).mockResolvedValue({ items: makeItems(2) })],
-    ["the collection items fail to load", () => vi.mocked(collectionsApi.getItems).mockRejectedValue(new Error("gone"))],
+    ["no startup collection is set", () => vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue({ collectionId: null, name: null, items: [] })],
+    ["the startup request fails", () => vi.mocked(gamesApi.getStartupQuestions).mockRejectedValue(new Error("down"))],
+    ["the collection has too few playable items", () => vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(startup(2))],
   ])("falls back to the all-topics roster when %s", async (_label, arrange) => {
     arrange();
     const current = setup();
@@ -105,15 +106,14 @@ describe("games startup collection (#1013)", () => {
     expect(current.result.current.topicPrompt).toBeNull();
   });
 
-  it("runs neither roster request while /games/startup is pending", async () => {
-    let resolve!: (value: { collectionId: string; name: string } | null) => void;
-    vi.mocked(gamesApi.getStartup).mockReturnValue(new Promise((resolvePromise) => { resolve = resolvePromise; }));
+  it("runs no roster request while the startup request is pending", async () => {
+    let resolve!: (value: { collectionId: string | null; name: string | null; items: ItemResponse[] }) => void;
+    vi.mocked(gamesApi.getStartupQuestions).mockReturnValue(new Promise((resolvePromise) => { resolve = resolvePromise; }));
     const current = setup();
-    await waitFor(() => expect(gamesApi.getStartup).toHaveBeenCalled());
+    await waitFor(() => expect(gamesApi.getStartupQuestions).toHaveBeenCalled());
     expect(current.result.current.isPending).toBe(true);
     expect(gamesApi.getRoster).not.toHaveBeenCalled();
-    expect(collectionsApi.getItems).not.toHaveBeenCalled();
-    await act(async () => { resolve(null); });
+    await act(async () => { resolve({ collectionId: null, name: null, items: [] }); });
     await waitFor(() => expect(gamesApi.getRoster).toHaveBeenCalledWith([], 200));
   });
 
@@ -124,10 +124,10 @@ describe("games startup collection (#1013)", () => {
     expect(current.result.current.scope).toMatchObject({ kind: "startup", collectionId: STARTUP_ID });
     expect(gamesApi.getRoster).not.toHaveBeenCalled();
     current.unmount();
-    vi.mocked(gamesApi.getStartup).mockClear();
+    vi.mocked(gamesApi.getStartupQuestions).mockClear();
     const next = setup();
     await waitFor(() => expect(gamesApi.getRoster).toHaveBeenLastCalledWith(["languages/german"], 200));
     expect(next.result.current.scope).toMatchObject({ kind: "topics", topics: ["languages/german"] });
-    expect(gamesApi.getStartup).not.toHaveBeenCalled();
+    expect(gamesApi.getStartupQuestions).not.toHaveBeenCalled();
   });
 });

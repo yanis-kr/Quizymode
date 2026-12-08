@@ -21,11 +21,11 @@ function seededRandom(seed: string): () => number {
 }
 
 /**
- * Composes the fallback five-question run from the starter pool (#462, AC 3.0.2), used when the startup collection is
- * not usable: question 1 is a flag with a picture when one exists, Gen AI is never included (#1033), and the rest come
- * from other distinct worlds; when the pool allows, a second picture question replaces the last other-world pick. Items never shown before come first,
- * then the least recently shown. Worlds the web app does not know are skipped, as is `genai`. Returns [] when fewer than five usable
- * items exist, so the caller can fall back to the legacy quick quiz.
+ * Composes the fallback five-question run from the starter pool (#462, AC 3.0.2), used when the startup questions are
+ * not available: exactly one flag with a picture when one exists, the rest text questions from other distinct worlds,
+ * in random order. Gen AI is never included (#1033). Items never shown before come first, then the least recently
+ * shown. Worlds the web app does not know are skipped, as is `genai`. Returns [] when five cannot be picked, so the
+ * caller can fall back to the legacy quick quiz.
  */
 export function composeStarterRun(pool: StarterPoolEntry[], seenIds: string[], seed: string): StarterPoolEntry[] {
   const random = seededRandom(seed);
@@ -62,44 +62,30 @@ export function composeStarterRun(pool: StarterPoolEntry[], seenIds: string[], s
   const pictureFlags = flags.filter((entry) => Boolean(entry.item.questionImage));
   take(bestOf(pictureFlags.length > 0 ? pictureFlags : flags));
 
+  // The other picks are text questions, so the flag is the run's only picture (#1044).
+  const textOnly = (entries: StarterPoolEntry[]): StarterPoolEntry[] => entries.filter((entry) => !entry.item.questionImage);
+
   // Other distinct worlds: the ones holding the least recently shown item first.
   const otherWorlds = withJitter(
-    [...byWorld.keys()].filter((world) => !chosen.some((entry) => entry.world === world)),
-    (world) => Math.min(...(byWorld.get(world) ?? []).map(rankOf)),
+    [...byWorld.keys()].filter(
+      (world) => !chosen.some((entry) => entry.world === world) && textOnly(byWorld.get(world) ?? []).length > 0,
+    ),
+    (world) => Math.min(...textOnly(byWorld.get(world) ?? []).map(rankOf)),
   );
   for (const world of otherWorlds) {
     if (chosen.length >= STARTER_RUN_SIZE) break;
-    take(bestOf(byWorld.get(world) ?? []));
+    take(bestOf(textOnly(byWorld.get(world) ?? [])));
   }
 
-  // Fewer than five worlds: top up with the best remaining items.
+  // Fewer than five worlds: top up with the best remaining text items.
   if (chosen.length < STARTER_RUN_SIZE) {
-    for (const entry of withJitter(usable.filter((candidate) => !chosen.includes(candidate)), rankOf)) {
+    for (const entry of withJitter(textOnly(usable).filter((candidate) => !chosen.includes(candidate)), rankOf)) {
       if (chosen.length >= STARTER_RUN_SIZE) break;
       take(entry);
     }
   }
 
-  // Pictures (#650): when fewer than two picked items have one, the last other-world pick (never the
-  // opening flag) is swapped for the best remaining picture item, so a run can show two picture questions.
-  const hasPicture = (entry: StarterPoolEntry): boolean => Boolean(entry.item.questionImage);
-  if (chosen.length === STARTER_RUN_SIZE && chosen.filter(hasPicture).length < 2) {
-    const extraPicture = bestOf(usable.filter((entry) => hasPicture(entry) && !chosen.includes(entry)));
-    let replaceAt = -1;
-    for (let i = chosen.length - 1; i > 0; i -= 1) {
-      if (!hasPicture(chosen[i]!)) {
-        replaceAt = i;
-        break;
-      }
-    }
-    // Never swap in an item shown more recently than the one it replaces, so unseen items keep priority.
-    if (extraPicture && replaceAt > 0 && rankOf(extraPicture) <= rankOf(chosen[replaceAt]!)) chosen[replaceAt] = extraPicture;
-  }
-
-  // The first pick stays first (the flag hook); the rest are shuffled.
-  const [first, ...rest] = chosen;
-  const shuffled = withJitter(rest, () => 0);
-  return first ? [first, ...shuffled] : [];
+  return chosen.length === STARTER_RUN_SIZE ? withJitter(chosen, () => 0) : [];
 }
 
 /** Cards shown when the run's own questions map to fewer than three worlds, in preference order. Never Gen AI. */
