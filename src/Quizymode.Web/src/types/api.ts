@@ -138,10 +138,11 @@ export interface GameRosterResponse {
   scopes: GameRosterScope[];
 }
 
-/** GET /games/startup (#1013): the admin-chosen collection first-time Games visitors play. */
-export interface GamesStartupResponse {
-  collectionId: string;
-  name: string;
+/** GET /games/startup/questions (#1044): questions picked from the admin-chosen startup collection. */
+export interface StartupQuestionsResponse {
+  collectionId: string | null;
+  name: string | null;
+  items: ItemResponse[];
 }
 
 /** GET/PUT /admin/games-startup (#1013). `itemCount` is the total, not the Games-playable count. */

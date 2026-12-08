@@ -1,5 +1,5 @@
 import type { ItemResponse } from "@/types/api";
-import { cycleOrder, openingOrder } from "../deckCycle";
+import { cycleOrder } from "../deckCycle";
 import { SURVIVAL_HEARTS, getGameOptions } from "../gameRoster";
 
 export type SurvivalStatus = "ready" | "playing" | "feedback" | "finished";
@@ -42,11 +42,9 @@ function optionsFor(state: Pick<SurvivalRunState, "runId" | "items">, itemId: st
   return getGameOptions(state.items[itemId], `${state.runId}:${sequence}`);
 }
 
-/** `openingIds` (startup scope only) become the first questions (AC 3.20.47). */
 export function createSurvivalRun(
   items: readonly ItemResponse[],
   runId: string,
-  openingIds: readonly string[] = [],
 ): SurvivalRunState {
   const poolIds: string[] = items.map((item) => item.id);
   const data: Record<string, SurvivalItemData> = {};
@@ -57,7 +55,7 @@ export function createSurvivalRun(
       incorrectAnswers: item.incorrectAnswers ?? [],
     };
   }
-  const order: string[] = openingOrder(poolIds, runId, openingIds);
+  const order: string[] = cycleOrder(poolIds, runId, 0, null);
   return {
     runId,
     poolIds,

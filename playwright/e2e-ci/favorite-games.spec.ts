@@ -63,7 +63,7 @@ async function stubApi(page: Page): Promise<{ roster: URLSearchParams[] }> {
       const collectionScope = { scope: COLLECTION.id, available: 2, returned: 2, status: "ok", excludedPictures: 0, collectionId: COLLECTION.id, collectionName: COLLECTION.name };
       return json({ items: [...topicItems, ...collectionItems], scopes: [topicScope, collectionScope] });
     }
-    if (url.pathname.endsWith("/api/games/startup")) return json(null);
+    if (url.pathname.endsWith("/api/games/startup/questions")) return json({ collectionId: null, name: null, items: [] });
     if (url.pathname.endsWith("/api/users/me/favorite-collections")) return route.fulfill({ status: 401, contentType: "application/json", body: "{}" });
     if (url.pathname.endsWith(`/api/collections/${COLLECTION.id}`)) return json(COLLECTION);
     if (url.pathname.endsWith(`/api/collections/${COLLECTION.id}/rating`)) return json({ count: 0, averageStars: null, myStars: null });

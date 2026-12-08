@@ -32,8 +32,8 @@ async function prepareSignedOutFixture(page: Page): Promise<void> {
   await page.route("**/*", async (route: Route) => {
     const pathname = new URL(route.request().url()).pathname;
     if (!pathname.startsWith("/api/")) return route.fallback();
-    const body = pathname.endsWith("/starter-pool")
-      ? { version: "starter-skip-fixture", items: entries }
+    const body = pathname.endsWith("/games/startup/questions")
+      ? { collectionId: "44444444-4444-4444-8444-444444444444", name: "Starter", items: entries.map((entry) => entry.item) }
       : { settings: {}, keywords: [], names: [], sets: [], collections: [], items: [], categories: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 0 };
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });

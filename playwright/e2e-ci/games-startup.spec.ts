@@ -1,32 +1,23 @@
 /**
- * Games startup collection (#1013). The API is stubbed so the configured collection is fixed: GET /games/startup names
- * it and GET /items?collectionId= serves its items. The e2e-ci web build signs in as the DevTest identity, so each test
- * serves a copy of that one module as a signed-out visitor or as an admin. Items 1-3 are a geography/flag, a funny
- * expression and an aha moment, which the five-question opening mix (#1033) always includes.
+ * Games startup collection (#1013, #1044). The API is stubbed so the configured collection is fixed:
+ * GET /games/startup/questions?mode=game names it and returns its game questions in one response. The e2e-ci web build
+ * signs in as the DevTest identity, so each test serves a copy of that one module as a signed-out visitor or an admin.
  */
 import { test, expect } from "../fixtures";
 import type { Page, Route } from "@playwright/test";
 
 const STARTUP = { collectionId: "44444444-4444-4444-8444-444444444444", name: "E2E Starter Mix" };
 
-const keyword = (name: string) => ({ id: `kw-${name}`, name, isPrivate: false });
-/** Category and keywords per item: item 1 is a flag, 2 a funny expression, 3 an aha moment, the rest plain science, so only item 1 can fill the geography slot. */
-const SLOT_TAGS: Record<number, { category: string; keywords: ReturnType<typeof keyword>[] }> = {
-  1: { category: "geography", keywords: [keyword("flags"), keyword("colors")] },
-  2: { category: "languages", keywords: [keyword("french"), keyword("idioms"), keyword("funny")] },
-  3: { category: "trivia", keywords: [keyword("brain-teasers"), keyword("aha-moments")] },
-};
-
 const items = Array.from({ length: 8 }, (_, index) => ({
   id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
-  category: SLOT_TAGS[index + 1]?.category ?? "science",
+  category: "science",
   isPrivate: false,
   question: `Which city is the capital of country ${index + 1}?`,
   correctAnswer: `City ${index + 1}`,
   incorrectAnswers: [`Town ${index + 1}`, `Port ${index + 1}`, `Village ${index + 1}`],
   explanation: "A short fact.",
   createdAt: "2026-01-01T00:00:00Z",
-  keywords: SLOT_TAGS[index + 1]?.keywords ?? [],
+  keywords: [],
   collections: [],
 }));
 
@@ -49,25 +40,24 @@ async function viewAs(page: Page, admin: boolean): Promise<void> {
 
 interface Calls {
   roster: string[];
-  collectionItems: number;
+  questions: string[];
   saved: unknown[];
 }
 
 async function stubApi(page: Page): Promise<Calls> {
-  const calls: Calls = { roster: [], collectionItems: 0, saved: [] };
+  const calls: Calls = { roster: [], questions: [], saved: [] };
   let adminSetting: unknown = { collectionId: null, name: null, itemCount: 0, isPublic: false };
   await page.route("**/*", async (route: Route) => {
     const url = new URL(route.request().url());
     if (!url.pathname.startsWith("/api/")) return route.fallback();
     const json = (body: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
-    if (url.pathname.endsWith("/api/games/startup")) return json(STARTUP);
+    if (url.pathname.endsWith("/api/games/startup/questions")) {
+      calls.questions.push(url.search);
+      return json({ ...STARTUP, items });
+    }
     if (url.pathname.endsWith("/api/games/roster")) {
       calls.roster.push(url.search);
       return json({ items, scopes: [{ scope: "", available: items.length, returned: items.length, status: "ok" }] });
-    }
-    if (url.pathname.endsWith("/api/items")) {
-      if (url.searchParams.get("collectionId") === STARTUP.collectionId) calls.collectionItems += 1;
-      return json({ items, totalCount: items.length, page: 1, pageSize: items.length, totalPages: 1 });
     }
     if (url.pathname.endsWith("/api/admin/games-startup")) {
       if (route.request().method() === "PUT") {
@@ -105,29 +95,8 @@ test.describe("Games startup collection (#1013)", () => {
     const bar = page.getByRole("region", { name: "Game topics" });
     await expect(bar.getByText(`Starter mix: ${STARTUP.name}`)).toBeVisible();
     await expect(bar.getByRole("link", { name: "All topics" })).toHaveAttribute("href", "/games?all=1");
-    expect(calls.collectionItems).toBeGreaterThan(0);
+    expect(calls.questions).toContain("?mode=game");
     expect(calls.roster).toEqual([]);
-  });
-
-  test("AC 3.20.47 the first five Survival questions of a startup visit include the flag, funny and aha items on a 375x812 phone", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await viewAs(page, false);
-    await stubApi(page);
-    await page.goto("/games/survival");
-    await expect(page.getByRole("region", { name: "Game topics" }).getByText(`Starter mix: ${STARTUP.name}`)).toBeVisible();
-
-    const question = page.getByText(/^Which city is the capital of country \d+\?$/);
-    const seen: number[] = [];
-    for (let step = 0; step < 5; step += 1) {
-      const text = (await question.textContent()) ?? "";
-      const n = Number(/(\d+)\?$/.exec(text)?.[1]);
-      seen.push(n);
-      await page.getByRole("button", { name: new RegExp(`^City ${n}(\\s|$)`) }).click();
-      // A correct answer moves on by itself after about 0.6 s.
-      if (step < 4) await expect(question).not.toHaveText(text);
-    }
-    expect(new Set(seen).size).toBe(5);
-    expect(seen).toEqual(expect.arrayContaining([1, 2, 3]));
   });
 
   test("AC 3.20.41 after a startup game, Choose topics saves topics and the next game starts from My topics", async ({ page }) => {

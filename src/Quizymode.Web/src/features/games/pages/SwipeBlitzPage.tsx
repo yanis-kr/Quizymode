@@ -12,7 +12,6 @@ import { buildGamePath, gameScopeKey } from "../gameScope";
 import { trackGameCompleted, trackGameStarted } from "../gameAnalytics";
 import { swipeBlitzBestKey, writeBestIfHigher } from "../gameBest";
 import { useGameRoster } from "../useGameRoster";
-import { buildStartupOpening } from "../startupOpening";
 import { GamesEmptyState } from "../GamesEmptyState";
 import { GameFinishCard } from "../GameFinishCard";
 import { GameMisses, type GameMiss } from "../GameMisses";
@@ -75,9 +74,7 @@ const SwipeBlitzPage = () => {
   const startRun = () => {
     focusTarget.current = "card";
     const newRunId: string = createAnalyticsId();
-    // AC 3.20.47: the startup scope opens with one geography, one funny and one aha item plus random fill.
-    const openingIds: string[] = scope.kind === "startup" ? buildStartupOpening(pool, newRunId) : [];
-    setRunBox({ runKey, state: createSwipeBlitzRun(pool, newRunId, openingIds) });
+    setRunBox({ runKey, state: createSwipeBlitzRun(pool, newRunId) });
     setNowMs(Date.now());
     announce("");
     setFinishResult(null);

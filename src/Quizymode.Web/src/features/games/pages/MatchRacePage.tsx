@@ -20,7 +20,6 @@ import {
 } from "../ghostRun";
 import { GhostTrack } from "../GhostTrack";
 import { useGameRoster } from "../useGameRoster";
-import { buildStartupOpening } from "../startupOpening";
 import { GamesEmptyState } from "../GamesEmptyState";
 import { MatchTile, type MatchTileState } from "../matchRace/MatchTile";
 import { MatchRaceFinish } from "../matchRace/MatchRaceFinish";
@@ -71,13 +70,10 @@ const MatchRacePage = () => {
   const startRun = () => {
     const newRunId: string = createAnalyticsId();
     const pairCount: number = getMatchRaceTargetPairs();
-    // AC 3.20.50: 3 pairs show one geography, one funny and one aha item; 6 pairs are the five plus one random item.
-    const openingIds: string[] = scope.kind === "startup" ? buildStartupOpening(pool, newRunId, pairCount) : [];
     const state: MatchRaceRunState = createMatchRaceRun(
       pool.map((item) => item.id),
       pairCount,
       newRunId,
-      openingIds,
     );
     setRunBox({ runKey, state });
     setGhostMarks(readGhost(matchRaceGhostKey(scopeKey, state.pairCount)));
