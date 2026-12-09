@@ -1,3 +1,4 @@
+using Quizymode.Api.Features.StudyGuideDocuments.Generation;
 using System.Globalization;
 using FluentValidation;
 using FluentValidation.Results;
@@ -376,6 +377,9 @@ internal static class DailyDigestAdmin
             services.AddOptions<DailyDigestOptions>().Bind(configuration.GetSection(DailyDigestOptions.SectionName));
             services.TryAddSingleton(TimeProvider.System);
             services.AddSingleton<AdHocGate>();
+            services.AddHttpClient<IOpenAiCostsClient, OpenAiCostsClient>(client => client.Timeout = TimeSpan.FromSeconds(10));
+            services.TryAddSingleton<ILlmVendorRegistry>(_ => new LlmVendorRegistry(configuration));
+            services.AddScoped<LlmUsageReport>();
             services.AddScoped<DailyDigestComposer>();
             services.AddScoped<DailyDigestRunStore>();
             services.AddScoped<DailyDigestService>();

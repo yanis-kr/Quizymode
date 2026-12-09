@@ -11,7 +11,8 @@ internal sealed partial class DailyDigestComposer(
     ApplicationDbContext db,
     TimeProvider timeProvider,
     ILogger<DailyDigestComposer> logger,
-    DateOnly? rulesChangedOn = null)
+    DateOnly? rulesChangedOn = null,
+    LlmUsageReport? llmUsage = null)
 {
     internal const int BaselineDays = 7;
 
@@ -102,6 +103,13 @@ internal sealed partial class DailyDigestComposer(
             ? await Section("version", () => NewVersionAsync(startUtc, endUtc, cancellationToken))
             : null;
         version = string.IsNullOrEmpty(version) ? null : version;
+        DateTime computedUtc = timeProvider.GetUtcNow().UtcDateTime;
+        LlmUsageSection? usage = null;
+        if (llmUsage is not null)
+        {
+            usage = await Section("llm usage", () => llmUsage.BuildAsync(computedUtc, cancellationToken))
+                ?? new LlmUsageSection(computedUtc - LlmUsageReport.Window, computedUtc, [], Unavailable: true);
+        }
 
         return new DigestReport(
             kind,
@@ -115,7 +123,8 @@ internal sealed partial class DailyDigestComposer(
             health,
             [],
             version,
-            timeProvider.GetUtcNow().UtcDateTime);
+            computedUtc,
+            usage);
     }
 
     private async Task<T?> Section<T>(string name, Func<Task<T>> build)
