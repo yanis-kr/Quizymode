@@ -34,6 +34,10 @@ RUN dotnet publish "./Quizymode.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publ
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+# Pull in the fixed glibc packages when the base image is behind (Trivy enforces fixed HIGH/CRITICAL findings, #906).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libc-bin libc6 \
+    && rm -rf /var/lib/apt/lists/*
 ENV APP_SEED__PATH=data/seed-dev
 # Run as the image's non-root user app (UID/GID 1654, AC 7.11.32). Root owns /app and the files stay world-readable;
 # the API only reads them. Port 8080 is above 1024, so no extra capability is needed.
