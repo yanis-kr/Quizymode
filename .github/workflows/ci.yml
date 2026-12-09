@@ -150,6 +150,8 @@ jobs:
         run: |
           ./promtool check rules infra/grafana/media-alerts.rules.yml
           ./promtool test rules infra/grafana/tests/media-alerts.test.yml
+          ./promtool check rules infra/grafana/availability-alerts.rules.yml
+          ./promtool test rules infra/grafana/tests/availability-alerts.test.yml
 
       - name: Mutation check (the 35 minute window matters)
         run: |

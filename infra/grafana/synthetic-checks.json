@@ -1,0 +1,25 @@
+{
+  "_comment": "Declarative definition of the two Synthetic Monitoring checks for #1055 (docs/infra/AVAILABILITY_MONITORING.md). Create them once in Grafana Cloud (Synthetics > Checks) with these settings. HTTP checks, 3-minute frequency, 2 probe locations: 2 checks x 2 probes x 14,400 runs = 57,600 test executions per 30-day month.",
+  "checks": [
+    {
+      "job": "quizymode-api-health",
+      "target": "https://container-service-1.g3tzw2psg9dm4.us-east-1.cs.amazonlightsail.com/health",
+      "frequencyMs": 180000,
+      "timeoutMs": 10000,
+      "method": "GET",
+      "validStatusCodes": [200],
+      "failIfBodyNotMatchesRegexp": ["Healthy"],
+      "probes": ["Ohio", "Oregon"]
+    },
+    {
+      "job": "quizymode-web",
+      "target": "https://www.quizymode.com/",
+      "frequencyMs": 180000,
+      "timeoutMs": 10000,
+      "method": "GET",
+      "validStatusCodes": [200],
+      "failIfBodyNotMatchesRegexp": ["<div id=\"root\""],
+      "probes": ["Ohio", "Oregon"]
+    }
+  ]
+}

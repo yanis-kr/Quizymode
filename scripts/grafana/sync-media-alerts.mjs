@@ -1,5 +1,5 @@
-// Converts infra/grafana/media-alerts.rules.yml to Grafana-managed alert rules and compares or applies them (#1020, AC 7.9.18 to 7.9.22).
-// Node built-ins only (no YAML package). Usage: node scripts/grafana/sync-media-alerts.mjs [--check | --apply]
+// Converts a repo rules file (media by default, availability with --group availability) to Grafana-managed alert rules and compares or applies them (#1020, #1055; AC 7.9.18 to 7.9.29).
+// Node built-ins only (no YAML package). Usage: node scripts/grafana/sync-media-alerts.mjs [--group media|availability] [--check | --apply]
 // Environment: GRAFANA_ALERTING_TOKEN (required, never printed), GRAFANA_URL (default https://yaniskr.grafana.net).
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -8,6 +8,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 export const FOLDER_UID = "quizymode";
 export const DATASOURCE_UID = "grafanacloud-prom";
 export const UID_PREFIX = "qm-media-";
+/** The rule groups this script can sync. Each has its own rules file and its own uid prefix for rules without a `# uid:` comment. */
+export const RULE_GROUPS = {
+  media: { file: "media-alerts.rules.yml", uidPrefix: "qm-media-" },
+  availability: { file: "availability-alerts.rules.yml", uidPrefix: "qm-avail-" }
+};
 const DEFAULT_URL = "https://yaniskr.grafana.net";
 
 const DURATION_UNITS = { s: 1, m: 60, h: 3600 };
@@ -30,7 +35,7 @@ function parseFlowMap(text) {
 }
 
 /** Reads the single group in the rules file. A rule's uid is the `# uid: qm-media-<n>` comment on its alert line (promtool ignores comments), else qm-media-<position>. */
-export function parseRules(text) {
+export function parseRules(text, uidPrefix = UID_PREFIX) {
   const group = { name: null, interval: null, rules: [] };
   let current = null;
   let inAnnotations = false;
@@ -68,7 +73,7 @@ export function parseRules(text) {
   for (const rule of group.rules) {
     if (!rule.expr || !rule.for) throw new Error(`Rule ${rule.alert} needs expr and for.`);
   }
-  const uids = group.rules.map((rule, index) => rule.uid ?? `${UID_PREFIX}${index + 1}`);
+  const uids = group.rules.map((rule, index) => rule.uid ?? `${uidPrefix}${index + 1}`);
   if (new Set(uids).size !== uids.length) throw new Error("Two rules share a uid.");
   return group;
 }
@@ -84,11 +89,11 @@ export function splitExpr(expr) {
   return { expr: `${lhs} ${op} bool ${value}`, evaluator: { type: "gt", params: [0] } };
 }
 
-export function buildRule(rule, index, groupName) {
+export function buildRule(rule, index, groupName, uidPrefix = UID_PREFIX) {
   const { expr, evaluator } = splitExpr(rule.expr);
   const relativeTimeRange = { from: 600, to: 0 };
   const result = {
-    uid: rule.uid ?? `${UID_PREFIX}${index + 1}`,
+    uid: rule.uid ?? `${uidPrefix}${index + 1}`,
     title: rule.alert,
     condition: "C",
     data: [
@@ -128,13 +133,13 @@ export function buildRule(rule, index, groupName) {
   return result;
 }
 
-export function buildGroup(text) {
-  const group = parseRules(text);
+export function buildGroup(text, uidPrefix = UID_PREFIX) {
+  const group = parseRules(text, uidPrefix);
   return {
     title: group.name,
     folderUid: FOLDER_UID,
     interval: durationSeconds(group.interval),
-    rules: group.rules.map((rule, index) => buildRule(rule, index, group.name))
+    rules: group.rules.map((rule, index) => buildRule(rule, index, group.name, uidPrefix))
   };
 }
 
@@ -201,11 +206,15 @@ async function request(method, url, token, body) {
 
 export async function main(argv, env, log = console.log) {
   const mode = argv.includes("--apply") ? "apply" : argv.includes("--check") ? "check" : "dry-run";
+  const groupFlag = argv.indexOf("--group");
+  const groupKey = groupFlag >= 0 ? argv[groupFlag + 1] : "media";
+  const target = RULE_GROUPS[groupKey];
+  if (!target) throw new Error(`Unknown group '${groupKey}'. Use one of: ${Object.keys(RULE_GROUPS).join(", ")}.`);
   const token = env.GRAFANA_ALERTING_TOKEN;
   if (!token) throw new Error("GRAFANA_ALERTING_TOKEN is not set.");
   const baseUrl = (env.GRAFANA_URL || DEFAULT_URL).replace(/\/$/, "");
   const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-  const desired = buildGroup(readFileSync(join(root, "infra", "grafana", "media-alerts.rules.yml"), "utf8"));
+  const desired = buildGroup(readFileSync(join(root, "infra", "grafana", target.file), "utf8"), target.uidPrefix);
   const groupUrl = `${baseUrl}/api/v1/provisioning/folder/${desired.folderUid}/rule-groups/${desired.title}`;
 
   const live = await request("GET", groupUrl, token);

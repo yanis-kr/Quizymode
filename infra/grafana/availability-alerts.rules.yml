@@ -1,0 +1,42 @@
+# Availability alerts for #1055: folder "Quizymode" (folder uid quizymode), group "quizymode-availability", uids qm-avail-1 to qm-avail-4 (the `# uid:` comment on each alert line). Datasource grafanacloud-prom. Same conventions as media-alerts.rules.yml: Grafana-only settings stay out of this file (noDataState OK, execErrState Error, folder uid quizymode); notifications route by label service=quizymode to the email contact point quizymode-support. To apply a change, run the manual "Grafana alert rules" workflow with group=availability (.github/workflows/grafana-alerts.yml, modes dry-run, check, apply); do not hand-edit rules in the Grafana API or UI.
+# The probe rules read the Synthetic Monitoring metric probe_success, which only exists after the two checks in infra/grafana/synthetic-checks.json are created (docs/infra/AVAILABILITY_MONITORING.md). The checks run every 3 minutes from 2 probe locations, so "for: 5m" means at least two consecutive failed rounds.
+groups:
+  - name: quizymode-availability
+    interval: 1m
+    rules:
+      - alert: QuizymodeApiProbeFailing # uid: qm-avail-1
+        expr: max(probe_success{job="quizymode-api-health"}) == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: The production API health check is failing from every probe location
+          description: GET /health on the Lightsail container service has not answered 200 Healthy for about 5 minutes from all probe locations. Check the Lightsail deployment state and container logs first.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/AVAILABILITY_MONITORING.md#when-an-alert-fires
+          dashboard_url: https://yaniskr.grafana.net/a/grafana-synthetic-monitoring-app/home
+      - alert: QuizymodeWebProbeFailing # uid: qm-avail-2
+        expr: max(probe_success{job="quizymode-web"}) == 0
+        for: 5m
+        labels: { severity: critical }
+        annotations:
+          summary: The production web app is failing from every probe location
+          description: GET https://www.quizymode.com/ has not answered 200 with the app shell for about 5 minutes from all probe locations. Check CloudFront, the S3 origin and the last frontend deploy.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/AVAILABILITY_MONITORING.md#when-an-alert-fires
+          dashboard_url: https://yaniskr.grafana.net/a/grafana-synthetic-monitoring-app/home
+      - alert: QuizymodeApiServerErrors # uid: qm-avail-3
+        expr: sum(rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m])) / sum(rate(http_server_request_duration_seconds_count[5m])) > 0.05
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: More than 5 percent of API responses are 5xx
+          description: The API is answering but failing requests. Check recent deploys, database connection pool errors and the Grafana API logs for the 5xx routes.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/AVAILABILITY_MONITORING.md#when-an-alert-fires
+          dashboard_url: https://yaniskr.grafana.net/explore
+      - alert: QuizymodeProbeMetricsAbsent # uid: qm-avail-4
+        expr: absent(probe_success{job="quizymode-api-health"}) or absent(probe_success{job="quizymode-web"})
+        for: 15m
+        labels: { severity: warning }
+        annotations:
+          summary: A synthetic health check is not reporting
+          description: probe_success is missing for the API or web check, so the probe alerts cannot fire. Check the checks exist and are enabled in Synthetic Monitoring.
+          runbook_url: https://github.com/yanis-kr/Quizymode/blob/main/docs/infra/AVAILABILITY_MONITORING.md#when-an-alert-fires
+          dashboard_url: https://yaniskr.grafana.net/a/grafana-synthetic-monitoring-app/home
