@@ -18,7 +18,8 @@ internal sealed record DigestReport(
     DigestHealth? Health,
     List<string> PreviousDigests,
     string? NewVersion,
-    DateTime ComputedUtc)
+    DateTime ComputedUtc,
+    LlmUsageSection? LlmUsage = null)
 {
     public const string KindDaily = "Daily";
     public const string KindWindow = "Window";
