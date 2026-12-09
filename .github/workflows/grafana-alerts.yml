@@ -1,6 +1,6 @@
 name: Grafana alert rules
 
-# #1020: provisions infra/grafana/media-alerts.rules.yml into Grafana Cloud (folder quizymode, group quizymode-media).
+# #1020, #1055: provisions infra/grafana/media-alerts.rules.yml (group quizymode-media) or availability-alerts.rules.yml (group quizymode-availability) into Grafana Cloud (folder quizymode); input group picks one.
 # Started by hand only (Actions UI or `gh workflow run grafana-alerts.yml`), never by a push, pull request or schedule.
 # mode=dry-run prints the diff against the live group and writes nothing; mode=check also fails the run when live rules differ
 # from the repo (drift check); mode=apply replaces the group and verifies by reading it back. Only this workflow holds the
@@ -8,6 +8,11 @@ name: Grafana alert rules
 on:
   workflow_dispatch:
     inputs:
+      group:
+        description: Rule group to sync (media is infra/grafana/media-alerts.rules.yml, availability is availability-alerts.rules.yml, #1055)
+        type: choice
+        options: [media, availability]
+        default: media
       mode:
         description: dry-run (diff only), check (fail on drift) or apply (write, then verify)
         type: choice
@@ -37,10 +42,11 @@ jobs:
       - name: Test the converter
         run: node --test scripts/tests/grafana-sync.test.mjs
 
-      - name: Sync media alert rules
+      - name: Sync alert rules
         env:
           GRAFANA_ALERTING_TOKEN: ${{ secrets.GRAFANA_ALERTING_TOKEN }}
           MODE: ${{ inputs.mode }}
+          GROUP: ${{ inputs.group }}
         run: |
           set -euo pipefail
           case "$MODE" in
@@ -49,4 +55,4 @@ jobs:
             apply) flag="--apply" ;;
             *) echo "Unknown mode"; exit 2 ;;
           esac
-          node scripts/grafana/sync-media-alerts.mjs $flag
+          node scripts/grafana/sync-media-alerts.mjs --group "$GROUP" $flag

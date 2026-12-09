@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildGroup, diffGroups, durationSeconds, main, parseRules, splitExpr } from "../grafana/sync-media-alerts.mjs";
+import { RULE_GROUPS, buildGroup, diffGroups, durationSeconds, main, parseRules, splitExpr } from "../grafana/sync-media-alerts.mjs";
 
 const text = readFileSync("infra/grafana/media-alerts.rules.yml", "utf8");
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -102,6 +102,55 @@ test("main --check exits 1 on drift and 0 without, and --apply writes once then 
     assert.equal(await main(["--check"], { GRAFANA_ALERTING_TOKEN: "t" }, () => {}), 0);
     assert.ok(lines.join("\n").includes("QuizymodeMediaCleanupFailure"));
     assert.ok(!lines.join("\n").includes("Bearer"));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+// AC 7.9.25 to 7.9.29 (#1055): the availability rules file converts, with its own uid prefix and group.
+const availabilityText = readFileSync("infra/grafana/availability-alerts.rules.yml", "utf8");
+
+test("the availability file converts to four rules in group quizymode-availability with qm-avail uids", () => {
+  const group = buildGroup(availabilityText, RULE_GROUPS.availability.uidPrefix);
+  assert.equal(group.title, "quizymode-availability");
+  assert.deepEqual(group.rules.map((r) => r.uid), ["qm-avail-1", "qm-avail-2", "qm-avail-3", "qm-avail-4"]);
+  assert.deepEqual(group.rules.map((r) => r.title), [
+    "QuizymodeApiProbeFailing", "QuizymodeWebProbeFailing", "QuizymodeApiServerErrors", "QuizymodeProbeMetricsAbsent"
+  ]);
+  assert.equal(group.rules[0].data[0].model.expr, 'max(probe_success{job="quizymode-api-health"}) == bool 0');
+  assert.equal(group.rules[2].data[1].model.conditions[0].evaluator.params[0], 0.05);
+  for (const rule of group.rules) {
+    assert.equal(rule.labels.service, "quizymode");
+    assert.ok(rule.annotations.runbook_url.includes("AVAILABILITY_MONITORING.md#when-an-alert-fires"));
+  }
+});
+
+test("the two check definitions match the job names the rules read", () => {
+  const checks = JSON.parse(readFileSync("infra/grafana/synthetic-checks.json", "utf8")).checks;
+  assert.deepEqual(checks.map((c) => c.job), ["quizymode-api-health", "quizymode-web"]);
+  for (const check of checks) {
+    assert.ok(availabilityText.includes(`job="${check.job}"`), `${check.job} is used by a rule`);
+    assert.equal(check.frequencyMs, 180000);
+    assert.equal(check.probes.length, 2);
+    assert.ok(check.target.startsWith("https://"));
+  }
+  // Test executions per 30 days must stay within the budget in docs/infra/AVAILABILITY_MONITORING.md.
+  const executions = checks.reduce((sum, c) => sum + c.probes.length * (43200 / (c.frequencyMs / 60000)), 0);
+  assert.equal(executions, 57600);
+});
+
+test("main --group availability reads the availability group, and an unknown group is rejected", async () => {
+  await assert.rejects(() => main(["--group", "nope"], { GRAFANA_ALERTING_TOKEN: "t" }, () => {}), /Unknown group/);
+  const desired = buildGroup(availabilityText, RULE_GROUPS.availability.uidPrefix);
+  const urls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    urls.push(new URL(url).pathname);
+    return { ok: true, status: 200, text: async () => JSON.stringify(desired) };
+  };
+  try {
+    assert.equal(await main(["--check", "--group", "availability"], { GRAFANA_ALERTING_TOKEN: "t" }, () => {}), 0);
+    assert.ok(urls[0].endsWith("/rule-groups/quizymode-availability"));
   } finally {
     globalThis.fetch = realFetch;
   }
