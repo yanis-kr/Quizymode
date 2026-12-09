@@ -10269,6 +10269,16 @@
           "computedUtc": {
             "$ref": "#/components/schemas/System.DateTime"
           },
+          "llmUsage": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.DailyDigest.LlmUsageSection"
+              }
+            ]
+          },
           "allUnavailable": {
             "description": "True when every section of the current window failed, so there is nothing worth sending.",
             "$ref": "#/components/schemas/System.Boolean"
@@ -10290,6 +10300,75 @@
             "$ref": "#/components/schemas/System.String"
           }
         }
+      },
+      "Quizymode.Api.Features.Admin.DailyDigest.LlmUsageRow": {
+        "required": [
+          "provider",
+          "requests",
+          "requestsWithTokens",
+          "inputTokens",
+          "outputTokens",
+          "costSource",
+          "costUsd"
+        ],
+        "type": "object",
+        "properties": {
+          "provider": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "requests": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "requestsWithTokens": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "inputTokens": {
+            "$ref": "#/components/schemas/System.Int64"
+          },
+          "outputTokens": {
+            "$ref": "#/components/schemas/System.Int64"
+          },
+          "costSource": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "costUsd": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Decimal"
+              }
+            ]
+          },
+          "totalTokens": {
+            "$ref": "#/components/schemas/System.Int64"
+          }
+        },
+        "description": "One provider's usage in the digest window (#1054). int LlmUsageRow.RequestsWithTokens below int LlmUsageRow.Requests means some\nreplies carried no token counts (failed calls, timeouts), which is different from zero tokens.\nstring LlmUsageRow.CostSource is `Free`, `Billed` (the vendor's billing API), `Estimated` (LlmPricing config) or `None`."
+      },
+      "Quizymode.Api.Features.Admin.DailyDigest.LlmUsageSection": {
+        "required": [
+          "startUtc",
+          "endUtc",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "startUtc": {
+            "$ref": "#/components/schemas/System.DateTime"
+          },
+          "endUtc": {
+            "$ref": "#/components/schemas/System.DateTime"
+          },
+          "rows": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.DailyDigest.LlmUsageRow"
+          },
+          "unavailable": {
+            "$ref": "#/components/schemas/System.Boolean"
+          }
+        },
+        "description": "The LLM usage section; bool LlmUsageSection.Unavailable means the telemetry query failed, which is not zero usage."
       },
       "Quizymode.Api.Features.Admin.DailyDigest.LocationBreakdown": {
         "required": [
@@ -22098,6 +22177,12 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.DailyDigest.FeedbackExcerpt"
+        }
+      },
+      "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.DailyDigest.LlmUsageRow": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.DailyDigest.LlmUsageRow"
         }
       },
       "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.DailyDigest.LocationRow": {

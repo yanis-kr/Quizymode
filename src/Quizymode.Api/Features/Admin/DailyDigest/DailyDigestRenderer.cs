@@ -86,6 +86,10 @@ internal static class DailyDigestRenderer
             ReliabilitySection(report),
             FooterSection(report)
         ];
+        if (report.LlmUsage is { } usage)
+        {
+            sections.Insert(sections.Count - 1, LlmUsageSectionOf(usage));
+        }
         if (report.Current.Problems?.Feedback is { Count: > 0 } feedback)
         {
             List<Block> blocks = [new FeedbackList(feedback)];
@@ -379,6 +383,56 @@ internal static class DailyDigestRenderer
         }
 
         return new Section("Reliability", blocks);
+    }
+
+    private static Section LlmUsageSectionOf(LlmUsageSection usage)
+    {
+        List<Block> blocks = [];
+        if (usage.Unavailable)
+        {
+            blocks.Add(new Para($"LLM usage: {Unavailable}.", Warning: true));
+            return new Section("LLM usage (last 24 hours)", blocks);
+        }
+
+        if (usage.Rows.Count == 0)
+        {
+            blocks.Add(new Para("No LLM providers are configured."));
+            return new Section("LLM usage (last 24 hours)", blocks);
+        }
+
+        List<string[]> rows = [];
+        bool missingTokens = false;
+        foreach (LlmUsageRow row in usage.Rows)
+        {
+            bool noTokenData = row.Requests > 0 && row.RequestsWithTokens == 0;
+            missingTokens |= row.Requests > row.RequestsWithTokens;
+            string tokens = noTokenData ? "n/a" : row.TotalTokens.ToString("N0", CultureInfo.InvariantCulture);
+            string cost = row.CostSource switch
+            {
+                LlmUsageRow.SourceFree => "Free",
+                LlmUsageRow.SourceBilled when row.CostUsd is { } billed => $"${LlmUsageReport.FormatUsd(billed)}",
+                LlmUsageRow.SourceEstimated when row.CostUsd is { } estimate => $"~${LlmUsageReport.FormatUsd(estimate)} est.",
+                _ => Unavailable
+            };
+            rows.Add([row.Provider, row.Requests.ToString("N0", CultureInfo.InvariantCulture), tokens, cost]);
+        }
+
+        blocks.Add(new Table(["Provider", "Req", "Tokens", "Cost"], rows));
+
+        long totalTokens = usage.Rows.Sum(row => row.TotalTokens);
+        blocks.Add(new Para($"Total tokens: {totalTokens.ToString("N0", CultureInfo.InvariantCulture)}"));
+        List<LlmUsageRow> paid = usage.Rows.Where(row => row.CostSource != LlmUsageRow.SourceFree).ToList();
+        decimal totalCost = paid.Where(row => row.CostUsd is not null).Sum(row => row.CostUsd!.Value);
+        bool anyUnknown = paid.Any(row => row.CostUsd is null);
+        bool anyEstimated = paid.Any(row => row.CostSource == LlmUsageRow.SourceEstimated && row.Requests > 0);
+        string qualifier = anyUnknown ? " (excludes unavailable)" : anyEstimated ? " (includes estimates)" : string.Empty;
+        blocks.Add(new Para($"Total cost: ${LlmUsageReport.FormatUsd(totalCost)}{qualifier}"));
+        blocks.Add(new Para($"OpenAI credit remaining: {Unavailable} (no supported API)"));
+        blocks.Add(new Para(
+            "Tokens are the counts vendors returned; est. = from configured prices, not billed; Free-tier remaining quota has no supported API."
+            + (missingTokens ? " n/a: no token counts were reported." : string.Empty),
+            Muted: true));
+        return new Section("LLM usage (last 24 hours)", blocks);
     }
 
     private static Section FooterSection(DigestReport report)

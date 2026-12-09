@@ -33,9 +33,11 @@ RUN dotnet publish "./Quizymode.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publ
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
-# Patch libc until the base image ships it: Trivy flagged fixed HIGH CVE-2026-136270 in libc6/libc-bin 2.39-0ubuntu8.12 (fixed in 8.13) on 2026-12-09. Remove this line once the aspnet:10.0 base carries 8.13.
-RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade libc6 libc-bin && rm -rf /var/lib/apt/lists/*
 COPY --from=publish /app/publish .
+# Pull in the fixed glibc packages when the base image is behind (Trivy enforces fixed HIGH/CRITICAL findings, #906).
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade libc-bin libc6 \
+    && rm -rf /var/lib/apt/lists/*
 ENV APP_SEED__PATH=data/seed-dev
 # Run as the image's non-root user app (UID/GID 1654, AC 7.11.32). Root owns /app and the files stay world-readable;
 # the API only reads them. Port 8080 is above 1024, so no extra capability is needed.
