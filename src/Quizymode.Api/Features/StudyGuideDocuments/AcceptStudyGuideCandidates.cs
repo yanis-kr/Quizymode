@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Mvc;
 using Quizymode.Api.Shared.Http;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
@@ -58,6 +59,7 @@ public static class AcceptStudyGuideCandidates
                 .When(x => x.CollectionName is not null && x.CollectionName.Trim().Length > 0);
 
             RuleFor(x => x.Candidates)
+                .Cascade(CascadeMode.Stop)
                 .NotNull()
                 .WithMessage("Select at least one question.")
                 .Must(candidates => candidates is not null && candidates.Count is > 0 and <= MaxCandidatesPerRequest)
@@ -80,11 +82,12 @@ public static class AcceptStudyGuideCandidates
                     .When(c => c.IncorrectAnswers is not null);
                 candidate.RuleForEach(c => c.IncorrectAnswers)
                     .NotEmpty().WithMessage("Incorrect answers cannot be empty.")
-                    .MaximumLength(500).WithMessage("Each incorrect answer must not exceed 500 characters.");
+                    .MaximumLength(500).WithMessage("Each incorrect answer must not exceed 500 characters.")
+                    .When(c => c.IncorrectAnswers is { Count: <= 4 });
                 candidate.RuleFor(c => c.Explanation)
                     .MaximumLength(3500).WithMessage("Explanation must not exceed 3500 characters.")
                     .When(c => c.Explanation is not null);
-            });
+            }).When(x => x.Candidates is { Count: <= MaxCandidatesPerRequest });
         }
     }
 
@@ -93,6 +96,7 @@ public static class AcceptStudyGuideCandidates
         public void MapEndpoint(IEndpointRouteBuilder app)
         {
             app.MapPost("study-guides/documents/{id:guid}/accept", Handler)
+                .WithMetadata(new RequestSizeLimitAttribute(4 * 1024 * 1024))
                 .WithTags("StudyGuideDocuments")
                 .WithSummary("Save selected generated questions as my private items (admins may publish them) and add them to the study guide's collection")
                 .RequireAuthorization()

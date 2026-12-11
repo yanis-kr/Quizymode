@@ -22,6 +22,15 @@ public static class CollectionMembers
     /// <summary>Membership rows (item rows plus child collections) per collection (#549 safety limit).</summary>
     public const int MaxMembershipRows = 500;
 
+    internal static readonly Error TooManyRows = Error.Validation(
+        "CollectionMembers.TooManyRows", $"A collection can hold at most {MaxMembershipRows} members.");
+
+    /// <summary>Item, child collection and topic rows of one collection: what <see cref="MaxMembershipRows"/> limits.</summary>
+    internal static async Task<int> CountRowsAsync(ApplicationDbContext db, Guid collectionId, CancellationToken cancellationToken) =>
+        await db.CollectionItems.CountAsync(ci => ci.CollectionId == collectionId, cancellationToken)
+        + await db.CollectionCollectionMembers.CountAsync(m => m.ParentId == collectionId, cancellationToken)
+        + await db.CollectionKeywordMembers.CountAsync(m => m.ParentId == collectionId, cancellationToken);
+
     /// <summary>Collections (the root included) one read resolves at most; beyond this the response is marked incomplete (AC 1.16.6).</summary>
     public const int MaxReadCollections = 50;
 

@@ -21,7 +21,8 @@ public static class GetQuestionQualityReport
         int Days = 30,
         int MinAnswers = DefaultMinAnswers,
         bool IncludeBots = false,
-        bool IncludeInternal = false);
+        bool IncludeInternal = false,
+        bool SignedInOnly = false);
 
     public sealed record Response(
         DateTime WindowStartUtc,
@@ -127,10 +128,19 @@ public static class GetQuestionQualityReport
             query = query.Where(analyticsEvent => !internalSessionIds.Contains(analyticsEvent.SessionId));
         }
 
+        // Answers are client-reported. Automatic exclusion of questions counts only signed-in learners, one first attempt each.
+        if (request.SignedInOnly)
+        {
+            query = query.Where(analyticsEvent => analyticsEvent.UserId != null);
+        }
+
         List<AnswerRow> answers = await query
             .Where(analyticsEvent => analyticsEvent.ItemId != null && analyticsEvent.IsCorrect != null)
             .Select(analyticsEvent => new AnswerRow(
-                analyticsEvent.ItemId!.Value, analyticsEvent.SessionId, analyticsEvent.IsCorrect!.Value, analyticsEvent.OccurredUtc))
+                analyticsEvent.ItemId!.Value,
+                request.SignedInOnly ? analyticsEvent.UserId!.Value.ToString() : analyticsEvent.SessionId,
+                analyticsEvent.IsCorrect!.Value,
+                analyticsEvent.OccurredUtc))
             .ToListAsync(cancellationToken);
 
         List<Guid> itemIds = answers.Select(answer => answer.ItemId).Distinct().ToList();

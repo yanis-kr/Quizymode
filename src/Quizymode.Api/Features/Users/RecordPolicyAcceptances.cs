@@ -25,6 +25,8 @@ public static class RecordPolicyAcceptances
 
     private const int MaxAcceptancesPerRequest = 10;
 
+    private const int MaxStoredAcceptancesPerUser = 50;
+
     private const long MaxRequestBodyBytes = 16 * 1024;
 
     public sealed record PolicyAcceptanceItem(string PolicyType, string PolicyVersion, DateTime AcceptedAtUtc);
@@ -178,6 +180,16 @@ public static class RecordPolicyAcceptances
                     requestedPolicyTypes.Contains(x.PolicyType) &&
                     requestedPolicyVersions.Contains(x.PolicyVersion))
                 .ToListAsync(cancellationToken);
+
+            int storedCount = await db.UserPolicyAcceptances.CountAsync(x => x.UserId == userId, cancellationToken);
+            int newCount = requestedAcceptances.Count(acceptance => !existingAcceptances.Any(existing =>
+                string.Equals(existing.PolicyType, acceptance.PolicyType, StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(existing.PolicyVersion, acceptance.PolicyVersion, StringComparison.OrdinalIgnoreCase)));
+            if (newCount > 0 && storedCount + newCount > MaxStoredAcceptancesPerUser)
+            {
+                return Result.Failure<Response>(
+                    Error.Validation("Users.PolicyAcceptance.TooMany", "Too many policy acceptances are already recorded for this account."));
+            }
 
             DateTime recordedAtUtc = DateTime.UtcNow;
             string ipAddress = TrimToMaxLength(RequestMetadataHelper.GetClientIpAddress(httpContext), 64, "unknown") ?? "unknown";

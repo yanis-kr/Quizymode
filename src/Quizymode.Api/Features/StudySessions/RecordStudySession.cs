@@ -21,6 +21,7 @@ public static class RecordStudySession
     public const int MaxKeywordsPerList = 10;
     public const int MaxKeywordLength = 30;
     public const int RetentionDays = 365;
+    public const int MaxStoredSessions = 2000;
 
     public sealed record SourceDto(
         string Kind,
@@ -168,6 +169,19 @@ public static class RecordStudySession
             if (existing is not null)
             {
                 return Result.Success(new Response(ToDto(existing), false));
+            }
+
+            // Keep the newest sessions: make room by dropping the oldest ones (their missed items go with them).
+            int stored = await db.StudySessions.CountAsync(s => s.UserId == userId, cancellationToken);
+            if (stored >= MaxStoredSessions)
+            {
+                List<Guid> oldest = await db.StudySessions
+                    .Where(s => s.UserId == userId)
+                    .OrderBy(s => s.CompletedAt)
+                    .Take(stored - MaxStoredSessions + 1)
+                    .Select(s => s.Id)
+                    .ToListAsync(cancellationToken);
+                await db.StudySessions.Where(s => oldest.Contains(s.Id)).ExecuteDeleteAsync(cancellationToken);
             }
 
             StudySession entity = new()

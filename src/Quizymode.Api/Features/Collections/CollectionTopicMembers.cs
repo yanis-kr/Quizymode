@@ -239,13 +239,80 @@ public static class CollectionTopicMembers
             .OrderBy(m => m.AddedAt)
             .ToListAsync(cancellationToken);
 
+        return Result.Success(await BuildResponsesAsync(db, members, userContext, cancellationToken));
+    }
+
+    /// <summary>
+    /// Same result as <see cref="BuildResponseAsync"/> for every member, in a fixed number of queries
+    /// (a collection holds up to 500 topics, and this list is public).
+    /// </summary>
+    private static async Task<List<TopicMemberResponse>> BuildResponsesAsync(
+        ApplicationDbContext db, List<CollectionKeywordMember> members, IUserContext userContext, CancellationToken cancellationToken)
+    {
+        if (members.Count == 0)
+        {
+            return [];
+        }
+
+        string? viewerId = userContext.IsAuthenticated ? userContext.UserId : null;
+        List<Guid> categoryIds = members.Select(m => m.CategoryId).Distinct().ToList();
+        List<Guid> keywordIds = members.SelectMany(m => m.Keyword2Id is Guid k2 ? new[] { m.Keyword1Id, k2 } : new[] { m.Keyword1Id })
+            .Distinct().ToList();
+
+        Dictionary<Guid, (string Name, bool IsPrivate)> categories = (await db.Categories
+                .Where(c => categoryIds.Contains(c.Id))
+                .Select(c => new { c.Id, c.Name, c.IsPrivate })
+                .ToListAsync(cancellationToken))
+            .ToDictionary(c => c.Id, c => (c.Name, c.IsPrivate));
+        Dictionary<Guid, string> keywordNames = (await db.Keywords
+                .Where(k => keywordIds.Contains(k.Id))
+                .Select(k => new { k.Id, k.Name })
+                .ToListAsync(cancellationToken))
+            .ToDictionary(k => k.Id, k => k.Name);
+        HashSet<(Guid CategoryId, Guid? ParentId, Guid ChildId)> relations = (await db.KeywordRelations
+                .Where(r => categoryIds.Contains(r.CategoryId) && keywordIds.Contains(r.ChildKeywordId))
+                .Select(r => new { r.CategoryId, r.ParentKeywordId, r.ChildKeywordId })
+                .ToListAsync(cancellationToken))
+            .Select(r => (r.CategoryId, r.ParentKeywordId, r.ChildKeywordId))
+            .ToHashSet();
+
+        var counts = await db.Items
+            .Where(ItemVisibility.ActiveInCatalog)
+            .Where(ItemVisibility.VisibleTo(viewerId))
+            .Where(i => i.CategoryId != null && categoryIds.Contains(i.CategoryId.Value) && i.NavigationKeywordId1 != null && keywordIds.Contains(i.NavigationKeywordId1.Value))
+            .GroupBy(i => new { i.CategoryId, i.NavigationKeywordId1, i.NavigationKeywordId2 })
+            .Select(g => new { g.Key.CategoryId, g.Key.NavigationKeywordId1, g.Key.NavigationKeywordId2, Count = g.Count() })
+            .ToListAsync(cancellationToken);
+
         List<TopicMemberResponse> responses = new(members.Count);
         foreach (CollectionKeywordMember member in members)
         {
-            responses.Add(await BuildResponseAsync(db, member, userContext, cancellationToken));
+            bool categoryPublic = categories.TryGetValue(member.CategoryId, out (string Name, bool IsPrivate) category) && !category.IsPrivate;
+            bool isRemoved = !categoryPublic
+                || !relations.Contains((member.CategoryId, null, member.Keyword1Id))
+                || (member.Keyword2Id is Guid k2 && !relations.Contains((member.CategoryId, member.Keyword1Id, k2)));
+            int visibleCount = isRemoved
+                ? 0
+                : counts.Where(c => c.CategoryId == member.CategoryId
+                        && c.NavigationKeywordId1 == member.Keyword1Id
+                        && (member.Keyword2Id == null || c.NavigationKeywordId2 == member.Keyword2Id))
+                    .Sum(c => c.Count);
+
+            responses.Add(new TopicMemberResponse(
+                member.Id.ToString(),
+                member.CategoryId,
+                member.Keyword1Id,
+                member.Keyword2Id,
+                categories.TryGetValue(member.CategoryId, out (string Name, bool IsPrivate) named) ? named.Name : string.Empty,
+                keywordNames.GetValueOrDefault(member.Keyword1Id, string.Empty),
+                member.Keyword2Id is Guid keyword2Id ? keywordNames.GetValueOrDefault(keyword2Id) : null,
+                isRemoved,
+                visibleCount,
+                visibleCount > LargeTopicThreshold,
+                member.AddedAt));
         }
 
-        return Result.Success(responses);
+        return responses;
     }
 
     public static async Task<Result> HandleRemoveAsync(

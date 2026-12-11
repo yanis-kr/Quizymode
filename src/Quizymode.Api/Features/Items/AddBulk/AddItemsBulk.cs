@@ -131,6 +131,7 @@ public static class AddItemsBulk
             this.AddSpeechSupportRules(x => x.CorrectAnswerSpeech, 500, "CorrectAnswerSpeech");
 
             RuleFor(x => x.IncorrectAnswers)
+                .Cascade(CascadeMode.Stop)
                 .NotNull()
                 .WithMessage("IncorrectAnswers is required")
                 .MustHaveOneToFourNonBlank()
@@ -153,6 +154,7 @@ public static class AddItemsBulk
             this.AddGroupLabelRules(x => x.GroupLabel);
 
             RuleFor(x => x.Keywords)
+                .Cascade(CascadeMode.Stop)
                 .Must(keywords => keywords is null || keywords.Count <= 50)
                 .WithMessage("Cannot assign more than 50 keywords to an item")
                 .ForEach(rule => rule

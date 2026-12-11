@@ -20,6 +20,8 @@ namespace Quizymode.Api.Features.StudyGuideDocuments;
 /// </summary>
 public static class GenerateStudyGuideSections
 {
+    private const int MaxLoggedAttemptsPerGeneration = 12;
+
     public const int MaxSectionsPerRequest = 50;
 
     /// <summary>Question style (#368): <c>Recall</c> (default when null) or <c>ClinicalScenario</c>.</summary>
@@ -257,6 +259,18 @@ public static class GenerateStudyGuideSections
             if (section.Text is null)
             {
                 return Result.Failure<Response?>(StudyGuideDocumentErrors.SectionExpired);
+            }
+
+            // Text this short can never yield a quotable question, so it is never sent to a vendor.
+            if (section.Text.Trim().Length < StudyGuideQuoteMatcher.MinQuoteLength)
+            {
+                continue;
+            }
+
+            if (shared is not null
+                && await db.LlmAttempts.CountAsync(attempt => attempt.GenerationId == shared.Id, cancellationToken) >= MaxLoggedAttemptsPerGeneration)
+            {
+                return Result.Failure<Response?>(StudyGuideDocumentErrors.RetryLimit);
             }
 
             SectionGeneration generation;

@@ -97,6 +97,7 @@ public static class UpdateItem
             this.AddSpeechSupportRules(x => x.CorrectAnswerSpeech, 500, "CorrectAnswerSpeech");
 
             RuleFor(x => x.IncorrectAnswers)
+                .Cascade(CascadeMode.Stop)
                 .NotNull()
                 .WithMessage("IncorrectAnswers is required")
                 .MustHaveOneToFourNonBlank()
@@ -113,6 +114,7 @@ public static class UpdateItem
                 .WithMessage("Explanation must not exceed 4000 characters");
 
             RuleFor(x => x.Keywords)
+                .Cascade(CascadeMode.Stop)
                 .Must(keywords => keywords is null || keywords.Count <= 50)
                 .WithMessage("Cannot assign more than 50 keywords to an item")
                 .ForEach(rule => rule

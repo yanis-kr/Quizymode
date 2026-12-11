@@ -29,7 +29,7 @@ public static class FavoriteCollections
                 .WithMessage($"You can save up to {MaxFavorites} favorite collections");
             RuleFor(x => x.CollectionIds).Must(ids => ids is null || ids.Distinct().Count() == ids.Count)
                 .WithMessage("Favorite collections must be unique");
-            RuleForEach(x => x.CollectionIds).NotEmpty();
+            RuleForEach(x => x.CollectionIds).NotEmpty().When(x => x.CollectionIds is { Count: <= MaxFavorites });
         }
     }
 

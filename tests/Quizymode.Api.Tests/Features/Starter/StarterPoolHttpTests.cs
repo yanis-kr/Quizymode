@@ -98,6 +98,7 @@ public sealed class StarterPoolHttpTests(ITestOutputHelper output) : DatabaseTes
                 Id = Guid.NewGuid(),
                 EventName = AnalyticsEventCatalog.QuestionAnswered,
                 SessionId = "s" + i,
+                UserId = Guid.NewGuid(),
                 Path = "/",
                 RunId = "r" + i,
                 ItemId = flagged.Id,
