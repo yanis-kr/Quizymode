@@ -78,7 +78,7 @@ public static class StarterPool
         if (candidates.Count > 0)
         {
             Result<GetQuestionQualityReport.Response> report = await GetQuestionQualityReport.HandleAsync(
-                new GetQuestionQualityReport.QueryRequest(), db, cancellationToken);
+                new GetQuestionQualityReport.QueryRequest(SignedInOnly: true), db, cancellationToken);
             if (report.IsSuccess)
             {
                 HashSet<Guid> starterIds = candidates.Select(i => i.Id).ToHashSet();

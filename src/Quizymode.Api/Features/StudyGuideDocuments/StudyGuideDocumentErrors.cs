@@ -49,6 +49,10 @@ internal static class StudyGuideDocumentErrors
         "StudyGuideDocument.InvalidCandidates",
         "One or more selected questions do not belong to this study guide.");
 
+    public static readonly Error RetryLimit = Error.Validation(
+        "StudyGuideDocument.RetryLimit",
+        "Questions could not be generated from this section after several tries. Edit the text or choose another section.");
+
     public static readonly Error Conflict = Error.Conflict(
         "StudyGuideDocument.Conflict",
         "Another request changed this study guide at the same time. Please try again.");

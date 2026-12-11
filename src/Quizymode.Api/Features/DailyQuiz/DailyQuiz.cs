@@ -821,7 +821,7 @@ public static class DailyQuiz
     private static async Task<HashSet<Guid>> LoadQualityFlaggedAsync(ApplicationDbContext db, CancellationToken cancellationToken)
     {
         Result<GetQuestionQualityReport.Response> report = await GetQuestionQualityReport.HandleAsync(
-            new GetQuestionQualityReport.QueryRequest(), db, cancellationToken);
+            new GetQuestionQualityReport.QueryRequest(SignedInOnly: true), db, cancellationToken);
         return report.IsSuccess
             ? report.Value.Items.Where(i => i.CheckAnswerKey).Select(i => i.ItemId).ToHashSet()
             : new HashSet<Guid>();

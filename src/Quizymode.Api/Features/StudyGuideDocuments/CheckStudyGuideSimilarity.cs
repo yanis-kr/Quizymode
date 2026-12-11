@@ -42,7 +42,8 @@ public static partial class CheckStudyGuideSimilarity
                 .NotNull().WithMessage("Select at least one question.")
                 .Must(ids => ids is not null && ids.Count is > 0 and <= MaxCandidatesPerRequest)
                 .WithMessage($"Select between 1 and {MaxCandidatesPerRequest} questions.");
-            RuleForEach(x => x.CandidateIds).NotEmpty().WithMessage("Candidate id is required.");
+            RuleForEach(x => x.CandidateIds).NotEmpty().WithMessage("Candidate id is required.")
+                .When(x => x.CandidateIds is { Count: <= MaxCandidatesPerRequest });
         }
     }
 

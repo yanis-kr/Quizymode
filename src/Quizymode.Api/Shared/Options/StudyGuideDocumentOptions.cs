@@ -28,4 +28,7 @@ internal sealed record class StudyGuideDocumentOptions
     public int RetentionDays { get; set; } = 30;
 
     public int CreatesPerHour { get; set; } = 20;
+
+    /// <summary>Documents one account may hold at a time; expired ones do not count.</summary>
+    public int MaxLiveDocumentsPerUser { get; set; } = 100;
 }

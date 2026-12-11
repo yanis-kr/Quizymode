@@ -46,10 +46,13 @@ public static class CollectionItems
         public BulkAddRequestValidator()
         {
             RuleFor(x => x.ItemIds)
+                .Cascade(CascadeMode.Stop)
                 .NotNull()
                 .WithMessage("ItemIds is required.")
-                .Must(ids => ids is null || ids.Count > 0)
+                .Must(ids => ids.Count > 0)
                 .WithMessage("At least one ItemId is required.")
+                .Must(ids => ids.Count <= CollectionMembers.MaxMembershipRows)
+                .WithMessage($"At most {CollectionMembers.MaxMembershipRows} items can be added at once.")
                 .Must(ids => ids is null || ids.All(id => id != Guid.Empty))
                 .WithMessage("All ItemIds must be valid GUIDs.");
         }
@@ -244,6 +247,11 @@ public static class CollectionItems
                 }
             }
 
+            if (await CollectionMembers.CountRowsAsync(db, collectionId, cancellationToken) >= CollectionMembers.MaxMembershipRows)
+            {
+                return Result.Failure<CollectionItemResponse>(CollectionMembers.TooManyRows);
+            }
+
             CollectionItem entity = new()
             {
                 Id = Guid.NewGuid(),
@@ -326,6 +334,11 @@ public static class CollectionItems
                     0,
                     request.ItemIds.Count,
                     new List<string>()));
+            }
+
+            if (await CollectionMembers.CountRowsAsync(db, collectionId, cancellationToken) + itemIdsToAdd.Count > CollectionMembers.MaxMembershipRows)
+            {
+                return Result.Failure<BulkAddResponse>(CollectionMembers.TooManyRows);
             }
 
             if (collection.IsPublic)

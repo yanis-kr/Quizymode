@@ -15,6 +15,8 @@ namespace Quizymode.Api.Features.UserSettings;
 /// </summary>
 public static class UpdateUserSetting
 {
+    public const int MaxSettingsPerUser = 100;
+
     /// <summary>Request DTO for updating a user setting. Contains the setting key and value to store.</summary>
     public sealed record Request(string Key, string Value);
 
@@ -146,6 +148,13 @@ public static class UpdateUserSetting
             }
             else
             {
+                int settingCount = await db.UserSettings.CountAsync(us => us.UserId == userId, cancellationToken);
+                if (settingCount >= MaxSettingsPerUser)
+                {
+                    return Result.Failure<Response>(
+                        Error.Validation("UserSettings.TooMany", $"You can store up to {MaxSettingsPerUser} settings."));
+                }
+
                 // Create new setting
                 DateTime now = DateTime.UtcNow;
                 UserSetting newSetting = new()

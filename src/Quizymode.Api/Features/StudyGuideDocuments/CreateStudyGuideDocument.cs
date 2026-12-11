@@ -83,7 +83,8 @@ public static class CreateStudyGuideDocument
 
             RuleForEach(x => x.Keywords)
                 .Must(keyword => KeywordHelper.IsValidKeywordNameFormat(KeywordHelper.NormalizeKeywordName(keyword ?? string.Empty)))
-                .WithMessage("Keywords may contain only letters, numbers, and hyphens (max 30 characters).");
+                .WithMessage("Keywords may contain only letters, numbers, and hyphens (max 30 characters).")
+                .When(x => x.Keywords is { Count: <= MaxKeywords });
         }
     }
 
@@ -276,6 +277,14 @@ public static class CreateStudyGuideDocument
         {
             await RefreshDuplicateAsync(db, existing, drafts, nowUtc, expiresUtc, cancellationToken);
             return Result.Success(new Outcome(await BuildResponseAsync(db, existing, userId, generationOptions, nowUtc, true, cancellationToken), false));
+        }
+
+        int liveDocuments = await db.StudyGuideDocuments
+            .CountAsync(d => d.UserId == userId && d.ExpiresUtc > nowUtc, cancellationToken);
+        if (liveDocuments >= documentOptions.MaxLiveDocumentsPerUser)
+        {
+            return Result.Failure<Outcome>(StudyGuideDocumentErrors.QuotaExceeded(
+                $"You can keep up to {documentOptions.MaxLiveDocumentsPerUser} study guides at a time. They expire on their own; try again later."));
         }
 
         StudyGuideDocument entity = new()
