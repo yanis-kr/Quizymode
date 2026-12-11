@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using FluentValidation;
 using FluentValidation.Results;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
 using Quizymode.Api.Services;
@@ -18,6 +19,8 @@ namespace Quizymode.Api.Features.Analytics;
 public static partial class TrackAnalyticsEvents
 {
     public const int MaxEventsPerBatch = 25;
+
+    private const long MaxRequestBodyBytes = 64 * 1024;
 
     /// <param name="InternalBrowser">
     /// Client-asserted internal-browser marker, as on page views; it can only remove the sender's own events from reports.
@@ -78,7 +81,9 @@ public static partial class TrackAnalyticsEvents
                 .Must(events => events is { Count: > 0 and <= MaxEventsPerBatch })
                 .WithMessage($"Events must contain between 1 and {MaxEventsPerBatch} items.");
 
-            RuleForEach(x => x.Events).SetValidator(new EventValidator());
+            // Per-event rules run only for a batch of an accepted size.
+            RuleForEach(x => x.Events).SetValidator(new EventValidator())
+                .When(x => x.Events is { Count: <= MaxEventsPerBatch });
         }
     }
 
@@ -188,6 +193,7 @@ public static partial class TrackAnalyticsEvents
                 .WithSummary("Record allowlisted engagement events")
                 .WithDescription("Stores up to 25 allowlisted funnel events for an anonymous or authenticated session. Run-scoped events are idempotent per session, event, and run id; events with a clientEventId are idempotent per session, event, and that id. Rate limited.")
                 .AllowAnonymous()
+                .WithMetadata(new RequestSizeLimitAttribute(MaxRequestBodyBytes))
                 .RequireRateLimiting("analytics-events")
                 .Produces<Response>(StatusCodes.Status202Accepted)
                 .ProducesValidationProblem()

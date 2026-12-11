@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
@@ -23,6 +24,8 @@ public static partial class Personalization
     internal const string PopularCacheKey = "home:popular-categories";
     private static readonly TimeSpan PopularCacheDuration = TimeSpan.FromHours(1);
 
+    private const long MaxInterestsBodyBytes = 16 * 1024;
+
     public sealed record InterestsResponse(List<string> Categories);
 
     public sealed record UpdateInterestsRequest(List<string> Categories);
@@ -36,12 +39,17 @@ public static partial class Personalization
             RuleFor(x => x.Categories).NotNull();
             RuleFor(x => x.Categories).Must(c => c is null || c.Count <= MaxInterests)
                 .WithMessage($"Choose at most {MaxInterests} topics");
-            RuleFor(x => x.Categories).Must(c => c is null || c.Distinct(StringComparer.Ordinal).Count() == c.Count)
-                .WithMessage("Topics must be unique");
-            RuleForEach(x => x.Categories).NotEmpty().MaximumLength(126)
-                .Matches("^[a-z0-9_-]{1,64}(/[a-zA-Z0-9-]{1,30}){0,2}$");
-            RuleFor(x => x.Categories).Must(categories => categories is null || !HasOverlappingTopics(categories))
-                .WithMessage("Choose a topic or its refinements, not both");
+
+            // The remaining rules compare or visit every entry, so they run only for a list of an accepted size.
+            When(x => x.Categories is { Count: <= MaxInterests }, () =>
+            {
+                RuleFor(x => x.Categories).Must(c => c.Distinct(StringComparer.Ordinal).Count() == c.Count)
+                    .WithMessage("Topics must be unique");
+                RuleForEach(x => x.Categories).NotEmpty().MaximumLength(126)
+                    .Matches("^[a-z0-9_-]{1,64}(/[a-zA-Z0-9-]{1,30}){0,2}$");
+                RuleFor(x => x.Categories).Must(categories => !HasOverlappingTopics(categories))
+                    .WithMessage("Choose a topic or its refinements, not both");
+            });
         }
     }
 
@@ -58,6 +66,7 @@ public static partial class Personalization
                 .Produces(StatusCodes.Status401Unauthorized);
 
             app.MapPut("users/me/interests", PutHandler)
+                .WithMetadata(new RequestSizeLimitAttribute(MaxInterestsBodyBytes))
                 .WithTags("Users")
                 .WithSummary("Replace the current user's topic interests")
                 .WithDescription("At most 10 unique public topic paths category[/l1[/l2]], without overlapping parent/child paths. Category-only requests remain supported. Order is kept; an empty list clears interests. Requires authentication.")
