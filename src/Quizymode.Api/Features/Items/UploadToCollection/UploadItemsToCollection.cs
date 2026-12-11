@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -32,6 +33,13 @@ public static class UploadItemsToCollection
 
     public const int MaxCollectionNameLength = 200;
 
+    private const int MaxDefaultKeywords = 50;
+    private const int MaxInputTextLength = 1_000_000;
+    private const int MaxAdminInputTextLength = 5_000_000;
+
+    // The body repeats the items next to InputText and may escape characters, hence the headroom.
+    private const long MaxRequestBodyBytes = 16 * 1024 * 1024;
+
     public sealed record Response(
         string CollectionId,
         string Name,
@@ -55,8 +63,12 @@ public static class UploadItemsToCollection
                 .NotEmpty()
                 .WithMessage("Keyword2 (subtopic) is required");
             RuleFor(x => x.Keywords)
+                .Cascade(CascadeMode.Stop)
                 .NotNull()
-                .WithMessage("Keywords is required");
+                .WithMessage("Keywords is required")
+                .Must(keywords => keywords.Count <= MaxDefaultKeywords)
+                .WithMessage($"Cannot assign more than {MaxDefaultKeywords} default keywords")
+                .ForEach(rule => rule.SetValidator(new AddItemsBulk.KeywordRequestValidator()));
             RuleFor(x => x.Items)
                 .NotNull()
                 .WithMessage("Items is required")
@@ -65,10 +77,14 @@ public static class UploadItemsToCollection
                 .Must(items => items is null || items.Count <= maxItems)
                 .WithMessage($"Cannot upload more than {maxItems} items at once");
             RuleForEach(x => x.Items)
-                .SetValidator(new AddItemsBulk.ItemRequestValidator());
+                .SetValidator(new AddItemsBulk.ItemRequestValidator())
+                .When(x => x.Items is not null && x.Items.Count <= maxItems);
+            int maxInputText = _userContext.IsAdmin ? MaxAdminInputTextLength : MaxInputTextLength;
             RuleFor(x => x.InputText)
                 .NotNull()
-                .WithMessage("InputText is required for duplicate detection");
+                .WithMessage("InputText is required for duplicate detection")
+                .MaximumLength(maxInputText)
+                .WithMessage($"InputText must not exceed {maxInputText} characters");
             // The name is trimmed before use, so measure the trimmed value.
             RuleFor(x => x.CollectionName)
                 .Must(name => name!.Trim().Length <= MaxCollectionNameLength)
@@ -82,6 +98,7 @@ public static class UploadItemsToCollection
         public void MapEndpoint(IEndpointRouteBuilder app)
         {
             app.MapPost("items/upload-to-collection", Handler)
+                .WithMetadata(new RequestSizeLimitAttribute(MaxRequestBodyBytes))
                 .WithTags("Items")
                 .WithSummary("Upload JSON items into a new collection")
                 .WithDescription("Creates items (private for non-admin) and a new collection (optional collectionName, otherwise a unique GUID name), adds items to it. Returns collection ID to navigate. URL is shareable.")

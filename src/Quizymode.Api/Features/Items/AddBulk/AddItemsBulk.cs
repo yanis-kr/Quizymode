@@ -76,7 +76,8 @@ public static class AddItemsBulk
                 .WithMessage($"Cannot create more than {maxItems} items at once");
 
             RuleForEach(x => x.Items)
-                .SetValidator(new ItemRequestValidator());
+                .SetValidator(new ItemRequestValidator())
+                .When(x => x.Items is not null && x.Items.Count <= maxItems);
 
             RuleFor(x => x.Category)
                 .NotEmpty()
@@ -97,6 +98,7 @@ public static class AddItemsBulk
                 .WithMessage("Keyword2 must not exceed 30 characters");
 
             RuleFor(x => x.Keywords)
+                .Cascade(CascadeMode.Stop)
                 .NotNull()
                 .WithMessage("Keywords list is required")
                 .Must(k => k is null || k.Count <= 50)

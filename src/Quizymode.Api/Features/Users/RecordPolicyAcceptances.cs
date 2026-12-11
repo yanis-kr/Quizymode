@@ -1,4 +1,5 @@
 using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
 using Quizymode.Api.Shared.Http;
@@ -22,6 +23,10 @@ public static class RecordPolicyAcceptances
         public const string PrivacyPolicy = "PrivacyPolicy";
     }
 
+    private const int MaxAcceptancesPerRequest = 10;
+
+    private const long MaxRequestBodyBytes = 16 * 1024;
+
     public sealed record PolicyAcceptanceItem(string PolicyType, string PolicyVersion, DateTime AcceptedAtUtc);
 
     public sealed record Request(IReadOnlyCollection<PolicyAcceptanceItem> Acceptances);
@@ -39,8 +44,11 @@ public static class RecordPolicyAcceptances
         public Validator()
         {
             RuleFor(x => x.Acceptances)
+                .Cascade(CascadeMode.Stop)
                 .NotEmpty()
                 .WithMessage("At least one policy acceptance is required")
+                .Must(acceptances => acceptances.Count <= MaxAcceptancesPerRequest)
+                .WithMessage($"At most {MaxAcceptancesPerRequest} policy acceptances are allowed per request")
                 .Must(HaveUniquePolicies)
                 .WithMessage("Each policy acceptance must be unique per policy type and version");
 
@@ -64,7 +72,8 @@ public static class RecordPolicyAcceptances
                     acceptance.RuleFor(x => x.AcceptedAtUtc)
                         .NotEqual(default(DateTime))
                         .WithMessage("AcceptedAtUtc is required");
-                });
+                })
+                .When(x => x.Acceptances is { Count: <= MaxAcceptancesPerRequest });
         }
 
         private static bool HaveUniquePolicies(IReadOnlyCollection<PolicyAcceptanceItem>? acceptances)
@@ -88,6 +97,7 @@ public static class RecordPolicyAcceptances
         public void MapEndpoint(IEndpointRouteBuilder app)
         {
             app.MapPost("users/policy-acceptances", Handler)
+                .WithMetadata(new RequestSizeLimitAttribute(MaxRequestBodyBytes))
                 .WithTags("Users")
                 .WithSummary("Record policy acceptance(s) for the currently authenticated user")
                 .WithDescription("Creates auditable acceptance records keyed by user, policy type, and policy version. Repeating the same acceptance is idempotent.")

@@ -248,6 +248,9 @@ internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
             return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.UnsupportedType);
         }
 
+        // Must run before the Open XML SDK loads any part: it builds the whole tree, recursively.
+        StudyGuideXmlScan.EnsureWithinLimits(content, cancellationToken);
+
         OpenSettings settings = new() { AutoSave = false };
         using MemoryStream stream = new(content, writable: false);
         return kind == StudyGuideFileTypes.Docx
@@ -265,6 +268,7 @@ internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
         }
 
         List<ExtractedBlock> blocks = [];
+        long totalBytes = 0;
         foreach (Wordprocessing.Paragraph paragraph in body.Descendants<Wordprocessing.Paragraph>())
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -272,6 +276,12 @@ internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
             if (text.Length == 0)
             {
                 continue;
+            }
+
+            totalBytes += Encoding.UTF8.GetByteCount(text);
+            if (totalBytes > _options.MaxTextBytes)
+            {
+                return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.TextTooLarge(_options.MaxTextBytes));
             }
 
             string? styleId = paragraph.ParagraphProperties?.ParagraphStyleId?.Val?.Value;
@@ -299,12 +309,15 @@ internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
 
         List<ExtractedPage> pages = [];
         int number = 0;
+        long totalBytes = 0;
+        HashSet<SlidePart> readSlides = [];
         foreach (DocumentFormat.OpenXml.Presentation.SlideId slideId in slides)
         {
             cancellationToken.ThrowIfCancellationRequested();
             number++;
             string? relationshipId = slideId.RelationshipId?.Value;
-            if (relationshipId is null || presentationPart.GetPartById(relationshipId) is not SlidePart slidePart)
+            if (relationshipId is null || presentationPart.GetPartById(relationshipId) is not SlidePart slidePart
+                || !readSlides.Add(slidePart))
             {
                 continue;
             }
@@ -315,7 +328,14 @@ internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
                 lines.AddRange(ReadDrawingParagraphs(notes));
             }
 
-            pages.Add(new ExtractedPage(number, string.Join("\n", lines)));
+            string slideText = string.Join("\n", lines);
+            totalBytes += Encoding.UTF8.GetByteCount(slideText);
+            if (totalBytes > _options.MaxTextBytes)
+            {
+                return Result.Failure<ExtractedDocument>(StudyGuideDocumentErrors.TextTooLarge(_options.MaxTextBytes));
+            }
+
+            pages.Add(new ExtractedPage(number, slideText));
         }
 
         return Finish(new ExtractedDocument(StudyGuideFileTypes.Pptx, slides.Count, pages, []));
@@ -453,10 +473,13 @@ internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
             .Select(page => new ExtractedPage(
                 page.Number,
                 NormalizeLines(string.Join("\n", page.Text.Split('\n').Where(line =>
-                    !PageNumberLineRegex().IsMatch(line) &&
+                    !IsPageNumberLine(line) &&
                     !(line.Trim().Length is > 0 and <= MaxHeaderFooterLineLength && repeated.Contains(HeaderFooterKey(line))))))))
             .ToList();
     }
+
+    private static bool IsPageNumberLine(string line) =>
+        line.Trim() is { Length: <= MaxHeaderFooterLineLength } trimmed && PageNumberLineRegex().IsMatch(trimmed);
 
     private static string HeaderFooterKey(string line) =>
         WhitespaceRegex().Replace(DigitsRegex().Replace(line.Trim(), "#"), " ").ToLowerInvariant();
@@ -476,7 +499,7 @@ internal sealed partial class StudyGuideTextExtractor : IStudyGuideTextExtractor
     [GeneratedRegex(@"^\s{0,3}#{1,6}\s+\S")]
     private static partial Regex MarkdownHeadingRegex();
 
-    [GeneratedRegex(@"^\s*(?:page\s+)?[-–—]?\s*\d{1,4}\s*[-–—]?\s*(?:(?:of|/)\s*\d{1,4})?\s*$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^\s*(?:page\s+)?[-–—]?\s*\d{1,4}\s*[-–—]?\s*(?:(?:of|/)\s*\d{1,4})?\s*$", RegexOptions.IgnoreCase | RegexOptions.NonBacktracking)]
     private static partial Regex PageNumberLineRegex();
 
     [GeneratedRegex(@"\d+")]
