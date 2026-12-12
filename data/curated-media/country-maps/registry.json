@@ -1,0 +1,7077 @@
+{
+ "schema": 1,
+ "flagBankDifferences": [
+  "Cyprus: flags=europe, M49=asia"
+ ],
+ "countries": [
+  {
+   "id": "dz",
+   "iso2": "DZ",
+   "iso3": "DZA",
+   "name": "Algeria",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Northern Africa",
+   "features": [
+    "DZA"
+   ],
+   "areaKm2": 2308857.9,
+   "point": [
+    0.588,
+    28.051
+   ],
+   "borders": [
+    "ly",
+    "ma",
+    "ml",
+    "mr",
+    "ne",
+    "tn"
+   ],
+   "nearby": [
+    "es",
+    "pt",
+    "mt",
+    "ad",
+    "bf",
+    "mc"
+   ],
+   "traits": [],
+   "asset": "5347afbf0592",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ao",
+   "iso2": "AO",
+   "iso3": "AGO",
+   "name": "Angola",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "AGO"
+   ],
+   "areaKm2": 1244652.2,
+   "point": [
+    18.864,
+    -11.931
+   ],
+   "borders": [
+    "cd",
+    "cg",
+    "na",
+    "zm"
+   ],
+   "nearby": [
+    "bw",
+    "zw",
+    "ga",
+    "bi",
+    "mw",
+    "rw"
+   ],
+   "traits": [],
+   "asset": "21014788d2cb",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bj",
+   "iso2": "BJ",
+   "iso3": "BEN",
+   "name": "Benin",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "BEN"
+   ],
+   "areaKm2": 116113.4,
+   "point": [
+    2.281,
+    9.307
+   ],
+   "borders": [
+    "bf",
+    "ne",
+    "ng",
+    "tg"
+   ],
+   "nearby": [
+    "gh",
+    "ci",
+    "ml",
+    "st",
+    "gq",
+    "cm"
+   ],
+   "traits": [],
+   "asset": "e4d89f5a0bac",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bw",
+   "iso2": "BW",
+   "iso3": "BWA",
+   "name": "Botswana",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Southern Africa",
+   "features": [
+    "BWA"
+   ],
+   "areaKm2": 579029.3,
+   "point": [
+    24.471,
+    -22.345
+   ],
+   "borders": [
+    "na",
+    "za",
+    "zm",
+    "zw"
+   ],
+   "nearby": [
+    "sz",
+    "ls",
+    "mz",
+    "ao",
+    "mw",
+    "cd"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "0d426c21fb96",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bf",
+   "iso2": "BF",
+   "iso3": "BFA",
+   "name": "Burkina Faso",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "BFA"
+   ],
+   "areaKm2": 272768.8,
+   "point": [
+    -1.211,
+    12.223
+   ],
+   "borders": [
+    "bj",
+    "ci",
+    "gh",
+    "ml",
+    "ne",
+    "tg"
+   ],
+   "nearby": [
+    "gn",
+    "ng",
+    "lr",
+    "sl",
+    "gm",
+    "gw"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "d8cf4235b8fb",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bi",
+   "iso2": "BI",
+   "iso3": "BDI",
+   "name": "Burundi",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "BDI"
+   ],
+   "areaKm2": 27041.2,
+   "point": [
+    29.918,
+    -3.385
+   ],
+   "borders": [
+    "cd",
+    "rw",
+    "tz"
+   ],
+   "nearby": [
+    "ug",
+    "ke",
+    "mw",
+    "zm",
+    "ss",
+    "cf"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "d7af4a648049",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cv",
+   "iso2": "CV",
+   "iso3": "CPV",
+   "name": "Cabo Verde",
+   "aliases": [
+    "Cape Verde"
+   ],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "CPV"
+   ],
+   "areaKm2": 3926.7,
+   "point": [
+    -25.18,
+    17.062
+   ],
+   "borders": [],
+   "nearby": [
+    "sn",
+    "gm",
+    "gw",
+    "mr",
+    "sl",
+    "gn"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "f91f72c0fc75",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cm",
+   "iso2": "CM",
+   "iso3": "CMR",
+   "name": "Cameroon",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "CMR"
+   ],
+   "areaKm2": 464318.5,
+   "point": [
+    13.611,
+    7.372
+   ],
+   "borders": [
+    "cf",
+    "cg",
+    "ga",
+    "gq",
+    "ng",
+    "td"
+   ],
+   "nearby": [
+    "st",
+    "ne",
+    "bj",
+    "tg",
+    "cd",
+    "gh"
+   ],
+   "traits": [],
+   "asset": "edc0bbe8c2f9",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cf",
+   "iso2": "CF",
+   "iso3": "CAF",
+   "name": "Central African Republic",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "CAF"
+   ],
+   "areaKm2": 617983.6,
+   "point": [
+    20.633,
+    6.615
+   ],
+   "borders": [
+    "cd",
+    "cg",
+    "cm",
+    "sd",
+    "ss",
+    "td"
+   ],
+   "nearby": [
+    "gq",
+    "ga",
+    "rw",
+    "ng",
+    "ug",
+    "bi"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "0834c056ca4f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "td",
+   "iso2": "TD",
+   "iso3": "TCD",
+   "name": "Chad",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "TCD"
+   ],
+   "areaKm2": 1266282.8,
+   "point": [
+    18.54,
+    15.444
+   ],
+   "borders": [
+    "cf",
+    "cm",
+    "ly",
+    "ne",
+    "ng",
+    "sd"
+   ],
+   "nearby": [
+    "ss",
+    "eg",
+    "gq",
+    "cg",
+    "bj",
+    "ga"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "a06506e7e27a",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "km",
+   "iso2": "KM",
+   "iso3": "COM",
+   "name": "Comoros",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "COM"
+   ],
+   "areaKm2": 1672.2,
+   "point": [
+    44.419,
+    -12.226
+   ],
+   "borders": [],
+   "nearby": [
+    "sc",
+    "mg",
+    "mw",
+    "mz",
+    "tz",
+    "ke"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "67ec052c13fc",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cg",
+   "iso2": "CG",
+   "iso3": "COG",
+   "name": "Republic of the Congo",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "COG"
+   ],
+   "areaKm2": 344888.7,
+   "point": [
+    16.068,
+    -0.654
+   ],
+   "borders": [
+    "ao",
+    "cd",
+    "cf",
+    "cm",
+    "ga"
+   ],
+   "nearby": [
+    "gq",
+    "st",
+    "ng",
+    "rw",
+    "bi",
+    "zm"
+   ],
+   "traits": [],
+   "asset": "8c327629b30f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cd",
+   "iso2": "CD",
+   "iso3": "COD",
+   "name": "Democratic Republic of the Congo",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "COD"
+   ],
+   "areaKm2": 2325240.2,
+   "point": [
+    22.434,
+    -4.042
+   ],
+   "borders": [
+    "ao",
+    "bi",
+    "cf",
+    "cg",
+    "rw",
+    "ss",
+    "tz",
+    "ug",
+    "zm"
+   ],
+   "nearby": [
+    "ga",
+    "gq",
+    "cm",
+    "mw",
+    "ke",
+    "st"
+   ],
+   "traits": [],
+   "asset": "b407a849161f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ci",
+   "iso2": "CI",
+   "iso3": "CIV",
+   "name": "Côte d'Ivoire",
+   "aliases": [
+    "Ivory Coast"
+   ],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "CIV"
+   ],
+   "areaKm2": 320677.3,
+   "point": [
+    -5.693,
+    7.52
+   ],
+   "borders": [
+    "bf",
+    "gh",
+    "gn",
+    "lr",
+    "ml"
+   ],
+   "nearby": [
+    "sl",
+    "tg",
+    "bj",
+    "gw",
+    "gm",
+    "sn"
+   ],
+   "traits": [],
+   "asset": "a2f8dd71cb84",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "dj",
+   "iso2": "DJ",
+   "iso3": "DJI",
+   "name": "Djibouti",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "DJI"
+   ],
+   "areaKm2": 21848.0,
+   "point": [
+    42.496,
+    11.82
+   ],
+   "borders": [
+    "er",
+    "et",
+    "so"
+   ],
+   "nearby": [
+    "ye",
+    "sa",
+    "ke",
+    "sd",
+    "ss",
+    "ug"
+   ],
+   "traits": [],
+   "asset": "656f7d5abec0",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "eg",
+   "iso2": "EG",
+   "iso3": "EGY",
+   "name": "Egypt",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Northern Africa",
+   "features": [
+    "EGY"
+   ],
+   "areaKm2": 1001058.3,
+   "point": [
+    29.464,
+    26.824
+   ],
+   "borders": [
+    "il",
+    "ly",
+    "ps",
+    "sd"
+   ],
+   "nearby": [
+    "jo",
+    "lb",
+    "cy",
+    "sy",
+    "iq",
+    "tr"
+   ],
+   "traits": [
+    "transcontinental"
+   ],
+   "asset": "f41163fbf59d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gq",
+   "iso2": "GQ",
+   "iso3": "GNQ",
+   "name": "Equatorial Guinea",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "GNQ"
+   ],
+   "areaKm2": 26671.7,
+   "point": [
+    10.474,
+    1.631
+   ],
+   "borders": [
+    "cm",
+    "ga"
+   ],
+   "nearby": [
+    "st",
+    "cg",
+    "ng",
+    "bj",
+    "cf",
+    "tg"
+   ],
+   "traits": [],
+   "asset": "5ede7f1f3554",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "er",
+   "iso2": "ER",
+   "iso3": "ERI",
+   "name": "Eritrea",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "ERI"
+   ],
+   "areaKm2": 122537.9,
+   "point": [
+    38.084,
+    15.182
+   ],
+   "borders": [
+    "dj",
+    "et",
+    "sd"
+   ],
+   "nearby": [
+    "ye",
+    "sa",
+    "ss",
+    "so",
+    "eg",
+    "ug"
+   ],
+   "traits": [],
+   "asset": "165495e3a641",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sz",
+   "iso2": "SZ",
+   "iso3": "SWZ",
+   "name": "Eswatini",
+   "aliases": [
+    "Swaziland"
+   ],
+   "continent": "africa",
+   "subregion": "Southern Africa",
+   "features": [
+    "SWZ"
+   ],
+   "areaKm2": 17111.9,
+   "point": [
+    31.448,
+    -26.54
+   ],
+   "borders": [
+    "mz",
+    "za"
+   ],
+   "nearby": [
+    "ls",
+    "bw",
+    "zw",
+    "na",
+    "mw",
+    "zm"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "cdaf4c09acd6",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "et",
+   "iso2": "ET",
+   "iso3": "ETH",
+   "name": "Ethiopia",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "ETH"
+   ],
+   "areaKm2": 1127374.8,
+   "point": [
+    38.969,
+    9.129
+   ],
+   "borders": [
+    "dj",
+    "er",
+    "ke",
+    "sd",
+    "so",
+    "ss"
+   ],
+   "nearby": [
+    "ug",
+    "ye",
+    "rw",
+    "bi",
+    "sa",
+    "tz"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "450ceddd7b6f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ga",
+   "iso2": "GA",
+   "iso3": "GAB",
+   "name": "Gabon",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "GAB"
+   ],
+   "areaKm2": 259968.3,
+   "point": [
+    11.734,
+    -0.815
+   ],
+   "borders": [
+    "cg",
+    "cm",
+    "gq"
+   ],
+   "nearby": [
+    "st",
+    "ng",
+    "cd",
+    "cf",
+    "ao",
+    "bj"
+   ],
+   "traits": [],
+   "asset": "4418bc84af19",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gm",
+   "iso2": "GM",
+   "iso3": "GMB",
+   "name": "Gambia",
+   "aliases": [
+    "The Gambia"
+   ],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "GMB"
+   ],
+   "areaKm2": 10501.1,
+   "point": [
+    -14.34,
+    13.443
+   ],
+   "borders": [
+    "sn"
+   ],
+   "nearby": [
+    "gw",
+    "sl",
+    "gn",
+    "mr",
+    "lr",
+    "ci"
+   ],
+   "traits": [],
+   "asset": "50aa870e09d2",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gh",
+   "iso2": "GH",
+   "iso3": "GHA",
+   "name": "Ghana",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "GHA"
+   ],
+   "areaKm2": 238668.7,
+   "point": [
+    -1.077,
+    7.952
+   ],
+   "borders": [
+    "bf",
+    "ci",
+    "tg"
+   ],
+   "nearby": [
+    "bj",
+    "lr",
+    "gn",
+    "ng",
+    "ml",
+    "sl"
+   ],
+   "traits": [],
+   "asset": "94efb007f7c3",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gn",
+   "iso2": "GN",
+   "iso3": "GIN",
+   "name": "Guinea",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "GIN"
+   ],
+   "areaKm2": 244302.1,
+   "point": [
+    -9.676,
+    9.932
+   ],
+   "borders": [
+    "ci",
+    "gw",
+    "lr",
+    "ml",
+    "sl",
+    "sn"
+   ],
+   "nearby": [
+    "gm",
+    "bf",
+    "gh",
+    "tg",
+    "mr",
+    "bj"
+   ],
+   "traits": [],
+   "asset": "d42c4b6216bb",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gw",
+   "iso2": "GW",
+   "iso3": "GNB",
+   "name": "Guinea-Bissau",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "GNB"
+   ],
+   "areaKm2": 32829.1,
+   "point": [
+    -14.354,
+    11.802
+   ],
+   "borders": [
+    "gn",
+    "sn"
+   ],
+   "nearby": [
+    "gm",
+    "sl",
+    "lr",
+    "ci",
+    "mr",
+    "cv"
+   ],
+   "traits": [],
+   "asset": "0d922bda7357",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ke",
+   "iso2": "KE",
+   "iso3": "KEN",
+   "name": "Kenya",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "KEN"
+   ],
+   "areaKm2": 585702.3,
+   "point": [
+    37.448,
+    0.155
+   ],
+   "borders": [
+    "et",
+    "so",
+    "ss",
+    "tz",
+    "ug"
+   ],
+   "nearby": [
+    "rw",
+    "bi",
+    "dj",
+    "sc",
+    "mw",
+    "km"
+   ],
+   "traits": [],
+   "asset": "4956623c68a4",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ls",
+   "iso2": "LS",
+   "iso3": "LSO",
+   "name": "Lesotho",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Southern Africa",
+   "features": [
+    "LSO"
+   ],
+   "areaKm2": 30106.4,
+   "point": [
+    28.164,
+    -29.615
+   ],
+   "borders": [
+    "za"
+   ],
+   "nearby": [
+    "sz",
+    "bw",
+    "zw",
+    "na",
+    "mz",
+    "zm"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "1cb40758071d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "lr",
+   "iso2": "LR",
+   "iso3": "LBR",
+   "name": "Liberia",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "LBR"
+   ],
+   "areaKm2": 95298.2,
+   "point": [
+    -9.685,
+    6.456
+   ],
+   "borders": [
+    "ci",
+    "gn",
+    "sl"
+   ],
+   "nearby": [
+    "gw",
+    "gm",
+    "gh",
+    "sn",
+    "bf",
+    "tg"
+   ],
+   "traits": [],
+   "asset": "e28acc45c052",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ly",
+   "iso2": "LY",
+   "iso3": "LBY",
+   "name": "Libya",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Northern Africa",
+   "features": [
+    "LBY"
+   ],
+   "areaKm2": 1623758.9,
+   "point": [
+    17.232,
+    26.343
+   ],
+   "borders": [
+    "dz",
+    "eg",
+    "ne",
+    "sd",
+    "td",
+    "tn"
+   ],
+   "nearby": [
+    "mt",
+    "gr",
+    "al",
+    "mk",
+    "il",
+    "va"
+   ],
+   "traits": [],
+   "asset": "3d53e37928ec",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mg",
+   "iso2": "MG",
+   "iso3": "MDG",
+   "name": "Madagascar",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "MDG"
+   ],
+   "areaKm2": 592981.3,
+   "point": [
+    46.729,
+    -18.769
+   ],
+   "borders": [],
+   "nearby": [
+    "km",
+    "sc",
+    "mu",
+    "mz",
+    "mw",
+    "sz"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "e50fc9de3809",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mw",
+   "iso2": "MW",
+   "iso3": "MWI",
+   "name": "Malawi",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "MWI"
+   ],
+   "areaKm2": 119397.8,
+   "point": [
+    33.736,
+    -13.275
+   ],
+   "borders": [
+    "mz",
+    "tz",
+    "zm"
+   ],
+   "nearby": [
+    "zw",
+    "km",
+    "bi",
+    "rw",
+    "bw",
+    "sc"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "0d480f2d1dd9",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ml",
+   "iso2": "ML",
+   "iso3": "MLI",
+   "name": "Mali",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "MLI"
+   ],
+   "areaKm2": 1252722.9,
+   "point": [
+    -0.754,
+    17.606
+   ],
+   "borders": [
+    "bf",
+    "ci",
+    "dz",
+    "gn",
+    "mr",
+    "ne",
+    "sn"
+   ],
+   "nearby": [
+    "bj",
+    "tg",
+    "gh",
+    "ng",
+    "gm",
+    "lr"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "25b9510a8b5f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mr",
+   "iso2": "MR",
+   "iso3": "MRT",
+   "name": "Mauritania",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "MRT"
+   ],
+   "areaKm2": 1036388.9,
+   "point": [
+    -11.483,
+    21.011
+   ],
+   "borders": [
+    "dz",
+    "ml",
+    "sn"
+   ],
+   "nearby": [
+    "gm",
+    "gw",
+    "gn",
+    "ma",
+    "sl",
+    "bf"
+   ],
+   "traits": [],
+   "asset": "ace1bd7e6c22",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mu",
+   "iso2": "MU",
+   "iso3": "MUS",
+   "name": "Mauritius",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "MUS"
+   ],
+   "areaKm2": 2014.4,
+   "point": [
+    57.583,
+    -20.254
+   ],
+   "borders": [],
+   "nearby": [
+    "mg",
+    "km",
+    "sc",
+    "mz",
+    "mw",
+    "sz"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "d1dfd49d1f23",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ma",
+   "iso2": "MA",
+   "iso3": "MAR",
+   "name": "Morocco",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Northern Africa",
+   "features": [
+    "MAR"
+   ],
+   "areaKm2": 413892.9,
+   "point": [
+    -6.263,
+    31.784
+   ],
+   "borders": [
+    "dz",
+    "es"
+   ],
+   "nearby": [
+    "pt",
+    "mr",
+    "ad",
+    "tn",
+    "ml",
+    "mc"
+   ],
+   "traits": [],
+   "asset": "ddf63a0783f3",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mz",
+   "iso2": "MZ",
+   "iso3": "MOZ",
+   "name": "Mozambique",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "MOZ"
+   ],
+   "areaKm2": 788446.9,
+   "point": [
+    34.671,
+    -18.637
+   ],
+   "borders": [
+    "mw",
+    "sz",
+    "tz",
+    "za",
+    "zm",
+    "zw"
+   ],
+   "nearby": [
+    "bw",
+    "km",
+    "mg",
+    "ls",
+    "sc",
+    "bi"
+   ],
+   "traits": [],
+   "asset": "6836a90b1f37",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "na",
+   "iso2": "NA",
+   "iso3": "NAM",
+   "name": "Namibia",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Southern Africa",
+   "features": [
+    "NAM"
+   ],
+   "areaKm2": 822713.5,
+   "point": [
+    17.234,
+    -22.957
+   ],
+   "borders": [
+    "ao",
+    "bw",
+    "za",
+    "zm",
+    "zw"
+   ],
+   "nearby": [
+    "ls",
+    "sz",
+    "mz",
+    "mw",
+    "cd",
+    "cg"
+   ],
+   "traits": [],
+   "asset": "f4ef44f0ad26",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ne",
+   "iso2": "NE",
+   "iso3": "NER",
+   "name": "Niger",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "NER"
+   ],
+   "areaKm2": 1181302.5,
+   "point": [
+    9.883,
+    17.604
+   ],
+   "borders": [
+    "bf",
+    "bj",
+    "dz",
+    "ly",
+    "ml",
+    "ng",
+    "td"
+   ],
+   "nearby": [
+    "cm",
+    "tg",
+    "gh",
+    "cf",
+    "gq",
+    "tn"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "513c75b0a491",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ng",
+   "iso2": "NG",
+   "iso3": "NGA",
+   "name": "Nigeria",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "NGA"
+   ],
+   "areaKm2": 907498.2,
+   "point": [
+    7.933,
+    9.076
+   ],
+   "borders": [
+    "bj",
+    "cm",
+    "ne",
+    "td"
+   ],
+   "nearby": [
+    "tg",
+    "gq",
+    "st",
+    "gh",
+    "bf",
+    "ga"
+   ],
+   "traits": [],
+   "asset": "3a50c4c3a89c",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "rw",
+   "iso2": "RW",
+   "iso3": "RWA",
+   "name": "Rwanda",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "RWA"
+   ],
+   "areaKm2": 25305.1,
+   "point": [
+    29.981,
+    -1.947
+   ],
+   "borders": [
+    "bi",
+    "cd",
+    "tz",
+    "ug"
+   ],
+   "nearby": [
+    "ke",
+    "ss",
+    "mw",
+    "zm",
+    "cf",
+    "cg"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "0a4cf4591860",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "st",
+   "iso2": "ST",
+   "iso3": "STP",
+   "name": "São Tomé and Príncipe",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Middle Africa",
+   "features": [
+    "STP"
+   ],
+   "areaKm2": 1037.2,
+   "point": [
+    6.601,
+    0.216
+   ],
+   "borders": [],
+   "nearby": [
+    "gq",
+    "ga",
+    "ng",
+    "cg",
+    "cm",
+    "bj"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "98493598ea1d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sn",
+   "iso2": "SN",
+   "iso3": "SEN",
+   "name": "Senegal",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "SEN"
+   ],
+   "areaKm2": 196224.6,
+   "point": [
+    -14.657,
+    14.489
+   ],
+   "borders": [
+    "gm",
+    "gn",
+    "gw",
+    "ml",
+    "mr"
+   ],
+   "nearby": [
+    "sl",
+    "lr",
+    "cv",
+    "ci",
+    "bf",
+    "gh"
+   ],
+   "traits": [],
+   "asset": "e4d477869375",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sc",
+   "iso2": "SC",
+   "iso3": "SYC",
+   "name": "Seychelles",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "SYC"
+   ],
+   "areaKm2": 435.7,
+   "point": [
+    46.35,
+    -9.342
+   ],
+   "borders": [],
+   "nearby": [
+    "km",
+    "mg",
+    "tz",
+    "mw",
+    "ke",
+    "so"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "0331b42d2de1",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sl",
+   "iso2": "SL",
+   "iso3": "SLE",
+   "name": "Sierra Leone",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "SLE"
+   ],
+   "areaKm2": 71611.6,
+   "point": [
+    -11.89,
+    8.46
+   ],
+   "borders": [
+    "gn",
+    "lr"
+   ],
+   "nearby": [
+    "gw",
+    "gm",
+    "ci",
+    "sn",
+    "gh",
+    "bf"
+   ],
+   "traits": [],
+   "asset": "924daec0c4ca",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "so",
+   "iso2": "SO",
+   "iso3": "SOM",
+   "name": "Somalia",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "SOM"
+   ],
+   "areaKm2": 639221.9,
+   "point": [
+    46.757,
+    5.128
+   ],
+   "borders": [
+    "dj",
+    "et",
+    "ke"
+   ],
+   "nearby": [
+    "ye",
+    "er",
+    "sc",
+    "ug",
+    "tz",
+    "km"
+   ],
+   "traits": [],
+   "asset": "47997bbad3eb",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "za",
+   "iso2": "ZA",
+   "iso3": "ZAF",
+   "name": "South Africa",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Southern Africa",
+   "features": [
+    "ZAF"
+   ],
+   "areaKm2": 1219824.6,
+   "point": [
+    26.121,
+    -28.475
+   ],
+   "borders": [
+    "bw",
+    "ls",
+    "mz",
+    "na",
+    "sz",
+    "zw"
+   ],
+   "nearby": [
+    "zm",
+    "mw",
+    "ao",
+    "mg",
+    "tz",
+    "km"
+   ],
+   "traits": [],
+   "asset": "5aac48229fdb",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ss",
+   "iso2": "SS",
+   "iso3": "SSD",
+   "name": "South Sudan",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "SDS"
+   ],
+   "areaKm2": 626859.1,
+   "point": [
+    29.118,
+    7.858
+   ],
+   "borders": [
+    "cd",
+    "cf",
+    "et",
+    "ke",
+    "sd",
+    "ug"
+   ],
+   "nearby": [
+    "rw",
+    "bi",
+    "er",
+    "td",
+    "dj",
+    "tz"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "cf37068ebc1f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sd",
+   "iso2": "SD",
+   "iso3": "SDN",
+   "name": "Sudan",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Northern Africa",
+   "features": [
+    "SDN"
+   ],
+   "areaKm2": 1855616.0,
+   "point": [
+    29.777,
+    15.451
+   ],
+   "borders": [
+    "cf",
+    "eg",
+    "er",
+    "et",
+    "ly",
+    "ss",
+    "td"
+   ],
+   "nearby": [
+    "dj",
+    "ug",
+    "sa",
+    "il",
+    "jo",
+    "ye"
+   ],
+   "traits": [],
+   "asset": "1f0a6f99343a",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tz",
+   "iso2": "TZ",
+   "iso3": "TZA",
+   "name": "Tanzania",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "TZA"
+   ],
+   "areaKm2": 941505.4,
+   "point": [
+    34.209,
+    -6.354
+   ],
+   "borders": [
+    "bi",
+    "cd",
+    "ke",
+    "mw",
+    "mz",
+    "rw",
+    "ug",
+    "zm"
+   ],
+   "nearby": [
+    "km",
+    "sc",
+    "zw",
+    "ss",
+    "ao",
+    "et"
+   ],
+   "traits": [],
+   "asset": "ba668e194c9f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tg",
+   "iso2": "TG",
+   "iso3": "TGO",
+   "name": "Togo",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Western Africa",
+   "features": [
+    "TGO"
+   ],
+   "areaKm2": 56863.4,
+   "point": [
+    1.015,
+    8.634
+   ],
+   "borders": [
+    "bf",
+    "bj",
+    "gh"
+   ],
+   "nearby": [
+    "ci",
+    "ng",
+    "ml",
+    "st",
+    "gn",
+    "lr"
+   ],
+   "traits": [],
+   "asset": "b233b4b6285f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tn",
+   "iso2": "TN",
+   "iso3": "TUN",
+   "name": "Tunisia",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Northern Africa",
+   "features": [
+    "TUN"
+   ],
+   "areaKm2": 156613.0,
+   "point": [
+    8.863,
+    33.791
+   ],
+   "borders": [
+    "dz",
+    "ly"
+   ],
+   "nearby": [
+    "mt",
+    "va",
+    "it",
+    "mc",
+    "ad",
+    "sm"
+   ],
+   "traits": [],
+   "asset": "bb1a94c336e8",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ug",
+   "iso2": "UG",
+   "iso3": "UGA",
+   "name": "Uganda",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "UGA"
+   ],
+   "areaKm2": 241853.5,
+   "point": [
+    32.684,
+    1.38
+   ],
+   "borders": [
+    "cd",
+    "ke",
+    "rw",
+    "ss",
+    "tz"
+   ],
+   "nearby": [
+    "bi",
+    "et",
+    "cf",
+    "dj",
+    "sd",
+    "so"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "a8534cead624",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "zm",
+   "iso2": "ZM",
+   "iso3": "ZMB",
+   "name": "Zambia",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "ZMB"
+   ],
+   "areaKm2": 751914.3,
+   "point": [
+    25.415,
+    -13.126
+   ],
+   "borders": [
+    "ao",
+    "bw",
+    "cd",
+    "mw",
+    "mz",
+    "na",
+    "tz",
+    "zw"
+   ],
+   "nearby": [
+    "bi",
+    "rw",
+    "sz",
+    "za",
+    "cg",
+    "ug"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "52bd4c8e8c8d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "zw",
+   "iso2": "ZW",
+   "iso3": "ZWE",
+   "name": "Zimbabwe",
+   "aliases": [],
+   "continent": "africa",
+   "subregion": "Eastern Africa",
+   "features": [
+    "ZWE"
+   ],
+   "areaKm2": 389338.2,
+   "point": [
+    29.328,
+    -19.008
+   ],
+   "borders": [
+    "bw",
+    "mz",
+    "na",
+    "za",
+    "zm"
+   ],
+   "nearby": [
+    "mw",
+    "sz",
+    "ls",
+    "ao",
+    "tz",
+    "bi"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "cfb014da078b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "af",
+   "iso2": "AF",
+   "iso3": "AFG",
+   "name": "Afghanistan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "AFG"
+   ],
+   "areaKm2": 642181.1,
+   "point": [
+    65.178,
+    33.933
+   ],
+   "borders": [
+    "cn",
+    "ir",
+    "pk",
+    "tj",
+    "tm",
+    "uz"
+   ],
+   "nearby": [
+    "kg",
+    "ae",
+    "kz",
+    "qa",
+    "bh",
+    "om"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "ef666adca9fc",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "am",
+   "iso2": "AM",
+   "iso3": "ARM",
+   "name": "Armenia",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "ARM"
+   ],
+   "areaKm2": 29588.2,
+   "point": [
+    44.837,
+    40.079
+   ],
+   "borders": [
+    "az",
+    "ge",
+    "ir",
+    "tr"
+   ],
+   "nearby": [
+    "iq",
+    "sy",
+    "lb",
+    "cy",
+    "kw",
+    "tm"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "f074ce21bf24",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "az",
+   "iso2": "AZ",
+   "iso3": "AZE",
+   "name": "Azerbaijan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "AZE"
+   ],
+   "areaKm2": 86249.9,
+   "point": [
+    47.726,
+    40.137
+   ],
+   "borders": [
+    "am",
+    "ge",
+    "ir",
+    "ru",
+    "tr"
+   ],
+   "nearby": [
+    "iq",
+    "tm",
+    "sy",
+    "kw",
+    "lb",
+    "uz"
+   ],
+   "traits": [
+    "landlocked",
+    "transcontinental"
+   ],
+   "asset": "9ded3ee6cf15",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bh",
+   "iso2": "BH",
+   "iso3": "BHR",
+   "name": "Bahrain",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "BHR"
+   ],
+   "areaKm2": 688.1,
+   "point": [
+    50.545,
+    26.002
+   ],
+   "borders": [],
+   "nearby": [
+    "qa",
+    "kw",
+    "ae",
+    "sa",
+    "ir",
+    "om"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "9e121ef4385a",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bd",
+   "iso2": "BD",
+   "iso3": "BGD",
+   "name": "Bangladesh",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "BGD"
+   ],
+   "areaKm2": 136903.7,
+   "point": [
+    89.859,
+    23.678
+   ],
+   "borders": [
+    "in",
+    "mm"
+   ],
+   "nearby": [
+    "bt",
+    "np",
+    "la",
+    "cn",
+    "th",
+    "lk"
+   ],
+   "traits": [],
+   "asset": "536d94ff5e70",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bt",
+   "iso2": "BT",
+   "iso3": "BTN",
+   "name": "Bhutan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "BTN"
+   ],
+   "areaKm2": 40421.3,
+   "point": [
+    90.296,
+    27.524
+   ],
+   "borders": [
+    "cn",
+    "in"
+   ],
+   "nearby": [
+    "bd",
+    "np",
+    "mm",
+    "la",
+    "pk",
+    "th"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "2019648cdea0",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bn",
+   "iso2": "BN",
+   "iso3": "BRN",
+   "name": "Brunei",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "BRN"
+   ],
+   "areaKm2": 5716.6,
+   "point": [
+    114.468,
+    4.538
+   ],
+   "borders": [
+    "my"
+   ],
+   "nearby": [
+    "id",
+    "sg",
+    "ph",
+    "kh",
+    "vn",
+    "th"
+   ],
+   "traits": [],
+   "asset": "50d6ee3d42b4",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "kh",
+   "iso2": "KH",
+   "iso3": "KHM",
+   "name": "Cambodia",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "KHM"
+   ],
+   "areaKm2": 181059.7,
+   "point": [
+    105.103,
+    12.559
+   ],
+   "borders": [
+    "la",
+    "th",
+    "vn"
+   ],
+   "nearby": [
+    "my",
+    "mm",
+    "sg",
+    "bn",
+    "id",
+    "bd"
+   ],
+   "traits": [],
+   "asset": "77c94197e784",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cn",
+   "iso2": "CN",
+   "iso3": "CHN",
+   "name": "China",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Eastern Asia",
+   "features": [
+    "CHN"
+   ],
+   "areaKm2": 9375215.4,
+   "point": [
+    98.604,
+    36.904
+   ],
+   "borders": [
+    "af",
+    "bt",
+    "in",
+    "kg",
+    "kp",
+    "kz",
+    "la",
+    "mm",
+    "mn",
+    "np",
+    "pk",
+    "ru",
+    "tj",
+    "vn"
+   ],
+   "nearby": [
+    "bd",
+    "kr",
+    "th",
+    "kh",
+    "uz",
+    "tm"
+   ],
+   "traits": [],
+   "asset": "4df7a88b8626",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ge",
+   "iso2": "GE",
+   "iso3": "GEO",
+   "name": "Georgia",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "GEO"
+   ],
+   "areaKm2": 69570.9,
+   "point": [
+    43.637,
+    42.287
+   ],
+   "borders": [
+    "am",
+    "az",
+    "ru",
+    "tr"
+   ],
+   "nearby": [
+    "sy",
+    "iq",
+    "ua",
+    "lb",
+    "cy",
+    "md"
+   ],
+   "traits": [
+    "transcontinental"
+   ],
+   "asset": "7af2a4a9bb96",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "in",
+   "iso2": "IN",
+   "iso3": "IND",
+   "name": "India",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "IND"
+   ],
+   "areaKm2": 3150744.5,
+   "point": [
+    80.227,
+    21.787
+   ],
+   "borders": [
+    "bd",
+    "bt",
+    "cn",
+    "mm",
+    "np",
+    "pk"
+   ],
+   "nearby": [
+    "lk",
+    "af",
+    "mv",
+    "tj",
+    "kg",
+    "om"
+   ],
+   "traits": [],
+   "asset": "f17ba5ece81c",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "id",
+   "iso2": "ID",
+   "iso3": "IDN",
+   "name": "Indonesia",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "IDN"
+   ],
+   "areaKm2": 1879826.2,
+   "point": [
+    113.325,
+    0.105
+   ],
+   "borders": [
+    "my",
+    "pg",
+    "tl"
+   ],
+   "nearby": [
+    "bn",
+    "sg",
+    "ph",
+    "kh",
+    "vn",
+    "th"
+   ],
+   "traits": [
+    "island",
+    "transcontinental"
+   ],
+   "asset": "647071ff4782",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ir",
+   "iso2": "IR",
+   "iso3": "IRN",
+   "name": "Iran",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "IRN"
+   ],
+   "areaKm2": 1622508.8,
+   "point": [
+    54.076,
+    32.422
+   ],
+   "borders": [
+    "af",
+    "am",
+    "az",
+    "iq",
+    "pk",
+    "tm",
+    "tr"
+   ],
+   "nearby": [
+    "kw",
+    "bh",
+    "qa",
+    "ae",
+    "uz",
+    "sa"
+   ],
+   "traits": [],
+   "asset": "c4048317af19",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "iq",
+   "iso2": "IQ",
+   "iso3": "IRQ",
+   "name": "Iraq",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "IRQ"
+   ],
+   "areaKm2": 437366.9,
+   "point": [
+    42.492,
+    33.221
+   ],
+   "borders": [
+    "ir",
+    "jo",
+    "kw",
+    "sa",
+    "sy",
+    "tr"
+   ],
+   "nearby": [
+    "lb",
+    "ps",
+    "il",
+    "am",
+    "cy",
+    "az"
+   ],
+   "traits": [],
+   "asset": "6e45ad5fcd25",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "il",
+   "iso2": "IL",
+   "iso3": "ISR",
+   "name": "Israel",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "ISR"
+   ],
+   "areaKm2": 20907.1,
+   "point": [
+    34.617,
+    31.387
+   ],
+   "borders": [
+    "eg",
+    "jo",
+    "lb",
+    "ps",
+    "sy"
+   ],
+   "nearby": [
+    "cy",
+    "iq",
+    "tr",
+    "kw",
+    "sa",
+    "am"
+   ],
+   "traits": [],
+   "asset": "c09734ec6baf",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "jp",
+   "iso2": "JP",
+   "iso3": "JPN",
+   "name": "Japan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Eastern Asia",
+   "features": [
+    "JPN"
+   ],
+   "areaKm2": 373506.7,
+   "point": [
+    143.338,
+    43.462
+   ],
+   "borders": [],
+   "nearby": [
+    "kp",
+    "kr",
+    "mn",
+    "cn",
+    "ru",
+    "pw"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "0db58a259b33",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "jo",
+   "iso2": "JO",
+   "iso3": "JOR",
+   "name": "Jordan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "JOR"
+   ],
+   "areaKm2": 88862.7,
+   "point": [
+    36.3,
+    31.27
+   ],
+   "borders": [
+    "il",
+    "iq",
+    "ps",
+    "sa",
+    "sy"
+   ],
+   "nearby": [
+    "lb",
+    "cy",
+    "eg",
+    "tr",
+    "kw",
+    "am"
+   ],
+   "traits": [],
+   "asset": "84f941fce472",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "kz",
+   "iso2": "KZ",
+   "iso3": "KAZ",
+   "name": "Kazakhstan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Central Asia",
+   "features": [
+    "KAZ"
+   ],
+   "areaKm2": 2720766.9,
+   "point": [
+    66.326,
+    48.011
+   ],
+   "borders": [
+    "cn",
+    "kg",
+    "ru",
+    "tm",
+    "uz"
+   ],
+   "nearby": [
+    "tj",
+    "af",
+    "az",
+    "ge",
+    "am",
+    "pk"
+   ],
+   "traits": [
+    "landlocked",
+    "transcontinental"
+   ],
+   "asset": "e52f938c84a1",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "kw",
+   "iso2": "KW",
+   "iso3": "KWT",
+   "name": "Kuwait",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "KWT"
+   ],
+   "areaKm2": 17473.5,
+   "point": [
+    47.418,
+    29.314
+   ],
+   "borders": [
+    "iq",
+    "sa"
+   ],
+   "nearby": [
+    "bh",
+    "qa",
+    "ir",
+    "ae",
+    "sy",
+    "jo"
+   ],
+   "traits": [],
+   "asset": "c39c8c5c0d64",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "kg",
+   "iso2": "KG",
+   "iso3": "KGZ",
+   "name": "Kyrgyzstan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Central Asia",
+   "features": [
+    "KGZ"
+   ],
+   "areaKm2": 198990.0,
+   "point": [
+    75.07,
+    41.225
+   ],
+   "borders": [
+    "cn",
+    "kz",
+    "tj",
+    "uz"
+   ],
+   "nearby": [
+    "af",
+    "pk",
+    "tm",
+    "np",
+    "bt",
+    "ir"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "53a445dbdc94",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "la",
+   "iso2": "LA",
+   "iso3": "LAO",
+   "name": "Laos",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "LAO"
+   ],
+   "areaKm2": 228114.0,
+   "point": [
+    104.684,
+    18.206
+   ],
+   "borders": [
+    "cn",
+    "kh",
+    "mm",
+    "th",
+    "vn"
+   ],
+   "nearby": [
+    "my",
+    "bd",
+    "bt",
+    "bn",
+    "sg",
+    "id"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "2b889a3047f7",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "lb",
+   "iso2": "LB",
+   "iso3": "LBN",
+   "name": "Lebanon",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "LBN"
+   ],
+   "areaKm2": 10004.1,
+   "point": [
+    35.907,
+    33.869
+   ],
+   "borders": [
+    "il",
+    "sy"
+   ],
+   "nearby": [
+    "ps",
+    "cy",
+    "jo",
+    "tr",
+    "iq",
+    "eg"
+   ],
+   "traits": [],
+   "asset": "b029ecac9f03",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "my",
+   "iso2": "MY",
+   "iso3": "MYS",
+   "name": "Malaysia",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "MYS"
+   ],
+   "areaKm2": 327884.6,
+   "point": [
+    102.112,
+    3.989
+   ],
+   "borders": [
+    "bn",
+    "id",
+    "th"
+   ],
+   "nearby": [
+    "sg",
+    "kh",
+    "vn",
+    "la",
+    "mm",
+    "lk"
+   ],
+   "traits": [],
+   "asset": "24b6a0aa3a78",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mv",
+   "iso2": "MV",
+   "iso3": "MDV",
+   "name": "Maldives",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "MDV"
+   ],
+   "areaKm2": 108.7,
+   "point": [
+    73.534,
+    4.199
+   ],
+   "borders": [],
+   "nearby": [
+    "lk",
+    "in",
+    "om",
+    "bd",
+    "np",
+    "pk"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "db2e0cfb4597",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mn",
+   "iso2": "MN",
+   "iso3": "MNG",
+   "name": "Mongolia",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Eastern Asia",
+   "features": [
+    "MNG"
+   ],
+   "areaKm2": 1564664.0,
+   "point": [
+    105.408,
+    46.859
+   ],
+   "borders": [
+    "cn",
+    "ru"
+   ],
+   "nearby": [
+    "kp",
+    "kr",
+    "kg",
+    "bt",
+    "np",
+    "kz"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "fbbfb5a0e8c7",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mm",
+   "iso2": "MM",
+   "iso3": "MMR",
+   "name": "Myanmar",
+   "aliases": [
+    "Burma"
+   ],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "MMR"
+   ],
+   "areaKm2": 663159.4,
+   "point": [
+    95.908,
+    19.262
+   ],
+   "borders": [
+    "bd",
+    "cn",
+    "in",
+    "la",
+    "th"
+   ],
+   "nearby": [
+    "bt",
+    "kh",
+    "vn",
+    "np",
+    "my",
+    "lk"
+   ],
+   "traits": [],
+   "asset": "04ae66777f3a",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "np",
+   "iso2": "NP",
+   "iso3": "NPL",
+   "name": "Nepal",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "NPL"
+   ],
+   "areaKm2": 147105.8,
+   "point": [
+    83.103,
+    28.377
+   ],
+   "borders": [
+    "cn",
+    "in"
+   ],
+   "nearby": [
+    "bt",
+    "bd",
+    "pk",
+    "kg",
+    "tj",
+    "mm"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "6cbd07bfcbdd",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "kp",
+   "iso2": "KP",
+   "iso3": "PRK",
+   "name": "North Korea",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Eastern Asia",
+   "features": [
+    "PRK"
+   ],
+   "areaKm2": 122379.3,
+   "point": [
+    126.744,
+    40.343
+   ],
+   "borders": [
+    "cn",
+    "kr",
+    "ru"
+   ],
+   "nearby": [
+    "jp",
+    "mn",
+    "la",
+    "vn",
+    "bt",
+    "ph"
+   ],
+   "traits": [],
+   "asset": "76243e0a130b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "om",
+   "iso2": "OM",
+   "iso3": "OMN",
+   "name": "Oman",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "OMN"
+   ],
+   "areaKm2": 311213.1,
+   "point": [
+    56.965,
+    20.817
+   ],
+   "borders": [
+    "ae",
+    "sa",
+    "ye"
+   ],
+   "nearby": [
+    "qa",
+    "bh",
+    "ir",
+    "kw",
+    "af",
+    "pk"
+   ],
+   "traits": [],
+   "asset": "a1147a62a5b1",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "pk",
+   "iso2": "PK",
+   "iso3": "PAK",
+   "name": "Pakistan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "PAK"
+   ],
+   "areaKm2": 872939.1,
+   "point": [
+    70.087,
+    30.38
+   ],
+   "borders": [
+    "af",
+    "cn",
+    "in",
+    "ir"
+   ],
+   "nearby": [
+    "tj",
+    "np",
+    "kg",
+    "uz",
+    "tm",
+    "ae"
+   ],
+   "traits": [],
+   "asset": "6e7350f0ef9d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ph",
+   "iso2": "PH",
+   "iso3": "PHL",
+   "name": "Philippines",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "PHL"
+   ],
+   "areaKm2": 293290.7,
+   "point": [
+    125.244,
+    7.698
+   ],
+   "borders": [],
+   "nearby": [
+    "pw",
+    "bn",
+    "id",
+    "tl",
+    "vn",
+    "kh"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "1d1553600d7d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "qa",
+   "iso2": "QA",
+   "iso3": "QAT",
+   "name": "Qatar",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "QAT"
+   ],
+   "areaKm2": 11150.1,
+   "point": [
+    51.138,
+    25.364
+   ],
+   "borders": [
+    "sa"
+   ],
+   "nearby": [
+    "bh",
+    "ae",
+    "kw",
+    "om",
+    "ir",
+    "ye"
+   ],
+   "traits": [],
+   "asset": "450f84f35a00",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sa",
+   "iso2": "SA",
+   "iso3": "SAU",
+   "name": "Saudi Arabia",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "SAU"
+   ],
+   "areaKm2": 1921725.1,
+   "point": [
+    44.663,
+    24.244
+   ],
+   "borders": [
+    "ae",
+    "iq",
+    "jo",
+    "kw",
+    "om",
+    "qa",
+    "ye"
+   ],
+   "nearby": [
+    "bh",
+    "er",
+    "ps",
+    "il",
+    "ir",
+    "sy"
+   ],
+   "traits": [],
+   "asset": "08169fefb054",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sg",
+   "iso2": "SG",
+   "iso3": "SGP",
+   "name": "Singapore",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "SGP"
+   ],
+   "areaKm2": 510.5,
+   "point": [
+    103.831,
+    1.365
+   ],
+   "borders": [],
+   "nearby": [
+    "my",
+    "id",
+    "bn",
+    "kh",
+    "th",
+    "vn"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "f0e16d148cee",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "kr",
+   "iso2": "KR",
+   "iso3": "KOR",
+   "name": "South Korea",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Eastern Asia",
+   "features": [
+    "KOR"
+   ],
+   "areaKm2": 98543.9,
+   "point": [
+    128.011,
+    36.46
+   ],
+   "borders": [
+    "kp"
+   ],
+   "nearby": [
+    "jp",
+    "mn",
+    "cn",
+    "vn",
+    "la",
+    "ph"
+   ],
+   "traits": [],
+   "asset": "7571f1473cf5",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "lk",
+   "iso2": "LK",
+   "iso3": "LKA",
+   "name": "Sri Lanka",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Southern Asia",
+   "features": [
+    "LKA"
+   ],
+   "areaKm2": 66291.1,
+   "point": [
+    80.667,
+    7.879
+   ],
+   "borders": [],
+   "nearby": [
+    "mv",
+    "in",
+    "bd",
+    "mm",
+    "np",
+    "th"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "3dd1845858e3",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sy",
+   "iso2": "SY",
+   "iso3": "SYR",
+   "name": "Syria",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "SYR"
+   ],
+   "areaKm2": 187133.9,
+   "point": [
+    38.562,
+    34.808
+   ],
+   "borders": [
+    "il",
+    "iq",
+    "jo",
+    "lb",
+    "tr"
+   ],
+   "nearby": [
+    "ps",
+    "cy",
+    "am",
+    "ge",
+    "az",
+    "kw"
+   ],
+   "traits": [],
+   "asset": "a26b44a851d2",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tj",
+   "iso2": "TJ",
+   "iso3": "TJK",
+   "name": "Tajikistan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Central Asia",
+   "features": [
+    "TJK"
+   ],
+   "areaKm2": 142238.7,
+   "point": [
+    70.928,
+    38.861
+   ],
+   "borders": [
+    "af",
+    "cn",
+    "kg",
+    "uz"
+   ],
+   "nearby": [
+    "pk",
+    "tm",
+    "kz",
+    "np",
+    "ir",
+    "az"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "a8faeacbdac6",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "th",
+   "iso2": "TH",
+   "iso3": "THA",
+   "name": "Thailand",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "THA"
+   ],
+   "areaKm2": 514453.5,
+   "point": [
+    101.693,
+    13.032
+   ],
+   "borders": [
+    "kh",
+    "la",
+    "mm",
+    "my"
+   ],
+   "nearby": [
+    "vn",
+    "sg",
+    "bn",
+    "bd",
+    "id",
+    "bt"
+   ],
+   "traits": [],
+   "asset": "6ab72144789f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tl",
+   "iso2": "TL",
+   "iso3": "TLS",
+   "name": "Timor-Leste",
+   "aliases": [
+    "East Timor"
+   ],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "TLS"
+   ],
+   "areaKm2": 15082.2,
+   "point": [
+    125.764,
+    -8.881
+   ],
+   "borders": [
+    "id"
+   ],
+   "nearby": [
+    "ph",
+    "au",
+    "bn",
+    "pg",
+    "pw",
+    "sg"
+   ],
+   "traits": [],
+   "asset": "e280e8a45535",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tr",
+   "iso2": "TR",
+   "iso3": "TUR",
+   "name": "Türkiye",
+   "aliases": [
+    "Turkey"
+   ],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "TUR"
+   ],
+   "areaKm2": 780080.2,
+   "point": [
+    35.479,
+    38.961
+   ],
+   "borders": [
+    "am",
+    "az",
+    "bg",
+    "ge",
+    "gr",
+    "iq",
+    "ir",
+    "sy"
+   ],
+   "nearby": [
+    "cy",
+    "lb",
+    "ps",
+    "il",
+    "jo",
+    "md"
+   ],
+   "traits": [
+    "transcontinental"
+   ],
+   "asset": "f7c609210a1a",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tm",
+   "iso2": "TM",
+   "iso3": "TKM",
+   "name": "Turkmenistan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Central Asia",
+   "features": [
+    "TKM"
+   ],
+   "areaKm2": 470849.1,
+   "point": [
+    59.015,
+    38.966
+   ],
+   "borders": [
+    "af",
+    "ir",
+    "kz",
+    "uz"
+   ],
+   "nearby": [
+    "az",
+    "tj",
+    "am",
+    "ge",
+    "kg",
+    "pk"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "40909c0f418d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ae",
+   "iso2": "AE",
+   "iso3": "ARE",
+   "name": "United Arab Emirates",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "ARE"
+   ],
+   "areaKm2": 71085.0,
+   "point": [
+    55.137,
+    24.353
+   ],
+   "borders": [
+    "om",
+    "sa"
+   ],
+   "nearby": [
+    "qa",
+    "bh",
+    "ir",
+    "kw",
+    "ye",
+    "af"
+   ],
+   "traits": [],
+   "asset": "3bd1b7468a51",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "uz",
+   "iso2": "UZ",
+   "iso3": "UZB",
+   "name": "Uzbekistan",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Central Asia",
+   "features": [
+    "UZB"
+   ],
+   "areaKm2": 447831.5,
+   "point": [
+    63.39,
+    41.371
+   ],
+   "borders": [
+    "af",
+    "kg",
+    "kz",
+    "tj",
+    "tm"
+   ],
+   "nearby": [
+    "ir",
+    "az",
+    "pk",
+    "am",
+    "ge",
+    "kw"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "303ef05d2c6b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "vn",
+   "iso2": "VN",
+   "iso3": "VNM",
+   "name": "Vietnam",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "South-eastern Asia",
+   "features": [
+    "VNM"
+   ],
+   "areaKm2": 328891.9,
+   "point": [
+    107.853,
+    15.962
+   ],
+   "borders": [
+    "cn",
+    "kh",
+    "la"
+   ],
+   "nearby": [
+    "th",
+    "mm",
+    "bn",
+    "my",
+    "sg",
+    "id"
+   ],
+   "traits": [],
+   "asset": "f08fe7f95e71",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ye",
+   "iso2": "YE",
+   "iso3": "YEM",
+   "name": "Yemen",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "YEM"
+   ],
+   "areaKm2": 453074.8,
+   "point": [
+    47.486,
+    15.802
+   ],
+   "borders": [
+    "om",
+    "sa"
+   ],
+   "nearby": [
+    "dj",
+    "er",
+    "qa",
+    "bh",
+    "et",
+    "so"
+   ],
+   "traits": [],
+   "asset": "af2a775ed079",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ps",
+   "iso2": "PS",
+   "iso3": "PSE",
+   "name": "Palestine",
+   "aliases": [
+    "State of Palestine"
+   ],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "PSX"
+   ],
+   "areaKm2": 6074.4,
+   "point": [
+    35.276,
+    31.942
+   ],
+   "borders": [
+    "eg",
+    "il",
+    "jo"
+   ],
+   "nearby": [
+    "lb",
+    "cy",
+    "sy",
+    "iq",
+    "tr",
+    "kw"
+   ],
+   "traits": [],
+   "asset": "9ec643438715",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "al",
+   "iso2": "AL",
+   "iso3": "ALB",
+   "name": "Albania",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "ALB"
+   ],
+   "areaKm2": 28335.8,
+   "point": [
+    20.006,
+    41.146
+   ],
+   "borders": [
+    "gr",
+    "me",
+    "mk"
+   ],
+   "nearby": [
+    "rs",
+    "ba",
+    "bg",
+    "hr",
+    "it",
+    "va"
+   ],
+   "traits": [],
+   "asset": "243791c514c6",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ad",
+   "iso2": "AD",
+   "iso3": "AND",
+   "name": "Andorra",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "AND"
+   ],
+   "areaKm2": 452.2,
+   "point": [
+    1.562,
+    42.536
+   ],
+   "borders": [
+    "es",
+    "fr"
+   ],
+   "nearby": [
+    "mc",
+    "ch",
+    "li",
+    "lu",
+    "pt",
+    "sm"
+   ],
+   "traits": [
+    "landlocked",
+    "microstate"
+   ],
+   "asset": "f6c4c0daf247",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "at",
+   "iso2": "AT",
+   "iso3": "AUT",
+   "name": "Austria",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "AUT"
+   ],
+   "areaKm2": 83993.2,
+   "point": [
+    14.764,
+    47.695
+   ],
+   "borders": [
+    "ch",
+    "cz",
+    "de",
+    "hu",
+    "it",
+    "li",
+    "si",
+    "sk"
+   ],
+   "nearby": [
+    "hr",
+    "sm",
+    "ba",
+    "pl",
+    "rs",
+    "me"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "550c41b22cac",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "by",
+   "iso2": "BY",
+   "iso3": "BLR",
+   "name": "Belarus",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "BLR"
+   ],
+   "areaKm2": 207499.4,
+   "point": [
+    28.019,
+    53.699
+   ],
+   "borders": [
+    "lt",
+    "lv",
+    "pl",
+    "ru",
+    "ua"
+   ],
+   "nearby": [
+    "ee",
+    "md",
+    "sk",
+    "ro",
+    "hu",
+    "cz"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "6ac744e6ec32",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "be",
+   "iso2": "BE",
+   "iso3": "BEL",
+   "name": "Belgium",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "BEL"
+   ],
+   "areaKm2": 30669.5,
+   "point": [
+    4.842,
+    50.498
+   ],
+   "borders": [
+    "de",
+    "fr",
+    "lu",
+    "nl"
+   ],
+   "nearby": [
+    "ch",
+    "li",
+    "gb",
+    "dk",
+    "cz",
+    "mc"
+   ],
+   "traits": [],
+   "asset": "857269513ed3",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ba",
+   "iso2": "BA",
+   "iso3": "BIH",
+   "name": "Bosnia and Herzegovina",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "BIH"
+   ],
+   "areaKm2": 51826.7,
+   "point": [
+    17.936,
+    43.919
+   ],
+   "borders": [
+    "hr",
+    "me",
+    "rs"
+   ],
+   "nearby": [
+    "al",
+    "si",
+    "hu",
+    "mk",
+    "sm",
+    "it"
+   ],
+   "traits": [],
+   "asset": "3e6376b57e0b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bg",
+   "iso2": "BG",
+   "iso3": "BGR",
+   "name": "Bulgaria",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "BGR"
+   ],
+   "areaKm2": 112759.9,
+   "point": [
+    25.19,
+    42.732
+   ],
+   "borders": [
+    "gr",
+    "mk",
+    "ro",
+    "rs",
+    "tr"
+   ],
+   "nearby": [
+    "al",
+    "me",
+    "md",
+    "ba",
+    "hu",
+    "sk"
+   ],
+   "traits": [],
+   "asset": "0d5aca728acc",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "hr",
+   "iso2": "HR",
+   "iso3": "HRV",
+   "name": "Croatia",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "HRV"
+   ],
+   "areaKm2": 55023.3,
+   "point": [
+    15.322,
+    44.745
+   ],
+   "borders": [
+    "ba",
+    "hu",
+    "me",
+    "rs",
+    "si"
+   ],
+   "nearby": [
+    "sm",
+    "it",
+    "at",
+    "va",
+    "li",
+    "sk"
+   ],
+   "traits": [],
+   "asset": "e97643759c9d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cy",
+   "iso2": "CY",
+   "iso3": "CYP",
+   "name": "Cyprus",
+   "aliases": [],
+   "continent": "asia",
+   "subregion": "Western Asia",
+   "features": [
+    "CYP"
+   ],
+   "areaKm2": 9055.5,
+   "point": [
+    33.389,
+    35.161
+   ],
+   "borders": [],
+   "nearby": [
+    "lb",
+    "ps",
+    "il",
+    "tr",
+    "sy",
+    "jo"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "cc065c379427",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cz",
+   "iso2": "CZ",
+   "iso3": "CZE",
+   "name": "Czechia",
+   "aliases": [
+    "Czech Republic"
+   ],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "CZE"
+   ],
+   "areaKm2": 78759.0,
+   "point": [
+    15.513,
+    49.8
+   ],
+   "borders": [
+    "at",
+    "de",
+    "pl",
+    "sk"
+   ],
+   "nearby": [
+    "hu",
+    "si",
+    "li",
+    "hr",
+    "ch",
+    "lu"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "c9e3c791aaad",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "dk",
+   "iso2": "DK",
+   "iso3": "DNK",
+   "name": "Denmark",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "DNK"
+   ],
+   "areaKm2": 42695.9,
+   "point": [
+    9.26,
+    56.274
+   ],
+   "borders": [
+    "de"
+   ],
+   "nearby": [
+    "nl",
+    "be",
+    "se",
+    "gb",
+    "lu",
+    "pl"
+   ],
+   "traits": [],
+   "asset": "848bde715108",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ee",
+   "iso2": "EE",
+   "iso3": "EST",
+   "name": "Estonia",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "EST"
+   ],
+   "areaKm2": 45819.0,
+   "point": [
+    25.493,
+    58.588
+   ],
+   "borders": [
+    "lv",
+    "ru"
+   ],
+   "nearby": [
+    "lt",
+    "by",
+    "se",
+    "fi",
+    "pl",
+    "dk"
+   ],
+   "traits": [],
+   "asset": "cf8022d67d94",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "fi",
+   "iso2": "FI",
+   "iso3": "FIN",
+   "name": "Finland",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "FIN"
+   ],
+   "areaKm2": 333059.5,
+   "point": [
+    27.416,
+    64.944
+   ],
+   "borders": [
+    "no",
+    "ru",
+    "se"
+   ],
+   "nearby": [
+    "ee",
+    "lv",
+    "lt",
+    "by",
+    "dk",
+    "pl"
+   ],
+   "traits": [],
+   "asset": "2a084d7b6625",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "fr",
+   "iso2": "FR",
+   "iso3": "FRA",
+   "name": "France",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "FRA"
+   ],
+   "areaKm2": 636756.7,
+   "point": [
+    2.188,
+    46.706
+   ],
+   "borders": [
+    "ad",
+    "be",
+    "br",
+    "ch",
+    "de",
+    "es",
+    "it",
+    "lu",
+    "mc",
+    "sr"
+   ],
+   "nearby": [
+    "li",
+    "nl",
+    "sm",
+    "gb",
+    "si",
+    "at"
+   ],
+   "traits": [],
+   "asset": "ccf34b31ce6a",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "de",
+   "iso2": "DE",
+   "iso3": "DEU",
+   "name": "Germany",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "DEU"
+   ],
+   "areaKm2": 357673.5,
+   "point": [
+    10.481,
+    51.085
+   ],
+   "borders": [
+    "at",
+    "be",
+    "ch",
+    "cz",
+    "dk",
+    "fr",
+    "lu",
+    "nl",
+    "pl"
+   ],
+   "nearby": [
+    "li",
+    "si",
+    "sk",
+    "hu",
+    "hr",
+    "sm"
+   ],
+   "traits": [],
+   "asset": "6ab4f4d742da",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gr",
+   "iso2": "GR",
+   "iso3": "GRC",
+   "name": "Greece",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "GRC"
+   ],
+   "areaKm2": 131353.3,
+   "point": [
+    21.953,
+    39.07
+   ],
+   "borders": [
+    "al",
+    "bg",
+    "mk",
+    "tr"
+   ],
+   "nearby": [
+    "me",
+    "rs",
+    "ba",
+    "mt",
+    "ro",
+    "hr"
+   ],
+   "traits": [],
+   "asset": "b533f5fb8c5b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "hu",
+   "iso2": "HU",
+   "iso3": "HUN",
+   "name": "Hungary",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "HUN"
+   ],
+   "areaKm2": 93200.7,
+   "point": [
+    19.119,
+    47.158
+   ],
+   "borders": [
+    "at",
+    "hr",
+    "ro",
+    "rs",
+    "si",
+    "sk",
+    "ua"
+   ],
+   "nearby": [
+    "ba",
+    "cz",
+    "me",
+    "pl",
+    "sm",
+    "mk"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "046c3de54591",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "is",
+   "iso2": "IS",
+   "iso3": "ISL",
+   "name": "Iceland",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "ISL"
+   ],
+   "areaKm2": 102390.3,
+   "point": [
+    -18.468,
+    64.965
+   ],
+   "borders": [],
+   "nearby": [
+    "ie",
+    "gb",
+    "se",
+    "dk",
+    "nl",
+    "no"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "47aec809fe8b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ie",
+   "iso2": "IE",
+   "iso3": "IRL",
+   "name": "Ireland",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "IRL"
+   ],
+   "areaKm2": 69445.2,
+   "point": [
+    -7.958,
+    53.416
+   ],
+   "borders": [
+    "gb"
+   ],
+   "nearby": [
+    "nl",
+    "be",
+    "fr",
+    "lu",
+    "dk",
+    "de"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "de637b1b2d23",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "it",
+   "iso2": "IT",
+   "iso3": "ITA",
+   "name": "Italy",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "ITA"
+   ],
+   "areaKm2": 301184.5,
+   "point": [
+    12.692,
+    42.492
+   ],
+   "borders": [
+    "at",
+    "ch",
+    "fr",
+    "si",
+    "sm",
+    "va"
+   ],
+   "nearby": [
+    "hr",
+    "mc",
+    "ba",
+    "me",
+    "li",
+    "al"
+   ],
+   "traits": [],
+   "asset": "fc78a5755c0e",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "lv",
+   "iso2": "LV",
+   "iso3": "LVA",
+   "name": "Latvia",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "LVA"
+   ],
+   "areaKm2": 64576.3,
+   "point": [
+    24.383,
+    56.868
+   ],
+   "borders": [
+    "by",
+    "ee",
+    "lt",
+    "ru"
+   ],
+   "nearby": [
+    "pl",
+    "se",
+    "fi",
+    "dk",
+    "sk",
+    "cz"
+   ],
+   "traits": [],
+   "asset": "0843f9de5a9e",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "li",
+   "iso2": "LI",
+   "iso3": "LIE",
+   "name": "Liechtenstein",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "LIE"
+   ],
+   "areaKm2": 137.3,
+   "point": [
+    9.535,
+    47.157
+   ],
+   "borders": [
+    "at",
+    "ch"
+   ],
+   "nearby": [
+    "lu",
+    "si",
+    "mc",
+    "sm",
+    "de",
+    "be"
+   ],
+   "traits": [
+    "landlocked",
+    "microstate"
+   ],
+   "asset": "e97913ede01e",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "lt",
+   "iso2": "LT",
+   "iso3": "LTU",
+   "name": "Lithuania",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "LTU"
+   ],
+   "areaKm2": 64938.8,
+   "point": [
+    24.147,
+    55.173
+   ],
+   "borders": [
+    "by",
+    "lv",
+    "pl",
+    "ru"
+   ],
+   "nearby": [
+    "ee",
+    "sk",
+    "cz",
+    "dk",
+    "se",
+    "hu"
+   ],
+   "traits": [],
+   "asset": "142da373d6c3",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "lu",
+   "iso2": "LU",
+   "iso3": "LUX",
+   "name": "Luxembourg",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "LUX"
+   ],
+   "areaKm2": 2608.5,
+   "point": [
+    6.065,
+    49.807
+   ],
+   "borders": [
+    "be",
+    "de",
+    "fr"
+   ],
+   "nearby": [
+    "nl",
+    "ch",
+    "li",
+    "cz",
+    "at",
+    "mc"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "d87786b2f533",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mt",
+   "iso2": "MT",
+   "iso3": "MLT",
+   "name": "Malta",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "MLT"
+   ],
+   "areaKm2": 325.7,
+   "point": [
+    14.438,
+    35.895
+   ],
+   "borders": [],
+   "nearby": [
+    "tn",
+    "va",
+    "it",
+    "gr",
+    "al",
+    "me"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "0ae63ee59642",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "md",
+   "iso2": "MD",
+   "iso3": "MDA",
+   "name": "Moldova",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "MDA"
+   ],
+   "areaKm2": 33206.6,
+   "point": [
+    28.823,
+    46.973
+   ],
+   "borders": [
+    "ro",
+    "ua"
+   ],
+   "nearby": [
+    "bg",
+    "rs",
+    "sk",
+    "hu",
+    "by",
+    "mk"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "4615d2c582f5",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mc",
+   "iso2": "MC",
+   "iso3": "MCO",
+   "name": "Monaco",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "MCO"
+   ],
+   "areaKm2": 18.8,
+   "point": [
+    7.403,
+    43.742
+   ],
+   "borders": [
+    "fr"
+   ],
+   "nearby": [
+    "ch",
+    "sm",
+    "li",
+    "it",
+    "va",
+    "ad"
+   ],
+   "traits": [
+    "microstate"
+   ],
+   "asset": "7220df334394",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "me",
+   "iso2": "ME",
+   "iso3": "MNE",
+   "name": "Montenegro",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "MNE"
+   ],
+   "areaKm2": 13727.5,
+   "point": [
+    19.289,
+    42.701
+   ],
+   "borders": [
+    "al",
+    "ba",
+    "hr",
+    "rs"
+   ],
+   "nearby": [
+    "mk",
+    "gr",
+    "bg",
+    "hu",
+    "si",
+    "ro"
+   ],
+   "traits": [],
+   "asset": "dc95a8cb2a17",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "nl",
+   "iso2": "NL",
+   "iso3": "NLD",
+   "name": "Netherlands",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "NLD"
+   ],
+   "areaKm2": 37397.0,
+   "point": [
+    5.516,
+    52.106
+   ],
+   "borders": [
+    "be",
+    "de"
+   ],
+   "nearby": [
+    "lu",
+    "dk",
+    "gb",
+    "li",
+    "ch",
+    "fr"
+   ],
+   "traits": [],
+   "asset": "e10a8281dcfb",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mk",
+   "iso2": "MK",
+   "iso3": "MKD",
+   "name": "North Macedonia",
+   "aliases": [
+    "Macedonia"
+   ],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "MKD"
+   ],
+   "areaKm2": 25385.2,
+   "point": [
+    21.731,
+    41.605
+   ],
+   "borders": [
+    "al",
+    "bg",
+    "gr",
+    "rs"
+   ],
+   "nearby": [
+    "me",
+    "ba",
+    "ro",
+    "hr",
+    "hu",
+    "it"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "9c377c705c04",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "no",
+   "iso2": "NO",
+   "iso3": "NOR",
+   "name": "Norway",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "NOR"
+   ],
+   "areaKm2": 382073.7,
+   "point": [
+    22.697,
+    79.852
+   ],
+   "borders": [
+    "fi",
+    "ru",
+    "se"
+   ],
+   "nearby": [
+    "is",
+    "ee",
+    "lv",
+    "dk",
+    "lt",
+    "by"
+   ],
+   "traits": [],
+   "asset": "0c0cc6754b06",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "pl",
+   "iso2": "PL",
+   "iso3": "POL",
+   "name": "Poland",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "POL"
+   ],
+   "areaKm2": 313427.8,
+   "point": [
+    19.156,
+    51.92
+   ],
+   "borders": [
+    "by",
+    "cz",
+    "de",
+    "lt",
+    "ru",
+    "sk",
+    "ua"
+   ],
+   "nearby": [
+    "hu",
+    "at",
+    "lv",
+    "si",
+    "ro",
+    "dk"
+   ],
+   "traits": [],
+   "asset": "4c587f1a1f11",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "pt",
+   "iso2": "PT",
+   "iso3": "PRT",
+   "name": "Portugal",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "PRT"
+   ],
+   "areaKm2": 91390.2,
+   "point": [
+    -8.292,
+    39.565
+   ],
+   "borders": [
+    "es"
+   ],
+   "nearby": [
+    "ma",
+    "ad",
+    "fr",
+    "mc",
+    "dz",
+    "ie"
+   ],
+   "traits": [],
+   "asset": "82bdd50d8003",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ro",
+   "iso2": "RO",
+   "iso3": "ROU",
+   "name": "Romania",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "ROU"
+   ],
+   "areaKm2": 236377.1,
+   "point": [
+    24.248,
+    45.962
+   ],
+   "borders": [
+    "bg",
+    "hu",
+    "md",
+    "rs",
+    "ua"
+   ],
+   "nearby": [
+    "sk",
+    "mk",
+    "me",
+    "ba",
+    "al",
+    "hr"
+   ],
+   "traits": [],
+   "asset": "d92a39e3acec",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ru",
+   "iso2": "RU",
+   "iso3": "RUS",
+   "name": "Russia",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "RUS"
+   ],
+   "areaKm2": 16953094.8,
+   "point": [
+    88.387,
+    59.465
+   ],
+   "borders": [
+    "az",
+    "by",
+    "cn",
+    "ee",
+    "fi",
+    "ge",
+    "kp",
+    "kz",
+    "lt",
+    "lv",
+    "mn",
+    "no",
+    "pl",
+    "ua"
+   ],
+   "nearby": [
+    "kg",
+    "tj",
+    "uz",
+    "tm",
+    "af",
+    "np"
+   ],
+   "traits": [
+    "transcontinental"
+   ],
+   "asset": "7e78fb6f2ea4",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sm",
+   "iso2": "SM",
+   "iso3": "SMR",
+   "name": "San Marino",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "SMR"
+   ],
+   "areaKm2": 60.3,
+   "point": [
+    12.438,
+    43.934
+   ],
+   "borders": [
+    "it"
+   ],
+   "nearby": [
+    "va",
+    "hr",
+    "si",
+    "mc",
+    "li",
+    "ba"
+   ],
+   "traits": [
+    "landlocked",
+    "microstate"
+   ],
+   "asset": "845b60918838",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "rs",
+   "iso2": "RS",
+   "iso3": "SRB",
+   "name": "Serbia",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "SRB"
+   ],
+   "areaKm2": 77628.7,
+   "point": [
+    20.997,
+    44.206
+   ],
+   "borders": [
+    "ba",
+    "bg",
+    "hr",
+    "hu",
+    "me",
+    "mk",
+    "ro"
+   ],
+   "nearby": [
+    "al",
+    "sk",
+    "si",
+    "gr",
+    "at",
+    "md"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "59b2805231dd",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sk",
+   "iso2": "SK",
+   "iso3": "SVK",
+   "name": "Slovakia",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "SVK"
+   ],
+   "areaKm2": 48457.9,
+   "point": [
+    19.645,
+    48.675
+   ],
+   "borders": [
+    "at",
+    "cz",
+    "hu",
+    "pl",
+    "ua"
+   ],
+   "nearby": [
+    "ro",
+    "si",
+    "rs",
+    "ba",
+    "hr",
+    "me"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "b16815a16d37",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "si",
+   "iso2": "SI",
+   "iso3": "SVN",
+   "name": "Slovenia",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "SVN"
+   ],
+   "areaKm2": 20327.0,
+   "point": [
+    14.616,
+    46.15
+   ],
+   "borders": [
+    "at",
+    "hr",
+    "hu",
+    "it"
+   ],
+   "nearby": [
+    "sm",
+    "ba",
+    "li",
+    "cz",
+    "sk",
+    "ch"
+   ],
+   "traits": [],
+   "asset": "ed15707240ac",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "es",
+   "iso2": "ES",
+   "iso3": "ESP",
+   "name": "Spain",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "ESP"
+   ],
+   "areaKm2": 506884.9,
+   "point": [
+    -3.477,
+    39.899
+   ],
+   "borders": [
+    "ad",
+    "fr",
+    "ma",
+    "pt"
+   ],
+   "nearby": [
+    "mc",
+    "ch",
+    "tn",
+    "li",
+    "lu",
+    "be"
+   ],
+   "traits": [],
+   "asset": "6aab1dc39858",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "se",
+   "iso2": "SE",
+   "iso3": "SWE",
+   "name": "Sweden",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "SWE"
+   ],
+   "areaKm2": 446172.7,
+   "point": [
+    14.905,
+    62.195
+   ],
+   "borders": [
+    "fi",
+    "no"
+   ],
+   "nearby": [
+    "ee",
+    "dk",
+    "lv",
+    "lt",
+    "pl",
+    "by"
+   ],
+   "traits": [],
+   "asset": "e6e68527125f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ch",
+   "iso2": "CH",
+   "iso3": "CHE",
+   "name": "Switzerland",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Western Europe",
+   "features": [
+    "CHE"
+   ],
+   "areaKm2": 41435.5,
+   "point": [
+    8.427,
+    46.812
+   ],
+   "borders": [
+    "at",
+    "de",
+    "fr",
+    "it",
+    "li"
+   ],
+   "nearby": [
+    "mc",
+    "lu",
+    "sm",
+    "si",
+    "be",
+    "hr"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "e50c8b515ea4",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ua",
+   "iso2": "UA",
+   "iso3": "UKR",
+   "name": "Ukraine",
+   "aliases": [],
+   "continent": "europe",
+   "subregion": "Eastern Europe",
+   "features": [
+    "UKR"
+   ],
+   "areaKm2": 599094.0,
+   "point": [
+    33.906,
+    48.375
+   ],
+   "borders": [
+    "by",
+    "hu",
+    "md",
+    "pl",
+    "ro",
+    "ru",
+    "sk"
+   ],
+   "nearby": [
+    "bg",
+    "lt",
+    "ge",
+    "tr",
+    "rs",
+    "lv"
+   ],
+   "traits": [],
+   "asset": "2fc4f0292e80",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gb",
+   "iso2": "GB",
+   "iso3": "GBR",
+   "name": "United Kingdom",
+   "aliases": [
+    "UK",
+    "Great Britain"
+   ],
+   "continent": "europe",
+   "subregion": "Northern Europe",
+   "features": [
+    "GBR"
+   ],
+   "areaKm2": 243782.5,
+   "point": [
+    -1.912,
+    54.314
+   ],
+   "borders": [
+    "ie"
+   ],
+   "nearby": [
+    "nl",
+    "be",
+    "dk",
+    "lu",
+    "fr",
+    "de"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "a27bb5bf0890",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "va",
+   "iso2": "VA",
+   "iso3": "VAT",
+   "name": "Vatican City",
+   "aliases": [
+    "Holy See"
+   ],
+   "continent": "europe",
+   "subregion": "Southern Europe",
+   "features": [
+    "VAT"
+   ],
+   "areaKm2": 0.0,
+   "point": [
+    12.453,
+    41.903
+   ],
+   "borders": [
+    "it"
+   ],
+   "nearby": [
+    "sm",
+    "hr",
+    "mc",
+    "ba",
+    "si",
+    "me"
+   ],
+   "traits": [
+    "landlocked",
+    "microstate"
+   ],
+   "asset": "da5768396146",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ag",
+   "iso2": "AG",
+   "iso3": "ATG",
+   "name": "Antigua and Barbuda",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "ATG"
+   ],
+   "areaKm2": 451.8,
+   "point": [
+    -61.788,
+    17.079
+   ],
+   "borders": [],
+   "nearby": [
+    "kn",
+    "dm",
+    "lc",
+    "vc",
+    "bb",
+    "gd"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "4ce8d2d59fab",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bs",
+   "iso2": "BS",
+   "iso3": "BHS",
+   "name": "Bahamas",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "BHS"
+   ],
+   "areaKm2": 12603.9,
+   "point": [
+    -78.335,
+    26.653
+   ],
+   "borders": [],
+   "nearby": [
+    "cu",
+    "jm",
+    "ht",
+    "do",
+    "bz",
+    "hn"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "0a7e684663e7",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bb",
+   "iso2": "BB",
+   "iso3": "BRB",
+   "name": "Barbados",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "BRB"
+   ],
+   "areaKm2": 444.2,
+   "point": [
+    -59.566,
+    13.194
+   ],
+   "borders": [],
+   "nearby": [
+    "lc",
+    "vc",
+    "gd",
+    "dm",
+    "tt",
+    "ag"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "4f0519b17b18",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bz",
+   "iso2": "BZ",
+   "iso3": "BLZ",
+   "name": "Belize",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "BLZ"
+   ],
+   "areaKm2": 22299.4,
+   "point": [
+    -88.724,
+    17.198
+   ],
+   "borders": [
+    "gt",
+    "mx"
+   ],
+   "nearby": [
+    "hn",
+    "sv",
+    "ni",
+    "cr",
+    "cu",
+    "jm"
+   ],
+   "traits": [],
+   "asset": "efa7d3c5d4e8",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ca",
+   "iso2": "CA",
+   "iso3": "CAN",
+   "name": "Canada",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Northern America",
+   "features": [
+    "CAN"
+   ],
+   "areaKm2": 9945627.6,
+   "point": [
+    -110.431,
+    56.837
+   ],
+   "borders": [
+    "us"
+   ],
+   "nearby": [
+    "mx",
+    "bs",
+    "no",
+    "is",
+    "cu",
+    "bz"
+   ],
+   "traits": [],
+   "asset": "5aba470d754b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cr",
+   "iso2": "CR",
+   "iso3": "CRI",
+   "name": "Costa Rica",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "CRI"
+   ],
+   "areaKm2": 51151.0,
+   "point": [
+    -83.633,
+    9.621
+   ],
+   "borders": [
+    "ni",
+    "pa"
+   ],
+   "nearby": [
+    "hn",
+    "sv",
+    "gt",
+    "bz",
+    "jm",
+    "co"
+   ],
+   "traits": [],
+   "asset": "8b89a18bc181",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cu",
+   "iso2": "CU",
+   "iso3": "CUB",
+   "name": "Cuba",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "CUB"
+   ],
+   "areaKm2": 109994.6,
+   "point": [
+    -77.952,
+    21.52
+   ],
+   "borders": [],
+   "nearby": [
+    "jm",
+    "bs",
+    "ht",
+    "do",
+    "bz",
+    "hn"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "297309afa328",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "dm",
+   "iso2": "DM",
+   "iso3": "DMA",
+   "name": "Dominica",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "DMA"
+   ],
+   "areaKm2": 730.3,
+   "point": [
+    -61.345,
+    15.425
+   ],
+   "borders": [],
+   "nearby": [
+    "lc",
+    "ag",
+    "vc",
+    "kn",
+    "bb",
+    "gd"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "e053fb5061d8",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "do",
+   "iso2": "DO",
+   "iso3": "DOM",
+   "name": "Dominican Republic",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "DOM"
+   ],
+   "areaKm2": 48439.9,
+   "point": [
+    -70.125,
+    18.777
+   ],
+   "borders": [
+    "ht"
+   ],
+   "nearby": [
+    "jm",
+    "kn",
+    "cu",
+    "ag",
+    "dm",
+    "lc"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "d446ba916bb9",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sv",
+   "iso2": "SV",
+   "iso3": "SLV",
+   "name": "El Salvador",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "SLV"
+   ],
+   "areaKm2": 20539.4,
+   "point": [
+    -88.912,
+    13.806
+   ],
+   "borders": [
+    "gt",
+    "hn"
+   ],
+   "nearby": [
+    "bz",
+    "ni",
+    "cr",
+    "pa",
+    "jm",
+    "cu"
+   ],
+   "traits": [],
+   "asset": "63e73038a902",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gd",
+   "iso2": "GD",
+   "iso3": "GRD",
+   "name": "Grenada",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "GRD"
+   ],
+   "areaKm2": 347.3,
+   "point": [
+    -61.677,
+    12.123
+   ],
+   "borders": [],
+   "nearby": [
+    "vc",
+    "tt",
+    "lc",
+    "bb",
+    "dm",
+    "ag"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "0969be17357b",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gt",
+   "iso2": "GT",
+   "iso3": "GTM",
+   "name": "Guatemala",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "GTM"
+   ],
+   "areaKm2": 108810.8,
+   "point": [
+    -90.287,
+    15.774
+   ],
+   "borders": [
+    "bz",
+    "hn",
+    "mx",
+    "sv"
+   ],
+   "nearby": [
+    "ni",
+    "cr",
+    "pa",
+    "jm",
+    "cu",
+    "bs"
+   ],
+   "traits": [],
+   "asset": "38981bd0f3a1",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ht",
+   "iso2": "HT",
+   "iso3": "HTI",
+   "name": "Haiti",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "HTI"
+   ],
+   "areaKm2": 26891.6,
+   "point": [
+    -72.283,
+    18.982
+   ],
+   "borders": [
+    "do"
+   ],
+   "nearby": [
+    "jm",
+    "cu",
+    "kn",
+    "bs",
+    "ag",
+    "dm"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "9b30853c5004",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "hn",
+   "iso2": "HN",
+   "iso3": "HND",
+   "name": "Honduras",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "HND"
+   ],
+   "areaKm2": 112236.4,
+   "point": [
+    -87.23,
+    14.505
+   ],
+   "borders": [
+    "gt",
+    "ni",
+    "sv"
+   ],
+   "nearby": [
+    "bz",
+    "cr",
+    "pa",
+    "jm",
+    "cu",
+    "bs"
+   ],
+   "traits": [],
+   "asset": "7b75e2670099",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "jm",
+   "iso2": "JM",
+   "iso3": "JAM",
+   "name": "Jamaica",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "JAM"
+   ],
+   "areaKm2": 11032.9,
+   "point": [
+    -77.176,
+    18.119
+   ],
+   "borders": [],
+   "nearby": [
+    "cu",
+    "ht",
+    "do",
+    "bs",
+    "ni",
+    "hn"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "28b1f393d242",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mx",
+   "iso2": "MX",
+   "iso3": "MEX",
+   "name": "Mexico",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "MEX"
+   ],
+   "areaKm2": 1957845.1,
+   "point": [
+    -102.258,
+    23.629
+   ],
+   "borders": [
+    "bz",
+    "gt",
+    "us"
+   ],
+   "nearby": [
+    "sv",
+    "hn",
+    "ni",
+    "bs",
+    "cu",
+    "cr"
+   ],
+   "traits": [],
+   "asset": "9ea5f273a8d0",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ni",
+   "iso2": "NI",
+   "iso3": "NIC",
+   "name": "Nicaragua",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "NIC"
+   ],
+   "areaKm2": 128684.7,
+   "point": [
+    -85.558,
+    12.846
+   ],
+   "borders": [
+    "cr",
+    "hn"
+   ],
+   "nearby": [
+    "sv",
+    "bz",
+    "gt",
+    "pa",
+    "jm",
+    "cu"
+   ],
+   "traits": [],
+   "asset": "8be7cf6a6980",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "pa",
+   "iso2": "PA",
+   "iso3": "PAN",
+   "name": "Panama",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Central America",
+   "features": [
+    "PAN"
+   ],
+   "areaKm2": 74530.3,
+   "point": [
+    -81.467,
+    8.417
+   ],
+   "borders": [
+    "co",
+    "cr"
+   ],
+   "nearby": [
+    "ni",
+    "hn",
+    "sv",
+    "jm",
+    "ec",
+    "bz"
+   ],
+   "traits": [],
+   "asset": "ffead92c0283",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "kn",
+   "iso2": "KN",
+   "iso3": "KNA",
+   "name": "Saint Kitts and Nevis",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "KNA"
+   ],
+   "areaKm2": 264.1,
+   "point": [
+    -62.749,
+    17.317
+   ],
+   "borders": [],
+   "nearby": [
+    "ag",
+    "dm",
+    "lc",
+    "vc",
+    "bb",
+    "gd"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "eedbb0a987a1",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "lc",
+   "iso2": "LC",
+   "iso3": "LCA",
+   "name": "Saint Lucia",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "LCA"
+   ],
+   "areaKm2": 605.1,
+   "point": [
+    -60.978,
+    13.913
+   ],
+   "borders": [],
+   "nearby": [
+    "vc",
+    "bb",
+    "dm",
+    "gd",
+    "ag",
+    "tt"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "f09a733ea630",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "vc",
+   "iso2": "VC",
+   "iso3": "VCT",
+   "name": "Saint Vincent and the Grenadines",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "VCT"
+   ],
+   "areaKm2": 367.7,
+   "point": [
+    -61.197,
+    13.263
+   ],
+   "borders": [],
+   "nearby": [
+    "lc",
+    "gd",
+    "bb",
+    "dm",
+    "tt",
+    "ag"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "4a75968fdcec",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tt",
+   "iso2": "TT",
+   "iso3": "TTO",
+   "name": "Trinidad and Tobago",
+   "aliases": [],
+   "continent": "north-america",
+   "subregion": "Caribbean",
+   "features": [
+    "TTO"
+   ],
+   "areaKm2": 5122.9,
+   "point": [
+    -61.26,
+    10.44
+   ],
+   "borders": [],
+   "nearby": [
+    "gd",
+    "vc",
+    "bb",
+    "lc",
+    "dm",
+    "ve"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "9856d620100d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "us",
+   "iso2": "US",
+   "iso3": "USA",
+   "name": "United States",
+   "aliases": [
+    "USA",
+    "United States of America"
+   ],
+   "continent": "north-america",
+   "subregion": "Northern America",
+   "features": [
+    "USA"
+   ],
+   "areaKm2": 9464215.6,
+   "point": [
+    -99.698,
+    37.246
+   ],
+   "borders": [
+    "ca",
+    "mx"
+   ],
+   "nearby": [
+    "bs",
+    "bz",
+    "gt",
+    "cu",
+    "hn",
+    "sv"
+   ],
+   "traits": [],
+   "asset": "21d17a19ffe4",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ar",
+   "iso2": "AR",
+   "iso3": "ARG",
+   "name": "Argentina",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "ARG"
+   ],
+   "areaKm2": 2782896.4,
+   "point": [
+    -63.97,
+    -37.091
+   ],
+   "borders": [
+    "bo",
+    "br",
+    "cl",
+    "py",
+    "uy"
+   ],
+   "nearby": [
+    "pe",
+    "ec",
+    "sr",
+    "co",
+    "gy",
+    "ve"
+   ],
+   "traits": [],
+   "asset": "a17a40dfb270",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "bo",
+   "iso2": "BO",
+   "iso3": "BOL",
+   "name": "Bolivia",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "BOL"
+   ],
+   "areaKm2": 1086807.8,
+   "point": [
+    -64.286,
+    -16.288
+   ],
+   "borders": [
+    "ar",
+    "br",
+    "cl",
+    "pe",
+    "py"
+   ],
+   "nearby": [
+    "uy",
+    "ec",
+    "sr",
+    "gy",
+    "co",
+    "ve"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "1d23dc340160",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "br",
+   "iso2": "BR",
+   "iso3": "BRA",
+   "name": "Brazil",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "BRA"
+   ],
+   "areaKm2": 8472661.8,
+   "point": [
+    -49.728,
+    -14.239
+   ],
+   "borders": [
+    "ar",
+    "bo",
+    "co",
+    "fr",
+    "gy",
+    "pe",
+    "py",
+    "sr",
+    "uy",
+    "ve"
+   ],
+   "nearby": [
+    "tt",
+    "gd",
+    "cl",
+    "bb",
+    "vc",
+    "lc"
+   ],
+   "traits": [],
+   "asset": "785f6eca14ce",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "cl",
+   "iso2": "CL",
+   "iso3": "CHL",
+   "name": "Chile",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "CHL"
+   ],
+   "areaKm2": 736595.1,
+   "point": [
+    -71.496,
+    -35.71
+   ],
+   "borders": [
+    "ar",
+    "bo",
+    "pe"
+   ],
+   "nearby": [
+    "uy",
+    "py",
+    "br",
+    "ec",
+    "co",
+    "sr"
+   ],
+   "traits": [],
+   "asset": "6bad04a25880",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "co",
+   "iso2": "CO",
+   "iso3": "COL",
+   "name": "Colombia",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "COL"
+   ],
+   "areaKm2": 1135117.7,
+   "point": [
+    -72.586,
+    4.113
+   ],
+   "borders": [
+    "br",
+    "ec",
+    "pa",
+    "pe",
+    "ve"
+   ],
+   "nearby": [
+    "cr",
+    "tt",
+    "gd",
+    "gy",
+    "vc",
+    "jm"
+   ],
+   "traits": [],
+   "asset": "0de6f98f3bca",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ec",
+   "iso2": "EC",
+   "iso3": "ECU",
+   "name": "Ecuador",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "ECU"
+   ],
+   "areaKm2": 255014.2,
+   "point": [
+    -78.281,
+    -1.789
+   ],
+   "borders": [
+    "co",
+    "pe"
+   ],
+   "nearby": [
+    "pa",
+    "cr",
+    "ve",
+    "ni",
+    "hn",
+    "sv"
+   ],
+   "traits": [],
+   "asset": "93b90fdd47fa",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "gy",
+   "iso2": "GY",
+   "iso3": "GUY",
+   "name": "Guyana",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "GUY"
+   ],
+   "areaKm2": 211213.6,
+   "point": [
+    -58.956,
+    4.862
+   ],
+   "borders": [
+    "br",
+    "sr",
+    "ve"
+   ],
+   "nearby": [
+    "tt",
+    "gd",
+    "bb",
+    "vc",
+    "lc",
+    "dm"
+   ],
+   "traits": [],
+   "asset": "064998031293",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "py",
+   "iso2": "PY",
+   "iso3": "PRY",
+   "name": "Paraguay",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "PRY"
+   ],
+   "areaKm2": 399901.3,
+   "point": [
+    -58.472,
+    -23.439
+   ],
+   "borders": [
+    "ar",
+    "bo",
+    "br"
+   ],
+   "nearby": [
+    "uy",
+    "cl",
+    "pe",
+    "sr",
+    "gy",
+    "ec"
+   ],
+   "traits": [
+    "landlocked"
+   ],
+   "asset": "321370fdb4a8",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "pe",
+   "iso2": "PE",
+   "iso3": "PER",
+   "name": "Peru",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "PER"
+   ],
+   "areaKm2": 1289866.6,
+   "point": [
+    -75.768,
+    -9.183
+   ],
+   "borders": [
+    "bo",
+    "br",
+    "cl",
+    "co",
+    "ec"
+   ],
+   "nearby": [
+    "pa",
+    "ve",
+    "cr",
+    "py",
+    "gy",
+    "sr"
+   ],
+   "traits": [],
+   "asset": "fa1bb0a122f8",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sr",
+   "iso2": "SR",
+   "iso3": "SUR",
+   "name": "Suriname",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "SUR"
+   ],
+   "areaKm2": 145123.5,
+   "point": [
+    -56.119,
+    3.926
+   ],
+   "borders": [
+    "br",
+    "fr",
+    "gy"
+   ],
+   "nearby": [
+    "tt",
+    "ve",
+    "gd",
+    "bb",
+    "vc",
+    "lc"
+   ],
+   "traits": [],
+   "asset": "6c568f94efbc",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "uy",
+   "iso2": "UY",
+   "iso3": "URY",
+   "name": "Uruguay",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "URY"
+   ],
+   "areaKm2": 177342.2,
+   "point": [
+    -55.819,
+    -32.527
+   ],
+   "borders": [
+    "ar",
+    "br"
+   ],
+   "nearby": [
+    "py",
+    "cl",
+    "bo",
+    "pe",
+    "sr",
+    "ec"
+   ],
+   "traits": [],
+   "asset": "035c81005164",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ve",
+   "iso2": "VE",
+   "iso3": "VEN",
+   "name": "Venezuela",
+   "aliases": [],
+   "continent": "south-america",
+   "subregion": "South America",
+   "features": [
+    "VEN"
+   ],
+   "areaKm2": 912684.0,
+   "point": [
+    -65.41,
+    6.421
+   ],
+   "borders": [
+    "br",
+    "co",
+    "gy"
+   ],
+   "nearby": [
+    "tt",
+    "gd",
+    "vc",
+    "lc",
+    "bb",
+    "sr"
+   ],
+   "traits": [],
+   "asset": "ec290dc780ed",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "au",
+   "iso2": "AU",
+   "iso3": "AUS",
+   "name": "Australia",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Australia and New Zealand",
+   "features": [
+    "AUS"
+   ],
+   "areaKm2": 7691170.2,
+   "point": [
+    133.081,
+    -24.923
+   ],
+   "borders": [],
+   "nearby": [
+    "tl",
+    "pg",
+    "sb",
+    "id",
+    "pw",
+    "ph"
+   ],
+   "traits": [],
+   "asset": "9f36650cb140",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "fj",
+   "iso2": "FJ",
+   "iso3": "FJI",
+   "name": "Fiji",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Melanesia",
+   "features": [
+    "FJI"
+   ],
+   "areaKm2": 18930.1,
+   "point": [
+    177.986,
+    -17.792
+   ],
+   "borders": [],
+   "nearby": [
+    "to",
+    "vu",
+    "ws",
+    "tv",
+    "sb",
+    "nr"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "c78d655ebd9f",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ki",
+   "iso2": "KI",
+   "iso3": "KIR",
+   "name": "Kiribati",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Micronesia",
+   "features": [
+    "KIR"
+   ],
+   "areaKm2": 949.9,
+   "point": [
+    -155.895,
+    -5.621
+   ],
+   "borders": [],
+   "nearby": [
+    "ws",
+    "to",
+    "tv",
+    "fj",
+    "vu",
+    "nr"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "00a613456b23",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "mh",
+   "iso2": "MH",
+   "iso3": "MHL",
+   "name": "Marshall Islands",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Micronesia",
+   "features": [
+    "MHL"
+   ],
+   "areaKm2": 164.8,
+   "point": [
+    166.867,
+    11.157
+   ],
+   "borders": [],
+   "nearby": [
+    "fm",
+    "nr",
+    "sb",
+    "tv",
+    "pg",
+    "vu"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "e4f64a5e89a1",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "fm",
+   "iso2": "FM",
+   "iso3": "FSM",
+   "name": "Micronesia",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Micronesia",
+   "features": [
+    "FSM"
+   ],
+   "areaKm2": 633.8,
+   "point": [
+    158.247,
+    6.885
+   ],
+   "borders": [],
+   "nearby": [
+    "mh",
+    "nr",
+    "sb",
+    "pg",
+    "pw",
+    "tv"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "26518ec4771c",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "nr",
+   "iso2": "NR",
+   "iso3": "NRU",
+   "name": "Nauru",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Micronesia",
+   "features": [
+    "NRU"
+   ],
+   "areaKm2": 28.8,
+   "point": [
+    166.933,
+    -0.521
+   ],
+   "borders": [],
+   "nearby": [
+    "sb",
+    "fm",
+    "mh",
+    "tv",
+    "vu",
+    "fj"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "a036529ceeaf",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "nz",
+   "iso2": "NZ",
+   "iso3": "NZL",
+   "name": "New Zealand",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Australia and New Zealand",
+   "features": [
+    "NZL"
+   ],
+   "areaKm2": 268498.6,
+   "point": [
+    171.234,
+    -43.595
+   ],
+   "borders": [],
+   "nearby": [
+    "to",
+    "vu",
+    "fj",
+    "ws",
+    "sb",
+    "au"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "3796ceafc568",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "pw",
+   "iso2": "PW",
+   "iso3": "PLW",
+   "name": "Palau",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Micronesia",
+   "features": [
+    "PLW"
+   ],
+   "areaKm2": 491.9,
+   "point": [
+    134.581,
+    7.544
+   ],
+   "borders": [],
+   "nearby": [
+    "ph",
+    "pg",
+    "tl",
+    "bn",
+    "id",
+    "fm"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "d02c8bd9afb3",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "pg",
+   "iso2": "PG",
+   "iso3": "PNG",
+   "name": "Papua New Guinea",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Melanesia",
+   "features": [
+    "PNG"
+   ],
+   "areaKm2": 465147.2,
+   "point": [
+    144.362,
+    -6.64
+   ],
+   "borders": [
+    "id"
+   ],
+   "nearby": [
+    "sb",
+    "pw",
+    "tl",
+    "fm",
+    "au",
+    "nr"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "8e99b4069524",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "ws",
+   "iso2": "WS",
+   "iso3": "WSM",
+   "name": "Samoa",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Polynesia",
+   "features": [
+    "WSM"
+   ],
+   "areaKm2": 2780.4,
+   "point": [
+    -172.431,
+    -13.635
+   ],
+   "borders": [],
+   "nearby": [
+    "to",
+    "fj",
+    "tv",
+    "ki",
+    "vu",
+    "nr"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "2b8f540fa675",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "sb",
+   "iso2": "SB",
+   "iso3": "SLB",
+   "name": "Solomon Islands",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Melanesia",
+   "features": [
+    "SLB"
+   ],
+   "areaKm2": 27198.8,
+   "point": [
+    160.148,
+    -9.589
+   ],
+   "borders": [],
+   "nearby": [
+    "nr",
+    "vu",
+    "pg",
+    "fm",
+    "tv",
+    "fj"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "0cabdda8ddd4",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "to",
+   "iso2": "TO",
+   "iso3": "TON",
+   "name": "Tonga",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Polynesia",
+   "features": [
+    "TON"
+   ],
+   "areaKm2": 603.1,
+   "point": [
+    -175.283,
+    -21.166
+   ],
+   "borders": [],
+   "nearby": [
+    "fj",
+    "ws",
+    "tv",
+    "vu",
+    "ki",
+    "nz"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "651e1974c774",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "tv",
+   "iso2": "TV",
+   "iso3": "TUV",
+   "name": "Tuvalu",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Polynesia",
+   "features": [
+    "TUV"
+   ],
+   "areaKm2": 23.0,
+   "point": [
+    178.684,
+    -7.48
+   ],
+   "borders": [],
+   "nearby": [
+    "fj",
+    "ws",
+    "nr",
+    "vu",
+    "to",
+    "sb"
+   ],
+   "traits": [
+    "island",
+    "microstate"
+   ],
+   "asset": "4a8db4c676be",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  },
+  {
+   "id": "vu",
+   "iso2": "VU",
+   "iso3": "VUT",
+   "name": "Vanuatu",
+   "aliases": [],
+   "continent": "oceania",
+   "subregion": "Melanesia",
+   "features": [
+    "VUT"
+   ],
+   "areaKm2": 12296.6,
+   "point": [
+    168.354,
+    -17.675
+   ],
+   "borders": [],
+   "nearby": [
+    "fj",
+    "sb",
+    "tv",
+    "to",
+    "nr",
+    "ws"
+   ],
+   "traits": [
+    "island"
+   ],
+   "asset": "8efb5356222d",
+   "references": [
+    "https://unstats.un.org/unsd/methodology/m49/overview/"
+   ]
+  }
+ ]
+}

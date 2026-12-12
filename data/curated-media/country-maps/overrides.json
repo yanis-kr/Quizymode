@@ -1,0 +1,247 @@
+{
+ "schema": 1,
+ "pilot": [
+  "ch",
+  "lv",
+  "us",
+  "ru",
+  "fr",
+  "cl",
+  "gm",
+  "ls",
+  "bt",
+  "va",
+  "mc",
+  "sg",
+  "id",
+  "mv",
+  "fj",
+  "ki",
+  "jp",
+  "jm",
+  "ps",
+  "nz"
+ ],
+ "countries": {
+  "ch": {
+   "distractors": [
+    "si",
+    "sk",
+    "cz"
+   ]
+  },
+  "lv": {
+   "distractors": [
+    "lt",
+    "ee",
+    "by"
+   ]
+  },
+  "us": {
+   "distractors": [
+    "ca",
+    "br",
+    "cn"
+   ],
+   "focus": [
+    -126,
+    24,
+    -66,
+    50
+   ]
+  },
+  "ru": {
+   "distractors": [
+    "ca",
+    "kz",
+    "cn"
+   ],
+   "labels_exclude": [
+    "pl",
+    "sa",
+    "us",
+    "ly",
+    "in",
+    "ir"
+   ],
+   "max_labels": 1
+  },
+  "fr": {
+   "distractors": [
+    "es",
+    "de",
+    "it"
+   ],
+   "focus": [
+    -6,
+    41,
+    10,
+    52
+   ],
+   "labels_exclude": [
+    "pt",
+    "pl",
+    "hu"
+   ]
+  },
+  "cl": {
+   "distractors": [
+    "ar",
+    "pe",
+    "ec"
+   ],
+   "labels_exclude": [
+    "py",
+    "uy"
+   ]
+  },
+  "gm": {
+   "distractors": [
+    "bj",
+    "tg",
+    "gw"
+   ]
+  },
+  "ls": {
+   "distractors": [
+    "sz",
+    "bw",
+    "mw"
+   ]
+  },
+  "bt": {
+   "distractors": [
+    "np",
+    "la",
+    "mn"
+   ]
+  },
+  "va": {
+   "distractors": [
+    "sm",
+    "mc",
+    "li"
+   ],
+   "inset_km": 160
+  },
+  "mc": {
+   "distractors": [
+    "sm",
+    "va",
+    "ad"
+   ]
+  },
+  "sg": {
+   "distractors": [
+    "bn",
+    "tl",
+    "lk"
+   ]
+  },
+  "id": {
+   "distractors": [
+    "ph",
+    "my",
+    "pg"
+   ],
+   "labels_exclude": [
+    "in"
+   ]
+  },
+  "mv": {
+   "distractors": [
+    "sc",
+    "mu",
+    "km"
+   ]
+  },
+  "fj": {
+   "distractors": [
+    "ws",
+    "to",
+    "vu"
+   ],
+   "water": [
+    {
+     "text": "Pacific Ocean",
+     "at": [
+      720,
+      120
+     ]
+    }
+   ],
+   "locator": {
+    "km": 11000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "ki": {
+   "distractors": [
+    "tv",
+    "mh",
+    "fm"
+   ],
+   "cluster_km": 3000,
+   "marker": "ring",
+   "rings": 450,
+   "water": [
+    {
+     "text": "Pacific Ocean",
+     "at": [
+      720,
+      90
+     ]
+    }
+   ],
+   "locator": {
+    "km": 14000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "jp": {
+   "distractors": [
+    "ph",
+    "kr",
+    "id"
+   ],
+   "labels_exclude": [
+    "mn"
+   ]
+  },
+  "jm": {
+   "distractors": [
+    "ht",
+    "bs",
+    "tt"
+   ]
+  },
+  "ps": {
+   "distractors": [
+    "il",
+    "lb",
+    "jo"
+   ],
+   "marker": "inside",
+   "min_width_km": 800
+  },
+  "nz": {
+   "distractors": [
+    "au",
+    "jp",
+    "pg"
+   ],
+   "focus": [
+    165,
+    -48,
+    180,
+    -34
+   ]
+  }
+ }
+}
