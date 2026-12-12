@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -37,6 +38,17 @@ def read_json(path: Path) -> dict:
 def write_json(path: Path, data: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+_GENERIC_WORDS = {"and", "the", "of", "islands", "republic", "democratic", "central", "equatorial", "united",
+                  "saint", "south", "north", "new", "city", "states", "arab", "west", "east"}
+
+
+def hints(text: str, names: list[str]) -> bool:
+    """True when a sea name points at the answer: it shares a word stem ("Philippine Sea", "Timor Sea")."""
+    words = [w for w in re.findall(r"[^\W\d_]+", text.lower()) if w not in _GENERIC_WORDS and len(w) >= 4]
+    stems = {w[:5] for n in names for w in re.findall(r"[^\W\d_]+", n.lower()) if w not in _GENERIC_WORDS and len(w) >= 4}
+    return any(w[:5] in stems for w in words)
 
 
 def asset_name(iso2: str) -> str:
@@ -105,7 +117,11 @@ def load_world():
         if source in countries:
             merge(source, target)
 
-    lines = list(read_layer("ne_10m_admin_0_boundary_lines_disputed_areas").geometry)
+    from shapely.geometry import box
+
+    # The Nagorno-Karabakh entity was dissolved in 2023-24; its lines are still in the pinned release.
+    karabakh = box(45.4, 38.8, 47.5, 40.8)
+    lines = [g for g in read_layer("ne_10m_admin_0_boundary_lines_disputed_areas").geometry if not karabakh.contains(g)]
     lines += [shape.boundary for shape in (crimea, golan, jerusalem, north_cyprus, sahara, somaliland, *no_mans_land)]
     if "KOS" in countries:
         lines.append(countries["KOS"].boundary)

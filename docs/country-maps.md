@@ -41,7 +41,7 @@ Natural Earth draws de facto control. The maps change it as follows (`load_world
 
 Kosovo, Taiwan, Western Sahara, the Cook Islands and Niue are not among the 195; a later supplemental set can add them.
 
-A map shows a country's main region. Remote and overseas territories are often outside the frame, so the highlighted shape is not a statement of the whole territory.
+A map shows a country's main region. Remote and overseas territories are often outside the frame, so the highlighted shape is not a statement of the whole territory. For example, Micronesia's Yap islands and the Seychelles' Aldabra group are not outlined.
 
 ## Regenerate
 
@@ -54,6 +54,8 @@ python -m venv .cache/country-maps/venv
 .cache/country-maps/venv/Scripts/python scripts/country_maps/render.py --pilot
 .cache/country-maps/venv/Scripts/python scripts/country_maps/render.py --all
 ```
+
+`scripts/country_maps/contact_sheet.py` writes the review sheets, with names, to `data/curated-media/country-maps/review/`. They are not served. Rebuild them after any change to the pictures.
 
 The registry is rebuilt with `build_registry.py --m49 <saved copy of the M49 overview page>`.
 

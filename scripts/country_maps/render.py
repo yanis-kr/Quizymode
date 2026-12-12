@@ -36,11 +36,12 @@ from PIL import Image  # noqa: E402
 from pyproj import Transformer  # noqa: E402
 from shapely import affinity  # noqa: E402
 from shapely.geometry import LineString, MultiLineString, MultiPolygon, Point, Polygon, box  # noqa: E402
-from shapely.ops import nearest_points, polylabel, unary_union  # noqa: E402
+from shapely.ops import linemerge, nearest_points, polylabel, unary_union  # noqa: E402
 from shapely.validation import make_valid  # noqa: E402
 
 from common import (  # noqa: E402
     ASSET_DIR,
+    hints,
     MANIFEST_PATH,
     OVERRIDES_PATH,
     REGISTRY_PATH,
@@ -56,6 +57,7 @@ TARGET_FILL, TARGET_EDGE = "#F4BD52", "#A56C19"
 LABEL, WATER_LABEL, QUESTION = "#36454F", "#3B6E8F", "#604510"
 LABEL_PX, WATER_PX, QUESTION_PX = 30, 28, 58
 LABEL_LIMIT, WATER_LIMIT = 4, 2
+WATER_NAMES = {"Bahía De Campeche": "Bay of Campeche"}
 MIN_OWN_SHARE, MAX_OTHER_SHARE = 0.55, 0.12
 # Share of the frame (width, height) the target's focus extent aims to take: small countries keep more context.
 FILL_SMALL, FILL_LARGE = (0.42, 0.55), (0.62, 0.78)
@@ -263,9 +265,15 @@ class Renderer:
         target_m = project(target.intersection(window))
         lakes = [s for s in (local(g) for g in self.lakes) if not s.is_empty]
         dashed = [s for s in (local(g) for g in self.disputed) if not s.is_empty]
+        # One pass per border: overlapping dashed pieces fill each other's gaps and read as solid.
+        joined = unary_union([line for shape in dashed for line in lines(shape)])
+        dashed = lines(linemerge(joined) if joined.geom_type == "MultiLineString" else joined)
 
         figure = plt.figure(figsize=(WIDTH / DPI, HEIGHT / DPI), dpi=DPI, facecolor=WATER)
         ax = figure.add_axes((0, 0, 1, 1))
+
+        interior = unary_union(list(land.values())).buffer(-2 / view.scale) if dashed else None
+        inner_target = target_m.buffer(-2 / view.scale)
 
         def layers(axes, frame, edge: float) -> None:
             for shape in land.values():
@@ -275,6 +283,10 @@ class Renderer:
                        joinstyle="round", capstyle="round", zorder=3)
             for shape in lakes:
                 draw_shape(axes, shape.intersection(frame), facecolor=WATER, edgecolor=BORDER, linewidth=0.4, zorder=4)
+            # Where a dashed line runs along a solid border, clear the solid stroke so that it reads dashed.
+            for shape in dashed:
+                for piece in lines(shape.intersection(frame).intersection(interior)):
+                    axes.plot(*piece.xy, color=TARGET_FILL if piece.within(inner_target) else LAND, linewidth=2.2, zorder=4.5)
             for shape in dashed:
                 for line in lines(shape.intersection(frame)):
                     axes.plot(*line.xy, color=BORDER, linewidth=1.3, linestyle=(0, (3, 2)), zorder=5)
@@ -332,6 +344,10 @@ class Renderer:
                 hulls = [p.convex_hull for p in polygons(clusters)]
             else:
                 hulls = [hull]
+            # An outline must not run across another country's land and seem to take it in.
+            own = self.registry[iso2]["features"]
+            foreign = unary_union([shape for code, shape in land.items() if code not in own]).buffer(4 / view.scale)
+            hulls = [max(polygons(shape.difference(foreign)), key=lambda p: p.area, default=shape) for shape in hulls]
             for shape in hulls:
                 ax.plot(*shape.exterior.xy, color=TARGET_EDGE, linewidth=2.5, linestyle=(0, (4, 2)), zorder=6)
             outlines = [shapely.transform(shape, view.px, interleaved=False) for shape in hulls]
@@ -377,9 +393,7 @@ class Renderer:
             zpoint, zradius = pole(largest)
             if max(zbox.bounds[2] - zbox.bounds[0], zbox.bounds[3] - zbox.bounds[1]) < 12:
                 # Too small to see even magnified: a dot marks the exact place.
-                # A hollow target symbol, so that the marker does not read as the country's shape.
-                inset.add_patch(Circle((zpoint.x, zpoint.y), 18 / zoom.scale, fill=False, edgecolor=TARGET_EDGE, linewidth=3, zorder=5))
-                inset.add_patch(Circle((zpoint.x, zpoint.y), 4 / zoom.scale, facecolor=TARGET_EDGE, edgecolor="none", zorder=5))
+                inset.add_patch(Circle((zpoint.x, zpoint.y), 16 / zoom.scale, facecolor=TARGET_FILL, edgecolor=TARGET_EDGE, linewidth=3, zorder=5))
             if zradius * zoom.scale >= q_w * 0.7:
                 badge(inset, zoom, *zoom.px(zpoint.x, zpoint.y))
             else:
@@ -406,7 +420,7 @@ class Renderer:
             locator = self._locator(figure, view, override["locator"], lon0, lat0, forward, occupied, banned)
         covers: dict[str, list[float]] = {}
         labels = self._country_labels(ax, view, land, country, override, hidden, banned, occupied, target_m, covers)
-        waters = self._water_labels(ax, view, local, land, override, banned, occupied)
+        waters = self._water_labels(ax, view, local, land, override, banned, occupied, [country["name"], *country["aliases"]])
 
         buffer = io.BytesIO()
         figure.canvas.draw()
@@ -504,7 +518,11 @@ class Renderer:
                 half = len(name) * 26 * 0.33 + 6  # approximate half width, to keep the text inside the inset
                 px, py = wide.px(point.x, point.y)
                 named.append(other_id)
-                draw_text(axes, wide, min(max(px, half), iw - half), min(max(py, 20), ih - 20), name, 26, LABEL)
+                px, py = min(max(px, half), iw - half), min(max(py, 20), ih - 20)
+                marked = box(*wide.px(x0, y0), *wide.px(x1, y1))
+                if marked.intersects(rect(px, py, 2 * half, 30)):
+                    py = marked.bounds[1] - 22 if marked.bounds[1] > 40 else marked.bounds[3] + 22
+                draw_text(axes, wide, px, py, name, 26, LABEL)
         wide.limit(axes)
         axes.set_axis_on()
         axes.set_xticks([])
@@ -528,11 +546,11 @@ class Renderer:
         for p in sorted(inside, key=point.distance):
             yield view.px(p.x, p.y)
 
-    def _water_labels(self, ax, view, local, land, override, banned, occupied) -> list[str]:
+    def _water_labels(self, ax, view, local, land, override, banned, occupied, answer) -> list[str]:
         if "water" in override:
             placed = []
             for item in override["water"]:
-                if mentions(item["text"], banned):
+                if mentions(item["text"], banned) or hints(item["text"], answer):
                     raise SystemExit(f"water label {item['text']!r} names an answer option")
                 draw_text(ax, view, *item["at"], item["text"], WATER_PX, WATER_LABEL, "italic", halo=WATER)
                 occupied.append(rect(*item["at"], *text_size(item["text"], WATER_PX, "italic")))
@@ -555,7 +573,8 @@ class Renderer:
             if len(placed) >= WATER_LIMIT:
                 break
             name = re.sub(r"^(North|South) (Atlantic|Pacific) Ocean$", r"\2 Ocean", name)
-            if name in placed or mentions(name, banned):
+            name = WATER_NAMES.get(name, name)
+            if name in placed or name in override.get("water_exclude", []) or mentions(name, banned) or hints(name, answer):
                 continue
             words = name.split(" ")
             text = name if len(name) <= 13 else " ".join(words[: len(words) // 2]) + "\n" + " ".join(words[len(words) // 2 :])

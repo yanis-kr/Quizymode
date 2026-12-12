@@ -24,6 +24,7 @@ from common import (  # noqa: E402
     REGISTRY_PATH,
     SOURCES_PATH,
     asset_name,
+    hints,
     read_json,
 )
 from flag_country_data import COUNTRIES  # noqa: E402
@@ -78,6 +79,11 @@ class PictureTests(unittest.TestCase):
         self.assertEqual(20, len(OVERRIDES["pilot"]))
         self.assertLessEqual(set(OVERRIDES["pilot"]), {e["id"] for e in MANIFEST})
 
+    def test_every_country_has_one_map(self) -> None:
+        self.assertEqual(195, len(MANIFEST))
+        self.assertEqual(set(BY_ID), {e["id"] for e in MANIFEST})
+        self.assertLess(sum(e["bytes"] for e in MANIFEST), 10 * 1024 * 1024)
+
     def test_files_match_the_manifest(self) -> None:
         self.assertEqual({e["key"].split("/")[-1] for e in MANIFEST}, {p.stem for p in ASSET_DIR.glob("*.webp")})
         for entry in MANIFEST:
@@ -100,6 +106,16 @@ class PictureTests(unittest.TestCase):
                         for name in (BY_ID[iso2]["name"], *BY_ID[iso2]["aliases"]):
                             self.assertNotRegex(label, rf"(?i)\b{name}")
 
+    def test_water_labels_do_not_hint_at_the_answer(self) -> None:
+        self.assertTrue(hints("Philippine Sea", ["Philippines"]))
+        self.assertTrue(hints("Gulf of Guinea", ["Equatorial Guinea"]))
+        self.assertFalse(hints("South China Sea", ["South Africa"]))
+        for entry in MANIFEST:
+            with self.subTest(entry["id"]):
+                names = [BY_ID[entry["id"]]["name"], *BY_ID[entry["id"]]["aliases"]]
+                for label in entry["waterLabels"]:
+                    self.assertFalse(hints(label, names), label)
+
     def test_country_labels_sit_on_their_own_country(self) -> None:
         for entry in MANIFEST:
             with self.subTest(entry["id"]):
@@ -108,8 +124,8 @@ class PictureTests(unittest.TestCase):
                     self.assertGreaterEqual(own, 0.55, label)
                     self.assertLessEqual(other, 0.12, label)
 
-    def test_pilot_distractors_are_three_other_countries(self) -> None:
-        for iso2 in OVERRIDES["pilot"]:
+    def test_distractors_are_three_other_countries(self) -> None:
+        for iso2 in BY_ID:
             with self.subTest(iso2):
                 distractors = OVERRIDES["countries"][iso2]["distractors"]
                 self.assertEqual(3, len(set(distractors)))

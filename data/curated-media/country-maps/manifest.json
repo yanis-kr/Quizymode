@@ -2,11 +2,878 @@
  "schema": 1,
  "entries": [
   {
+   "id": "ad",
+   "country": "Andorra",
+   "key": "curated:country-maps/f6c4c0daf247",
+   "bytes": 18828,
+   "sha256": "7d9584320a780bc6bb5aea2b5030d5b61db139e7545934107c4e53bea3c85573",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    1.557,
+    42.5427
+   ],
+   "labels": [
+    "es",
+    "fr"
+   ],
+   "labelCover": {
+    "es": [
+     1.0,
+     0.0
+    ],
+    "fr": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea",
+    "Bay of Biscay"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 84.1
+   }
+  },
+  {
+   "id": "ae",
+   "country": "United Arab Emirates",
+   "key": "curated:country-maps/3bd1b7468a51",
+   "bytes": 17574,
+   "sha256": "0d342a1d2e8e14745290b9a15700e767495ed83fd95d9a3745edf68c90817607",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    54.4913,
+    23.4631
+   ],
+   "labels": [
+    "sa",
+    "ir"
+   ],
+   "labelCover": {
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "ir": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Persian Gulf"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "af",
+   "country": "Afghanistan",
+   "key": "curated:country-maps/ef666adca9fc",
+   "bytes": 25722,
+   "sha256": "50cbdba8c2d84f04641a75453faad8f999d4e9b14cf6bfe999890f9c670dd498",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3108,
+   "pointer": [
+    66.5687,
+    34.1814
+   ],
+   "labels": [
+    "cn",
+    "tm",
+    "in",
+    "kg"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "tm": [
+     0.92,
+     0.08
+    ],
+    "in": [
+     1.0,
+     0.0
+    ],
+    "kg": [
+     0.96,
+     0.04
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "ag",
+   "country": "Antigua and Barbuda",
+   "key": "curated:country-maps/4ce8d2d59fab",
+   "bytes": 11162,
+   "sha256": "77d934af43ab22b17136dbee44dcef2f4dae37f3255577d54db31ae4b0d3d99e",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    -61.8052,
+    17.0735
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Caribbean Sea"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 302.2
+   }
+  },
+  {
+   "id": "al",
+   "country": "Albania",
+   "key": "curated:country-maps/243791c514c6",
+   "bytes": 34760,
+   "sha256": "4fd15db36a3b0f01d0687071111b12e06187f572e81bc2dba6f271c154e5aafc",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    20.1308,
+    40.6041
+   ],
+   "labels": [
+    "gr",
+    "bg",
+    "it",
+    "rs"
+   ],
+   "labelCover": {
+    "gr": [
+     1.0,
+     0.0
+    ],
+    "bg": [
+     1.0,
+     0.0
+    ],
+    "it": [
+     1.0,
+     0.0
+    ],
+    "rs": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Ionian Sea",
+    "Aegean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "am",
+   "country": "Armenia",
+   "key": "curated:country-maps/f074ce21bf24",
+   "bytes": 21728,
+   "sha256": "f7a044cfc3f4c1721c7e5130ed3d2a106af3b923f235af692075d3adb36f7963",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    44.481,
+    40.6006
+   ],
+   "labels": [
+    "tr",
+    "ir",
+    "ru",
+    "iq"
+   ],
+   "labelCover": {
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "iq": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caspian Sea",
+    "Black Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ao",
+   "country": "Angola",
+   "key": "curated:country-maps/21014788d2cb",
+   "bytes": 22478,
+   "sha256": "267e98fcf28420efcab53cfb627f63997d0fbe798d03064c0ba0df1b7308037c",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4106,
+   "pointer": [
+    17.7592,
+    -13.2856
+   ],
+   "labels": [
+    "zm",
+    "cg",
+    "tz",
+    "zw"
+   ],
+   "labelCover": {
+    "zm": [
+     1.0,
+     0.0
+    ],
+    "cg": [
+     0.95,
+     0.05
+    ],
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "zw": [
+     0.89,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ar",
+   "country": "Argentina",
+   "key": "curated:country-maps/a17a40dfb270",
+   "bytes": 17302,
+   "sha256": "d57f39149e901661c2301fe2ac7408472b2e1e1c062315c555d71a31b33c6515",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 7076,
+   "pointer": [
+    -63.9463,
+    -30.5988
+   ],
+   "labels": [
+    "bo"
+   ],
+   "labelCover": {
+    "bo": [
+     0.89,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "at",
+   "country": "Austria",
+   "key": "curated:country-maps/550c41b22cac",
+   "bytes": 25778,
+   "sha256": "8fba6acd96ee6d8b7e86e4913d571418e17a609259bfe4a4af7525d2bd4b206f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1364,
+   "pointer": [
+    14.5572,
+    47.5762
+   ],
+   "labels": [
+    "de",
+    "it",
+    "sk",
+    "fr"
+   ],
+   "labelCover": {
+    "de": [
+     1.0,
+     0.0
+    ],
+    "it": [
+     1.0,
+     0.0
+    ],
+    "sk": [
+     0.96,
+     0.04
+    ],
+    "fr": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "au",
+   "country": "Australia",
+   "key": "curated:country-maps/9f36650cb140",
+   "bytes": 24250,
+   "sha256": "9c9350cc001bf7af2f2d523542416d0d8d65f0d92d98105fe8bd9253a7cbf04d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 7359,
+   "pointer": [
+    132.3394,
+    -23.1738
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Indian Ocean",
+    "Coral Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "az",
+   "country": "Azerbaijan",
+   "key": "curated:country-maps/9ded3ee6cf15",
+   "bytes": 25482,
+   "sha256": "87353a189bd74b2d89613c8ce2613063b61cb4309ddede8f7257b95f07ae2f61",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    47.1635,
+    40.362
+   ],
+   "labels": [
+    "ir",
+    "tr",
+    "ru",
+    "kz"
+   ],
+   "labelCover": {
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "kz": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caspian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ba",
+   "country": "Bosnia and Herzegovina",
+   "key": "curated:country-maps/3e6376b57e0b",
+   "bytes": 30112,
+   "sha256": "48574f8eb16435210c55a128d24949c9609426ef982a70dd4d53d10376aadd6e",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    17.9079,
+    44.1974
+   ],
+   "labels": [
+    "it",
+    "ro",
+    "hu",
+    "bg"
+   ],
+   "labelCover": {
+    "it": [
+     1.0,
+     0.0
+    ],
+    "ro": [
+     1.0,
+     0.0
+    ],
+    "hu": [
+     1.0,
+     0.0
+    ],
+    "bg": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Adriatic Sea",
+    "Tyrrhenian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "bb",
+   "country": "Barbados",
+   "key": "curated:country-maps/4f0519b17b18",
+   "bytes": 13060,
+   "sha256": "811e2a9a0a0334f3fb629940b951abc718fdce9dc9c33ce8fa918884e922f819",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    -59.5633,
+    13.156
+   ],
+   "labels": [
+    "ve"
+   ],
+   "labelCover": {
+    "ve": [
+     0.98,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 111.4
+   }
+  },
+  {
+   "id": "bd",
+   "country": "Bangladesh",
+   "key": "curated:country-maps/536d94ff5e70",
+   "bytes": 21212,
+   "sha256": "49d3d9e9e525cb2e39936ed6efaf61378995aff2f316a4029bfb281e6acddab6",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1777,
+   "pointer": [
+    89.7844,
+    24.3136
+   ],
+   "labels": [
+    "in",
+    "cn",
+    "bt"
+   ],
+   "labelCover": {
+    "in": [
+     1.0,
+     0.0
+    ],
+    "cn": [
+     0.96,
+     0.04
+    ],
+    "bt": [
+     0.92,
+     0.08
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "be",
+   "country": "Belgium",
+   "key": "curated:country-maps/857269513ed3",
+   "bytes": 27396,
+   "sha256": "8dde3f1953e807ca852be25f584e363e94b898bb7caa598ebf84a42e3a7f376d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    4.7125,
+    50.7417
+   ],
+   "labels": [
+    "de",
+    "fr",
+    "gb",
+    "at"
+   ],
+   "labelCover": {
+    "de": [
+     1.0,
+     0.0
+    ],
+    "fr": [
+     1.0,
+     0.0
+    ],
+    "gb": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     0.94,
+     0.06
+    ]
+   },
+   "waterLabels": [
+    "North Sea",
+    "English Channel"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "bf",
+   "country": "Burkina Faso",
+   "key": "curated:country-maps/d8cf4235b8fb",
+   "bytes": 18836,
+   "sha256": "c04c0eeb68929b0d5c276f83216c3beef610e3ccac897448d994fc69dc74047a",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2057,
+   "pointer": [
+    -0.9703,
+    12.7718
+   ],
+   "labels": [
+    "ci",
+    "bj",
+    "mr",
+    "gn"
+   ],
+   "labelCover": {
+    "ci": [
+     1.0,
+     0.0
+    ],
+    "bj": [
+     1.0,
+     0.0
+    ],
+    "mr": [
+     0.99,
+     0.01
+    ],
+    "gn": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "bg",
+   "country": "Bulgaria",
+   "key": "curated:country-maps/0d5aca728acc",
+   "bytes": 28814,
+   "sha256": "76f1297d14f47c6abc386dbbeba14a3d00b7592e7eb09358d8a88cf90a40a7e5",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    25.1033,
+    42.5699
+   ],
+   "labels": [
+    "tr",
+    "al",
+    "ua"
+   ],
+   "labelCover": {
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "al": [
+     0.75,
+     0.11
+    ],
+    "ua": [
+     0.65,
+     0.01
+    ]
+   },
+   "waterLabels": [
+    "Black Sea",
+    "Aegean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "bh",
+   "country": "Bahrain",
+   "key": "curated:country-maps/9e121ef4385a",
+   "bytes": 21494,
+   "sha256": "4d951dbafede0254949587d357b60f463e99107e286ab6c3b339f7cc1a0594d3",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    50.5434,
+    25.9842
+   ],
+   "labels": [
+    "sa",
+    "ir",
+    "ae",
+    "om"
+   ],
+   "labelCover": {
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "ir": [
+     0.81,
+     0.0
+    ],
+    "ae": [
+     0.76,
+     0.11
+    ],
+    "om": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Persian Gulf"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 269.0
+   }
+  },
+  {
+   "id": "bi",
+   "country": "Burundi",
+   "key": "curated:country-maps/d7af4a648049",
+   "bytes": 14680,
+   "sha256": "61761a295425a1f73cc11cde218f92ac2d6385af80eb059c333953181fb1006b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    29.8347,
+    -3.4086
+   ],
+   "labels": [
+    "cd",
+    "tz",
+    "ke"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "ke": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "bj",
+   "country": "Benin",
+   "key": "curated:country-maps/e4d89f5a0bac",
+   "bytes": 19090,
+   "sha256": "5d1adff0479e66e01c908b1ca0c9e31e5dd321f14276fd93a34f40ec704578a4",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1866,
+   "pointer": [
+    2.3836,
+    10.3823
+   ],
+   "labels": [
+    "bf",
+    "ne",
+    "ml"
+   ],
+   "labelCover": {
+    "bf": [
+     0.99,
+     0.01
+    ],
+    "ne": [
+     1.0,
+     0.0
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Gulf of Guinea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "bn",
+   "country": "Brunei",
+   "key": "curated:country-maps/50d6ee3d42b4",
+   "bytes": 19994,
+   "sha256": "db57978c5217c33f7f18710e955d9308b6ebc16a1be4bef364e1aacdd9ed4176",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    114.553,
+    4.4526
+   ],
+   "labels": [
+    "my",
+    "id"
+   ],
+   "labelCover": {
+    "my": [
+     1.0,
+     0.0
+    ],
+    "id": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "South China Sea",
+    "Celebes Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "bo",
+   "country": "Bolivia",
+   "key": "curated:country-maps/1d23dc340160",
+   "bytes": 16128,
+   "sha256": "99bef54136ba50779d943a465ac978b96247fb4d0e7d53f1ed022789474a030a",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3997,
+   "pointer": [
+    -64.6171,
+    -16.6482
+   ],
+   "labels": [
+    "br",
+    "ar",
+    "cl"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ],
+    "ar": [
+     1.0,
+     0.0
+    ],
+    "cl": [
+     0.73,
+     0.07
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "br",
+   "country": "Brazil",
+   "key": "curated:country-maps/785f6eca14ce",
+   "bytes": 23144,
+   "sha256": "b100aaaa33899392c1812a5da6d30986e667136fb6c8b308e0a63d7463a4449d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 8242,
+   "pointer": [
+    -49.0503,
+    -12.5413
+   ],
+   "labels": [
+    "bo",
+    "ve"
+   ],
+   "labelCover": {
+    "bo": [
+     0.93,
+     0.07
+    ],
+    "ve": [
+     0.68,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "bs",
+   "country": "Bahamas",
+   "key": "curated:country-maps/0a7e684663e7",
+   "bytes": 23304,
+   "sha256": "161af0a2c20e01497a0074e43d6b2566d62df1f89b6da0514bdc78925da9c289",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1814,
+   "pointer": [
+    -77.9838,
+    24.6409
+   ],
+   "labels": [
+    "do"
+   ],
+   "labelCover": {
+    "do": [
+     0.56,
+     0.12
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Caribbean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
    "id": "bt",
    "country": "Bhutan",
    "key": "curated:country-maps/2019648cdea0",
-   "bytes": 17630,
-   "sha256": "2fcd507196627f9e869136092a37edfd2e2a4791f528b61c48b1ad3439bc9952",
+   "bytes": 17758,
+   "sha256": "5f355be92572480cd3c12c613fa60e721177b193ee254036b53943d03165df35",
    "override": true,
    "marker": "inside",
    "widthKm": 1300,
@@ -42,11 +909,254 @@
    "locatorLabels": []
   },
   {
+   "id": "bw",
+   "country": "Botswana",
+   "key": "curated:country-maps/0d426c21fb96",
+   "bytes": 20954,
+   "sha256": "b271bd417304f5962199f81428525b5f49a4d962f4c67802dca1eda93eda7d6d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2765,
+   "pointer": [
+    24.2585,
+    -21.9868
+   ],
+   "labels": [
+    "zm",
+    "mz",
+    "ao"
+   ],
+   "labelCover": {
+    "zm": [
+     1.0,
+     0.0
+    ],
+    "mz": [
+     0.59,
+     0.09
+    ],
+    "ao": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "by",
+   "country": "Belarus",
+   "key": "curated:country-maps/6ac744e6ec32",
+   "bytes": 18560,
+   "sha256": "7897ab597df556d1194096e94c6d648512dcd4f7b4bc2f88b029127c1d3ad10a",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1532,
+   "pointer": [
+    28.4124,
+    53.3941
+   ],
+   "labels": [
+    "ru",
+    "lv"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "lv": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Baltic Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "bz",
+   "country": "Belize",
+   "key": "curated:country-maps/efa7d3c5d4e8",
+   "bytes": 20662,
+   "sha256": "a1a7d4ca8b772de3b73d8eb6fcc3c9b87751e92e2c5604a7b1c07f7e6a1a900d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -88.7165,
+    16.9509
+   ],
+   "labels": [
+    "mx",
+    "ni"
+   ],
+   "labelCover": {
+    "mx": [
+     1.0,
+     0.0
+    ],
+    "ni": [
+     0.84,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea",
+    "Bay of Campeche"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ca",
+   "country": "Canada",
+   "key": "curated:country-maps/5aba470d754b",
+   "bytes": 40810,
+   "sha256": "449db2e8e78cc2482718ca022cc0ccfbcd351ce23053a8b804b123f4f46ac7a9",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 8772,
+   "pointer": [
+    -113.3039,
+    57.9322
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "cd",
+   "country": "Democratic Republic of the Congo",
+   "key": "curated:country-maps/b407a849161f",
+   "bytes": 28120,
+   "sha256": "f58458a7b7ec037e9e4816eddcc4eb2974c33be8b38dc4e864aab1d2e3253e55",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4013,
+   "pointer": [
+    23.2948,
+    -1.4947
+   ],
+   "labels": [
+    "tz",
+    "zm",
+    "cf",
+    "ke"
+   ],
+   "labelCover": {
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "zm": [
+     1.0,
+     0.0
+    ],
+    "cf": [
+     0.93,
+     0.07
+    ],
+    "ke": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "cf",
+   "country": "Central African Republic",
+   "key": "curated:country-maps/0834c056ca4f",
+   "bytes": 22848,
+   "sha256": "4025c6f5fc6bf301ef95d5440e523ba58519106f1fd47b92eee06d865fd5e18e",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3442,
+   "pointer": [
+    21.6864,
+    6.9866
+   ],
+   "labels": [
+    "cd",
+    "sd",
+    "cg",
+    "ng"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "sd": [
+     1.0,
+     0.0
+    ],
+    "cg": [
+     0.99,
+     0.01
+    ],
+    "ng": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "cg",
+   "country": "Republic of the Congo",
+   "key": "curated:country-maps/8c327629b30f",
+   "bytes": 21988,
+   "sha256": "e2e43c8babb30f80252b46e2eefe70c1a5dc5eb9ac630328890b8c3b5e43804b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2632,
+   "pointer": [
+    15.9297,
+    0.0595
+   ],
+   "labels": [
+    "cf",
+    "ao",
+    "ng"
+   ],
+   "labelCover": {
+    "cf": [
+     0.91,
+     0.09
+    ],
+    "ao": [
+     1.0,
+     0.0
+    ],
+    "ng": [
+     0.99,
+     0.01
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Gulf of Guinea"
+   ],
+   "locatorLabels": []
+  },
+  {
    "id": "ch",
    "country": "Switzerland",
    "key": "curated:country-maps/e50c8b515ea4",
-   "bytes": 21348,
-   "sha256": "09b3ebdb9df4fd0bafccead8f1110f1f8a52174bacd9689be63d437ef57b6be0",
+   "bytes": 21336,
+   "sha256": "0717025ce5eea2796e751aae224b7e36669a312fff56702cbf81a4098b50c5cb",
    "override": true,
    "marker": "inside",
    "widthKm": 1300,
@@ -82,11 +1192,53 @@
    "locatorLabels": []
   },
   {
+   "id": "ci",
+   "country": "Côte d'Ivoire",
+   "key": "curated:country-maps/a2f8dd71cb84",
+   "bytes": 21286,
+   "sha256": "79a96d30186451778431f5c93b11eb2836dfef6f29b4202df12306a6e9cb3d06",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1924,
+   "pointer": [
+    -5.506,
+    7.5251
+   ],
+   "labels": [
+    "bf",
+    "ml",
+    "bj",
+    "sl"
+   ],
+   "labelCover": {
+    "bf": [
+     0.89,
+     0.11
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ],
+    "bj": [
+     1.0,
+     0.0
+    ],
+    "sl": [
+     0.65,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
    "id": "cl",
    "country": "Chile",
    "key": "curated:country-maps/6bad04a25880",
    "bytes": 17478,
-   "sha256": "cb9908811854e461066bd69254110c4819828a476184eb91bd40272de505ba60",
+   "sha256": "e699bf9538ce6215bc615c5be076035829123a71e60ddb09b06c2faa326c38d6",
    "override": true,
    "marker": "inside",
    "widthKm": 8168,
@@ -115,11 +1267,723 @@
    "locatorLabels": []
   },
   {
+   "id": "cm",
+   "country": "Cameroon",
+   "key": "curated:country-maps/edc0bbe8c2f9",
+   "bytes": 24110,
+   "sha256": "c234d2afc8dcadc1803bb8c98ab9bc9e9122a26252f8d6cc04d8f0dfff585ea4",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3443,
+   "pointer": [
+    12.4734,
+    4.5009
+   ],
+   "labels": [
+    "td",
+    "cg",
+    "cd",
+    "ne"
+   ],
+   "labelCover": {
+    "td": [
+     1.0,
+     0.0
+    ],
+    "cg": [
+     0.99,
+     0.01
+    ],
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "ne": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Gulf of Guinea",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "cn",
+   "country": "China",
+   "key": "curated:country-maps/4df7a88b8626",
+   "bytes": 36964,
+   "sha256": "1ff1b8a3bef2d5cc9b3c8b68303d927dbed4a962313d34af89d1a5acfb07fc1d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 8251,
+   "pointer": [
+    108.0974,
+    32.5126
+   ],
+   "labels": [
+    "ru"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Philippine Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "co",
+   "country": "Colombia",
+   "key": "curated:country-maps/0de6f98f3bca",
+   "bytes": 25536,
+   "sha256": "adcfc630f0411b36870d5a3228b88e69158cfdf64e92d3d435c235126e525bf5",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 5376,
+   "pointer": [
+    -73.2713,
+    3.4071
+   ],
+   "labels": [
+    "br",
+    "mx"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ],
+    "mx": [
+     0.9,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "cr",
+   "country": "Costa Rica",
+   "key": "curated:country-maps/8b89a18bc181",
+   "bytes": 14914,
+   "sha256": "1416b50f063d9b0d67c95ba3ed911faeedaaca039337b47f1afcc08791d8a999",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1716,
+   "pointer": [
+    -84.0268,
+    10.0828
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean",
+    "Caribbean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "cu",
+   "country": "Cuba",
+   "key": "curated:country-maps/297309afa328",
+   "bytes": 23810,
+   "sha256": "04556cadfab6b671a8a7bebab1d1bcca804bc5c7c183a74480d5f7f67a1b46f6",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2675,
+   "pointer": [
+    -76.4586,
+    20.5694
+   ],
+   "labels": [
+    "mx",
+    "hn"
+   ],
+   "labelCover": {
+    "mx": [
+     0.94,
+     0.0
+    ],
+    "hn": [
+     0.95,
+     0.05
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "cv",
+   "country": "Cabo Verde",
+   "key": "curated:country-maps/f91f72c0fc75",
+   "bytes": 12588,
+   "sha256": "65e0c9671659aca7efb744d099664cb8ba67b8cd6919cee2c017449dc928b128",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1300,
+   "pointer": [
+    -23.6102,
+    15.0397
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [],
+   "locatorLabels": [
+    "sn"
+   ]
+  },
+  {
+   "id": "cy",
+   "country": "Cyprus",
+   "key": "curated:country-maps/cc065c379427",
+   "bytes": 21160,
+   "sha256": "8aa60cc6016e4015db7b5df4448a956c9f05abebef03f7338c7657cb68cc6e94",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    33.2246,
+    35.039
+   ],
+   "labels": [
+    "tr",
+    "sy",
+    "jo",
+    "iq"
+   ],
+   "labelCover": {
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "sy": [
+     1.0,
+     0.0
+    ],
+    "jo": [
+     0.96,
+     0.04
+    ],
+    "iq": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "cz",
+   "country": "Czechia",
+   "key": "curated:country-maps/c9e3c791aaad",
+   "bytes": 20322,
+   "sha256": "7a66970bcf1dca31de1d877f5e28ad19cc6a5763d5bed98f8bcd29a69b3f4465",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    14.232,
+    49.8067
+   ],
+   "labels": [
+    "de",
+    "pl",
+    "ro",
+    "it"
+   ],
+   "labelCover": {
+    "de": [
+     1.0,
+     0.0
+    ],
+    "pl": [
+     1.0,
+     0.0
+    ],
+    "ro": [
+     0.89,
+     0.11
+    ],
+    "it": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "de",
+   "country": "Germany",
+   "key": "curated:country-maps/6ab4f4d742da",
+   "bytes": 38454,
+   "sha256": "b6ea3015712752088fa86650c1949ce00d6c9581d115e21e50248db41db3cf06",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2369,
+   "pointer": [
+    9.9002,
+    51.6013
+   ],
+   "labels": [
+    "at",
+    "gb",
+    "ro",
+    "it"
+   ],
+   "labelCover": {
+    "at": [
+     0.94,
+     0.06
+    ],
+    "gb": [
+     0.87,
+     0.0
+    ],
+    "ro": [
+     0.93,
+     0.07
+    ],
+    "it": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "North Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "dj",
+   "country": "Djibouti",
+   "key": "curated:country-maps/656f7d5abec0",
+   "bytes": 15496,
+   "sha256": "9eea9b0e67d16d3426ae28fe1415b8c8d434a2cf7d419971078b794024e7b49b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    42.1678,
+    11.3817
+   ],
+   "labels": [
+    "et"
+   ],
+   "labelCover": {
+    "et": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Gulf of Aden",
+    "Red Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "dk",
+   "country": "Denmark",
+   "key": "curated:country-maps/848bde715108",
+   "bytes": 32394,
+   "sha256": "8085be30787991cb5bf0a9583fa30c391b86fa8d4a1834174480b630c7123c0b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    9.1289,
+    56.0985
+   ],
+   "labels": [
+    "de",
+    "se",
+    "pl",
+    "no"
+   ],
+   "labelCover": {
+    "de": [
+     1.0,
+     0.0
+    ],
+    "se": [
+     1.0,
+     0.0
+    ],
+    "pl": [
+     1.0,
+     0.0
+    ],
+    "no": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Baltic Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "dm",
+   "country": "Dominica",
+   "key": "curated:country-maps/e053fb5061d8",
+   "bytes": 10882,
+   "sha256": "bdbdb81bd4dfea3d8997f8c376a232f59585cb119f54cc6b74482a6c39439932",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    -61.3638,
+    15.487
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Caribbean Sea"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 164.1
+   }
+  },
+  {
+   "id": "do",
+   "country": "Dominican Republic",
+   "key": "curated:country-maps/d446ba916bb9",
+   "bytes": 15254,
+   "sha256": "d11a9f407579450ae22ae34e1161bc925483db97e16d704611fc25557bdf7809",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -70.8976,
+    19.1088
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Caribbean Sea",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "dz",
+   "country": "Algeria",
+   "key": "curated:country-maps/5347afbf0592",
+   "bytes": 25156,
+   "sha256": "5fbf8c6437c4a3194405b5b1e50f7102b0c1afe5108dfc1956992eb53f607f84",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3878,
+   "pointer": [
+    2.8735,
+    27.2887
+   ],
+   "labels": [
+    "mr",
+    "ne",
+    "ml",
+    "td"
+   ],
+   "labelCover": {
+    "mr": [
+     1.0,
+     0.0
+    ],
+    "ne": [
+     1.0,
+     0.0
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ],
+    "td": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ec",
+   "country": "Ecuador",
+   "key": "curated:country-maps/93b90fdd47fa",
+   "bytes": 13910,
+   "sha256": "59e87ed428239fc4e83e6c13b7dad4c0b8de5e75024630e2f23260e16d524c33",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1944,
+   "pointer": [
+    -78.1818,
+    -1.2223
+   ],
+   "labels": [
+    "br"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ee",
+   "country": "Estonia",
+   "key": "curated:country-maps/cf8022d67d94",
+   "bytes": 31916,
+   "sha256": "761a580c6df530971f3baa29b31fb3dd1cf31fa4a24f45263fa74a4b3544fd40",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    25.9313,
+    58.7627
+   ],
+   "labels": [
+    "ru",
+    "se",
+    "by"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "se": [
+     1.0,
+     0.0
+    ],
+    "by": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Baltic Sea",
+    "Gulf of Bothnia"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "eg",
+   "country": "Egypt",
+   "key": "curated:country-maps/f41163fbf59d",
+   "bytes": 19924,
+   "sha256": "a2a1cb95b3b365013bb8906361a7641620ad0917d661167bfd12c683a292d1b7",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2953,
+   "pointer": [
+    29.4314,
+    25.9866
+   ],
+   "labels": [
+    "iq",
+    "td",
+    "sy"
+   ],
+   "labelCover": {
+    "iq": [
+     1.0,
+     0.0
+    ],
+    "td": [
+     1.0,
+     0.0
+    ],
+    "sy": [
+     0.99,
+     0.01
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea",
+    "Red Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "er",
+   "country": "Eritrea",
+   "key": "curated:country-maps/165495e3a641",
+   "bytes": 20272,
+   "sha256": "debd6ed343dd0d26e0129208da6700afc87cd0959b026468d15e98e0bde67839",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1724,
+   "pointer": [
+    38.0875,
+    15.992
+   ],
+   "labels": [
+    "et",
+    "ye",
+    "sa"
+   ],
+   "labelCover": {
+    "et": [
+     1.0,
+     0.0
+    ],
+    "ye": [
+     1.0,
+     0.0
+    ],
+    "sa": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Red Sea",
+    "Gulf of Aden"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "es",
+   "country": "Spain",
+   "key": "curated:country-maps/6aab1dc39858",
+   "bytes": 22896,
+   "sha256": "eff9f653a49b4266d143070cad6cc6adf66b8c0ded0dad27520f5bb7ea178b92",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2710,
+   "pointer": [
+    -3.6364,
+    39.4271
+   ],
+   "labels": [
+    "ma",
+    "dz",
+    "tn"
+   ],
+   "labelCover": {
+    "ma": [
+     1.0,
+     0.0
+    ],
+    "dz": [
+     1.0,
+     0.0
+    ],
+    "tn": [
+     0.82,
+     0.06
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "et",
+   "country": "Ethiopia",
+   "key": "curated:country-maps/450ceddd7b6f",
+   "bytes": 26156,
+   "sha256": "0d6fec1e83e293fd7ec26449ec0a861fb98a01cefaa4bc20bca383026eeed1ce",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3932,
+   "pointer": [
+    38.433,
+    8.5007
+   ],
+   "labels": [
+    "cd",
+    "ye",
+    "sa",
+    "om"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "ye": [
+     0.99,
+     0.0
+    ],
+    "sa": [
+     0.91,
+     0.09
+    ],
+    "om": [
+     0.93,
+     0.03
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean",
+    "Arabian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "fi",
+   "country": "Finland",
+   "key": "curated:country-maps/2a084d7b6625",
+   "bytes": 35238,
+   "sha256": "1e454e7eb33889667fa9398ea256dfda4611fbb8842ca14d6df5164702fb9391",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3110,
+   "pointer": [
+    26.1452,
+    62.5113
+   ],
+   "labels": [
+    "ru",
+    "lv"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "lv": [
+     0.82,
+     0.08
+    ]
+   },
+   "waterLabels": [
+    "Norwegian Sea",
+    "Barents Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
    "id": "fj",
    "country": "Fiji",
    "key": "curated:country-maps/c78d655ebd9f",
-   "bytes": 17642,
-   "sha256": "1a4bcbfcf90a3cf2fcb1eef5e77ed733d4e737c5cb369b39f984b1fc8c8ae3d7",
+   "bytes": 17484,
+   "sha256": "0230a31a2cb847e1c1a6c7118d7170365a995d8349dfc4b7c97965896d0b13fd",
    "override": true,
    "marker": "ring",
    "widthKm": 2796,
@@ -137,11 +2001,33 @@
    ]
   },
   {
+   "id": "fm",
+   "country": "Micronesia",
+   "key": "curated:country-maps/26518ec4771c",
+   "bytes": 17332,
+   "sha256": "934c0407ba74ae2639cc467fec35869a5ea167b45f66fffeda92109c7345ea92",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 3650,
+   "pointer": [
+    158.2339,
+    6.8885
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": [
+    "au"
+   ]
+  },
+  {
    "id": "fr",
    "country": "France",
    "key": "curated:country-maps/ccf34b31ce6a",
-   "bytes": 33072,
-   "sha256": "5c15d0dc7c675dc2f441adb22ed9d03b1226a8535a6a0e658170ba3394d6f3bd",
+   "bytes": 32936,
+   "sha256": "2df0284c2b8fd1cf6957334dcf1c231818d0dd32471d0ae0f5d424c9083ebec4",
    "override": true,
    "marker": "inside",
    "widthKm": 2878,
@@ -169,6 +2055,189 @@
     ]
    },
    "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ga",
+   "country": "Gabon",
+   "key": "curated:country-maps/4418bc84af19",
+   "bytes": 18544,
+   "sha256": "adb7b3f80e868c9d855616e75fd58ad9932866a0c4e43044ee3c0e60effc9934",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1887,
+   "pointer": [
+    11.4151,
+    -0.6239
+   ],
+   "labels": [
+    "cd"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Gulf of Guinea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gb",
+   "country": "United Kingdom",
+   "key": "curated:country-maps/a27bb5bf0890",
+   "bytes": 34784,
+   "sha256": "79d3d9283c6d7e7ed275550ea351bb48ca18a5c9b80343570f85bfd95b07d112",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3348,
+   "pointer": [
+    -0.8731,
+    52.07
+   ],
+   "labels": [
+    "fr",
+    "de",
+    "se",
+    "no"
+   ],
+   "labelCover": {
+    "fr": [
+     1.0,
+     0.0
+    ],
+    "de": [
+     0.91,
+     0.09
+    ],
+    "se": [
+     0.7,
+     0.1
+    ],
+    "no": [
+     0.76,
+     0.12
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "North Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gd",
+   "country": "Grenada",
+   "key": "curated:country-maps/0969be17357b",
+   "bytes": 16314,
+   "sha256": "3078f78a3d5d5394bac7b801b789a33f2f89ec53e7c606801832d421209601fa",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    -61.6859,
+    12.0931
+   ],
+   "labels": [
+    "ve"
+   ],
+   "labelCover": {
+    "ve": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 200.1
+   }
+  },
+  {
+   "id": "ge",
+   "country": "Georgia",
+   "key": "curated:country-maps/7af2a4a9bb96",
+   "bytes": 21782,
+   "sha256": "c22c9a4ad3ee11ba07d96f63a1613fd8399e4dd6115d77539969db7372c3c97b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1316,
+   "pointer": [
+    42.6501,
+    42.3221
+   ],
+   "labels": [
+    "ru",
+    "tr",
+    "ir"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "ir": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caspian Sea",
+    "Black Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gh",
+   "country": "Ghana",
+   "key": "curated:country-maps/94efb007f7c3",
+   "bytes": 22214,
+   "sha256": "c7c01b68e5e6bf384a49d7ebb753c66c367236479783f813ac64a6b3c1f11187",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1938,
+   "pointer": [
+    -1.2497,
+    6.9849
+   ],
+   "labels": [
+    "bf",
+    "ng",
+    "ml",
+    "lr"
+   ],
+   "labelCover": {
+    "bf": [
+     1.0,
+     0.0
+    ],
+    "ng": [
+     1.0,
+     0.0
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ],
+    "lr": [
+     0.95,
+     0.04
+    ]
+   },
+   "waterLabels": [
+    "Gulf of Guinea",
     "Atlantic Ocean"
    ],
    "locatorLabels": []
@@ -216,11 +2285,332 @@
    "locatorLabels": []
   },
   {
+   "id": "gn",
+   "country": "Guinea",
+   "key": "curated:country-maps/d42c4b6216bb",
+   "bytes": 20588,
+   "sha256": "a89c2a1ba72c752609b74c45d40a9a5d86c6f557f15a2819e89999aeb6384be5",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1938,
+   "pointer": [
+    -10.0211,
+    10.6845
+   ],
+   "labels": [
+    "ml",
+    "lr"
+   ],
+   "labelCover": {
+    "ml": [
+     1.0,
+     0.0
+    ],
+    "lr": [
+     0.96,
+     0.03
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gq",
+   "country": "Equatorial Guinea",
+   "key": "curated:country-maps/5ede7f1f3554",
+   "bytes": 14510,
+   "sha256": "5a6e0c78042e6213dae4079dca635be737b26cdbd9adfe2062f054624413ec3d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1582,
+   "pointer": [
+    10.7305,
+    1.5858
+   ],
+   "labels": [
+    "cg",
+    "ng"
+   ],
+   "labelCover": {
+    "cg": [
+     1.0,
+     0.0
+    ],
+    "ng": [
+     0.9,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gr",
+   "country": "Greece",
+   "key": "curated:country-maps/b533f5fb8c5b",
+   "bytes": 34310,
+   "sha256": "9c17290c632caa5c87a6c7bdfcd93e0dbea22cbd117789c6a4507f661d310389",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2106,
+   "pointer": [
+    21.5991,
+    39.7768
+   ],
+   "labels": [
+    "it",
+    "rs",
+    "ly"
+   ],
+   "labelCover": {
+    "it": [
+     1.0,
+     0.0
+    ],
+    "rs": [
+     0.96,
+     0.04
+    ],
+    "ly": [
+     0.88,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea",
+    "Black Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gt",
+   "country": "Guatemala",
+   "key": "curated:country-maps/38981bd0f3a1",
+   "bytes": 18938,
+   "sha256": "1ec85c1fe4ebdc991db708c6e20d95787c4eeeab43c672c90a31819acdb0eca1",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -90.9452,
+    14.9913
+   ],
+   "labels": [
+    "ni"
+   ],
+   "labelCover": {
+    "ni": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean",
+    "Caribbean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gw",
+   "country": "Guinea-Bissau",
+   "key": "curated:country-maps/0d922bda7357",
+   "bytes": 18054,
+   "sha256": "a726f305cff5b5ce305a17552a776043d1e10cca0f38f289f54b3246efd03b87",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -14.5005,
+    12.1561
+   ],
+   "labels": [
+    "sn",
+    "ml"
+   ],
+   "labelCover": {
+    "sn": [
+     1.0,
+     0.0
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "gy",
+   "country": "Guyana",
+   "key": "curated:country-maps/064998031293",
+   "bytes": 19916,
+   "sha256": "edb84e0b536bb09012a19a78a3a37583a500ec9cf982529cff60d21ae639ae63",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2223,
+   "pointer": [
+    -58.7326,
+    2.8854
+   ],
+   "labels": [
+    "br"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "hn",
+   "country": "Honduras",
+   "key": "curated:country-maps/7b75e2670099",
+   "bytes": 18634,
+   "sha256": "6bcad87ca52e29174242e959ec0c5d6abb47047c3c1a79647543c5362ecf5d0d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1598,
+   "pointer": [
+    -87.1763,
+    14.7424
+   ],
+   "labels": [
+    "mx"
+   ],
+   "labelCover": {
+    "mx": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea",
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "hr",
+   "country": "Croatia",
+   "key": "curated:country-maps/e97643759c9d",
+   "bytes": 33150,
+   "sha256": "a798c4be822352d633953d25699ace5c90ae7c09018927a3d9bbf0fdc9e0304b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    16.474,
+    45.7804
+   ],
+   "labels": [
+    "hu",
+    "rs",
+    "it",
+    "ro"
+   ],
+   "labelCover": {
+    "hu": [
+     1.0,
+     0.0
+    ],
+    "rs": [
+     1.0,
+     0.0
+    ],
+    "it": [
+     1.0,
+     0.0
+    ],
+    "ro": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Adriatic Sea",
+    "Tyrrhenian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ht",
+   "country": "Haiti",
+   "key": "curated:country-maps/9b30853c5004",
+   "bytes": 17762,
+   "sha256": "1ab70847c4b0af2ef0722dca3861875f9826ac16e066e882a0f142641ce7c1b8",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -72.2472,
+    19.234
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Caribbean Sea",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "hu",
+   "country": "Hungary",
+   "key": "curated:country-maps/046c3de54591",
+   "bytes": 23518,
+   "sha256": "2a1c83eec968f46c2bbc8d1ac5dd1383ed27663f4a5a03b0c58daa7ed6ca8e5f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    20.0575,
+    47.1427
+   ],
+   "labels": [
+    "ua",
+    "at",
+    "hr",
+    "cz"
+   ],
+   "labelCover": {
+    "ua": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     1.0,
+     0.0
+    ],
+    "hr": [
+     0.95,
+     0.05
+    ],
+    "cz": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
    "id": "id",
    "country": "Indonesia",
    "key": "curated:country-maps/647071ff4782",
-   "bytes": 36616,
-   "sha256": "fc6ae0275df49da716507bba28321189b2e3ede52b8146ef55a590eec92563d5",
+   "bytes": 36620,
+   "sha256": "40ffda6f5090a7ca249a475d6b9482c871dc90a9e88357ca45824c3ce2a3d4fc",
    "override": true,
    "marker": "inside",
    "widthKm": 8183,
@@ -240,6 +2630,234 @@
    "waterLabels": [
     "Indian Ocean",
     "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ie",
+   "country": "Ireland",
+   "key": "curated:country-maps/de637b1b2d23",
+   "bytes": 22414,
+   "sha256": "f2358f25637a6321ccc80d6c29183609ca2960112877ecb89d343e38b4cb4f49",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -7.5299,
+    53.06
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Atlantic Ocean",
+    "North Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "il",
+   "country": "Israel",
+   "key": "curated:country-maps/c09734ec6baf",
+   "bytes": 19892,
+   "sha256": "7f5e38abfddead6d8cff6f200077d1ce6a0579e807dc65b1849a12d33e37bf20",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    34.85,
+    30.9422
+   ],
+   "labels": [
+    "eg",
+    "sy",
+    "sa",
+    "iq"
+   ],
+   "labelCover": {
+    "eg": [
+     1.0,
+     0.0
+    ],
+    "sy": [
+     1.0,
+     0.0
+    ],
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "iq": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "in",
+   "country": "India",
+   "key": "curated:country-maps/f17ba5ece81c",
+   "bytes": 28286,
+   "sha256": "0d4233ab8075704f9fc3c004cc461aec63f15e452f476c35ff2be06231808ad3",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 5825,
+   "pointer": [
+    79.3977,
+    22.3711
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Arabian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "iq",
+   "country": "Iraq",
+   "key": "curated:country-maps/6e45ad5fcd25",
+   "bytes": 23558,
+   "sha256": "3bbe1e163f2ae50aecd31f1ccd0ed465bb15515092795484aa647f3f60b2f6bf",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2506,
+   "pointer": [
+    43.041,
+    33.1209
+   ],
+   "labels": [
+    "sa",
+    "tr",
+    "eg",
+    "tm"
+   ],
+   "labelCover": {
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "eg": [
+     0.97,
+     0.0
+    ],
+    "tm": [
+     0.59,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "ir",
+   "country": "Iran",
+   "key": "curated:country-maps/c4048317af19",
+   "bytes": 35564,
+   "sha256": "a7647d39262ef991830805b5f6aaef46434002da1f752298857b5de35656be0b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4468,
+   "pointer": [
+    55.1037,
+    32.1527
+   ],
+   "labels": [
+    "tr",
+    "tm",
+    "sa",
+    "in"
+   ],
+   "labelCover": {
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "tm": [
+     0.75,
+     0.11
+    ],
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "in": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Arabian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "is",
+   "country": "Iceland",
+   "key": "curated:country-maps/47aec809fe8b",
+   "bytes": 16360,
+   "sha256": "f818fb9b64f88ac21f185be8760bcc29e8f0f258d74ff057db02a2cc722936a2",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -18.9358,
+    64.6748
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Norwegian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "it",
+   "country": "Italy",
+   "key": "curated:country-maps/fc78a5755c0e",
+   "bytes": 40548,
+   "sha256": "56713a95edc501ee29b59cf537ef43a268b38e13687451ec25b2fc3e2eaf61d8",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3511,
+   "pointer": [
+    10.5707,
+    45.1289
+   ],
+   "labels": [
+    "fr",
+    "dz",
+    "ua",
+    "tr"
+   ],
+   "labelCover": {
+    "fr": [
+     1.0,
+     0.0
+    ],
+    "dz": [
+     1.0,
+     0.0
+    ],
+    "ua": [
+     1.0,
+     0.0
+    ],
+    "tr": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
    ],
    "locatorLabels": []
   },
@@ -268,6 +2886,38 @@
    "waterLabels": [
     "Caribbean Sea",
     "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "jo",
+   "country": "Jordan",
+   "key": "curated:country-maps/84f941fce472",
+   "bytes": 19022,
+   "sha256": "1f5e735f9635739be306776700aa65986157dbc3f439aa43731d302ca290d0d1",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    36.3782,
+    30.7059
+   ],
+   "labels": [
+    "sa",
+    "eg"
+   ],
+   "labelCover": {
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "eg": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
    ],
    "locatorLabels": []
   },
@@ -305,11 +2955,108 @@
    "locatorLabels": []
   },
   {
+   "id": "ke",
+   "country": "Kenya",
+   "key": "curated:country-maps/4956623c68a4",
+   "bytes": 20466,
+   "sha256": "3c2499499c94378468367b3bd134fd1ea0747cb6972bae5ae427ae393e52eb6b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2927,
+   "pointer": [
+    37.8464,
+    0.4424
+   ],
+   "labels": [
+    "ss",
+    "so",
+    "cd"
+   ],
+   "labelCover": {
+    "ss": [
+     1.0,
+     0.0
+    ],
+    "so": [
+     0.99,
+     0.0
+    ],
+    "cd": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "kg",
+   "country": "Kyrgyzstan",
+   "key": "curated:country-maps/53a445dbdc94",
+   "bytes": 22024,
+   "sha256": "399d2282dfb7dae3728c8561539c64bf08f80c094f54c09520958bc2770bb93d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2211,
+   "pointer": [
+    74.7971,
+    41.7139
+   ],
+   "labels": [
+    "cn",
+    "kz",
+    "af",
+    "pk"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "kz": [
+     1.0,
+     0.0
+    ],
+    "af": [
+     0.99,
+     0.01
+    ],
+    "pk": [
+     0.93,
+     0.07
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "kh",
+   "country": "Cambodia",
+   "key": "curated:country-maps/77c94197e784",
+   "bytes": 18814,
+   "sha256": "c4953d8cd961ce68f8c6f72abfcc4f9fea4c1f48681b3ae789ecb8fc83507afd",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1366,
+   "pointer": [
+    104.4781,
+    12.6575
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "South China Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
    "id": "ki",
    "country": "Kiribati",
    "key": "curated:country-maps/00a613456b23",
-   "bytes": 20782,
-   "sha256": "23a3ddf79de9226b03521537274b2303741bb3c4d960dd71a49586842411e33d",
+   "bytes": 20490,
+   "sha256": "bb10336e8686b41492a8e827815664ffe1a3f28d3e137f68927dba4f5e876acc",
    "override": true,
    "marker": "ring",
    "widthKm": 6855,
@@ -325,6 +3072,396 @@
    "locatorLabels": [
     "au"
    ]
+  },
+  {
+   "id": "km",
+   "country": "Comoros",
+   "key": "curated:country-maps/67ec052c13fc",
+   "bytes": 18982,
+   "sha256": "d022a6814943adb345c34efd6d5999746d84d00a5bb08eed340898a3d8460cad",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1300,
+   "pointer": [
+    43.3459,
+    -11.7575
+   ],
+   "labels": [
+    "mz",
+    "mg",
+    "tz"
+   ],
+   "labelCover": {
+    "mz": [
+     0.93,
+     0.0
+    ],
+    "mg": [
+     0.75,
+     0.0
+    ],
+    "tz": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean",
+    "Mozambique Channel"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "kn",
+   "country": "Saint Kitts and Nevis",
+   "key": "curated:country-maps/eedbb0a987a1",
+   "bytes": 10654,
+   "sha256": "f78f21b5974c018cbe82b54b543ba706a6e163ef54af87234cfd927bcfd5c4ab",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    -62.7697,
+    17.3405
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Caribbean Sea"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 119.8
+   }
+  },
+  {
+   "id": "kp",
+   "country": "North Korea",
+   "key": "curated:country-maps/76243e0a130b",
+   "bytes": 19482,
+   "sha256": "ca864202e9f8b4c194852fe5c099d085fb9565730837730fbdf0f1b21e942347",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1617,
+   "pointer": [
+    126.4216,
+    40.0694
+   ],
+   "labels": [
+    "cn",
+    "ru"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "ru": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Yellow Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "kr",
+   "country": "South Korea",
+   "key": "curated:country-maps/7571f1473cf5",
+   "bytes": 27246,
+   "sha256": "37605234e55adfb7354c813a95dfdbb7d3847827b610b66fef4a1090870f66de",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1637,
+   "pointer": [
+    128.0953,
+    36.3802
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Yellow Sea",
+    "Philippine Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "kw",
+   "country": "Kuwait",
+   "key": "curated:country-maps/c39c8c5c0d64",
+   "bytes": 12044,
+   "sha256": "90d2e854a5f4ccd90d98cc38c74fcf4fadd1752ad3f4344e4b0f184b052fdd53",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    47.4664,
+    29.705
+   ],
+   "labels": [
+    "sa",
+    "iq",
+    "ir"
+   ],
+   "labelCover": {
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "iq": [
+     1.0,
+     0.0
+    ],
+    "ir": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "kz",
+   "country": "Kazakhstan",
+   "key": "curated:country-maps/e52f938c84a1",
+   "bytes": 27786,
+   "sha256": "8f5905e768fe23a6ab095d15cd44a9e3ad4cfa5ec311c1d9b260a41fb68fc426",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4776,
+   "pointer": [
+    69.7305,
+    48.3051
+   ],
+   "labels": [
+    "ru",
+    "cn",
+    "ir",
+    "iq"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "iq": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "la",
+   "country": "Laos",
+   "key": "curated:country-maps/2b889a3047f7",
+   "bytes": 29164,
+   "sha256": "cccfd771a9938d50a50419ce43e10182aefbed170f07e85621fdecaed165c01f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2590,
+   "pointer": [
+    102.5725,
+    19.7053
+   ],
+   "labels": [
+    "cn",
+    "mm",
+    "in"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "mm": [
+     1.0,
+     0.0
+    ],
+    "in": [
+     0.92,
+     0.08
+    ]
+   },
+   "waterLabels": [
+    "South China Sea",
+    "Andaman Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "lb",
+   "country": "Lebanon",
+   "key": "curated:country-maps/b029ecac9f03",
+   "bytes": 21074,
+   "sha256": "e5d65f9521b588227ed533ac52b051e84c1f066e133364393066d36052043af4",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    36.0196,
+    34.1561
+   ],
+   "labels": [
+    "sy",
+    "iq",
+    "tr",
+    "sa"
+   ],
+   "labelCover": {
+    "sy": [
+     1.0,
+     0.0
+    ],
+    "iq": [
+     1.0,
+     0.0
+    ],
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "sa": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "lc",
+   "country": "Saint Lucia",
+   "key": "curated:country-maps/f09a733ea630",
+   "bytes": 13158,
+   "sha256": "dd13fba777c7f901396501450e379452e6aac46847da7a33c214821dad1fa303",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    -60.9839,
+    13.8729
+   ],
+   "labels": [
+    "ve"
+   ],
+   "labelCover": {
+    "ve": [
+     0.69,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 150.8
+   }
+  },
+  {
+   "id": "li",
+   "country": "Liechtenstein",
+   "key": "curated:country-maps/e97913ede01e",
+   "bytes": 22192,
+   "sha256": "1ea3e4e73137474a73f95c29666bd51b7eeed43b65abccf97c71aa6c4e506f83",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    9.5602,
+    47.0951
+   ],
+   "labels": [
+    "at",
+    "fr",
+    "de",
+    "it"
+   ],
+   "labelCover": {
+    "at": [
+     1.0,
+     0.0
+    ],
+    "fr": [
+     1.0,
+     0.0
+    ],
+    "de": [
+     0.94,
+     0.06
+    ],
+    "it": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 80.3
+   }
+  },
+  {
+   "id": "lk",
+   "country": "Sri Lanka",
+   "key": "curated:country-maps/3dd1845858e3",
+   "bytes": 11832,
+   "sha256": "ba55b86cf5ce2bba32f9457deda6025ed5caa767d7c37a7127386cc64dd4e96e",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    80.8407,
+    7.0988
+   ],
+   "labels": [
+    "in"
+   ],
+   "labelCover": {
+    "in": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Bay of Bengal",
+    "Laccadive Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "lr",
+   "country": "Liberia",
+   "key": "curated:country-maps/e28acc45c052",
+   "bytes": 13700,
+   "sha256": "3551c279272d51d3ad4e1303bf06b473ae861392aa11b75383771d4c150ddea6",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -10.2268,
+    7.0254
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
   },
   {
    "id": "ls",
@@ -352,6 +3489,94 @@
     "Indian Ocean"
    ],
    "locatorLabels": []
+  },
+  {
+   "id": "lt",
+   "country": "Lithuania",
+   "key": "curated:country-maps/142da373d6c3",
+   "bytes": 22858,
+   "sha256": "9561faa08c0d0ac40e0ff268694543d524e65a8b7fb6f87069854c5804a1a3bc",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    24.3125,
+    55.3131
+   ],
+   "labels": [
+    "pl",
+    "ru",
+    "se",
+    "ua"
+   ],
+   "labelCover": {
+    "pl": [
+     1.0,
+     0.0
+    ],
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "se": [
+     1.0,
+     0.0
+    ],
+    "ua": [
+     0.92,
+     0.08
+    ]
+   },
+   "waterLabels": [
+    "Baltic Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "lu",
+   "country": "Luxembourg",
+   "key": "curated:country-maps/d87786b2f533",
+   "bytes": 29420,
+   "sha256": "667702c754c565ce27224c645cc208bd8c546bb044ff9a03fea1f696a952a84b",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    6.1422,
+    49.695
+   ],
+   "labels": [
+    "de",
+    "fr",
+    "gb",
+    "at"
+   ],
+   "labelCover": {
+    "de": [
+     1.0,
+     0.0
+    ],
+    "fr": [
+     1.0,
+     0.0
+    ],
+    "gb": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "North Sea",
+    "English Channel"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 280.0
+   }
   },
   {
    "id": "lv",
@@ -392,6 +3617,81 @@
    },
    "waterLabels": [
     "Baltic Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ly",
+   "country": "Libya",
+   "key": "curated:country-maps/3d53e37928ec",
+   "bytes": 24118,
+   "sha256": "df3bca2c41a32a3c25d3b56bdd1e15cc188037c4a87ddffa35c5400094f4897b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4119,
+   "pointer": [
+    20.2649,
+    26.1348
+   ],
+   "labels": [
+    "ne",
+    "td",
+    "ml",
+    "sy"
+   ],
+   "labelCover": {
+    "ne": [
+     1.0,
+     0.0
+    ],
+    "td": [
+     1.0,
+     0.0
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ],
+    "sy": [
+     0.89,
+     0.03
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ma",
+   "country": "Morocco",
+   "key": "curated:country-maps/ddf63a0783f3",
+   "bytes": 17910,
+   "sha256": "633b188848e55aa4e7a2f0ba54013cc06caadf7e28e165cb625ec6aa81d9d238",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2784,
+   "pointer": [
+    -6.6548,
+    31.6607
+   ],
+   "labels": [
+    "es",
+    "ml"
+   ],
+   "labelCover": {
+    "es": [
+     1.0,
+     0.0
+    ],
+    "ml": [
+     0.98,
+     0.02
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Mediterranean Sea"
    ],
    "locatorLabels": []
   },
@@ -437,11 +3737,398 @@
    }
   },
   {
+   "id": "md",
+   "country": "Moldova",
+   "key": "curated:country-maps/4615d2c582f5",
+   "bytes": 22162,
+   "sha256": "32720ca8a57e8c0492cb482873d91dfc8a40c162c4ff0c4de0a49adb2b364bed",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    28.3616,
+    47.5607
+   ],
+   "labels": [
+    "ua",
+    "rs",
+    "bg",
+    "pl"
+   ],
+   "labelCover": {
+    "ua": [
+     1.0,
+     0.0
+    ],
+    "rs": [
+     1.0,
+     0.0
+    ],
+    "bg": [
+     0.97,
+     0.03
+    ],
+    "pl": [
+     0.99,
+     0.01
+    ]
+   },
+   "waterLabels": [
+    "Black Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "me",
+   "country": "Montenegro",
+   "key": "curated:country-maps/dc95a8cb2a17",
+   "bytes": 30956,
+   "sha256": "f1d002f7cc2a3e02e98ed057f64942fbb1957a9a4db746a1f7ba0e127aebc14d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    19.1724,
+    42.8626
+   ],
+   "labels": [
+    "rs",
+    "hr",
+    "it",
+    "ro"
+   ],
+   "labelCover": {
+    "rs": [
+     0.89,
+     0.11
+    ],
+    "hr": [
+     0.93,
+     0.07
+    ],
+    "it": [
+     1.0,
+     0.0
+    ],
+    "ro": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Tyrrhenian Sea",
+    "Aegean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "mg",
+   "country": "Madagascar",
+   "key": "curated:country-maps/e50fc9de3809",
+   "bytes": 17074,
+   "sha256": "1d00132b69c10304d92038f8349b5dd1a7fcea98d41098142c163742dfd63347",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4118,
+   "pointer": [
+    46.6865,
+    -18.3315
+   ],
+   "labels": [
+    "za",
+    "zm"
+   ],
+   "labelCover": {
+    "za": [
+     0.57,
+     0.08
+    ],
+    "zm": [
+     0.92,
+     0.08
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "mh",
+   "country": "Marshall Islands",
+   "key": "curated:country-maps/e4f64a5e89a1",
+   "bytes": 14846,
+   "sha256": "a84bdb5381c11f5c73099f58deeb430e4979a74aebd6c4d2d8246277921d3679",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 3027,
+   "pointer": [
+    171.259,
+    7.0737
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": [
+    "au"
+   ]
+  },
+  {
+   "id": "mk",
+   "country": "North Macedonia",
+   "key": "curated:country-maps/9c377c705c04",
+   "bytes": 35416,
+   "sha256": "da9d47b9e0f9401b40950a9b63b3cc07ad7861324c6de4b45d09bafc1842cc15",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    21.3402,
+    41.5021
+   ],
+   "labels": [
+    "bg",
+    "gr",
+    "rs",
+    "ro"
+   ],
+   "labelCover": {
+    "bg": [
+     1.0,
+     0.0
+    ],
+    "gr": [
+     1.0,
+     0.0
+    ],
+    "rs": [
+     1.0,
+     0.0
+    ],
+    "ro": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Adriatic Sea",
+    "Ionian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ml",
+   "country": "Mali",
+   "key": "curated:country-maps/25b9510a8b5f",
+   "bytes": 25172,
+   "sha256": "56fb9a6f79742d41bc64f829a0620bc11bbbee9ab5f7203effe30c73aae22af1",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4480,
+   "pointer": [
+    -1.9388,
+    18.5437
+   ],
+   "labels": [
+    "dz",
+    "gn",
+    "sn",
+    "ly"
+   ],
+   "labelCover": {
+    "dz": [
+     1.0,
+     0.0
+    ],
+    "gn": [
+     0.91,
+     0.02
+    ],
+    "sn": [
+     0.65,
+     0.01
+    ],
+    "ly": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "mm",
+   "country": "Myanmar",
+   "key": "curated:country-maps/04ae66777f3a",
+   "bytes": 29850,
+   "sha256": "1a64a9381c74fd381d723cf08535c3bce79894fe8a97615da3cbb247be15f366",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3986,
+   "pointer": [
+    95.9716,
+    21.6588
+   ],
+   "labels": [
+    "cn",
+    "in",
+    "vn"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "in": [
+     1.0,
+     0.0
+    ],
+    "vn": [
+     0.7,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Bay of Bengal",
+    "South China Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "mn",
+   "country": "Mongolia",
+   "key": "curated:country-maps/fbbfb5a0e8c7",
+   "bytes": 15324,
+   "sha256": "ee75de8b0464dda29b0260f2d6c40151634ff614ed161e53e403399caec6b3cb",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3854,
+   "pointer": [
+    104.3823,
+    46.0703
+   ],
+   "labels": [
+    "ru"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "mr",
+   "country": "Mauritania",
+   "key": "curated:country-maps/ace1bd7e6c22",
+   "bytes": 19874,
+   "sha256": "0836c1eabc80fc531adc1a38da11a3f06cbb2098f958f5ae5097a6b8beb6c3a8",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3792,
+   "pointer": [
+    -9.8256,
+    19.3253
+   ],
+   "labels": [
+    "dz",
+    "ne",
+    "gn"
+   ],
+   "labelCover": {
+    "dz": [
+     1.0,
+     0.0
+    ],
+    "ne": [
+     0.97,
+     0.03
+    ],
+    "gn": [
+     0.96,
+     0.03
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "mt",
+   "country": "Malta",
+   "key": "curated:country-maps/0ae63ee59642",
+   "bytes": 19744,
+   "sha256": "3ec79a0b30cd8bae439ff41dc3724d7e5cb5f5196b4d85e28bc0a15d94764127",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    14.4356,
+    35.8877
+   ],
+   "labels": [
+    "tn",
+    "ly",
+    "it"
+   ],
+   "labelCover": {
+    "tn": [
+     1.0,
+     0.0
+    ],
+    "ly": [
+     0.92,
+     0.08
+    ],
+    "it": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea",
+    "Tyrrhenian Sea"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 104.5
+   }
+  },
+  {
+   "id": "mu",
+   "country": "Mauritius",
+   "key": "curated:country-maps/d1dfd49d1f23",
+   "bytes": 13014,
+   "sha256": "673c3dc00e5bded9da8b298d94b511615a492417cdbc078a4d64c72fb7a03ae3",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1542,
+   "pointer": [
+    57.5478,
+    -20.3136
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Indian Ocean"
+   ],
+   "locatorLabels": [
+    "mg"
+   ]
+  },
+  {
    "id": "mv",
    "country": "Maldives",
    "key": "curated:country-maps/db2e0cfb4597",
-   "bytes": 15248,
-   "sha256": "8ee61b61f6088256d80bf6f6b3bf58021c0dc8c452a0ecbbb241246b662cbd3c",
+   "bytes": 15264,
+   "sha256": "7421efe269af58418fa7e7caccdf387740707ce100d61053ffa91b3b1c9b0b2c",
    "override": true,
    "marker": "ring",
    "widthKm": 2351,
@@ -470,6 +4157,403 @@
    "locatorLabels": []
   },
   {
+   "id": "mw",
+   "country": "Malawi",
+   "key": "curated:country-maps/0d480f2d1dd9",
+   "bytes": 20800,
+   "sha256": "0c6c0bbfb6faaa2f8e69de47cd5ba631eacfd262090e548d0c551828813aa99f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2339,
+   "pointer": [
+    33.7535,
+    -13.4122
+   ],
+   "labels": [
+    "tz",
+    "cd",
+    "zw"
+   ],
+   "labelCover": {
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "zw": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "mx",
+   "country": "Mexico",
+   "key": "curated:country-maps/9ea5f273a8d0",
+   "bytes": 22946,
+   "sha256": "c0b2c91634355e81ce67d671f0369b08a3e9c7039749fb60436bfd5d3aa8142b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 5122,
+   "pointer": [
+    -101.8746,
+    23.5729
+   ],
+   "labels": [
+    "us"
+   ],
+   "labelCover": {
+    "us": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "my",
+   "country": "Malaysia",
+   "key": "curated:country-maps/24b6a0aa3a78",
+   "bytes": 36296,
+   "sha256": "35ee3f67f77db4d2ada18a03044c8730250e80774953c8faac6916eb9426564d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3502,
+   "pointer": [
+    113.794,
+    2.5187
+   ],
+   "labels": [
+    "kh"
+   ],
+   "labelCover": {
+    "kh": [
+     0.67,
+     0.12
+    ]
+   },
+   "waterLabels": [
+    "South China Sea",
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "mz",
+   "country": "Mozambique",
+   "key": "curated:country-maps/6836a90b1f37",
+   "bytes": 22914,
+   "sha256": "f0b01e297fe9a03e8ecbf64f912d604d4d247816e8693839e3e1d9fd011566f3",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4935,
+   "pointer": [
+    38.1512,
+    -14.0945
+   ],
+   "labels": [
+    "za",
+    "zm",
+    "cd",
+    "na"
+   ],
+   "labelCover": {
+    "za": [
+     0.91,
+     0.07
+    ],
+    "zm": [
+     1.0,
+     0.0
+    ],
+    "cd": [
+     0.97,
+     0.03
+    ],
+    "na": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "na",
+   "country": "Namibia",
+   "key": "curated:country-maps/f4ef44f0ad26",
+   "bytes": 17058,
+   "sha256": "feb578873bddc9997cbbba00d57cb5bc5eb5e37bbc912e1ea7a12b9102a9023c",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3599,
+   "pointer": [
+    17.085,
+    -20.4599
+   ],
+   "labels": [
+    "zm",
+    "zw"
+   ],
+   "labelCover": {
+    "zm": [
+     1.0,
+     0.0
+    ],
+    "zw": [
+     0.95,
+     0.05
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ne",
+   "country": "Niger",
+   "key": "curated:country-maps/513c75b0a491",
+   "bytes": 22390,
+   "sha256": "0bde63b8de63de6d1d605646ae499fb61ce0df2a0670a0890b39f90957bcb737",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3993,
+   "pointer": [
+    10.3748,
+    17.6088
+   ],
+   "labels": [
+    "dz",
+    "ly",
+    "sd",
+    "cf"
+   ],
+   "labelCover": {
+    "dz": [
+     1.0,
+     0.0
+    ],
+    "ly": [
+     1.0,
+     0.0
+    ],
+    "sd": [
+     0.94,
+     0.06
+    ],
+    "cf": [
+     0.9,
+     0.1
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "ng",
+   "country": "Nigeria",
+   "key": "curated:country-maps/3a50c4c3a89c",
+   "bytes": 24058,
+   "sha256": "2525dbb16280175405e5b8c76709a18fdfe2d7c6646d1edb7c7de5cd03e5253e",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3129,
+   "pointer": [
+    7.2768,
+    9.4104
+   ],
+   "labels": [
+    "td",
+    "cf",
+    "ml",
+    "bf"
+   ],
+   "labelCover": {
+    "td": [
+     1.0,
+     0.0
+    ],
+    "cf": [
+     0.93,
+     0.07
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ],
+    "bf": [
+     0.88,
+     0.12
+    ]
+   },
+   "waterLabels": [
+    "Gulf of Guinea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ni",
+   "country": "Nicaragua",
+   "key": "curated:country-maps/8be7cf6a6980",
+   "bytes": 19924,
+   "sha256": "2a124775863cb11218b8afc6ffffe3ade816b6ffc62a4ddb89dbbf1151ab5039",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1304,
+   "pointer": [
+    -85.1867,
+    12.5468
+   ],
+   "labels": [
+    "sv"
+   ],
+   "labelCover": {
+    "sv": [
+     0.81,
+     0.04
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea",
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "nl",
+   "country": "Netherlands",
+   "key": "curated:country-maps/e10a8281dcfb",
+   "bytes": 29370,
+   "sha256": "902064b1395fba5abb0e576a32ab61bf1491137bebf2c9b9516c986881d496b7",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    5.6632,
+    52.4437
+   ],
+   "labels": [
+    "de",
+    "gb",
+    "fr"
+   ],
+   "labelCover": {
+    "de": [
+     1.0,
+     0.0
+    ],
+    "gb": [
+     1.0,
+     0.0
+    ],
+    "fr": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "North Sea",
+    "English Channel"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "no",
+   "country": "Norway",
+   "key": "curated:country-maps/0c0cc6754b06",
+   "bytes": 38492,
+   "sha256": "8b36b233ad75181cf439bc5b7c504ba630531551a9ac368728404337e17b787b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4751,
+   "pointer": [
+    10.0136,
+    61.2316
+   ],
+   "labels": [
+    "ru"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Barents Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "np",
+   "country": "Nepal",
+   "key": "curated:country-maps/6cbd07bfcbdd",
+   "bytes": 14974,
+   "sha256": "238bdb42cc695644f915118daec1c0d40b0ce40bc26699e07bef9acf336a2a05",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1908,
+   "pointer": [
+    82.182,
+    28.8776
+   ],
+   "labels": [
+    "in",
+    "cn"
+   ],
+   "labelCover": {
+    "in": [
+     1.0,
+     0.0
+    ],
+    "cn": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "nr",
+   "country": "Nauru",
+   "key": "curated:country-maps/a036529ceeaf",
+   "bytes": 12010,
+   "sha256": "3d74a788066085b14c601b716492de7efbae8a7dfad5462bb93d385995c34e9c",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    166.9332,
+    -0.5181
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": [
+    "au"
+   ],
+   "inset": {
+    "spanKm": 23.3
+   }
+  },
+  {
    "id": "nz",
    "country": "New Zealand",
    "key": "curated:country-maps/3796ceafc568",
@@ -491,11 +4575,234 @@
    "locatorLabels": []
   },
   {
+   "id": "om",
+   "country": "Oman",
+   "key": "curated:country-maps/a1147a62a5b1",
+   "bytes": 18572,
+   "sha256": "7ae83f0e64dd8b399f3ceb28c20d1798fcdefdc900c415f29887dc4b8b1e931c",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2935,
+   "pointer": [
+    57.4165,
+    22.0992
+   ],
+   "labels": [
+    "ir",
+    "pk",
+    "in"
+   ],
+   "labelCover": {
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "pk": [
+     1.0,
+     0.0
+    ],
+    "in": [
+     0.58,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Arabian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "pa",
+   "country": "Panama",
+   "key": "curated:country-maps/ffead92c0283",
+   "bytes": 18350,
+   "sha256": "012db6507089ef1df0f73ca4bdd02c0af742c22ed9a120d8fb9b92587b93e415",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1545,
+   "pointer": [
+    -80.924,
+    8.3599
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean",
+    "Caribbean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "pe",
+   "country": "Peru",
+   "key": "curated:country-maps/fa1bb0a122f8",
+   "bytes": 15622,
+   "sha256": "460ec148c71c6856993358747a3d17a17dd19d917f66a119e509938614afd60f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3898,
+   "pointer": [
+    -73.072,
+    -12.956
+   ],
+   "labels": [
+    "br"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "pg",
+   "country": "Papua New Guinea",
+   "key": "curated:country-maps/8e99b4069524",
+   "bytes": 22944,
+   "sha256": "aae5ca8aa6e4f9f247aa8cd30d7489a0a8a3079ca886533a1bdb4a85f92a10c2",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3977,
+   "pointer": [
+    142.9932,
+    -5.5298
+   ],
+   "labels": [
+    "au"
+   ],
+   "labelCover": {
+    "au": [
+     0.92,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean",
+    "Coral Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ph",
+   "country": "Philippines",
+   "key": "curated:country-maps/1d1553600d7d",
+   "bytes": 33722,
+   "sha256": "e70f5f1843378167962c8e7af324a4239ada5bb0d13a8ea0e4dee5ffb1d68f64",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4962,
+   "pointer": [
+    121.3946,
+    16.9306
+   ],
+   "labels": [
+    "cn"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "South China Sea",
+    "Pacific Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "pk",
+   "country": "Pakistan",
+   "key": "curated:country-maps/6e7350f0ef9d",
+   "bytes": 27434,
+   "sha256": "352393a0e89d25715dc52fd2d2ef8a93f27c49834a2e37f41eccdedec463b727",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4073,
+   "pointer": [
+    67.1604,
+    27.7486
+   ],
+   "labels": [
+    "cn",
+    "tm",
+    "om",
+    "np"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "tm": [
+     0.79,
+     0.07
+    ],
+    "om": [
+     0.96,
+     0.03
+    ],
+    "np": [
+     0.89,
+     0.11
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "pl",
+   "country": "Poland",
+   "key": "curated:country-maps/4c587f1a1f11",
+   "bytes": 29474,
+   "sha256": "b47f55a4f7349723cbb5aad5715936a1c7497f2302a5050e5f64b8212ae92851",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1756,
+   "pointer": [
+    19.5797,
+    52.1788
+   ],
+   "labels": [
+    "ua",
+    "lt",
+    "sk",
+    "ru"
+   ],
+   "labelCover": {
+    "ua": [
+     1.0,
+     0.0
+    ],
+    "lt": [
+     0.94,
+     0.06
+    ],
+    "sk": [
+     0.92,
+     0.08
+    ],
+    "ru": [
+     0.92,
+     0.08
+    ]
+   },
+   "waterLabels": [
+    "Baltic Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
    "id": "ps",
    "country": "Palestine",
    "key": "curated:country-maps/9ec643438715",
-   "bytes": 18144,
-   "sha256": "bc4d8d9b6e8d52cdd5fedfc4578ce48ba059332f8f990a84de6a2bda46e4d30e",
+   "bytes": 18178,
+   "sha256": "b18dc3be9ce46337145c7a5e7a214fc6d98fbeff7ef545ab9e51f95ec5c1b51c",
    "override": true,
    "marker": "inside",
    "widthKm": 800,
@@ -528,11 +4835,220 @@
    "locatorLabels": []
   },
   {
+   "id": "pt",
+   "country": "Portugal",
+   "key": "curated:country-maps/82bdd50d8003",
+   "bytes": 15286,
+   "sha256": "4a8721c9a91b8841107bd30572b146ce38e76e0c023754281a6bbbab00f8cb36",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1571,
+   "pointer": [
+    -7.8984,
+    40.3279
+   ],
+   "labels": [
+    "fr",
+    "dz"
+   ],
+   "labelCover": {
+    "fr": [
+     1.0,
+     0.0
+    ],
+    "dz": [
+     0.88,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "pw",
+   "country": "Palau",
+   "key": "curated:country-maps/d02c8bd9afb3",
+   "bytes": 18998,
+   "sha256": "849cd25393b6dd5e59f601c44e9b99bf2fff29a9fb9fe3812d277a9f63fd2094",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1553,
+   "pointer": [
+    134.5954,
+    7.57
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean",
+    "Philippine Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "py",
+   "country": "Paraguay",
+   "key": "curated:country-maps/321370fdb4a8",
+   "bytes": 17218,
+   "sha256": "ad22162e28111093e1173ff677ed3123f209ba91303f91334bb2ba116a42653d",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2510,
+   "pointer": [
+    -60.1605,
+    -21.6664
+   ],
+   "labels": [
+    "br",
+    "ar",
+    "cl"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ],
+    "ar": [
+     1.0,
+     0.0
+    ],
+    "cl": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "qa",
+   "country": "Qatar",
+   "key": "curated:country-maps/450f84f35a00",
+   "bytes": 14642,
+   "sha256": "acbd546b471b3209d00ad9aaf1f285ec18ed46e77e6c6cd59443a4e2135ff2a5",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    51.198,
+    25.0975
+   ],
+   "labels": [
+    "sa",
+    "ir",
+    "om"
+   ],
+   "labelCover": {
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "om": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "ro",
+   "country": "Romania",
+   "key": "curated:country-maps/d92a39e3acec",
+   "bytes": 30388,
+   "sha256": "080b1fd8219dbe91cd69ae9ab56b39c546e883ca76cf7f136d34d809c67b7438",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1754,
+   "pointer": [
+    24.9926,
+    45.7753
+   ],
+   "labels": [
+    "rs",
+    "pl",
+    "cz",
+    "at"
+   ],
+   "labelCover": {
+    "rs": [
+     0.99,
+     0.01
+    ],
+    "pl": [
+     0.99,
+     0.01
+    ],
+    "cz": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     0.98,
+     0.02
+    ]
+   },
+   "waterLabels": [
+    "Black Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "rs",
+   "country": "Serbia",
+   "key": "curated:country-maps/59b2805231dd",
+   "bytes": 30288,
+   "sha256": "74540d36a74c6b2cb4843dd6e88a6d395122698405f46df475a81302984f70bb",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    20.7794,
+    44.0938
+   ],
+   "labels": [
+    "hu",
+    "hr",
+    "it",
+    "at"
+   ],
+   "labelCover": {
+    "hu": [
+     1.0,
+     0.0
+    ],
+    "hr": [
+     0.93,
+     0.07
+    ],
+    "it": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Adriatic Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
    "id": "ru",
    "country": "Russia",
    "key": "curated:country-maps/7e78fb6f2ea4",
-   "bytes": 50002,
-   "sha256": "e31c7730d3a2f9b8720475e6c969a7ac2f02ebe4ac27a8d19d6ca38d026a2a69",
+   "bytes": 50000,
+   "sha256": "cf89769a4cf1024a17313abb721e5dbbd0451ccbf904b3f7cebe806d6a8ff287",
    "override": true,
    "marker": "inside",
    "widthKm": 12827,
@@ -550,6 +5066,208 @@
     ]
    },
    "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "rw",
+   "country": "Rwanda",
+   "key": "curated:country-maps/0a4cf4591860",
+   "bytes": 14864,
+   "sha256": "1082df3f12d6ab23a4016383b94240e731c393cb8cef04bcb890e175a84a9c4f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    30.3207,
+    -1.8191
+   ],
+   "labels": [
+    "cd",
+    "tz",
+    "ke"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "ke": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "sa",
+   "country": "Saudi Arabia",
+   "key": "curated:country-maps/08169fefb054",
+   "bytes": 21994,
+   "sha256": "a2c6e27966045e919d01bd8eaa956e0e75cdc951262876728805b47acabfedb7",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3418,
+   "pointer": [
+    44.7129,
+    23.7179
+   ],
+   "labels": [
+    "iq",
+    "om",
+    "sd",
+    "er"
+   ],
+   "labelCover": {
+    "iq": [
+     1.0,
+     0.0
+    ],
+    "om": [
+     0.92,
+     0.0
+    ],
+    "sd": [
+     1.0,
+     0.0
+    ],
+    "er": [
+     0.65,
+     0.12
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "sb",
+   "country": "Solomon Islands",
+   "key": "curated:country-maps/0cabdda8ddd4",
+   "bytes": 23930,
+   "sha256": "747557c3c422c2c9cfaa3649c2f409bf72ef9bd2c66e3959bdcf48ddef37a8dc",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 3474,
+   "pointer": [
+    160.2909,
+    -9.6173
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": [
+    "au"
+   ]
+  },
+  {
+   "id": "sc",
+   "country": "Seychelles",
+   "key": "curated:country-maps/0331b42d2de1",
+   "bytes": 13630,
+   "sha256": "9deb4a2e47abc9289425cad2c0805cfffdc85622168cb13c8f36f5c50e19f60e",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 2200,
+   "pointer": [
+    55.4303,
+    -4.639
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Indian Ocean"
+   ],
+   "locatorLabels": [
+    "mg"
+   ]
+  },
+  {
+   "id": "sd",
+   "country": "Sudan",
+   "key": "curated:country-maps/1f0a6f99343a",
+   "bytes": 25600,
+   "sha256": "ae0b40232f3c20c390e0eb0633132881005791458bf4d3089f272578e05832f0",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4284,
+   "pointer": [
+    29.5081,
+    16.7019
+   ],
+   "labels": [
+    "et",
+    "ly",
+    "cf",
+    "sa"
+   ],
+   "labelCover": {
+    "et": [
+     1.0,
+     0.0
+    ],
+    "ly": [
+     1.0,
+     0.0
+    ],
+    "cf": [
+     0.91,
+     0.09
+    ],
+    "sa": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "se",
+   "country": "Sweden",
+   "key": "curated:country-maps/e6e68527125f",
+   "bytes": 40070,
+   "sha256": "dd52b5c2281c09b660b360fb7066edefb7ef26ba1d39cbe40d43b92f3ebaae51",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4143,
+   "pointer": [
+    17.694,
+    64.854
+   ],
+   "labels": [
+    "ru",
+    "ua",
+    "pl",
+    "is"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "ua": [
+     0.95,
+     0.05
+    ],
+    "pl": [
+     0.99,
+     0.01
+    ],
+    "is": [
+     0.71,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Barents Sea"
+   ],
    "locatorLabels": []
   },
   {
@@ -589,11 +5307,954 @@
    }
   },
   {
+   "id": "si",
+   "country": "Slovenia",
+   "key": "curated:country-maps/ed15707240ac",
+   "bytes": 27918,
+   "sha256": "d8f474857730d57d77c2973a1eecf59f39800b0683aa8301a8620e4b0358a7ed",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    14.2347,
+    46.0146
+   ],
+   "labels": [
+    "it",
+    "hu",
+    "at",
+    "de"
+   ],
+   "labelCover": {
+    "it": [
+     1.0,
+     0.0
+    ],
+    "hu": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     1.0,
+     0.0
+    ],
+    "de": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "sk",
+   "country": "Slovakia",
+   "key": "curated:country-maps/b16815a16d37",
+   "bytes": 21112,
+   "sha256": "098d887905502b34e51e72665d5c82c812fd5db017d99e13ec6eb7b5705bdb5e",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    18.9491,
+    48.7318
+   ],
+   "labels": [
+    "pl",
+    "ua",
+    "at",
+    "ro"
+   ],
+   "labelCover": {
+    "pl": [
+     1.0,
+     0.0
+    ],
+    "ua": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     1.0,
+     0.0
+    ],
+    "ro": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "sl",
+   "country": "Sierra Leone",
+   "key": "curated:country-maps/924daec0c4ca",
+   "bytes": 16844,
+   "sha256": "3be3ea1beb4d46771e303047caaf3c9107434182434718392767e75254cc87a2",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -11.7664,
+    8.6743
+   ],
+   "labels": [
+    "ml"
+   ],
+   "labelCover": {
+    "ml": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "sm",
+   "country": "San Marino",
+   "key": "curated:country-maps/845b60918838",
+   "bytes": 28670,
+   "sha256": "c449652aab678aa56322a05e347a2e96cc5254b3fd0796fc2d8cfffec48b7ae8",
+   "override": true,
+   "marker": "inset",
+   "widthKm": 1300,
+   "pointer": [
+    12.4336,
+    43.9271
+   ],
+   "labels": [
+    "it",
+    "fr",
+    "at",
+    "ch"
+   ],
+   "labelCover": {
+    "it": [
+     1.0,
+     0.0
+    ],
+    "fr": [
+     1.0,
+     0.0
+    ],
+    "at": [
+     0.95,
+     0.05
+    ],
+    "ch": [
+     0.98,
+     0.02
+    ]
+   },
+   "waterLabels": [
+    "Adriatic Sea",
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": [],
+   "inset": {
+    "spanKm": 34.5
+   }
+  },
+  {
+   "id": "sn",
+   "country": "Senegal",
+   "key": "curated:country-maps/e4d477869375",
+   "bytes": 15788,
+   "sha256": "1b5d164c8dbcac53275f7d2dffa3d74ca7d0be88fef2a25cdbaa4e0cd03355ee",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1586,
+   "pointer": [
+    -14.9747,
+    15.2085
+   ],
+   "labels": [
+    "ml"
+   ],
+   "labelCover": {
+    "ml": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "so",
+   "country": "Somalia",
+   "key": "curated:country-maps/47997bbad3eb",
+   "bytes": 22222,
+   "sha256": "41cdf1f0761df765d1b5ba2327199fc797f44f8b20c66d2ee50fba6395d18aeb",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4128,
+   "pointer": [
+    43.0398,
+    2.5632
+   ],
+   "labels": [
+    "sd",
+    "tz",
+    "ye"
+   ],
+   "labelCover": {
+    "sd": [
+     1.0,
+     0.0
+    ],
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "ye": [
+     0.96,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean",
+    "Arabian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "sr",
+   "country": "Suriname",
+   "key": "curated:country-maps/6c568f94efbc",
+   "bytes": 17114,
+   "sha256": "2a1f3bc892c2c3ff086d838c2f05a57f5671cdce369b87216f4eef0ef4ac00c6",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -55.9463,
+    4.1024
+   ],
+   "labels": [
+    "br"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ss",
+   "country": "South Sudan",
+   "key": "curated:country-maps/cf37068ebc1f",
+   "bytes": 20800,
+   "sha256": "ebd337f932005ccba4412eb1a5c24aa288561bdd5ce310623938bd44abce13ae",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3105,
+   "pointer": [
+    30.3439,
+    7.1447
+   ],
+   "labels": [
+    "et",
+    "cd",
+    "ke",
+    "td"
+   ],
+   "labelCover": {
+    "et": [
+     1.0,
+     0.0
+    ],
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "ke": [
+     1.0,
+     0.0
+    ],
+    "td": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "st",
+   "country": "São Tomé and Príncipe",
+   "key": "curated:country-maps/98493598ea1d",
+   "bytes": 16394,
+   "sha256": "5d590f8a286c3f2b2937374a0f0d70fc7bccaefaea66be84355f353c973e793e",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1300,
+   "pointer": [
+    6.6,
+    0.2424
+   ],
+   "labels": [
+    "ga",
+    "cm"
+   ],
+   "labelCover": {
+    "ga": [
+     1.0,
+     0.0
+    ],
+    "cm": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Gulf of Guinea",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "sv",
+   "country": "El Salvador",
+   "key": "curated:country-maps/63e73038a902",
+   "bytes": 21344,
+   "sha256": "a92e03e0fd33a0b3e8f0e7ac7f8944a6900fdeaa78725e22b0ed6f7811b086f4",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -89.2672,
+    13.895
+   ],
+   "labels": [
+    "hn",
+    "ni",
+    "mx"
+   ],
+   "labelCover": {
+    "hn": [
+     1.0,
+     0.0
+    ],
+    "ni": [
+     1.0,
+     0.0
+    ],
+    "mx": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Pacific Ocean",
+    "Caribbean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "sy",
+   "country": "Syria",
+   "key": "curated:country-maps/a26b44a851d2",
+   "bytes": 22706,
+   "sha256": "ffc3adcb4a008b9d6bd735ca9e87de352c65261cfc7ee6dce50ad66db16e2e60",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1523,
+   "pointer": [
+    38.3527,
+    35.0776
+   ],
+   "labels": [
+    "ir",
+    "sa",
+    "eg",
+    "cy"
+   ],
+   "labelCover": {
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "sa": [
+     1.0,
+     0.0
+    ],
+    "eg": [
+     1.0,
+     0.0
+    ],
+    "cy": [
+     0.64,
+     0.01
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "sz",
+   "country": "Eswatini",
+   "key": "curated:country-maps/cdaf4c09acd6",
+   "bytes": 16680,
+   "sha256": "e68138a4cb0c0c47f35f861475904464aabe26afcb206c01c9e40fd12f5f33e6",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    31.4464,
+    -26.5544
+   ],
+   "labels": [
+    "za",
+    "mz",
+    "bw"
+   ],
+   "labelCover": {
+    "za": [
+     1.0,
+     0.0
+    ],
+    "mz": [
+     0.98,
+     0.02
+    ],
+    "bw": [
+     0.89,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean",
+    "Mozambique Channel"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "td",
+   "country": "Chad",
+   "key": "curated:country-maps/a06506e7e27a",
+   "bytes": 23000,
+   "sha256": "8df24baa54b7a2585bd5960e2dcac91dd3b1476f811214ca20628442449e270f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4822,
+   "pointer": [
+    19.5125,
+    17.435
+   ],
+   "labels": [
+    "ly",
+    "cm",
+    "dz",
+    "eg"
+   ],
+   "labelCover": {
+    "ly": [
+     1.0,
+     0.0
+    ],
+    "cm": [
+     0.67,
+     0.11
+    ],
+    "dz": [
+     1.0,
+     0.0
+    ],
+    "eg": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "tg",
+   "country": "Togo",
+   "key": "curated:country-maps/b233b4b6285f",
+   "bytes": 19804,
+   "sha256": "40d1f0012e145ac65c245bbbd5f742996c0e85254a612075cf6e03fdbedcfab6",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1519,
+   "pointer": [
+    1.0517,
+    8.8546
+   ],
+   "labels": [
+    "bf",
+    "ng",
+    "ci",
+    "ml"
+   ],
+   "labelCover": {
+    "bf": [
+     0.99,
+     0.01
+    ],
+    "ng": [
+     1.0,
+     0.0
+    ],
+    "ci": [
+     0.99,
+     0.01
+    ],
+    "ml": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Gulf of Guinea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "th",
+   "country": "Thailand",
+   "key": "curated:country-maps/6ab72144789f",
+   "bytes": 33878,
+   "sha256": "8bb594e556c2c4683b6b054356027e4f7bbf7bfd16205a4b6a3cf28923f3ad36",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4469,
+   "pointer": [
+    101.3822,
+    15.5007
+   ],
+   "labels": [
+    "cn",
+    "in",
+    "id"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "in": [
+     1.0,
+     0.0
+    ],
+    "id": [
+     0.7,
+     0.04
+    ]
+   },
+   "waterLabels": [
+    "South China Sea",
+    "Bay of Bengal"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "tj",
+   "country": "Tajikistan",
+   "key": "curated:country-maps/a8faeacbdac6",
+   "bytes": 24552,
+   "sha256": "fb1da00a64767bb09c9ebed5cb57eb19d2a1d164ee9d19d5acb65ba5237a9ef7",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1627,
+   "pointer": [
+    72.662,
+    38.3119
+   ],
+   "labels": [
+    "cn",
+    "uz",
+    "kz",
+    "pk"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "uz": [
+     1.0,
+     0.0
+    ],
+    "kz": [
+     1.0,
+     0.0
+    ],
+    "pk": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "tl",
+   "country": "Timor-Leste",
+   "key": "curated:country-maps/e280e8a45535",
+   "bytes": 19526,
+   "sha256": "da4c070853868538568f1b88dc6c3f1ac02197db28880c9b09c320cf4305b44e",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    125.4489,
+    -8.894
+   ],
+   "labels": [
+    "id",
+    "au"
+   ],
+   "labelCover": {
+    "id": [
+     0.79,
+     0.0
+    ],
+    "au": [
+     0.57,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Banda Sea",
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "tm",
+   "country": "Turkmenistan",
+   "key": "curated:country-maps/40909c0f418d",
+   "bytes": 26914,
+   "sha256": "3ce433390bdecfe9c4d02eaa799847e800504f47c3c3a6d366e44c35f87cb74a",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2890,
+   "pointer": [
+    59.018,
+    39.6249
+   ],
+   "labels": [
+    "ir",
+    "pk",
+    "ru",
+    "iq"
+   ],
+   "labelCover": {
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "pk": [
+     1.0,
+     0.0
+    ],
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "iq": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
+   "id": "tn",
+   "country": "Tunisia",
+   "key": "curated:country-maps/bb1a94c336e8",
+   "bytes": 19228,
+   "sha256": "fddb84f3b8bea67cdd0cf9cc416db69ef1f1f940769698fe97bb850116ddbeed",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2152,
+   "pointer": [
+    9.9004,
+    32.759
+   ],
+   "labels": [
+    "ly",
+    "es",
+    "it"
+   ],
+   "labelCover": {
+    "ly": [
+     1.0,
+     0.0
+    ],
+    "es": [
+     0.98,
+     0.0
+    ],
+    "it": [
+     0.85,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea",
+    "Ionian Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "to",
+   "country": "Tonga",
+   "key": "curated:country-maps/651e1974c774",
+   "bytes": 14674,
+   "sha256": "cefdad60c24e17b6ef7ed8e397638376a569e33f999d417adcf50704dae9b8ab",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 2047,
+   "pointer": [
+    -175.1613,
+    -21.2091
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": [
+    "au"
+   ]
+  },
+  {
+   "id": "tr",
+   "country": "Türkiye",
+   "key": "curated:country-maps/f7c609210a1a",
+   "bytes": 40422,
+   "sha256": "40d9ef37e364bf188f2d3cad5750931ba744e8a11f0bb985208bf104bfd559cd",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3953,
+   "pointer": [
+    33.8433,
+    39.3272
+   ],
+   "labels": [
+    "iq",
+    "bg",
+    "ge",
+    "ru"
+   ],
+   "labelCover": {
+    "iq": [
+     1.0,
+     0.0
+    ],
+    "bg": [
+     0.74,
+     0.11
+    ],
+    "ge": [
+     0.59,
+     0.08
+    ],
+    "ru": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mediterranean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "tt",
+   "country": "Trinidad and Tobago",
+   "key": "curated:country-maps/9856d620100d",
+   "bytes": 15094,
+   "sha256": "5da093914a95071bb548039e2bb6c3a377d471def05f41f847576ebf71ff0096",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1300,
+   "pointer": [
+    -61.231,
+    10.3058
+   ],
+   "labels": [
+    "ve",
+    "gy"
+   ],
+   "labelCover": {
+    "ve": [
+     1.0,
+     0.0
+    ],
+    "gy": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Caribbean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "tv",
+   "country": "Tuvalu",
+   "key": "curated:country-maps/4a8db4c676be",
+   "bytes": 11704,
+   "sha256": "4e32c73e57ec431ca03367554ecd1b1d204ade1cf9ba599a99035bf6d83b0773",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1300,
+   "pointer": [
+    179.2104,
+    -8.5182
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [],
+   "locatorLabels": [
+    "au"
+   ]
+  },
+  {
+   "id": "tz",
+   "country": "Tanzania",
+   "key": "curated:country-maps/ba668e194c9f",
+   "bytes": 22760,
+   "sha256": "a80c19e2cd993ad5b3e4f5ef781c6ed15e72d1ca65185f34a9735af475996261",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3237,
+   "pointer": [
+    34.0299,
+    -5.5432
+   ],
+   "labels": [
+    "cd",
+    "ug",
+    "ao",
+    "so"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "ug": [
+     0.97,
+     0.03
+    ],
+    "ao": [
+     0.97,
+     0.03
+    ],
+    "so": [
+     0.94,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ua",
+   "country": "Ukraine",
+   "key": "curated:country-maps/2fc4f0292e80",
+   "bytes": 39250,
+   "sha256": "d7c621ad2d37b63f37f160a318e1e8d470d599f56ddaff6fc9ab4ef6046a182a",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3144,
+   "pointer": [
+    32.3887,
+    49.3944
+   ],
+   "labels": [
+    "ru",
+    "tr",
+    "de",
+    "it"
+   ],
+   "labelCover": {
+    "ru": [
+     1.0,
+     0.0
+    ],
+    "tr": [
+     1.0,
+     0.0
+    ],
+    "de": [
+     0.82,
+     0.11
+    ],
+    "it": [
+     0.74,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Black Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ug",
+   "country": "Uganda",
+   "key": "curated:country-maps/a8534cead624",
+   "bytes": 17546,
+   "sha256": "7d1ba2a75c728052ebe35b59e65ea6b347daa2022d7783eda706451dbaca767f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1717,
+   "pointer": [
+    33.0062,
+    1.9735
+   ],
+   "labels": [
+    "cd",
+    "tz",
+    "et"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "et": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
    "id": "us",
    "country": "United States",
    "key": "curated:country-maps/21d17a19ffe4",
-   "bytes": 30160,
-   "sha256": "e72b088e71e35f1b893e72917ae14e77f88e9685110b14448125349bf91eede8",
+   "bytes": 30168,
+   "sha256": "68b90150fa3525c2de14162390208b026eea4a64ae4b2ec5ec8eaf55d641e9b0",
    "override": true,
    "marker": "inside",
    "widthKm": 7429,
@@ -617,11 +6278,78 @@
    "locatorLabels": []
   },
   {
+   "id": "uy",
+   "country": "Uruguay",
+   "key": "curated:country-maps/035c81005164",
+   "bytes": 13022,
+   "sha256": "172d8207f7a1afac0f4f160407f5f1a6fd5b7a5001b0c2ae9bd0612cf43b7e17",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 1474,
+   "pointer": [
+    -55.9202,
+    -32.9774
+   ],
+   "labels": [
+    "br"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "uz",
+   "country": "Uzbekistan",
+   "key": "curated:country-maps/303ef05d2c6b",
+   "bytes": 27818,
+   "sha256": "62ca5059d682bfd66ec4b9979a9a77907d3054f5132c2248de732ed1dbb700c7",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3429,
+   "pointer": [
+    64.3962,
+    40.9074
+   ],
+   "labels": [
+    "af",
+    "ir",
+    "cn",
+    "ru"
+   ],
+   "labelCover": {
+    "af": [
+     0.96,
+     0.04
+    ],
+    "ir": [
+     1.0,
+     0.0
+    ],
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "ru": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
+  },
+  {
    "id": "va",
    "country": "Vatican City",
    "key": "curated:country-maps/da5768396146",
-   "bytes": 22236,
-   "sha256": "b437da96b89e48bf718852560ebde8a748e13aab4ffc4f31d096ffd4d688ca68",
+   "bytes": 22106,
+   "sha256": "ea9a91ee668e6d4f4d90ab07167851ee0624769e1a5ee48de6e8183fef1e41fd",
    "override": true,
    "marker": "inset",
    "widthKm": 1300,
@@ -651,6 +6379,293 @@
    "inset": {
     "spanKm": 160.0
    }
+  },
+  {
+   "id": "vc",
+   "country": "Saint Vincent and the Grenadines",
+   "key": "curated:country-maps/4a75968fdcec",
+   "bytes": 14468,
+   "sha256": "baf91767cebf8307389240a0c8716a1d721bd4cccefb1111a97b9c42e26f82f3",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1300,
+   "pointer": [
+    -61.2037,
+    13.2314
+   ],
+   "labels": [
+    "ve"
+   ],
+   "labelCover": {
+    "ve": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Caribbean Sea",
+    "Atlantic Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "ve",
+   "country": "Venezuela",
+   "key": "curated:country-maps/ec290dc780ed",
+   "bytes": 26856,
+   "sha256": "547fc550ca699770fb11326be343ab7f81a65c70fdf9f11d11b503854e49af1f",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4541,
+   "pointer": [
+    -64.2987,
+    7.1937
+   ],
+   "labels": [
+    "br",
+    "ec"
+   ],
+   "labelCover": {
+    "br": [
+     1.0,
+     0.0
+    ],
+    "ec": [
+     0.86,
+     0.06
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Caribbean Sea"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "vn",
+   "country": "Vietnam",
+   "key": "curated:country-maps/f08fe7f95e71",
+   "bytes": 35894,
+   "sha256": "52888c1cdfb6db62e69a2b9c2c82eb2ff254b1273da05c2a829d2722a5096c4c",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 4464,
+   "pointer": [
+    105.3385,
+    21.6893
+   ],
+   "labels": [
+    "cn",
+    "mm",
+    "in"
+   ],
+   "labelCover": {
+    "cn": [
+     1.0,
+     0.0
+    ],
+    "mm": [
+     0.95,
+     0.05
+    ],
+    "in": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "South China Sea",
+    "Bay of Bengal"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "vu",
+   "country": "Vanuatu",
+   "key": "curated:country-maps/8efb5356222d",
+   "bytes": 19466,
+   "sha256": "10a1229e07191f911b590f975b57dc586f343d679fb995faa9b0937dc8e8ef3d",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 2169,
+   "pointer": [
+    166.8789,
+    -15.3726
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean",
+    "Coral Sea"
+   ],
+   "locatorLabels": [
+    "au"
+   ]
+  },
+  {
+   "id": "ws",
+   "country": "Samoa",
+   "key": "curated:country-maps/2b8f540fa675",
+   "bytes": 10528,
+   "sha256": "7909f21a324120431b18660b1c20d17f0a25d51dcf54cd9b55ea7d552c7dc278",
+   "override": true,
+   "marker": "ring",
+   "widthKm": 1300,
+   "pointer": [
+    -172.4152,
+    -13.6365
+   ],
+   "labels": [],
+   "labelCover": {},
+   "waterLabels": [
+    "Pacific Ocean"
+   ],
+   "locatorLabels": [
+    "au"
+   ]
+  },
+  {
+   "id": "ye",
+   "country": "Yemen",
+   "key": "curated:country-maps/af2a775ed079",
+   "bytes": 21332,
+   "sha256": "30b43e9105af6fc5b950ddb131c7e7cd3a87f97b4cf3f327b1be36f0475336d3",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3084,
+   "pointer": [
+    45.019,
+    15.2911
+   ],
+   "labels": [
+    "et",
+    "sd",
+    "er",
+    "eg"
+   ],
+   "labelCover": {
+    "et": [
+     1.0,
+     0.0
+    ],
+    "sd": [
+     1.0,
+     0.0
+    ],
+    "er": [
+     0.81,
+     0.02
+    ],
+    "eg": [
+     0.55,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Arabian Sea",
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "za",
+   "country": "South Africa",
+   "key": "curated:country-maps/5aac48229fdb",
+   "bytes": 16714,
+   "sha256": "fd4dd27ebef5ad28e1ec4e13cc0e2f5962b83943ffe24281adc3f4967ded741b",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3850,
+   "pointer": [
+    23.1381,
+    -30.519
+   ],
+   "labels": [
+    "zw"
+   ],
+   "labelCover": {
+    "zw": [
+     0.89,
+     0.11
+    ]
+   },
+   "waterLabels": [
+    "Atlantic Ocean",
+    "Indian Ocean"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "zm",
+   "country": "Zambia",
+   "key": "curated:country-maps/52bd4c8e8c8d",
+   "bytes": 23542,
+   "sha256": "82215e13a50dae87b58238e32f9284cae86641597758dcf72e055eb45a7d3377",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 3033,
+   "pointer": [
+    26.2368,
+    -14.7105
+   ],
+   "labels": [
+    "cd",
+    "tz",
+    "mz",
+    "na"
+   ],
+   "labelCover": {
+    "cd": [
+     1.0,
+     0.0
+    ],
+    "tz": [
+     1.0,
+     0.0
+    ],
+    "mz": [
+     0.8,
+     0.08
+    ],
+    "na": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [
+    "Mozambique Channel"
+   ],
+   "locatorLabels": []
+  },
+  {
+   "id": "zw",
+   "country": "Zimbabwe",
+   "key": "curated:country-maps/cfb014da078b",
+   "bytes": 15574,
+   "sha256": "3effcd3f87e97ca68390ef4404d66d53380710879c3e1e0e0c244c446a7d0bcf",
+   "override": true,
+   "marker": "inside",
+   "widthKm": 2051,
+   "pointer": [
+    29.925,
+    -18.9535
+   ],
+   "labels": [
+    "za",
+    "ao"
+   ],
+   "labelCover": {
+    "za": [
+     0.92,
+     0.08
+    ],
+    "ao": [
+     1.0,
+     0.0
+    ]
+   },
+   "waterLabels": [],
+   "locatorLabels": []
   }
  ]
 }
