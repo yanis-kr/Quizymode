@@ -245,19 +245,19 @@
     "category": "exams",
     "navigationKeyword1": "anthropic",
     "navigationKeyword2": "ccar-f",
-    "question": "A developer has a personal `code-reviewer` subagent in `~/.claude/agents/`. A repository contains a checked-in subagent with the same name in `.claude/agents/`. When the developer starts Claude Code in that repository, the team's review instructions are used instead of the personal ones.\n\nNo organization-managed or session-level definition overrides either agent. The developer wants to invoke the personal reviewer without modifying the shared project definition.\n\nWhat should the developer do?",
-    "correctAnswer": "Give the personal subagent a unique frontmatter name and invoke that name in a new session",
+    "question": "A project subagent and a user subagent share a name. Which one does Claude Code use?",
+    "correctAnswer": "The project subagent",
     "incorrectAnswers": [
-      "Update the modification timestamp of the personal subagent and restart Claude Code",
-      "Rename the personal agent's Markdown file while keeping its existing frontmatter name",
-      "Add instructions to the user's CLAUDE.md asking Claude to prefer the personal definition when names match"
+      "The user subagent",
+      "The most recently edited one",
+      "Neither, startup fails"
     ],
-    "explanation": "Project subagent definitions take precedence over user definitions when their names match. Giving the personal subagent a distinct frontmatter name avoids the conflict; renaming only the Markdown file does not change the agent's identity.",
+    "explanation": "Claude Code uses the definition from the higher-priority location, and .claude/agents/ ranks above ~/.claude/agents/. The user-level file therefore loses even though it is available in every project.",
     "keywords": [
       "anthropic-ccar-f",
       "agentic-architecture"
     ],
-    "source": "https://code.claude.com/docs/en/sub-agents#choose-the-subagent-scope"
+    "source": "https://code.claude.com/docs/en/sub-agents"
   },
   {
     "itemId": "be81edea-fbad-4ea7-a79b-48b17cba3e4d",
