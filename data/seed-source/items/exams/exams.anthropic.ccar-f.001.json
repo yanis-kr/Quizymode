@@ -765,19 +765,19 @@
     "category": "exams",
     "navigationKeyword1": "anthropic",
     "navigationKeyword2": "ccar-f",
-    "question": "In a structured-output JSON schema, what must additionalProperties be set to on objects?",
-    "correctAnswer": "false",
+    "question": "A service extracts a product's `sku`, `name` and `category` from a supplier document. Its downstream importer expects a JSON object containing all three string fields and rejects any unexpected fields.\n\nThe developer is writing the JSON Schema submitted directly to the Claude Messages API using structured outputs, without an SDK schema transformation.\n\nWhich schema design meets the importer's requirements?",
+    "correctAnswer": "Declare all three fields in `properties`, mark them as required, and set `additionalProperties` to `false`",
     "incorrectAnswers": [
-      "true",
-      "An empty object",
-      "It must be omitted"
+      "Declare all three fields in `properties`, mark them as required, and set `additionalProperties` to `true`",
+      "Leave `properties` empty, set `additionalProperties` to `false`, and describe the expected fields in the prompt",
+      "Declare all three fields in `properties`, leave them optional, and set `additionalProperties` to `false`"
     ],
-    "explanation": "Structured outputs do not support additionalProperties set to anything other than false, and the documented schema preparation adds additionalProperties: false to every object. Omitting it is therefore not the rule for a schema you write yourself, even though SDK helpers can add it for you.",
+    "explanation": "Declaring the fields and marking them as required ensures that all three must appear in a schema-compliant response, while `additionalProperties: false` prevents extra keys. Allowing additional properties is unsupported in Claude's structured-output schemas, and leaving the fields optional would permit missing values.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
     ],
-    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#objects-with-arbitrary-keys"
   },
   {
     "itemId": "faf3acbc-6b8b-4600-94ed-d5c33d9e5827",
@@ -825,19 +825,19 @@
     "category": "exams",
     "navigationKeyword1": "anthropic",
     "navigationKeyword2": "ccar-f",
-    "question": "What does tool_choice set to any tell Claude?",
-    "correctAnswer": "It must call some tool, of its choosing",
+    "question": "A customer support application provides three read-only client tools: `lookup_order`, `lookup_shipment` and `lookup_return`.\n\nFor the next model response, the application requires Claude to request at least one tool call instead of returning only a text answer. The user's request determines which tool is appropriate, so the application must leave that choice to Claude.\n\nThe selected model and request configuration support forced tool use.\n\nWhich `tool_choice` configuration should the application send?",
+    "correctAnswer": "`{\"type\": \"any\"}`",
     "incorrectAnswers": [
-      "It may answer without calling a tool",
-      "It must call one tool you name",
-      "It may not call any of the tools"
+      "`{\"type\": \"auto\"}`",
+      "`{\"type\": \"tool\", \"name\": \"lookup_order\"}`",
+      "`{\"type\": \"none\"}`"
     ],
-    "explanation": "On models that support forced tool use, any requires Claude to call one of the provided tools while leaving the choice to Claude; newer models such as Claude Opus 5.5 and Claude Sonnet 5.5 reject any and tool with a 400 error. Requiring one named tool is the separate tool type, not any.",
+    "explanation": "On a supported model and request configuration, `any` requires a tool call while allowing Claude to select from the available tools. `auto` permits a text-only response, while `tool` forces a specific named tool.",
     "keywords": [
       "anthropic-ccar-f",
       "prompt-engineering"
     ],
-    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use"
   },
   {
     "itemId": "ef7499f9-e81a-4af0-b5f9-a837c3e8b227",

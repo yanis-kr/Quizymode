@@ -614,17 +614,26 @@
   },
   {
    "itemId": "0757dbaa-8794-4897-aacd-c185a945e081",
-   "questionType": "definition",
+   "questionType": "scenario",
    "domain": "prompt-engineering",
-   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+   "sourceUrl": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#objects-with-arbitrary-keys",
    "sourceStatus": 200,
-   "checkedOn": "2026-11-28",
-   "contentHash": "39dadb1ab6356987586f1d5d6b14e2f43e691beb4bc70a55c835b63d2acd2e84",
-   "reviewerAnswer": "false",
+   "checkedOn": "2026-12-12",
+   "contentHash": "7a2735d1b4692a181ebe63204ac72f31701e6b6d040cdf8b01d8dbb4e132fb92",
+   "reviewerAnswer": "Declare all three fields in `properties`, mark them as required, and set `additionalProperties` to `false`",
    "explanationCheck": "pass",
    "resolution": "",
-   "explanationReason": "Schema limitations require additionalProperties false on objects and SDK transformation adds it, so omission is not the rule for hand-written schemas.",
-   "strongestDistractor": "It must be omitted"
+   "explanationReason": "Structured outputs require additionalProperties false on every object and only listed required fields are guaranteed, so declaring all three as required meets the importer; leaving them optional allows missing fields.",
+   "strongestDistractor": "Declare all three fields in `properties`, leave them optional, and set `additionalProperties` to `false`",
+   "correction": {
+    "fields": [
+     "question",
+     "correctAnswer",
+     "incorrectAnswers"
+    ],
+    "error": "Not a factual error. Rated 2 of 5 on production; the original asked for a single recalled value with implausible distractors. Rewritten as a schema design decision (#990); the answer concept is unchanged.",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+   }
   },
   {
    "itemId": "faf3acbc-6b8b-4600-94ed-d5c33d9e5827",
@@ -656,17 +665,26 @@
   },
   {
    "itemId": "07d2194b-e149-46bf-ba5b-fb54a21a7121",
-   "questionType": "definition",
+   "questionType": "scenario",
    "domain": "prompt-engineering",
-   "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+   "sourceUrl": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use",
    "sourceStatus": 200,
-   "checkedOn": "2026-11-28",
-   "contentHash": "54f7514567bcb489fb519c96ac0970ded436084e26710a1f08eb68c6af0b9cb5",
-   "reviewerAnswer": "It must call some tool, of its choosing",
+   "checkedOn": "2026-12-12",
+   "contentHash": "16af7305df7248c815b2e26fbe688f57a9adcaf205a7fc79e80c20a3808a6818",
+   "reviewerAnswer": "`{\"type\": \"any\"}`",
    "explanationCheck": "pass",
    "resolution": "",
-   "explanationReason": "any means one of the tools of Claude's choosing while type tool names one, and the 400 rejection on Opus 5.5 and Sonnet 5.5 is disclosed and confirmed.",
-   "strongestDistractor": "It must call one tool you name"
+   "explanationReason": "any requires a tool call and leaves the choice to Claude, while auto allows a text-only reply and tool forces one named tool.",
+   "strongestDistractor": "`{\"type\": \"auto\"}`",
+   "correction": {
+    "fields": [
+     "question",
+     "correctAnswer",
+     "incorrectAnswers"
+    ],
+    "error": "Rated 2 of 5 on production; the original stem omitted that forced tool use is not supported by every model and configuration. Rewritten with that condition and as an applied decision (#990); the answer concept is unchanged.",
+    "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+   }
   },
   {
    "itemId": "ef7499f9-e81a-4af0-b5f9-a837c3e8b227",
