@@ -1,0 +1,1576 @@
+{
+ "schema": 1,
+ "pilot": [
+  "ch",
+  "lv",
+  "us",
+  "ru",
+  "fr",
+  "cl",
+  "gm",
+  "ls",
+  "bt",
+  "va",
+  "mc",
+  "sg",
+  "id",
+  "mv",
+  "fj",
+  "ki",
+  "jp",
+  "jm",
+  "ps",
+  "nz"
+ ],
+ "countries": {
+  "ch": {
+   "distractors": [
+    "si",
+    "sk",
+    "cz"
+   ]
+  },
+  "lv": {
+   "distractors": [
+    "lt",
+    "ee",
+    "by"
+   ]
+  },
+  "us": {
+   "distractors": [
+    "ca",
+    "br",
+    "cn"
+   ],
+   "focus": [
+    -126,
+    24,
+    -66,
+    50
+   ]
+  },
+  "ru": {
+   "distractors": [
+    "ca",
+    "kz",
+    "cn"
+   ],
+   "labels_exclude": [
+    "pl",
+    "sa",
+    "us",
+    "ly",
+    "in",
+    "ir"
+   ],
+   "max_labels": 1
+  },
+  "fr": {
+   "distractors": [
+    "es",
+    "de",
+    "it"
+   ],
+   "focus": [
+    -6,
+    41,
+    10,
+    52
+   ],
+   "labels_exclude": [
+    "pt",
+    "pl",
+    "hu"
+   ]
+  },
+  "cl": {
+   "distractors": [
+    "ar",
+    "pe",
+    "ec"
+   ],
+   "labels_exclude": [
+    "py",
+    "uy"
+   ]
+  },
+  "gm": {
+   "distractors": [
+    "bj",
+    "tg",
+    "gw"
+   ]
+  },
+  "ls": {
+   "distractors": [
+    "sz",
+    "bw",
+    "mw"
+   ]
+  },
+  "bt": {
+   "distractors": [
+    "np",
+    "la",
+    "mn"
+   ]
+  },
+  "va": {
+   "distractors": [
+    "sm",
+    "mc",
+    "li"
+   ],
+   "inset_km": 160
+  },
+  "mc": {
+   "distractors": [
+    "sm",
+    "va",
+    "ad"
+   ]
+  },
+  "sg": {
+   "distractors": [
+    "bn",
+    "tl",
+    "lk"
+   ]
+  },
+  "id": {
+   "distractors": [
+    "ph",
+    "my",
+    "pg"
+   ],
+   "labels_exclude": [
+    "in"
+   ]
+  },
+  "mv": {
+   "distractors": [
+    "sc",
+    "mu",
+    "km"
+   ]
+  },
+  "fj": {
+   "distractors": [
+    "ws",
+    "to",
+    "vu"
+   ],
+   "water": [
+    {
+     "text": "Pacific Ocean",
+     "at": [
+      720,
+      120
+     ]
+    }
+   ],
+   "locator": {
+    "km": 11000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "ki": {
+   "distractors": [
+    "tv",
+    "mh",
+    "fm"
+   ],
+   "cluster_km": 3000,
+   "marker": "ring",
+   "rings": 450,
+   "water": [
+    {
+     "text": "Pacific Ocean",
+     "at": [
+      720,
+      90
+     ]
+    }
+   ],
+   "locator": {
+    "km": 14000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "jp": {
+   "distractors": [
+    "ph",
+    "kr",
+    "id"
+   ],
+   "labels_exclude": [
+    "mn"
+   ]
+  },
+  "jm": {
+   "distractors": [
+    "ht",
+    "bs",
+    "tt"
+   ]
+  },
+  "ps": {
+   "distractors": [
+    "il",
+    "lb",
+    "jo"
+   ],
+   "marker": "inside",
+   "min_width_km": 800
+  },
+  "nz": {
+   "distractors": [
+    "au",
+    "jp",
+    "pg"
+   ],
+   "focus": [
+    165,
+    -48,
+    180,
+    -34
+   ]
+  },
+  "bi": {
+   "distractors": [
+    "rw",
+    "ug",
+    "mw"
+   ]
+  },
+  "km": {
+   "distractors": [
+    "mu",
+    "sc",
+    "mv"
+   ]
+  },
+  "dj": {
+   "distractors": [
+    "er",
+    "so",
+    "ye"
+   ]
+  },
+  "er": {
+   "distractors": [
+    "dj",
+    "so",
+    "sd"
+   ]
+  },
+  "et": {
+   "distractors": [
+    "sd",
+    "so",
+    "ke"
+   ]
+  },
+  "ke": {
+   "distractors": [
+    "tz",
+    "et",
+    "ug"
+   ]
+  },
+  "mg": {
+   "distractors": [
+    "mz",
+    "lk",
+    "tz"
+   ]
+  },
+  "mw": {
+   "distractors": [
+    "zm",
+    "mz",
+    "rw"
+   ]
+  },
+  "mu": {
+   "distractors": [
+    "sc",
+    "km",
+    "mv"
+   ],
+   "locator": {
+    "km": 9000,
+    "corner": 3,
+    "labels": [
+     "mg"
+    ]
+   }
+  },
+  "mz": {
+   "distractors": [
+    "tz",
+    "ao",
+    "mg"
+   ]
+  },
+  "rw": {
+   "distractors": [
+    "bi",
+    "ug",
+    "ls"
+   ]
+  },
+  "sc": {
+   "distractors": [
+    "mu",
+    "km",
+    "mv"
+   ],
+   "locator": {
+    "km": 9000,
+    "corner": 3,
+    "labels": [
+     "mg"
+    ]
+   },
+   "width_km": 2200
+  },
+  "so": {
+   "distractors": [
+    "et",
+    "er",
+    "ke"
+   ]
+  },
+  "ss": {
+   "distractors": [
+    "sd",
+    "cf",
+    "ug"
+   ]
+  },
+  "tz": {
+   "distractors": [
+    "ke",
+    "mz",
+    "zm"
+   ]
+  },
+  "ug": {
+   "distractors": [
+    "rw",
+    "ke",
+    "ss"
+   ]
+  },
+  "zm": {
+   "distractors": [
+    "zw",
+    "ao",
+    "mw"
+   ]
+  },
+  "zw": {
+   "distractors": [
+    "zm",
+    "bw",
+    "mz"
+   ]
+  },
+  "ao": {
+   "distractors": [
+    "na",
+    "cd",
+    "mz"
+   ]
+  },
+  "cm": {
+   "distractors": [
+    "ng",
+    "cf",
+    "ga"
+   ]
+  },
+  "cf": {
+   "distractors": [
+    "td",
+    "ss",
+    "cm"
+   ]
+  },
+  "td": {
+   "distractors": [
+    "ne",
+    "sd",
+    "ml"
+   ]
+  },
+  "cg": {
+   "distractors": [
+    "cd",
+    "ga",
+    "cm"
+   ]
+  },
+  "cd": {
+   "distractors": [
+    "cg",
+    "ao",
+    "sd"
+   ]
+  },
+  "gq": {
+   "distractors": [
+    "ga",
+    "cm",
+    "gw"
+   ]
+  },
+  "ga": {
+   "distractors": [
+    "cg",
+    "gq",
+    "cm"
+   ]
+  },
+  "st": {
+   "distractors": [
+    "cv",
+    "km",
+    "gq"
+   ]
+  },
+  "dz": {
+   "distractors": [
+    "ly",
+    "ma",
+    "sd"
+   ]
+  },
+  "eg": {
+   "distractors": [
+    "ly",
+    "sd",
+    "sa"
+   ]
+  },
+  "ly": {
+   "distractors": [
+    "dz",
+    "eg",
+    "sd"
+   ]
+  },
+  "ma": {
+   "distractors": [
+    "dz",
+    "tn",
+    "mr"
+   ]
+  },
+  "sd": {
+   "distractors": [
+    "ss",
+    "td",
+    "eg"
+   ]
+  },
+  "tn": {
+   "distractors": [
+    "ma",
+    "dz",
+    "lb"
+   ]
+  },
+  "bw": {
+   "distractors": [
+    "na",
+    "zw",
+    "za"
+   ]
+  },
+  "sz": {
+   "distractors": [
+    "ls",
+    "rw",
+    "bi"
+   ]
+  },
+  "na": {
+   "distractors": [
+    "bw",
+    "ao",
+    "za"
+   ]
+  },
+  "za": {
+   "distractors": [
+    "na",
+    "mz",
+    "bw"
+   ]
+  },
+  "bj": {
+   "distractors": [
+    "tg",
+    "gh",
+    "ng"
+   ]
+  },
+  "bf": {
+   "distractors": [
+    "ml",
+    "ne",
+    "gh"
+   ]
+  },
+  "cv": {
+   "distractors": [
+    "st",
+    "km",
+    "mu"
+   ],
+   "locator": {
+    "km": 8000,
+    "corner": 3,
+    "labels": [
+     "sn"
+    ]
+   }
+  },
+  "ci": {
+   "distractors": [
+    "gh",
+    "lr",
+    "gn"
+   ]
+  },
+  "gh": {
+   "distractors": [
+    "ci",
+    "tg",
+    "bj"
+   ]
+  },
+  "gn": {
+   "distractors": [
+    "sl",
+    "sn",
+    "ci"
+   ]
+  },
+  "gw": {
+   "distractors": [
+    "gm",
+    "gn",
+    "sl"
+   ]
+  },
+  "lr": {
+   "distractors": [
+    "sl",
+    "ci",
+    "gn"
+   ]
+  },
+  "ml": {
+   "distractors": [
+    "ne",
+    "td",
+    "mr"
+   ]
+  },
+  "mr": {
+   "distractors": [
+    "ml",
+    "ma",
+    "sn"
+   ]
+  },
+  "ne": {
+   "distractors": [
+    "ml",
+    "td",
+    "ng"
+   ]
+  },
+  "ng": {
+   "distractors": [
+    "cm",
+    "ne",
+    "gh"
+   ]
+  },
+  "sn": {
+   "distractors": [
+    "mr",
+    "gm",
+    "gn"
+   ]
+  },
+  "sl": {
+   "distractors": [
+    "lr",
+    "gn",
+    "gw"
+   ]
+  },
+  "tg": {
+   "distractors": [
+    "bj",
+    "gh",
+    "gm"
+   ]
+  },
+  "kz": {
+   "distractors": [
+    "mn",
+    "uz",
+    "tm"
+   ]
+  },
+  "kg": {
+   "distractors": [
+    "tj",
+    "uz",
+    "tm"
+   ]
+  },
+  "tj": {
+   "distractors": [
+    "kg",
+    "af",
+    "tm"
+   ]
+  },
+  "tm": {
+   "distractors": [
+    "uz",
+    "kz",
+    "af"
+   ]
+  },
+  "uz": {
+   "distractors": [
+    "tm",
+    "kz",
+    "kg"
+   ]
+  },
+  "cn": {
+   "distractors": [
+    "in",
+    "mn",
+    "kz"
+   ]
+  },
+  "mn": {
+   "distractors": [
+    "kz",
+    "cn",
+    "uz"
+   ]
+  },
+  "kp": {
+   "distractors": [
+    "kr",
+    "jp",
+    "vn"
+   ]
+  },
+  "kr": {
+   "distractors": [
+    "kp",
+    "jp",
+    "cn"
+   ]
+  },
+  "bn": {
+   "distractors": [
+    "tl",
+    "sg",
+    "kh"
+   ]
+  },
+  "kh": {
+   "distractors": [
+    "la",
+    "th",
+    "vn"
+   ]
+  },
+  "la": {
+   "distractors": [
+    "kh",
+    "vn",
+    "th"
+   ]
+  },
+  "my": {
+   "distractors": [
+    "id",
+    "th",
+    "ph"
+   ]
+  },
+  "mm": {
+   "distractors": [
+    "th",
+    "bd",
+    "la"
+   ]
+  },
+  "ph": {
+   "distractors": [
+    "id",
+    "jp",
+    "my"
+   ]
+  },
+  "th": {
+   "distractors": [
+    "mm",
+    "vn",
+    "kh"
+   ]
+  },
+  "tl": {
+   "distractors": [
+    "bn",
+    "pg",
+    "lk"
+   ]
+  },
+  "vn": {
+   "distractors": [
+    "la",
+    "th",
+    "kh"
+   ]
+  },
+  "af": {
+   "distractors": [
+    "pk",
+    "ir",
+    "tj"
+   ]
+  },
+  "bd": {
+   "distractors": [
+    "mm",
+    "np",
+    "kh"
+   ],
+   "water_exclude": [
+    "Bay of Bengal"
+   ]
+  },
+  "in": {
+   "distractors": [
+    "pk",
+    "ir",
+    "cn"
+   ],
+   "labels_exclude": [
+    "om"
+   ]
+  },
+  "ir": {
+   "distractors": [
+    "iq",
+    "af",
+    "pk"
+   ]
+  },
+  "np": {
+   "distractors": [
+    "bt",
+    "bd",
+    "kg"
+   ]
+  },
+  "pk": {
+   "distractors": [
+    "af",
+    "in",
+    "ir"
+   ]
+  },
+  "lk": {
+   "distractors": [
+    "mv",
+    "tl",
+    "mg"
+   ]
+  },
+  "am": {
+   "distractors": [
+    "ge",
+    "az",
+    "md"
+   ]
+  },
+  "az": {
+   "distractors": [
+    "am",
+    "ge",
+    "tm"
+   ]
+  },
+  "bh": {
+   "distractors": [
+    "qa",
+    "sg",
+    "kw"
+   ],
+   "marker": "inset"
+  },
+  "ge": {
+   "distractors": [
+    "am",
+    "az",
+    "bg"
+   ]
+  },
+  "iq": {
+   "distractors": [
+    "sy",
+    "ir",
+    "jo"
+   ]
+  },
+  "il": {
+   "distractors": [
+    "lb",
+    "jo",
+    "ps"
+   ]
+  },
+  "jo": {
+   "distractors": [
+    "sy",
+    "iq",
+    "il"
+   ]
+  },
+  "kw": {
+   "distractors": [
+    "qa",
+    "bh",
+    "lb"
+   ]
+  },
+  "lb": {
+   "distractors": [
+    "il",
+    "jo",
+    "cy"
+   ]
+  },
+  "om": {
+   "distractors": [
+    "ye",
+    "ae",
+    "sa"
+   ]
+  },
+  "qa": {
+   "distractors": [
+    "kw",
+    "bh",
+    "ae"
+   ]
+  },
+  "sa": {
+   "distractors": [
+    "ir",
+    "ye",
+    "eg"
+   ]
+  },
+  "sy": {
+   "distractors": [
+    "iq",
+    "jo",
+    "tr"
+   ]
+  },
+  "tr": {
+   "distractors": [
+    "ir",
+    "gr",
+    "sy"
+   ]
+  },
+  "ae": {
+   "distractors": [
+    "om",
+    "qa",
+    "kw"
+   ]
+  },
+  "ye": {
+   "distractors": [
+    "om",
+    "sa",
+    "so"
+   ]
+  },
+  "cy": {
+   "distractors": [
+    "lb",
+    "mt",
+    "il"
+   ]
+  },
+  "by": {
+   "distractors": [
+    "ua",
+    "lt",
+    "pl"
+   ]
+  },
+  "bg": {
+   "distractors": [
+    "ro",
+    "rs",
+    "gr"
+   ]
+  },
+  "cz": {
+   "distractors": [
+    "sk",
+    "at",
+    "hu"
+   ]
+  },
+  "hu": {
+   "distractors": [
+    "ro",
+    "sk",
+    "rs"
+   ]
+  },
+  "md": {
+   "distractors": [
+    "am",
+    "ro",
+    "lt"
+   ]
+  },
+  "pl": {
+   "distractors": [
+    "by",
+    "de",
+    "cz"
+   ]
+  },
+  "ro": {
+   "distractors": [
+    "bg",
+    "hu",
+    "ua"
+   ]
+  },
+  "sk": {
+   "distractors": [
+    "cz",
+    "si",
+    "hu"
+   ]
+  },
+  "ua": {
+   "distractors": [
+    "by",
+    "pl",
+    "ro"
+   ]
+  },
+  "dk": {
+   "distractors": [
+    "nl",
+    "ee",
+    "ie"
+   ]
+  },
+  "ee": {
+   "distractors": [
+    "lv",
+    "lt",
+    "fi"
+   ]
+  },
+  "fi": {
+   "distractors": [
+    "se",
+    "no",
+    "ee"
+   ]
+  },
+  "is": {
+   "distractors": [
+    "ie",
+    "no",
+    "dk"
+   ]
+  },
+  "ie": {
+   "distractors": [
+    "is",
+    "gb",
+    "dk"
+   ]
+  },
+  "lt": {
+   "distractors": [
+    "lv",
+    "ee",
+    "by"
+   ]
+  },
+  "no": {
+   "distractors": [
+    "se",
+    "fi",
+    "is"
+   ]
+  },
+  "se": {
+   "distractors": [
+    "no",
+    "fi",
+    "ee"
+   ]
+  },
+  "gb": {
+   "distractors": [
+    "ie",
+    "is",
+    "dk"
+   ]
+  },
+  "al": {
+   "distractors": [
+    "me",
+    "mk",
+    "ba"
+   ]
+  },
+  "ad": {
+   "distractors": [
+    "li",
+    "sm",
+    "lu"
+   ]
+  },
+  "ba": {
+   "distractors": [
+    "rs",
+    "hr",
+    "me"
+   ]
+  },
+  "hr": {
+   "distractors": [
+    "si",
+    "ba",
+    "al"
+   ]
+  },
+  "gr": {
+   "distractors": [
+    "al",
+    "tr",
+    "bg"
+   ]
+  },
+  "it": {
+   "distractors": [
+    "gr",
+    "es",
+    "hr"
+   ]
+  },
+  "mt": {
+   "distractors": [
+    "cy",
+    "sg",
+    "bh"
+   ]
+  },
+  "me": {
+   "distractors": [
+    "al",
+    "ba",
+    "mk"
+   ]
+  },
+  "mk": {
+   "distractors": [
+    "al",
+    "me",
+    "md"
+   ]
+  },
+  "pt": {
+   "distractors": [
+    "es",
+    "ie",
+    "ma"
+   ]
+  },
+  "sm": {
+   "distractors": [
+    "va",
+    "ad",
+    "li"
+   ]
+  },
+  "rs": {
+   "distractors": [
+    "ba",
+    "ro",
+    "bg"
+   ]
+  },
+  "si": {
+   "distractors": [
+    "hr",
+    "sk",
+    "ba"
+   ]
+  },
+  "es": {
+   "distractors": [
+    "pt",
+    "fr",
+    "it"
+   ]
+  },
+  "at": {
+   "distractors": [
+    "ch",
+    "cz",
+    "hu"
+   ]
+  },
+  "be": {
+   "distractors": [
+    "nl",
+    "lu",
+    "ch"
+   ]
+  },
+  "de": {
+   "distractors": [
+    "pl",
+    "fr",
+    "cz"
+   ]
+  },
+  "li": {
+   "distractors": [
+    "ad",
+    "sm",
+    "lu"
+   ]
+  },
+  "lu": {
+   "distractors": [
+    "be",
+    "li",
+    "nl"
+   ],
+   "marker": "inset"
+  },
+  "nl": {
+   "distractors": [
+    "be",
+    "dk",
+    "ch"
+   ]
+  },
+  "ag": {
+   "distractors": [
+    "kn",
+    "bb",
+    "dm"
+   ],
+   "marker": "inset"
+  },
+  "bs": {
+   "distractors": [
+    "cu",
+    "tt",
+    "jm"
+   ]
+  },
+  "bb": {
+   "distractors": [
+    "ag",
+    "lc",
+    "gd"
+   ]
+  },
+  "cu": {
+   "distractors": [
+    "do",
+    "ht",
+    "bs"
+   ]
+  },
+  "dm": {
+   "distractors": [
+    "lc",
+    "gd",
+    "ag"
+   ]
+  },
+  "do": {
+   "distractors": [
+    "ht",
+    "cu",
+    "jm"
+   ]
+  },
+  "gd": {
+   "distractors": [
+    "vc",
+    "bb",
+    "lc"
+   ]
+  },
+  "ht": {
+   "distractors": [
+    "do",
+    "jm",
+    "cu"
+   ]
+  },
+  "kn": {
+   "distractors": [
+    "ag",
+    "dm",
+    "vc"
+   ]
+  },
+  "lc": {
+   "distractors": [
+    "vc",
+    "dm",
+    "bb"
+   ]
+  },
+  "vc": {
+   "distractors": [
+    "gd",
+    "lc",
+    "kn"
+   ]
+  },
+  "tt": {
+   "distractors": [
+    "bb",
+    "jm",
+    "bs"
+   ],
+   "marker": "inside"
+  },
+  "bz": {
+   "distractors": [
+    "gt",
+    "sv",
+    "hn"
+   ],
+   "question_at": [
+    640,
+    330
+   ]
+  },
+  "cr": {
+   "distractors": [
+    "pa",
+    "ni",
+    "hn"
+   ]
+  },
+  "sv": {
+   "distractors": [
+    "bz",
+    "gt",
+    "cr"
+   ]
+  },
+  "gt": {
+   "distractors": [
+    "hn",
+    "bz",
+    "mx"
+   ]
+  },
+  "hn": {
+   "distractors": [
+    "ni",
+    "gt",
+    "cr"
+   ]
+  },
+  "mx": {
+   "distractors": [
+    "gt",
+    "co",
+    "pe"
+   ]
+  },
+  "ni": {
+   "distractors": [
+    "hn",
+    "cr",
+    "gt"
+   ]
+  },
+  "pa": {
+   "distractors": [
+    "cr",
+    "ni",
+    "co"
+   ]
+  },
+  "ca": {
+   "distractors": [
+    "us",
+    "ru",
+    "br"
+   ]
+  },
+  "au": {
+   "distractors": [
+    "br",
+    "id",
+    "za"
+   ]
+  },
+  "pg": {
+   "distractors": [
+    "id",
+    "sb",
+    "tl"
+   ]
+  },
+  "sb": {
+   "distractors": [
+    "vu",
+    "fj",
+    "pg"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   },
+   "rings": 110
+  },
+  "vu": {
+   "distractors": [
+    "sb",
+    "fj",
+    "ws"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "mh": {
+   "distractors": [
+    "fm",
+    "ki",
+    "tv"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "fm": {
+   "distractors": [
+    "mh",
+    "pw",
+    "ki"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "nr": {
+   "distractors": [
+    "tv",
+    "pw",
+    "sg"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "pw": {
+   "distractors": [
+    "fm",
+    "mh",
+    "nr"
+   ],
+   "locator": {
+    "km": 9000,
+    "corner": 3,
+    "labels": []
+   }
+  },
+  "ws": {
+   "distractors": [
+    "to",
+    "vu",
+    "tv"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "to": {
+   "distractors": [
+    "ws",
+    "fj",
+    "vu"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "tv": {
+   "distractors": [
+    "nr",
+    "ki",
+    "mh"
+   ],
+   "locator": {
+    "km": 13000,
+    "corner": 3,
+    "labels": [
+     "au"
+    ]
+   }
+  },
+  "ar": {
+   "distractors": [
+    "cl",
+    "uy",
+    "br"
+   ]
+  },
+  "bo": {
+   "distractors": [
+    "py",
+    "pe",
+    "ec"
+   ]
+  },
+  "br": {
+   "distractors": [
+    "ar",
+    "co",
+    "pe"
+   ]
+  },
+  "co": {
+   "distractors": [
+    "ve",
+    "pe",
+    "ec"
+   ]
+  },
+  "ec": {
+   "distractors": [
+    "pe",
+    "co",
+    "uy"
+   ]
+  },
+  "gy": {
+   "distractors": [
+    "sr",
+    "ve",
+    "bz"
+   ],
+   "labels_exclude": [
+    "fr"
+   ]
+  },
+  "py": {
+   "distractors": [
+    "bo",
+    "uy",
+    "ec"
+   ]
+  },
+  "pe": {
+   "distractors": [
+    "ec",
+    "bo",
+    "co"
+   ]
+  },
+  "sr": {
+   "distractors": [
+    "gy",
+    "py",
+    "uy"
+   ],
+   "labels_exclude": [
+    "fr"
+   ]
+  },
+  "uy": {
+   "distractors": [
+    "py",
+    "sr",
+    "ar"
+   ]
+  },
+  "ve": {
+   "distractors": [
+    "co",
+    "gy",
+    "pe"
+   ]
+  }
+ }
+}

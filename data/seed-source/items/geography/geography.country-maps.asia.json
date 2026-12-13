@@ -1,0 +1,1134 @@
+[
+  {
+    "itemId": "45a13bb3-7807-5627-b9fc-25feef9e108b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Afghanistan",
+    "incorrectAnswers": [
+      "Pakistan",
+      "Iran",
+      "Tajikistan"
+    ],
+    "explanation": "Afghanistan is a mountainous landlocked country where Central and South Asia meet. The Hindu Kush runs across it.",
+    "keywords": [
+      "asia",
+      "southern-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Afghanistan",
+    "questionImage": {
+      "key": "curated:country-maps/ef666adca9fc",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Turkmenistan, India, Kyrgyzstan."
+    }
+  },
+  {
+    "itemId": "e5e8e0f2-7f8c-5b2c-bed3-642b4572214e",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Armenia",
+    "incorrectAnswers": [
+      "Georgia",
+      "Azerbaijan",
+      "Moldova"
+    ],
+    "explanation": "Armenia is a small mountainous landlocked country in the South Caucasus, between Georgia, Azerbaijan, Iran and T\u00fcrkiye.",
+    "keywords": [
+      "asia",
+      "western-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Armenia",
+    "questionImage": {
+      "key": "curated:country-maps/f074ce21bf24",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: T\u00fcrkiye, Iran, Russia, Iraq. Waters labelled: Caspian Sea, Black Sea."
+    }
+  },
+  {
+    "itemId": "54a42f12-48aa-5c47-a55e-6e05408731c3",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Azerbaijan",
+    "incorrectAnswers": [
+      "Armenia",
+      "Georgia",
+      "Turkmenistan"
+    ],
+    "explanation": "Azerbaijan lies on the western shore of the Caspian Sea in the South Caucasus. Its Nakhchivan exclave is separated from the rest of the country by Armenia.",
+    "keywords": [
+      "asia",
+      "western-asia",
+      "landlocked",
+      "transcontinental"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Azerbaijan",
+    "questionImage": {
+      "key": "curated:country-maps/9ded3ee6cf15",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Iran, T\u00fcrkiye, Russia, Kazakhstan. Waters labelled: Caspian Sea."
+    }
+  },
+  {
+    "itemId": "bb055147-9206-5808-85cd-6a9bf843f946",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Bahrain",
+    "incorrectAnswers": [
+      "Qatar",
+      "Singapore",
+      "Kuwait"
+    ],
+    "explanation": "Bahrain is a small island country in the Persian Gulf, between Saudi Arabia and Qatar.",
+    "keywords": [
+      "asia",
+      "western-asia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Bahrain",
+    "questionImage": {
+      "key": "curated:country-maps/9e121ef4385a",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Saudi Arabia, Iran, United Arab Emirates, Oman. Waters labelled: Persian Gulf."
+    }
+  },
+  {
+    "itemId": "7a928d40-f95e-59dd-9df2-9e985e23c438",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Bangladesh",
+    "incorrectAnswers": [
+      "Myanmar",
+      "Nepal",
+      "Cambodia"
+    ],
+    "explanation": "Bangladesh lies on the Bay of Bengal, mostly on the delta of the Ganges and Brahmaputra rivers. India surrounds it on three sides.",
+    "keywords": [
+      "asia",
+      "southern-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Bangladesh",
+    "questionImage": {
+      "key": "curated:country-maps/536d94ff5e70",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: India, China, Bhutan."
+    }
+  },
+  {
+    "itemId": "af248a4f-42a7-5722-8d65-512bcd775297",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Bhutan",
+    "incorrectAnswers": [
+      "Nepal",
+      "Laos",
+      "Mongolia"
+    ],
+    "explanation": "Bhutan is a small landlocked country in the eastern Himalayas, between China and India.",
+    "keywords": [
+      "asia",
+      "southern-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Bhutan",
+    "questionImage": {
+      "key": "curated:country-maps/2019648cdea0",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, India, Myanmar, Bangladesh."
+    }
+  },
+  {
+    "itemId": "cfa99fa9-4d9e-5321-867c-f8d09e7b857c",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Brunei",
+    "incorrectAnswers": [
+      "Timor-Leste",
+      "Singapore",
+      "Cambodia"
+    ],
+    "explanation": "Brunei is a small country on the north coast of Borneo, surrounded on land by Malaysia.",
+    "keywords": [
+      "asia",
+      "southeast-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Brunei",
+    "questionImage": {
+      "key": "curated:country-maps/50d6ee3d42b4",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Malaysia, Indonesia. Waters labelled: South China Sea, Celebes Sea."
+    }
+  },
+  {
+    "itemId": "fd4cd4ad-f777-559b-a61f-f17e9c8643b6",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Cambodia",
+    "incorrectAnswers": [
+      "Laos",
+      "Thailand",
+      "Vietnam"
+    ],
+    "explanation": "Cambodia is in mainland Southeast Asia between Thailand, Laos and Vietnam, with a coast on the Gulf of Thailand.",
+    "keywords": [
+      "asia",
+      "southeast-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Cambodia",
+    "questionImage": {
+      "key": "curated:country-maps/77c94197e784",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: South China Sea."
+    }
+  },
+  {
+    "itemId": "e62f69cb-eb4f-5933-bad0-0cfe79eb5530",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "China",
+    "incorrectAnswers": [
+      "India",
+      "Mongolia",
+      "Kazakhstan"
+    ],
+    "explanation": "China is a vast East Asian country reaching from the Himalayas and Central Asian deserts to the Pacific coast.",
+    "keywords": [
+      "asia",
+      "eastern-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_China",
+    "questionImage": {
+      "key": "curated:country-maps/4df7a88b8626",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Russia. Waters labelled: Philippine Sea."
+    }
+  },
+  {
+    "itemId": "f7ee7ce9-3b8b-5017-908b-f33fc9439351",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Cyprus",
+    "incorrectAnswers": [
+      "Lebanon",
+      "Malta",
+      "Israel"
+    ],
+    "explanation": "Cyprus is a large island in the eastern Mediterranean, south of T\u00fcrkiye.",
+    "keywords": [
+      "asia",
+      "western-asia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Cyprus",
+    "questionImage": {
+      "key": "curated:country-maps/cc065c379427",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: T\u00fcrkiye, Syria, Jordan, Iraq. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "e8c104be-536f-567b-9280-e9ff54038a0e",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Georgia",
+    "incorrectAnswers": [
+      "Armenia",
+      "Azerbaijan",
+      "Bulgaria"
+    ],
+    "explanation": "Georgia is on the eastern shore of the Black Sea, just south of the Greater Caucasus mountains.",
+    "keywords": [
+      "asia",
+      "western-asia",
+      "transcontinental"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Georgia",
+    "questionImage": {
+      "key": "curated:country-maps/7af2a4a9bb96",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Russia, T\u00fcrkiye, Iran. Waters labelled: Caspian Sea, Black Sea."
+    }
+  },
+  {
+    "itemId": "f2d8051b-7d71-5ab1-bc41-4cc954d88f60",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "India",
+    "incorrectAnswers": [
+      "Pakistan",
+      "Iran",
+      "China"
+    ],
+    "explanation": "India forms a large peninsula in South Asia, reaching from the Himalayas into the Indian Ocean.",
+    "keywords": [
+      "asia",
+      "southern-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_India",
+    "questionImage": {
+      "key": "curated:country-maps/f17ba5ece81c",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Arabian Sea."
+    }
+  },
+  {
+    "itemId": "ced4d4b9-b3dc-5fbb-a620-de17aefcf71d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Indonesia",
+    "incorrectAnswers": [
+      "Philippines",
+      "Malaysia",
+      "Papua New Guinea"
+    ],
+    "explanation": "Indonesia is a long chain of thousands of islands between the Indian and Pacific Oceans, straddling the equator.",
+    "keywords": [
+      "asia",
+      "southeast-asia",
+      "island-countries",
+      "transcontinental"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Indonesia",
+    "questionImage": {
+      "key": "curated:country-maps/647071ff4782",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Australia. Waters labelled: Indian Ocean, Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "ac091501-d4a7-5391-87d5-84c2766b3a9c",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Iran",
+    "incorrectAnswers": [
+      "Iraq",
+      "Afghanistan",
+      "Pakistan"
+    ],
+    "explanation": "Iran is in Western Asia between the Caspian Sea and the Persian Gulf, and much of it is a high plateau.",
+    "keywords": [
+      "asia",
+      "southern-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Iran",
+    "questionImage": {
+      "key": "curated:country-maps/c4048317af19",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: T\u00fcrkiye, Turkmenistan, Saudi Arabia, India. Waters labelled: Arabian Sea."
+    }
+  },
+  {
+    "itemId": "bda3b724-62df-5653-81f0-33052d7b632f",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Iraq",
+    "incorrectAnswers": [
+      "Syria",
+      "Iran",
+      "Jordan"
+    ],
+    "explanation": "Iraq is centred on the Tigris and Euphrates rivers and has only a short coast on the Persian Gulf.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Iraq",
+    "questionImage": {
+      "key": "curated:country-maps/6e45ad5fcd25",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Saudi Arabia, T\u00fcrkiye, Egypt, Turkmenistan."
+    }
+  },
+  {
+    "itemId": "5811c15a-7ce9-5038-b0a8-ecf418d1253d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Israel",
+    "incorrectAnswers": [
+      "Lebanon",
+      "Jordan",
+      "Palestine"
+    ],
+    "explanation": "Israel is at the eastern end of the Mediterranean Sea, with a short coast on the Red Sea at its southern tip.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Israel",
+    "questionImage": {
+      "key": "curated:country-maps/c09734ec6baf",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Egypt, Syria, Saudi Arabia, Iraq. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "c190c3b0-a3ae-53b3-b27a-7c071a4a2a17",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Japan",
+    "incorrectAnswers": [
+      "Philippines",
+      "South Korea",
+      "Indonesia"
+    ],
+    "explanation": "Japan is an island chain off the east coast of Asia, across the sea from Korea and Russia.",
+    "keywords": [
+      "asia",
+      "eastern-asia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Japan",
+    "questionImage": {
+      "key": "curated:country-maps/0db58a259b33",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Russia. Waters labelled: Pacific Ocean, Philippine Sea."
+    }
+  },
+  {
+    "itemId": "c9e1a4c5-d1ac-5a87-8835-a281216fdb4d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Jordan",
+    "incorrectAnswers": [
+      "Syria",
+      "Iraq",
+      "Israel"
+    ],
+    "explanation": "Jordan is east of the Jordan River and the Dead Sea, with a short Red Sea coast at Aqaba.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Jordan",
+    "questionImage": {
+      "key": "curated:country-maps/84f941fce472",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Saudi Arabia, Egypt. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "da34ba64-7238-58a7-aab4-2204296ffc1d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Kazakhstan",
+    "incorrectAnswers": [
+      "Mongolia",
+      "Uzbekistan",
+      "Turkmenistan"
+    ],
+    "explanation": "Kazakhstan is a huge landlocked country in Central Asia, reaching from the Caspian Sea to China. A small part of it lies in Europe.",
+    "keywords": [
+      "asia",
+      "central-asia",
+      "landlocked",
+      "transcontinental"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Kazakhstan",
+    "questionImage": {
+      "key": "curated:country-maps/e52f938c84a1",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Russia, China, Iran, Iraq."
+    }
+  },
+  {
+    "itemId": "4d8395ba-c02a-5316-9384-8245449d4688",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Kuwait",
+    "incorrectAnswers": [
+      "Qatar",
+      "Bahrain",
+      "Lebanon"
+    ],
+    "explanation": "Kuwait is a small country at the head of the Persian Gulf, between Iraq and Saudi Arabia.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Kuwait",
+    "questionImage": {
+      "key": "curated:country-maps/c39c8c5c0d64",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Saudi Arabia, Iraq, Iran."
+    }
+  },
+  {
+    "itemId": "a61d8b3c-23aa-5c22-9791-e5e7cfa8684a",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Kyrgyzstan",
+    "incorrectAnswers": [
+      "Tajikistan",
+      "Uzbekistan",
+      "Turkmenistan"
+    ],
+    "explanation": "Kyrgyzstan is a mountainous landlocked country in Central Asia, dominated by the Tian Shan range.",
+    "keywords": [
+      "asia",
+      "central-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Kyrgyzstan",
+    "questionImage": {
+      "key": "curated:country-maps/53a445dbdc94",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Kazakhstan, Afghanistan, Pakistan."
+    }
+  },
+  {
+    "itemId": "50be048a-67c3-56f6-b3b1-42f0e6f4deb5",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Laos",
+    "incorrectAnswers": [
+      "Cambodia",
+      "Vietnam",
+      "Thailand"
+    ],
+    "explanation": "Laos is the only landlocked country in Southeast Asia. The Mekong River forms much of its border with Thailand.",
+    "keywords": [
+      "asia",
+      "southeast-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Laos",
+    "questionImage": {
+      "key": "curated:country-maps/2b889a3047f7",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Myanmar, India. Waters labelled: South China Sea, Andaman Sea."
+    }
+  },
+  {
+    "itemId": "23139ffa-63c8-543c-8d82-af6abaf23293",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Lebanon",
+    "incorrectAnswers": [
+      "Israel",
+      "Jordan",
+      "Cyprus"
+    ],
+    "explanation": "Lebanon is a small mountainous country on the eastern Mediterranean, between Syria and Israel.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Lebanon",
+    "questionImage": {
+      "key": "curated:country-maps/b029ecac9f03",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Syria, Iraq, T\u00fcrkiye, Saudi Arabia. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "1dd58e56-8288-58c5-aeae-5970d1d4fe8e",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Malaysia",
+    "incorrectAnswers": [
+      "Indonesia",
+      "Thailand",
+      "Philippines"
+    ],
+    "explanation": "Malaysia is split by the South China Sea into the Malay Peninsula and a larger part on the island of Borneo.",
+    "keywords": [
+      "asia",
+      "southeast-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Malaysia",
+    "questionImage": {
+      "key": "curated:country-maps/24b6a0aa3a78",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Cambodia. Waters labelled: South China Sea, Indian Ocean."
+    }
+  },
+  {
+    "itemId": "9924c694-56be-5396-a290-67d2a8cea2d5",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Maldives",
+    "incorrectAnswers": [
+      "Seychelles",
+      "Mauritius",
+      "Comoros"
+    ],
+    "explanation": "The Maldives are a long chain of low coral atolls in the Indian Ocean, south-west of India.",
+    "keywords": [
+      "asia",
+      "southern-asia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Maldives",
+    "questionImage": {
+      "key": "curated:country-maps/db2e0cfb4597",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Sri Lanka, India. Waters labelled: Indian Ocean, Arabian Sea."
+    }
+  },
+  {
+    "itemId": "08e6dd79-7c96-5f1b-baf4-ff848eedfcfc",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Mongolia",
+    "incorrectAnswers": [
+      "Kazakhstan",
+      "China",
+      "Uzbekistan"
+    ],
+    "explanation": "Mongolia is a large landlocked country of steppe and desert, lying entirely between Russia and China.",
+    "keywords": [
+      "asia",
+      "eastern-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Mongolia",
+    "questionImage": {
+      "key": "curated:country-maps/fbbfb5a0e8c7",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Russia."
+    }
+  },
+  {
+    "itemId": "8e8a76d7-5904-5af2-aecf-5f6a0cc7aa0f",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Myanmar",
+    "incorrectAnswers": [
+      "Thailand",
+      "Bangladesh",
+      "Laos"
+    ],
+    "explanation": "Myanmar is in Southeast Asia on the Bay of Bengal, between India, China and Thailand. The Irrawaddy River runs through it.",
+    "keywords": [
+      "asia",
+      "southeast-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Myanmar",
+    "questionImage": {
+      "key": "curated:country-maps/04ae66777f3a",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, India, Vietnam. Waters labelled: Bay of Bengal, South China Sea."
+    }
+  },
+  {
+    "itemId": "f1721b89-3d23-5120-8f3b-dcd2884f2bdd",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Nepal",
+    "incorrectAnswers": [
+      "Bhutan",
+      "Bangladesh",
+      "Kyrgyzstan"
+    ],
+    "explanation": "Nepal is a landlocked Himalayan country between China and India, and Mount Everest stands on its northern border.",
+    "keywords": [
+      "asia",
+      "southern-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Nepal",
+    "questionImage": {
+      "key": "curated:country-maps/6cbd07bfcbdd",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: India, China."
+    }
+  },
+  {
+    "itemId": "bce31c0e-6185-55d3-8845-71bad5cef158",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "North Korea",
+    "incorrectAnswers": [
+      "South Korea",
+      "Japan",
+      "Vietnam"
+    ],
+    "explanation": "North Korea occupies the northern part of the Korean Peninsula, bordering China and Russia to the north.",
+    "keywords": [
+      "asia",
+      "eastern-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_North_Korea",
+    "questionImage": {
+      "key": "curated:country-maps/76243e0a130b",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Russia. Waters labelled: Yellow Sea."
+    }
+  },
+  {
+    "itemId": "3dbffb66-6a63-580b-b03e-e99bf52628b3",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Oman",
+    "incorrectAnswers": [
+      "Yemen",
+      "United Arab Emirates",
+      "Saudi Arabia"
+    ],
+    "explanation": "Oman is at the south-eastern corner of the Arabian Peninsula, facing the Arabian Sea and the Gulf of Oman.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Oman",
+    "questionImage": {
+      "key": "curated:country-maps/a1147a62a5b1",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Iran, Pakistan, India. Waters labelled: Arabian Sea."
+    }
+  },
+  {
+    "itemId": "2865f4f9-326c-5df3-8929-053ebf3131ea",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Pakistan",
+    "incorrectAnswers": [
+      "Afghanistan",
+      "India",
+      "Iran"
+    ],
+    "explanation": "Pakistan is in South Asia on the Arabian Sea. The Indus River runs the length of the country.",
+    "keywords": [
+      "asia",
+      "southern-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Pakistan",
+    "questionImage": {
+      "key": "curated:country-maps/6e7350f0ef9d",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Turkmenistan, Oman, Nepal."
+    }
+  },
+  {
+    "itemId": "209ec8b1-4379-595d-8a89-4a71ad84343b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Palestine",
+    "incorrectAnswers": [
+      "Israel",
+      "Lebanon",
+      "Jordan"
+    ],
+    "explanation": "Palestine consists of two separate areas in the eastern Mediterranean region: the West Bank, west of the Jordan River, and the Gaza Strip on the coast.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Palestine",
+    "questionImage": {
+      "key": "curated:country-maps/9ec643438715",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Egypt, Syria, Saudi Arabia. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "1a4b2ee7-ec65-50df-a478-9b91d0ae7ea8",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Philippines",
+    "incorrectAnswers": [
+      "Indonesia",
+      "Japan",
+      "Malaysia"
+    ],
+    "explanation": "The Philippines are an archipelago of thousands of islands in Southeast Asia, between the South China Sea and the Pacific Ocean.",
+    "keywords": [
+      "asia",
+      "southeast-asia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Philippines",
+    "questionImage": {
+      "key": "curated:country-maps/1d1553600d7d",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China. Waters labelled: South China Sea, Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "a104cb1a-6497-5c2f-921f-e2c1e3d45f80",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Qatar",
+    "incorrectAnswers": [
+      "Kuwait",
+      "Bahrain",
+      "United Arab Emirates"
+    ],
+    "explanation": "Qatar is a small peninsula jutting into the Persian Gulf from eastern Arabia.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Qatar",
+    "questionImage": {
+      "key": "curated:country-maps/450f84f35a00",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Saudi Arabia, Iran, Oman."
+    }
+  },
+  {
+    "itemId": "d2fa73c2-4bd3-5f05-a388-20aaa31f0573",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Saudi Arabia",
+    "incorrectAnswers": [
+      "Iran",
+      "Yemen",
+      "Egypt"
+    ],
+    "explanation": "Saudi Arabia covers most of the Arabian Peninsula, between the Red Sea and the Persian Gulf.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Saudi_Arabia",
+    "questionImage": {
+      "key": "curated:country-maps/08169fefb054",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Iraq, Oman, Sudan, Eritrea."
+    }
+  },
+  {
+    "itemId": "18263cf2-c175-5658-81fb-72d6c1821d5d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Singapore",
+    "incorrectAnswers": [
+      "Brunei",
+      "Timor-Leste",
+      "Sri Lanka"
+    ],
+    "explanation": "Singapore is a small island city-state at the southern tip of the Malay Peninsula.",
+    "keywords": [
+      "asia",
+      "southeast-asia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Singapore",
+    "questionImage": {
+      "key": "curated:country-maps/f0e16d148cee",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Indonesia, Malaysia. Waters labelled: South China Sea, Strait of Malacca."
+    }
+  },
+  {
+    "itemId": "414efaee-9646-526c-9d11-62bbd5057f6c",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "South Korea",
+    "incorrectAnswers": [
+      "North Korea",
+      "Japan",
+      "China"
+    ],
+    "explanation": "South Korea occupies the southern part of the Korean Peninsula. Its only land border is with North Korea.",
+    "keywords": [
+      "asia",
+      "eastern-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_South_Korea",
+    "questionImage": {
+      "key": "curated:country-maps/7571f1473cf5",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Yellow Sea, Philippine Sea."
+    }
+  },
+  {
+    "itemId": "b48b4641-d14e-5794-8a1a-1c594fd9da42",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Sri Lanka",
+    "incorrectAnswers": [
+      "Maldives",
+      "Timor-Leste",
+      "Madagascar"
+    ],
+    "explanation": "Sri Lanka is a pear-shaped island in the Indian Ocean, just off the south-eastern tip of India.",
+    "keywords": [
+      "asia",
+      "southern-asia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Sri_Lanka",
+    "questionImage": {
+      "key": "curated:country-maps/3dd1845858e3",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: India. Waters labelled: Bay of Bengal, Laccadive Sea."
+    }
+  },
+  {
+    "itemId": "9ad14ea7-de5b-5874-a4d6-59f4186377f9",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Syria",
+    "incorrectAnswers": [
+      "Iraq",
+      "Jordan",
+      "T\u00fcrkiye"
+    ],
+    "explanation": "Syria is in Western Asia with a short Mediterranean coast. The Euphrates River crosses its east.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Syria",
+    "questionImage": {
+      "key": "curated:country-maps/a26b44a851d2",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Iran, Saudi Arabia, Egypt, Cyprus. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "0d4ea779-cca8-5f92-a5c5-d82ee3bd742a",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Tajikistan",
+    "incorrectAnswers": [
+      "Kyrgyzstan",
+      "Afghanistan",
+      "Turkmenistan"
+    ],
+    "explanation": "Tajikistan is a mountainous landlocked country in Central Asia, home to much of the Pamir range.",
+    "keywords": [
+      "asia",
+      "central-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Tajikistan",
+    "questionImage": {
+      "key": "curated:country-maps/a8faeacbdac6",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Uzbekistan, Kazakhstan, Pakistan."
+    }
+  },
+  {
+    "itemId": "5ba50aff-48fd-53dd-93dd-f68c402047da",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Thailand",
+    "incorrectAnswers": [
+      "Myanmar",
+      "Vietnam",
+      "Cambodia"
+    ],
+    "explanation": "Thailand is at the centre of mainland Southeast Asia, with a long southern arm reaching down the Malay Peninsula.",
+    "keywords": [
+      "asia",
+      "southeast-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Thailand",
+    "questionImage": {
+      "key": "curated:country-maps/6ab72144789f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, India, Indonesia. Waters labelled: South China Sea, Bay of Bengal."
+    }
+  },
+  {
+    "itemId": "20bff424-6253-53ce-be25-9967e38301eb",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Timor-Leste",
+    "incorrectAnswers": [
+      "Brunei",
+      "Papua New Guinea",
+      "Sri Lanka"
+    ],
+    "explanation": "Timor-Leste occupies the eastern half of the island of Timor, plus a small exclave on the western side.",
+    "keywords": [
+      "asia",
+      "southeast-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Timor-Leste",
+    "questionImage": {
+      "key": "curated:country-maps/e280e8a45535",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Indonesia, Australia. Waters labelled: Banda Sea, Indian Ocean."
+    }
+  },
+  {
+    "itemId": "0c841c9d-53ee-5cb9-bb76-61ac1d5f9afd",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Turkmenistan",
+    "incorrectAnswers": [
+      "Uzbekistan",
+      "Kazakhstan",
+      "Afghanistan"
+    ],
+    "explanation": "Turkmenistan is a landlocked Central Asian country on the eastern shore of the Caspian Sea, much of it covered by the Karakum Desert.",
+    "keywords": [
+      "asia",
+      "central-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Turkmenistan",
+    "questionImage": {
+      "key": "curated:country-maps/40909c0f418d",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Iran, Pakistan, Russia, Iraq."
+    }
+  },
+  {
+    "itemId": "dfa241c6-f4cf-5a88-b6c7-775ad235c798",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "T\u00fcrkiye",
+    "incorrectAnswers": [
+      "Iran",
+      "Greece",
+      "Syria"
+    ],
+    "explanation": "T\u00fcrkiye bridges Europe and Asia, with most of its land on the Anatolian peninsula between the Black and Mediterranean Seas.",
+    "keywords": [
+      "asia",
+      "western-asia",
+      "transcontinental"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Turkey",
+    "questionImage": {
+      "key": "curated:country-maps/f7c609210a1a",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Iraq, Bulgaria, Georgia, Russia. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "a1ce8336-1ccb-5326-85ef-48fe95b3d47f",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "United Arab Emirates",
+    "incorrectAnswers": [
+      "Oman",
+      "Qatar",
+      "Kuwait"
+    ],
+    "explanation": "The United Arab Emirates lies on the southern shore of the Persian Gulf, at the eastern end of the Arabian Peninsula.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_United_Arab_Emirates",
+    "questionImage": {
+      "key": "curated:country-maps/3bd1b7468a51",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Saudi Arabia, Iran. Waters labelled: Persian Gulf."
+    }
+  },
+  {
+    "itemId": "5bff078e-560d-5d5a-b12c-efc998cb45e3",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Uzbekistan",
+    "incorrectAnswers": [
+      "Turkmenistan",
+      "Kazakhstan",
+      "Kyrgyzstan"
+    ],
+    "explanation": "Uzbekistan is in the heart of Central Asia. It is one of only two doubly landlocked countries in the world.",
+    "keywords": [
+      "asia",
+      "central-asia",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Uzbekistan",
+    "questionImage": {
+      "key": "curated:country-maps/303ef05d2c6b",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Afghanistan, Iran, China, Russia."
+    }
+  },
+  {
+    "itemId": "b1e37e98-f692-5527-9a92-0433c646ad23",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Vietnam",
+    "incorrectAnswers": [
+      "Laos",
+      "Thailand",
+      "Cambodia"
+    ],
+    "explanation": "Vietnam is a long, narrow country curving along the eastern coast of mainland Southeast Asia.",
+    "keywords": [
+      "asia",
+      "southeast-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam",
+    "questionImage": {
+      "key": "curated:country-maps/f08fe7f95e71",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: China, Myanmar, India. Waters labelled: South China Sea, Bay of Bengal."
+    }
+  },
+  {
+    "itemId": "efad21bc-21d3-59b0-8e6f-67ebc3ec389f",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "asia",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Yemen",
+    "incorrectAnswers": [
+      "Oman",
+      "Saudi Arabia",
+      "Somalia"
+    ],
+    "explanation": "Yemen is at the southern end of the Arabian Peninsula, on the Red Sea and the Gulf of Aden.",
+    "keywords": [
+      "asia",
+      "western-asia"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Yemen",
+    "questionImage": {
+      "key": "curated:country-maps/af2a775ed079",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Ethiopia, Sudan, Eritrea, Egypt. Waters labelled: Arabian Sea, Indian Ocean."
+    }
+  }
+]

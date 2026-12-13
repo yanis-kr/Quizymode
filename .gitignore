@@ -416,3 +416,6 @@ graphify-out/
 
 # The release driver is source code, not build output (the rules above match any folder named release)
 !scripts/release/
+
+# Country maps: downloaded Natural Earth data and the local venv (#1072)
+.cache/country-maps/
