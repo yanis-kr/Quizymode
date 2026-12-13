@@ -1,0 +1,1268 @@
+[
+  {
+    "itemId": "df8287c8-a572-5651-b644-6dc49205fe1e",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Algeria",
+    "incorrectAnswers": [
+      "Libya",
+      "Morocco",
+      "Sudan"
+    ],
+    "explanation": "Algeria is in North Africa on the Mediterranean Sea, and most of it lies in the Sahara. It borders Morocco, Tunisia, Libya, Niger, Mali and Mauritania.",
+    "keywords": [
+      "africa",
+      "northern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Algeria",
+    "questionImage": {
+      "key": "curated:country-maps/5347afbf0592",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Mauritania, Niger, Mali, Chad. Waters labelled: Atlantic Ocean, Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "c8dd6b62-a101-5d6d-8b58-ed1d1b8a83a7",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Angola",
+    "incorrectAnswers": [
+      "Namibia",
+      "Democratic Republic of the Congo",
+      "Mozambique"
+    ],
+    "explanation": "Angola lies on the Atlantic coast of south-western Africa. Its Cabinda exclave is separated from the rest of the country by a strip of the Democratic Republic of the Congo.",
+    "keywords": [
+      "africa",
+      "middle-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Angola",
+    "questionImage": {
+      "key": "curated:country-maps/21014788d2cb",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Zambia, Republic of the Congo, Tanzania, Zimbabwe. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "689e1d39-8001-5fec-b81f-5e1102de44af",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Benin",
+    "incorrectAnswers": [
+      "Togo",
+      "Ghana",
+      "Nigeria"
+    ],
+    "explanation": "Benin is a narrow West African country running north from the Gulf of Guinea, between Togo and Nigeria.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Benin",
+    "questionImage": {
+      "key": "curated:country-maps/e4d89f5a0bac",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Burkina Faso, Niger, Mali. Waters labelled: Gulf of Guinea."
+    }
+  },
+  {
+    "itemId": "7f3bbf66-cdc7-55fa-8457-ceec06e499d1",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Botswana",
+    "incorrectAnswers": [
+      "Namibia",
+      "Zimbabwe",
+      "South Africa"
+    ],
+    "explanation": "Botswana is a landlocked country in southern Africa, between South Africa, Namibia, Zimbabwe and Zambia. The Kalahari Desert covers much of it.",
+    "keywords": [
+      "africa",
+      "southern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Botswana",
+    "questionImage": {
+      "key": "curated:country-maps/0d426c21fb96",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Zambia, Mozambique, Angola. Waters labelled: Atlantic Ocean, Indian Ocean."
+    }
+  },
+  {
+    "itemId": "7cf4b6d3-3c87-5ed4-9c1c-bcf0fe683464",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Burkina Faso",
+    "incorrectAnswers": [
+      "Mali",
+      "Niger",
+      "Ghana"
+    ],
+    "explanation": "Burkina Faso is a landlocked country in West Africa. Its neighbours include Mali to the north and west and Ghana to the south.",
+    "keywords": [
+      "africa",
+      "western-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Burkina_Faso",
+    "questionImage": {
+      "key": "curated:country-maps/d8cf4235b8fb",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: C\u00f4te d'Ivoire, Benin, Mauritania, Guinea."
+    }
+  },
+  {
+    "itemId": "e35b36b8-058f-556f-af02-fdfe7a14b745",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Burundi",
+    "incorrectAnswers": [
+      "Rwanda",
+      "Uganda",
+      "Malawi"
+    ],
+    "explanation": "Burundi is a small landlocked country in the Great Lakes region, with Lake Tanganyika along its south-western side. It borders Rwanda, Tanzania and the Democratic Republic of the Congo.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Burundi",
+    "questionImage": {
+      "key": "curated:country-maps/d7af4a648049",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo, Tanzania, Kenya."
+    }
+  },
+  {
+    "itemId": "c263193b-b91c-5d39-9f08-00c7fe265b34",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Cabo Verde",
+    "incorrectAnswers": [
+      "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+      "Comoros",
+      "Mauritius"
+    ],
+    "explanation": "Cabo Verde is a group of volcanic islands in the Atlantic Ocean, west of Senegal.",
+    "keywords": [
+      "africa",
+      "western-africa",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Cape_Verde",
+    "questionImage": {
+      "key": "curated:country-maps/f91f72c0fc75",
+      "altText": "Map showing a highlighted country marked with a question mark."
+    }
+  },
+  {
+    "itemId": "a16dc5b0-c77d-5c87-9862-aaf2b67c24bd",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Cameroon",
+    "incorrectAnswers": [
+      "Nigeria",
+      "Central African Republic",
+      "Gabon"
+    ],
+    "explanation": "Cameroon stretches from the Gulf of Guinea north to Lake Chad, linking West and Central Africa.",
+    "keywords": [
+      "africa",
+      "middle-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Cameroon",
+    "questionImage": {
+      "key": "curated:country-maps/edc0bbe8c2f9",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Chad, Republic of the Congo, Democratic Republic of the Congo, Niger. Waters labelled: Gulf of Guinea, Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "d0f8ef65-7ad0-51c4-8653-d6d69be7ea8a",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Central African Republic",
+    "incorrectAnswers": [
+      "Chad",
+      "South Sudan",
+      "Cameroon"
+    ],
+    "explanation": "The Central African Republic is a landlocked country near the middle of the continent. The Ubangi River forms much of its southern border.",
+    "keywords": [
+      "africa",
+      "middle-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Central_African_Republic",
+    "questionImage": {
+      "key": "curated:country-maps/0834c056ca4f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo, Sudan, Republic of the Congo, Nigeria."
+    }
+  },
+  {
+    "itemId": "a0047c48-f0be-5e6f-aa3d-ae610f419488",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Chad",
+    "incorrectAnswers": [
+      "Niger",
+      "Sudan",
+      "Mali"
+    ],
+    "explanation": "Chad is a large landlocked country whose north lies in the Sahara. Lake Chad sits on its western border.",
+    "keywords": [
+      "africa",
+      "middle-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Chad",
+    "questionImage": {
+      "key": "curated:country-maps/a06506e7e27a",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Libya, Cameroon, Algeria, Egypt."
+    }
+  },
+  {
+    "itemId": "8b6d7af8-d67d-52b4-baf5-70779272ae6b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Comoros",
+    "incorrectAnswers": [
+      "Mauritius",
+      "Seychelles",
+      "Maldives"
+    ],
+    "explanation": "The Comoros are volcanic islands at the northern end of the Mozambique Channel, between mainland Africa and Madagascar.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Comoros",
+    "questionImage": {
+      "key": "curated:country-maps/67ec052c13fc",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Mozambique, Madagascar, Tanzania. Waters labelled: Indian Ocean, Mozambique Channel."
+    }
+  },
+  {
+    "itemId": "3b17b10f-18db-5799-b79b-840ef273b23c",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "C\u00f4te d'Ivoire",
+    "incorrectAnswers": [
+      "Ghana",
+      "Liberia",
+      "Guinea"
+    ],
+    "explanation": "C\u00f4te d'Ivoire is on the Gulf of Guinea in West Africa, between Liberia and Ghana.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Ivory_Coast",
+    "questionImage": {
+      "key": "curated:country-maps/a2f8dd71cb84",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Burkina Faso, Mali, Benin, Sierra Leone. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "904b57f2-e9f1-5d54-880d-a918d60d0adf",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Democratic Republic of the Congo",
+    "incorrectAnswers": [
+      "Republic of the Congo",
+      "Angola",
+      "Sudan"
+    ],
+    "explanation": "The Democratic Republic of the Congo covers much of the Congo River basin in Central Africa. It reaches the Atlantic only by a short stretch of coast.",
+    "keywords": [
+      "africa",
+      "middle-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Democratic_Republic_of_the_Congo",
+    "questionImage": {
+      "key": "curated:country-maps/b407a849161f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Tanzania, Zambia, Central African Republic, Kenya. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "4d5b9297-5e02-5a15-80ce-9acf1ccfc14e",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Djibouti",
+    "incorrectAnswers": [
+      "Eritrea",
+      "Somalia",
+      "Yemen"
+    ],
+    "explanation": "Djibouti is a small country in the Horn of Africa on the Bab-el-Mandeb strait, where the Red Sea meets the Gulf of Aden.",
+    "keywords": [
+      "africa",
+      "eastern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Djibouti",
+    "questionImage": {
+      "key": "curated:country-maps/656f7d5abec0",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Ethiopia. Waters labelled: Gulf of Aden, Red Sea."
+    }
+  },
+  {
+    "itemId": "d1786dea-0b28-58d1-a78b-359467fef82b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Egypt",
+    "incorrectAnswers": [
+      "Libya",
+      "Sudan",
+      "Saudi Arabia"
+    ],
+    "explanation": "Egypt occupies the north-eastern corner of Africa, with the Sinai Peninsula reaching into Asia. The Nile flows north through it to the Mediterranean Sea.",
+    "keywords": [
+      "africa",
+      "northern-africa",
+      "transcontinental"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Egypt",
+    "questionImage": {
+      "key": "curated:country-maps/f41163fbf59d",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Iraq, Chad, Syria. Waters labelled: Mediterranean Sea, Red Sea."
+    }
+  },
+  {
+    "itemId": "f4205cdd-9830-5f22-98b9-091b3e336e71",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Equatorial Guinea",
+    "incorrectAnswers": [
+      "Gabon",
+      "Cameroon",
+      "Guinea-Bissau"
+    ],
+    "explanation": "Equatorial Guinea has a small mainland territory between Cameroon and Gabon, and islands in the Gulf of Guinea that include Bioko.",
+    "keywords": [
+      "africa",
+      "middle-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Equatorial_Guinea",
+    "questionImage": {
+      "key": "curated:country-maps/5ede7f1f3554",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Republic of the Congo, Nigeria. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "9d03c6e5-6bc2-5ac7-8af7-4c45d3aeff1f",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Eritrea",
+    "incorrectAnswers": [
+      "Djibouti",
+      "Somalia",
+      "Sudan"
+    ],
+    "explanation": "Eritrea has a long Red Sea coast in the Horn of Africa. It borders Sudan, Ethiopia and Djibouti.",
+    "keywords": [
+      "africa",
+      "eastern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Eritrea",
+    "questionImage": {
+      "key": "curated:country-maps/165495e3a641",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Ethiopia, Yemen, Saudi Arabia. Waters labelled: Red Sea, Gulf of Aden."
+    }
+  },
+  {
+    "itemId": "d20fe110-e013-5610-9612-9c86a0c9f444",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Eswatini",
+    "incorrectAnswers": [
+      "Lesotho",
+      "Rwanda",
+      "Burundi"
+    ],
+    "explanation": "Eswatini is a small landlocked kingdom in southern Africa, enclosed by South Africa and Mozambique.",
+    "keywords": [
+      "africa",
+      "southern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Eswatini",
+    "questionImage": {
+      "key": "curated:country-maps/cdaf4c09acd6",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: South Africa, Mozambique, Botswana. Waters labelled: Indian Ocean, Mozambique Channel."
+    }
+  },
+  {
+    "itemId": "4320aa8f-d981-594d-b454-7b1d6ab357dd",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Ethiopia",
+    "incorrectAnswers": [
+      "Sudan",
+      "Somalia",
+      "Kenya"
+    ],
+    "explanation": "Ethiopia is a landlocked country in the Horn of Africa, known for its high central plateau.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Ethiopia",
+    "questionImage": {
+      "key": "curated:country-maps/450ceddd7b6f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo, Yemen, Saudi Arabia, Oman. Waters labelled: Indian Ocean, Arabian Sea."
+    }
+  },
+  {
+    "itemId": "9d8c783a-8892-53bd-8cf9-73bca64ceeca",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Gabon",
+    "incorrectAnswers": [
+      "Republic of the Congo",
+      "Equatorial Guinea",
+      "Cameroon"
+    ],
+    "explanation": "Gabon lies on the equator on Africa's Atlantic coast, south of Cameroon and Equatorial Guinea.",
+    "keywords": [
+      "africa",
+      "middle-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Gabon",
+    "questionImage": {
+      "key": "curated:country-maps/4418bc84af19",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo. Waters labelled: Atlantic Ocean, Gulf of Guinea."
+    }
+  },
+  {
+    "itemId": "11c933f2-7e8d-566a-8733-3742dafd4bed",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Gambia",
+    "incorrectAnswers": [
+      "Benin",
+      "Togo",
+      "Guinea-Bissau"
+    ],
+    "explanation": "The Gambia follows the Gambia River inland from the Atlantic Ocean. Senegal surrounds it on three sides.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Gambia",
+    "questionImage": {
+      "key": "curated:country-maps/50aa870e09d2",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Senegal, Guinea, Mauritania, Mali. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "bfffc8ca-a2f9-5a75-8ef7-8b1ae351190a",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Ghana",
+    "incorrectAnswers": [
+      "C\u00f4te d'Ivoire",
+      "Togo",
+      "Benin"
+    ],
+    "explanation": "Ghana is on the Gulf of Guinea in West Africa, between C\u00f4te d'Ivoire and Togo. Lake Volta is a prominent feature.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Ghana",
+    "questionImage": {
+      "key": "curated:country-maps/94efb007f7c3",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Burkina Faso, Nigeria, Mali, Liberia. Waters labelled: Gulf of Guinea, Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "ffae1ad5-d505-5d01-8d0b-dca1e1782fc3",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Guinea",
+    "incorrectAnswers": [
+      "Sierra Leone",
+      "Senegal",
+      "C\u00f4te d'Ivoire"
+    ],
+    "explanation": "Guinea curves inland from the Atlantic coast of West Africa. The Niger River rises in its highlands.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Guinea",
+    "questionImage": {
+      "key": "curated:country-maps/d42c4b6216bb",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Mali, Liberia. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "ede720c3-75b4-59a0-8455-99a22137cc63",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Guinea-Bissau",
+    "incorrectAnswers": [
+      "Gambia",
+      "Guinea",
+      "Sierra Leone"
+    ],
+    "explanation": "Guinea-Bissau is a small Atlantic country between Senegal and Guinea, with the Bijag\u00f3s islands off its coast.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Guinea-Bissau",
+    "questionImage": {
+      "key": "curated:country-maps/0d922bda7357",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Senegal, Mali. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "aa3e9906-2bcd-5cf4-85f5-0da2318d0bdf",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Kenya",
+    "incorrectAnswers": [
+      "Tanzania",
+      "Ethiopia",
+      "Uganda"
+    ],
+    "explanation": "Kenya lies on the equator in East Africa with a coast on the Indian Ocean. The Great Rift Valley runs through it.",
+    "keywords": [
+      "africa",
+      "eastern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Kenya",
+    "questionImage": {
+      "key": "curated:country-maps/4956623c68a4",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: South Sudan, Somalia, Democratic Republic of the Congo. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "42f083fb-3990-5e8d-ba7c-a513f7ddad8b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Lesotho",
+    "incorrectAnswers": [
+      "Eswatini",
+      "Botswana",
+      "Malawi"
+    ],
+    "explanation": "Lesotho is a mountainous kingdom entirely surrounded by South Africa.",
+    "keywords": [
+      "africa",
+      "southern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Lesotho",
+    "questionImage": {
+      "key": "curated:country-maps/1cb40758071d",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: South Africa. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "d80de454-c6ae-5879-90ad-eaeec813450b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Liberia",
+    "incorrectAnswers": [
+      "Sierra Leone",
+      "C\u00f4te d'Ivoire",
+      "Guinea"
+    ],
+    "explanation": "Liberia is on the Atlantic coast of West Africa, between Sierra Leone and C\u00f4te d'Ivoire.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Liberia",
+    "questionImage": {
+      "key": "curated:country-maps/e28acc45c052",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "118441ad-4bb6-5539-b866-59269a516105",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Libya",
+    "incorrectAnswers": [
+      "Algeria",
+      "Egypt",
+      "Sudan"
+    ],
+    "explanation": "Libya is in North Africa between Egypt and Tunisia, with a long Mediterranean coast and a mostly desert interior.",
+    "keywords": [
+      "africa",
+      "northern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Libya",
+    "questionImage": {
+      "key": "curated:country-maps/3d53e37928ec",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Niger, Chad, Mali, Syria. Waters labelled: Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "b2d88b9e-ce23-566d-8a6c-2ece67359e46",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Madagascar",
+    "incorrectAnswers": [
+      "Mozambique",
+      "Sri Lanka",
+      "Tanzania"
+    ],
+    "explanation": "Madagascar is a very large island in the Indian Ocean, separated from mainland Africa by the Mozambique Channel.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Madagascar",
+    "questionImage": {
+      "key": "curated:country-maps/e50fc9de3809",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: South Africa, Zambia. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "43678edd-fd38-5dd8-9057-78936f31c05c",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Malawi",
+    "incorrectAnswers": [
+      "Zambia",
+      "Mozambique",
+      "Rwanda"
+    ],
+    "explanation": "Malawi is a long, narrow landlocked country in south-eastern Africa. Lake Malawi runs along much of its eastern side.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Malawi",
+    "questionImage": {
+      "key": "curated:country-maps/0d480f2d1dd9",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Tanzania, Democratic Republic of the Congo, Zimbabwe. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "9e5a15ab-5c3f-5cab-89a0-04dc0f3f0002",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Mali",
+    "incorrectAnswers": [
+      "Niger",
+      "Chad",
+      "Mauritania"
+    ],
+    "explanation": "Mali is a large landlocked country in West Africa. The Niger River bends through it, and the north lies in the Sahara.",
+    "keywords": [
+      "africa",
+      "western-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Mali",
+    "questionImage": {
+      "key": "curated:country-maps/25b9510a8b5f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Algeria, Guinea, Senegal, Libya. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "1d817a08-9c3e-5bc3-8a7f-2346865135c7",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Mauritania",
+    "incorrectAnswers": [
+      "Mali",
+      "Morocco",
+      "Senegal"
+    ],
+    "explanation": "Mauritania is on the Atlantic coast of north-western Africa. It is largely desert and lies north of Senegal.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Mauritania",
+    "questionImage": {
+      "key": "curated:country-maps/ace1bd7e6c22",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Algeria, Niger, Guinea. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "61cc3cd3-8ef5-5007-8293-55e72d7f6738",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Mauritius",
+    "incorrectAnswers": [
+      "Seychelles",
+      "Comoros",
+      "Maldives"
+    ],
+    "explanation": "Mauritius is an island country in the Indian Ocean, east of Madagascar.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Mauritius",
+    "questionImage": {
+      "key": "curated:country-maps/d1dfd49d1f23",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "177dc74b-e344-525d-a190-9c298466c118",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Morocco",
+    "incorrectAnswers": [
+      "Algeria",
+      "Tunisia",
+      "Mauritania"
+    ],
+    "explanation": "Morocco is at the north-western corner of Africa, with coasts on both the Atlantic and the Mediterranean, facing Spain across the Strait of Gibraltar.",
+    "keywords": [
+      "africa",
+      "northern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Morocco",
+    "questionImage": {
+      "key": "curated:country-maps/ddf63a0783f3",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Spain, Mali. Waters labelled: Atlantic Ocean, Mediterranean Sea."
+    }
+  },
+  {
+    "itemId": "cd5a1e55-a664-59d4-b435-52a2e8a30874",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Mozambique",
+    "incorrectAnswers": [
+      "Tanzania",
+      "Angola",
+      "Madagascar"
+    ],
+    "explanation": "Mozambique has a long Indian Ocean coast in south-eastern Africa, facing Madagascar across the Mozambique Channel.",
+    "keywords": [
+      "africa",
+      "eastern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Mozambique",
+    "questionImage": {
+      "key": "curated:country-maps/6836a90b1f37",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: South Africa, Zambia, Democratic Republic of the Congo, Namibia. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "77270404-a503-5674-87b0-0ac51c430824",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Namibia",
+    "incorrectAnswers": [
+      "Botswana",
+      "Angola",
+      "South Africa"
+    ],
+    "explanation": "Namibia is on the Atlantic coast of southern Africa. The Namib Desert runs along its shore, and the narrow Caprivi Strip reaches east toward Zambia.",
+    "keywords": [
+      "africa",
+      "southern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Namibia",
+    "questionImage": {
+      "key": "curated:country-maps/f4ef44f0ad26",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Zambia, Zimbabwe. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "ed3c5308-474b-5cc5-937a-4ef113849795",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Niger",
+    "incorrectAnswers": [
+      "Mali",
+      "Chad",
+      "Nigeria"
+    ],
+    "explanation": "Niger is a large landlocked country in West Africa, mostly Saharan, with the Niger River crossing its south-west.",
+    "keywords": [
+      "africa",
+      "western-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Niger",
+    "questionImage": {
+      "key": "curated:country-maps/513c75b0a491",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Algeria, Libya, Sudan, Central African Republic."
+    }
+  },
+  {
+    "itemId": "7284c763-bf09-5a6a-ad2f-b86e305f706d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Nigeria",
+    "incorrectAnswers": [
+      "Cameroon",
+      "Niger",
+      "Ghana"
+    ],
+    "explanation": "Nigeria is on the Gulf of Guinea, between Benin and Cameroon. The Niger River ends there in a large delta.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Nigeria",
+    "questionImage": {
+      "key": "curated:country-maps/3a50c4c3a89c",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Chad, Central African Republic, Mali, Burkina Faso. Waters labelled: Gulf of Guinea."
+    }
+  },
+  {
+    "itemId": "228354f8-be67-56a7-b9a9-0f4f4d1aa877",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Republic of the Congo",
+    "incorrectAnswers": [
+      "Democratic Republic of the Congo",
+      "Gabon",
+      "Cameroon"
+    ],
+    "explanation": "The Republic of the Congo lies on the equator in Central Africa, with a short Atlantic coast. The Congo and Ubangi rivers form much of its eastern border.",
+    "keywords": [
+      "africa",
+      "middle-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Republic_of_the_Congo",
+    "questionImage": {
+      "key": "curated:country-maps/8c327629b30f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Central African Republic, Angola, Nigeria. Waters labelled: Atlantic Ocean, Gulf of Guinea."
+    }
+  },
+  {
+    "itemId": "71fb683e-bd05-5745-afa7-da9677061d72",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Rwanda",
+    "incorrectAnswers": [
+      "Burundi",
+      "Uganda",
+      "Lesotho"
+    ],
+    "explanation": "Rwanda is a small, hilly landlocked country east of Lake Kivu, between Uganda and Burundi.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Rwanda",
+    "questionImage": {
+      "key": "curated:country-maps/0a4cf4591860",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo, Tanzania, Kenya."
+    }
+  },
+  {
+    "itemId": "5de8c465-cdc5-563a-b456-bdef034cca94",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Senegal",
+    "incorrectAnswers": [
+      "Mauritania",
+      "Gambia",
+      "Guinea"
+    ],
+    "explanation": "Senegal is the westernmost country on the African mainland. It surrounds The Gambia on three sides.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Senegal",
+    "questionImage": {
+      "key": "curated:country-maps/e4d477869375",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Mali. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "540e2f30-552e-571e-9783-df5cfd6583dc",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Seychelles",
+    "incorrectAnswers": [
+      "Mauritius",
+      "Comoros",
+      "Maldives"
+    ],
+    "explanation": "Seychelles is a group of small islands in the western Indian Ocean, north-east of Madagascar.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Seychelles",
+    "questionImage": {
+      "key": "curated:country-maps/0331b42d2de1",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "d9ea0df4-62cf-5bbf-afae-b630b1e64f2b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Sierra Leone",
+    "incorrectAnswers": [
+      "Liberia",
+      "Guinea",
+      "Guinea-Bissau"
+    ],
+    "explanation": "Sierra Leone is a small Atlantic country in West Africa, between Guinea and Liberia.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Sierra_Leone",
+    "questionImage": {
+      "key": "curated:country-maps/924daec0c4ca",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Mali. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "f008f6ef-5b6f-5e88-8233-6797ab1e8b8d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Somalia",
+    "incorrectAnswers": [
+      "Ethiopia",
+      "Eritrea",
+      "Kenya"
+    ],
+    "explanation": "Somalia forms the outer edge of the Horn of Africa, with coasts on the Gulf of Aden and the Indian Ocean.",
+    "keywords": [
+      "africa",
+      "eastern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Somalia",
+    "questionImage": {
+      "key": "curated:country-maps/47997bbad3eb",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Sudan, Tanzania, Yemen. Waters labelled: Indian Ocean, Arabian Sea."
+    }
+  },
+  {
+    "itemId": "25de5f36-ef2e-5736-aee2-70ab4f0f6b1b",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "South Africa",
+    "incorrectAnswers": [
+      "Namibia",
+      "Mozambique",
+      "Botswana"
+    ],
+    "explanation": "South Africa covers the southern tip of the continent, between the Atlantic and Indian Oceans. It completely surrounds Lesotho.",
+    "keywords": [
+      "africa",
+      "southern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_South_Africa",
+    "questionImage": {
+      "key": "curated:country-maps/5aac48229fdb",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Zimbabwe. Waters labelled: Atlantic Ocean, Indian Ocean."
+    }
+  },
+  {
+    "itemId": "7249078a-4529-5bf8-a4a5-fd9eab1a85e3",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "South Sudan",
+    "incorrectAnswers": [
+      "Sudan",
+      "Central African Republic",
+      "Uganda"
+    ],
+    "explanation": "South Sudan is a landlocked country in north-eastern Africa, south of Sudan. The White Nile flows through it.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_South_Sudan",
+    "questionImage": {
+      "key": "curated:country-maps/cf37068ebc1f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Ethiopia, Democratic Republic of the Congo, Kenya, Chad."
+    }
+  },
+  {
+    "itemId": "999ce2d5-3fad-53c3-b303-bd0717427a04",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Sudan",
+    "incorrectAnswers": [
+      "South Sudan",
+      "Chad",
+      "Egypt"
+    ],
+    "explanation": "Sudan is in north-eastern Africa with a coast on the Red Sea. The Blue Nile and White Nile meet at its capital.",
+    "keywords": [
+      "africa",
+      "northern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Sudan",
+    "questionImage": {
+      "key": "curated:country-maps/1f0a6f99343a",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Ethiopia, Libya, Central African Republic, Saudi Arabia."
+    }
+  },
+  {
+    "itemId": "2604db7f-f572-5624-b3f6-c2d072acdfcc",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+    "incorrectAnswers": [
+      "Cabo Verde",
+      "Comoros",
+      "Equatorial Guinea"
+    ],
+    "explanation": "S\u00e3o Tom\u00e9 and Pr\u00edncipe is made up of two main islands in the Gulf of Guinea, off the west coast of Central Africa.",
+    "keywords": [
+      "africa",
+      "middle-africa",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe",
+    "questionImage": {
+      "key": "curated:country-maps/98493598ea1d",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Gabon, Cameroon. Waters labelled: Gulf of Guinea, Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "72b08b2d-060d-5567-9d17-4bd1407828af",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Tanzania",
+    "incorrectAnswers": [
+      "Kenya",
+      "Mozambique",
+      "Zambia"
+    ],
+    "explanation": "Tanzania is on the Indian Ocean in East Africa. Mount Kilimanjaro rises near its border with Kenya.",
+    "keywords": [
+      "africa",
+      "eastern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Tanzania",
+    "questionImage": {
+      "key": "curated:country-maps/ba668e194c9f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo, Uganda, Angola, Somalia. Waters labelled: Indian Ocean."
+    }
+  },
+  {
+    "itemId": "34469dbf-044b-504d-b96b-4f4458b53424",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Togo",
+    "incorrectAnswers": [
+      "Benin",
+      "Ghana",
+      "Gambia"
+    ],
+    "explanation": "Togo is a very narrow West African country running north from the Gulf of Guinea, between Ghana and Benin.",
+    "keywords": [
+      "africa",
+      "western-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Togo",
+    "questionImage": {
+      "key": "curated:country-maps/b233b4b6285f",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Burkina Faso, Nigeria, C\u00f4te d'Ivoire, Mali. Waters labelled: Gulf of Guinea."
+    }
+  },
+  {
+    "itemId": "684b3436-5c90-5be4-9f89-84c02767934a",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Tunisia",
+    "incorrectAnswers": [
+      "Morocco",
+      "Algeria",
+      "Lebanon"
+    ],
+    "explanation": "Tunisia is the northernmost country in Africa, on the Mediterranean Sea between Algeria and Libya.",
+    "keywords": [
+      "africa",
+      "northern-africa"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Tunisia",
+    "questionImage": {
+      "key": "curated:country-maps/bb1a94c336e8",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Libya, Spain, Italy. Waters labelled: Mediterranean Sea, Ionian Sea."
+    }
+  },
+  {
+    "itemId": "f58b4659-61ab-56f6-bf5e-e2231a1fbe17",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Uganda",
+    "incorrectAnswers": [
+      "Rwanda",
+      "Kenya",
+      "South Sudan"
+    ],
+    "explanation": "Uganda is a landlocked East African country on the equator, on the northern shore of Lake Victoria.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Uganda",
+    "questionImage": {
+      "key": "curated:country-maps/a8534cead624",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo, Tanzania, Ethiopia."
+    }
+  },
+  {
+    "itemId": "c4bff846-5d85-5479-b22b-903a066f252e",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Zambia",
+    "incorrectAnswers": [
+      "Zimbabwe",
+      "Angola",
+      "Malawi"
+    ],
+    "explanation": "Zambia is a landlocked country in southern Africa. The Zambezi River and Victoria Falls lie on its southern border.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Zambia",
+    "questionImage": {
+      "key": "curated:country-maps/52bd4c8e8c8d",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Democratic Republic of the Congo, Tanzania, Mozambique, Namibia. Waters labelled: Mozambique Channel."
+    }
+  },
+  {
+    "itemId": "131d9eb4-e978-5a8c-9793-c19021e59189",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "africa",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Zimbabwe",
+    "incorrectAnswers": [
+      "Zambia",
+      "Botswana",
+      "Mozambique"
+    ],
+    "explanation": "Zimbabwe is a landlocked country between the Zambezi and Limpopo rivers in southern Africa.",
+    "keywords": [
+      "africa",
+      "eastern-africa",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Zimbabwe",
+    "questionImage": {
+      "key": "curated:country-maps/cfb014da078b",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: South Africa, Angola."
+    }
+  }
+]

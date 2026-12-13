@@ -897,6 +897,15 @@ geography:
         symbols: Flag symbols
         regions: Regional flags
         mixed: Mixed flags
+    country-maps:
+      description: Country Maps
+      keywords:
+        africa: Africa
+        asia: Asia
+        europe: Europe
+        north-america: North America
+        south-america: South America
+        oceania: Oceania
     regions:
       description: Subregions
       keywords:

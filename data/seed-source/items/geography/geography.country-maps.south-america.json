@@ -1,0 +1,268 @@
+[
+  {
+    "itemId": "17815117-d18a-529c-a086-15468783e4a4",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Argentina",
+    "incorrectAnswers": [
+      "Chile",
+      "Uruguay",
+      "Brazil"
+    ],
+    "explanation": "Argentina fills much of southern South America, from the Andes to the Atlantic Ocean.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Argentina",
+    "questionImage": {
+      "key": "curated:country-maps/a17a40dfb270",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Bolivia. Waters labelled: Atlantic Ocean, Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "607205ab-c247-5d45-b84c-766458ccafb4",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Bolivia",
+    "incorrectAnswers": [
+      "Paraguay",
+      "Peru",
+      "Ecuador"
+    ],
+    "explanation": "Bolivia is a landlocked country in central South America, with a high Andean plateau in the west.",
+    "keywords": [
+      "south-america",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Bolivia",
+    "questionImage": {
+      "key": "curated:country-maps/1d23dc340160",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil, Argentina, Chile. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "ca76ba11-c1b1-58e4-8b77-8dde3e6ed3d1",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Brazil",
+    "incorrectAnswers": [
+      "Argentina",
+      "Colombia",
+      "Peru"
+    ],
+    "explanation": "Brazil is the largest country in South America and covers most of the Amazon basin.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Brazil",
+    "questionImage": {
+      "key": "curated:country-maps/785f6eca14ce",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Bolivia, Venezuela. Waters labelled: Atlantic Ocean, Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "c04d0630-78b8-542d-a4b9-5a091d529e1c",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Chile",
+    "incorrectAnswers": [
+      "Argentina",
+      "Peru",
+      "Ecuador"
+    ],
+    "explanation": "Chile is a very long, narrow country between the Andes and the Pacific Ocean.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Chile",
+    "questionImage": {
+      "key": "curated:country-maps/6bad04a25880",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Bolivia, Brazil. Waters labelled: Pacific Ocean, Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "998c1f0b-f05f-5ed9-ab32-538ca4b386ce",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Colombia",
+    "incorrectAnswers": [
+      "Venezuela",
+      "Peru",
+      "Ecuador"
+    ],
+    "explanation": "Colombia is in the north-west of South America, with coasts on both the Caribbean Sea and the Pacific Ocean.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Colombia",
+    "questionImage": {
+      "key": "curated:country-maps/0de6f98f3bca",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil, Mexico. Waters labelled: Pacific Ocean, Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "de760fdb-4162-5c62-9a91-9cdef617e683",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Ecuador",
+    "incorrectAnswers": [
+      "Peru",
+      "Colombia",
+      "Uruguay"
+    ],
+    "explanation": "Ecuador sits on the equator on South America's Pacific coast, between Colombia and Peru.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Ecuador",
+    "questionImage": {
+      "key": "curated:country-maps/93b90fdd47fa",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "2e441732-6d42-5c2d-8e79-9c74b3a43116",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Guyana",
+    "incorrectAnswers": [
+      "Suriname",
+      "Venezuela",
+      "Belize"
+    ],
+    "explanation": "Guyana is on the northern coast of South America, between Venezuela and Suriname.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Guyana",
+    "questionImage": {
+      "key": "curated:country-maps/064998031293",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "7e5b662e-4867-5f1c-83f7-2810272cb72d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Paraguay",
+    "incorrectAnswers": [
+      "Bolivia",
+      "Uruguay",
+      "Ecuador"
+    ],
+    "explanation": "Paraguay is a landlocked South American country, between Argentina, Bolivia and Brazil.",
+    "keywords": [
+      "south-america",
+      "landlocked"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Paraguay",
+    "questionImage": {
+      "key": "curated:country-maps/321370fdb4a8",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil, Argentina, Chile. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "8935cc4c-5c3c-5a58-9c4a-f32e142f3a83",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Peru",
+    "incorrectAnswers": [
+      "Ecuador",
+      "Bolivia",
+      "Colombia"
+    ],
+    "explanation": "Peru is on the Pacific coast of South America, with the Andes and part of the Amazon basin.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Peru",
+    "questionImage": {
+      "key": "curated:country-maps/fa1bb0a122f8",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "8210dd51-50ef-5e59-a2e9-940598354294",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Suriname",
+    "incorrectAnswers": [
+      "Guyana",
+      "Paraguay",
+      "Uruguay"
+    ],
+    "explanation": "Suriname is a small country on the northern coast of South America, between Guyana and French Guiana.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Suriname",
+    "questionImage": {
+      "key": "curated:country-maps/6c568f94efbc",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "79e4a94d-c26d-58b6-9aa2-571c4d58808d",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Uruguay",
+    "incorrectAnswers": [
+      "Paraguay",
+      "Suriname",
+      "Argentina"
+    ],
+    "explanation": "Uruguay lies on the south-eastern coast of South America, between Argentina and Brazil, near the R\u00edo de la Plata.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Uruguay",
+    "questionImage": {
+      "key": "curated:country-maps/035c81005164",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil. Waters labelled: Atlantic Ocean."
+    }
+  },
+  {
+    "itemId": "9d63c5d5-c01e-5b67-8228-882b9721d5e9",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "south-america",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Venezuela",
+    "incorrectAnswers": [
+      "Colombia",
+      "Guyana",
+      "Peru"
+    ],
+    "explanation": "Venezuela is on the northern coast of South America, facing the Caribbean Sea. The Orinoco River runs through it.",
+    "keywords": [
+      "south-america"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Venezuela",
+    "questionImage": {
+      "key": "curated:country-maps/ec290dc780ed",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Brazil, Ecuador. Waters labelled: Atlantic Ocean, Caribbean Sea."
+    }
+  }
+]

@@ -78,6 +78,20 @@ Output is byte-identical for the same data, overrides and pinned versions on the
 | `locator` | a wide inset for a remote country: `km` span, `corner` 0 to 3, `labels` to name |
 | `water` | fixed water labels: `text` and pixel position `at` (origin bottom left) |
 
+## Questions
+
+`data/curated-media/country-maps/facts.json` holds each country's explanation and source link, and `overrides.json` its three wrong answers. Both are written by hand. To rebuild the seed files after changing them or re-rendering:
+
+```powershell
+python scripts/country_maps/emit_items.py
+```
+
+```powershell
+python scripts/build_item_registry.py
+```
+
+Never edit the `geography.country-maps.*.json` seed files directly. The alt text lists only names drawn on the map.
+
 ## Tests
 
 `python -m unittest scripts.tests.test_country_maps`. CI checks the registry and the committed pictures; the geometry and determinism tests run only where the pinned stack and layers are present.

@@ -1,0 +1,785 @@
+{
+ "schema": 1,
+ "countries": {
+  "ad": {
+   "explanation": "Andorra is a tiny mountain country in the Pyrenees, between France and Spain.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Andorra"
+  },
+  "ae": {
+   "explanation": "The United Arab Emirates lies on the southern shore of the Persian Gulf, at the eastern end of the Arabian Peninsula.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_United_Arab_Emirates"
+  },
+  "af": {
+   "explanation": "Afghanistan is a mountainous landlocked country where Central and South Asia meet. The Hindu Kush runs across it.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Afghanistan"
+  },
+  "ag": {
+   "explanation": "Antigua and Barbuda is a small two-island country among the Leeward Islands of the eastern Caribbean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Antigua_and_Barbuda"
+  },
+  "al": {
+   "explanation": "Albania is on the western side of the Balkan Peninsula, facing Italy across the Adriatic and Ionian Seas.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Albania"
+  },
+  "am": {
+   "explanation": "Armenia is a small mountainous landlocked country in the South Caucasus, between Georgia, Azerbaijan, Iran and Türkiye.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Armenia"
+  },
+  "ao": {
+   "explanation": "Angola lies on the Atlantic coast of south-western Africa. Its Cabinda exclave is separated from the rest of the country by a strip of the Democratic Republic of the Congo.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Angola"
+  },
+  "ar": {
+   "explanation": "Argentina fills much of southern South America, from the Andes to the Atlantic Ocean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Argentina"
+  },
+  "at": {
+   "explanation": "Austria is a landlocked Alpine country in Central Europe, crossed in the north by the Danube.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Austria"
+  },
+  "au": {
+   "explanation": "Australia is a country that covers a whole continent, between the Indian and Pacific Oceans.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Australia"
+  },
+  "az": {
+   "explanation": "Azerbaijan lies on the western shore of the Caspian Sea in the South Caucasus. Its Nakhchivan exclave is separated from the rest of the country by Armenia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Azerbaijan"
+  },
+  "ba": {
+   "explanation": "Bosnia and Herzegovina is a mountainous Balkan country with only a very short Adriatic coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Bosnia_and_Herzegovina"
+  },
+  "bb": {
+   "explanation": "Barbados is a single island in the Atlantic Ocean, east of the main arc of the Lesser Antilles.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Barbados"
+  },
+  "bd": {
+   "explanation": "Bangladesh lies on the Bay of Bengal, mostly on the delta of the Ganges and Brahmaputra rivers. India surrounds it on three sides.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Bangladesh"
+  },
+  "be": {
+   "explanation": "Belgium is a small country on the North Sea, between France, the Netherlands, Germany and Luxembourg.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Belgium"
+  },
+  "bf": {
+   "explanation": "Burkina Faso is a landlocked country in West Africa. Its neighbours include Mali to the north and west and Ghana to the south.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Burkina_Faso"
+  },
+  "bg": {
+   "explanation": "Bulgaria is in the south-eastern Balkans on the Black Sea, with the Danube forming most of its northern border.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Bulgaria"
+  },
+  "bh": {
+   "explanation": "Bahrain is a small island country in the Persian Gulf, between Saudi Arabia and Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Bahrain"
+  },
+  "bi": {
+   "explanation": "Burundi is a small landlocked country in the Great Lakes region, with Lake Tanganyika along its south-western side. It borders Rwanda, Tanzania and the Democratic Republic of the Congo.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Burundi"
+  },
+  "bj": {
+   "explanation": "Benin is a narrow West African country running north from the Gulf of Guinea, between Togo and Nigeria.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Benin"
+  },
+  "bn": {
+   "explanation": "Brunei is a small country on the north coast of Borneo, surrounded on land by Malaysia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Brunei"
+  },
+  "bo": {
+   "explanation": "Bolivia is a landlocked country in central South America, with a high Andean plateau in the west.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Bolivia"
+  },
+  "br": {
+   "explanation": "Brazil is the largest country in South America and covers most of the Amazon basin.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Brazil"
+  },
+  "bs": {
+   "explanation": "The Bahamas are a chain of hundreds of islands in the Atlantic, south-east of Florida and north of Cuba.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Bahamas"
+  },
+  "bt": {
+   "explanation": "Bhutan is a small landlocked country in the eastern Himalayas, between China and India.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Bhutan"
+  },
+  "bw": {
+   "explanation": "Botswana is a landlocked country in southern Africa, between South Africa, Namibia, Zimbabwe and Zambia. The Kalahari Desert covers much of it.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Botswana"
+  },
+  "by": {
+   "explanation": "Belarus is a flat, forested landlocked country in Eastern Europe, between Poland and Russia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Belarus"
+  },
+  "bz": {
+   "explanation": "Belize is on the Caribbean coast of Central America, between Mexico and Guatemala.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Belize"
+  },
+  "ca": {
+   "explanation": "Canada covers most of northern North America, reaching from the Atlantic to the Pacific and into the Arctic.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Canada"
+  },
+  "cd": {
+   "explanation": "The Democratic Republic of the Congo covers much of the Congo River basin in Central Africa. It reaches the Atlantic only by a short stretch of coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Democratic_Republic_of_the_Congo"
+  },
+  "cf": {
+   "explanation": "The Central African Republic is a landlocked country near the middle of the continent. The Ubangi River forms much of its southern border.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Central_African_Republic"
+  },
+  "cg": {
+   "explanation": "The Republic of the Congo lies on the equator in Central Africa, with a short Atlantic coast. The Congo and Ubangi rivers form much of its eastern border.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Republic_of_the_Congo"
+  },
+  "ch": {
+   "explanation": "Switzerland is a landlocked Alpine country bordering France, Germany, Austria, Liechtenstein and Italy.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Switzerland"
+  },
+  "ci": {
+   "explanation": "Côte d'Ivoire is on the Gulf of Guinea in West Africa, between Liberia and Ghana.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Ivory_Coast"
+  },
+  "cl": {
+   "explanation": "Chile is a very long, narrow country between the Andes and the Pacific Ocean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Chile"
+  },
+  "cm": {
+   "explanation": "Cameroon stretches from the Gulf of Guinea north to Lake Chad, linking West and Central Africa.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Cameroon"
+  },
+  "cn": {
+   "explanation": "China is a vast East Asian country reaching from the Himalayas and Central Asian deserts to the Pacific coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_China"
+  },
+  "co": {
+   "explanation": "Colombia is in the north-west of South America, with coasts on both the Caribbean Sea and the Pacific Ocean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Colombia"
+  },
+  "cr": {
+   "explanation": "Costa Rica is a Central American country between Nicaragua and Panama, with coasts on the Caribbean Sea and the Pacific Ocean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Costa_Rica"
+  },
+  "cu": {
+   "explanation": "Cuba is the largest island in the Caribbean, south of Florida.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Cuba"
+  },
+  "cv": {
+   "explanation": "Cabo Verde is a group of volcanic islands in the Atlantic Ocean, west of Senegal.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Cape_Verde"
+  },
+  "cy": {
+   "explanation": "Cyprus is a large island in the eastern Mediterranean, south of Türkiye.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Cyprus"
+  },
+  "cz": {
+   "explanation": "Czechia is a landlocked Central European country between Germany, Poland, Slovakia and Austria.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Czech_Republic"
+  },
+  "de": {
+   "explanation": "Germany is in the middle of Europe and borders nine countries. It has coasts on the North Sea and the Baltic Sea.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Germany"
+  },
+  "dj": {
+   "explanation": "Djibouti is a small country in the Horn of Africa on the Bab-el-Mandeb strait, where the Red Sea meets the Gulf of Aden.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Djibouti"
+  },
+  "dk": {
+   "explanation": "Denmark is made up of the Jutland peninsula and many islands between the North Sea and the Baltic Sea. The map does not show Greenland or the Faroe Islands, which are also part of the Danish Realm.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Denmark"
+  },
+  "dm": {
+   "explanation": "Dominica is a mountainous volcanic island in the eastern Caribbean, between Guadeloupe and Martinique.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Dominica"
+  },
+  "do": {
+   "explanation": "The Dominican Republic takes up the eastern part of the island of Hispaniola, which it shares with Haiti.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Dominican_Republic"
+  },
+  "dz": {
+   "explanation": "Algeria is in North Africa on the Mediterranean Sea, and most of it lies in the Sahara. It borders Morocco, Tunisia, Libya, Niger, Mali and Mauritania.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Algeria"
+  },
+  "ec": {
+   "explanation": "Ecuador sits on the equator on South America's Pacific coast, between Colombia and Peru.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Ecuador"
+  },
+  "ee": {
+   "explanation": "Estonia is the northernmost of the three Baltic states, across the Gulf of Finland from Finland.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Estonia"
+  },
+  "eg": {
+   "explanation": "Egypt occupies the north-eastern corner of Africa, with the Sinai Peninsula reaching into Asia. The Nile flows north through it to the Mediterranean Sea.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Egypt"
+  },
+  "er": {
+   "explanation": "Eritrea has a long Red Sea coast in the Horn of Africa. It borders Sudan, Ethiopia and Djibouti.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Eritrea"
+  },
+  "es": {
+   "explanation": "Spain covers most of the Iberian Peninsula in south-western Europe, between the Atlantic and the Mediterranean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Spain"
+  },
+  "et": {
+   "explanation": "Ethiopia is a landlocked country in the Horn of Africa, known for its high central plateau.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Ethiopia"
+  },
+  "fi": {
+   "explanation": "Finland is a Northern European country of forests and lakes, between Sweden and Russia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Finland"
+  },
+  "fj": {
+   "explanation": "Fiji is an island group in the South Pacific, north of New Zealand, with two main islands.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Fiji"
+  },
+  "fm": {
+   "explanation": "Micronesia is a federation of islands spread across a wide stretch of the western Pacific. The map outlines its main group.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Federated_States_of_Micronesia"
+  },
+  "fr": {
+   "explanation": "France is in Western Europe, with coasts on both the Atlantic Ocean and the Mediterranean Sea. The map shows its European part.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_France"
+  },
+  "ga": {
+   "explanation": "Gabon lies on the equator on Africa's Atlantic coast, south of Cameroon and Equatorial Guinea.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Gabon"
+  },
+  "gb": {
+   "explanation": "The United Kingdom lies off north-western Europe, covering Great Britain and Northern Ireland.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_United_Kingdom"
+  },
+  "gd": {
+   "explanation": "Grenada is a small island country in the south-eastern Caribbean, north of Trinidad and Tobago.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Grenada"
+  },
+  "ge": {
+   "explanation": "Georgia is on the eastern shore of the Black Sea, just south of the Greater Caucasus mountains.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Georgia"
+  },
+  "gh": {
+   "explanation": "Ghana is on the Gulf of Guinea in West Africa, between Côte d'Ivoire and Togo. Lake Volta is a prominent feature.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Ghana"
+  },
+  "gm": {
+   "explanation": "The Gambia follows the Gambia River inland from the Atlantic Ocean. Senegal surrounds it on three sides.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Gambia"
+  },
+  "gn": {
+   "explanation": "Guinea curves inland from the Atlantic coast of West Africa. The Niger River rises in its highlands.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Guinea"
+  },
+  "gq": {
+   "explanation": "Equatorial Guinea has a small mainland territory between Cameroon and Gabon, and islands in the Gulf of Guinea that include Bioko.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Equatorial_Guinea"
+  },
+  "gr": {
+   "explanation": "Greece is at the southern end of the Balkan Peninsula, with many islands in the Aegean and Ionian Seas.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Greece"
+  },
+  "gt": {
+   "explanation": "Guatemala is the Central American country just south and east of Mexico, with a long Pacific coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Guatemala"
+  },
+  "gw": {
+   "explanation": "Guinea-Bissau is a small Atlantic country between Senegal and Guinea, with the Bijagós islands off its coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Guinea-Bissau"
+  },
+  "gy": {
+   "explanation": "Guyana is on the northern coast of South America, between Venezuela and Suriname.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Guyana"
+  },
+  "hn": {
+   "explanation": "Honduras is in Central America, with a long Caribbean coast and a short Pacific one on the Gulf of Fonseca.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Honduras"
+  },
+  "hr": {
+   "explanation": "Croatia has a crescent shape, with a long Adriatic coast and an inland arm reaching toward the Danube.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Croatia"
+  },
+  "ht": {
+   "explanation": "Haiti takes up the western part of the island of Hispaniola, which it shares with the Dominican Republic.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Haiti"
+  },
+  "hu": {
+   "explanation": "Hungary is a landlocked country in the Carpathian Basin, divided by the Danube.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Hungary"
+  },
+  "id": {
+   "explanation": "Indonesia is a long chain of thousands of islands between the Indian and Pacific Oceans, straddling the equator.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Indonesia"
+  },
+  "ie": {
+   "explanation": "Ireland covers most of the island of Ireland, west of Great Britain.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Ireland"
+  },
+  "il": {
+   "explanation": "Israel is at the eastern end of the Mediterranean Sea, with a short coast on the Red Sea at its southern tip.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Israel"
+  },
+  "in": {
+   "explanation": "India forms a large peninsula in South Asia, reaching from the Himalayas into the Indian Ocean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_India"
+  },
+  "iq": {
+   "explanation": "Iraq is centred on the Tigris and Euphrates rivers and has only a short coast on the Persian Gulf.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Iraq"
+  },
+  "ir": {
+   "explanation": "Iran is in Western Asia between the Caspian Sea and the Persian Gulf, and much of it is a high plateau.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Iran"
+  },
+  "is": {
+   "explanation": "Iceland is a volcanic island in the North Atlantic Ocean, just south of the Arctic Circle.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Iceland"
+  },
+  "it": {
+   "explanation": "Italy is a boot-shaped peninsula reaching into the Mediterranean Sea, with the large islands of Sicily and Sardinia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Italy"
+  },
+  "jm": {
+   "explanation": "Jamaica is a Caribbean island south of Cuba.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Jamaica"
+  },
+  "jo": {
+   "explanation": "Jordan is east of the Jordan River and the Dead Sea, with a short Red Sea coast at Aqaba.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Jordan"
+  },
+  "jp": {
+   "explanation": "Japan is an island chain off the east coast of Asia, across the sea from Korea and Russia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Japan"
+  },
+  "ke": {
+   "explanation": "Kenya lies on the equator in East Africa with a coast on the Indian Ocean. The Great Rift Valley runs through it.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Kenya"
+  },
+  "kg": {
+   "explanation": "Kyrgyzstan is a mountainous landlocked country in Central Asia, dominated by the Tian Shan range.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Kyrgyzstan"
+  },
+  "kh": {
+   "explanation": "Cambodia is in mainland Southeast Asia between Thailand, Laos and Vietnam, with a coast on the Gulf of Thailand.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Cambodia"
+  },
+  "ki": {
+   "explanation": "Kiribati is made up of islands scattered across a huge area of the central Pacific, on both sides of the equator.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Kiribati"
+  },
+  "km": {
+   "explanation": "The Comoros are volcanic islands at the northern end of the Mozambique Channel, between mainland Africa and Madagascar.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Comoros"
+  },
+  "kn": {
+   "explanation": "Saint Kitts and Nevis is a two-island country among the Leeward Islands of the eastern Caribbean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Saint_Kitts_and_Nevis"
+  },
+  "kp": {
+   "explanation": "North Korea occupies the northern part of the Korean Peninsula, bordering China and Russia to the north.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_North_Korea"
+  },
+  "kr": {
+   "explanation": "South Korea occupies the southern part of the Korean Peninsula. Its only land border is with North Korea.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_South_Korea"
+  },
+  "kw": {
+   "explanation": "Kuwait is a small country at the head of the Persian Gulf, between Iraq and Saudi Arabia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Kuwait"
+  },
+  "kz": {
+   "explanation": "Kazakhstan is a huge landlocked country in Central Asia, reaching from the Caspian Sea to China. A small part of it lies in Europe.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Kazakhstan"
+  },
+  "la": {
+   "explanation": "Laos is the only landlocked country in Southeast Asia. The Mekong River forms much of its border with Thailand.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Laos"
+  },
+  "lb": {
+   "explanation": "Lebanon is a small mountainous country on the eastern Mediterranean, between Syria and Israel.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Lebanon"
+  },
+  "lc": {
+   "explanation": "Saint Lucia is a volcanic island in the eastern Caribbean, between Martinique and Saint Vincent.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Saint_Lucia"
+  },
+  "li": {
+   "explanation": "Liechtenstein is a tiny country in the Alps, between Switzerland and Austria.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Liechtenstein"
+  },
+  "lk": {
+   "explanation": "Sri Lanka is a pear-shaped island in the Indian Ocean, just off the south-eastern tip of India.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Sri_Lanka"
+  },
+  "lr": {
+   "explanation": "Liberia is on the Atlantic coast of West Africa, between Sierra Leone and Côte d'Ivoire.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Liberia"
+  },
+  "ls": {
+   "explanation": "Lesotho is a mountainous kingdom entirely surrounded by South Africa.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Lesotho"
+  },
+  "lt": {
+   "explanation": "Lithuania is the southernmost of the three Baltic states, on the Baltic Sea south of Latvia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Lithuania"
+  },
+  "lu": {
+   "explanation": "Luxembourg is a small landlocked country between Belgium, France and Germany.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Luxembourg"
+  },
+  "lv": {
+   "explanation": "Latvia is the middle of the three Baltic states, between Estonia and Lithuania.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Latvia"
+  },
+  "ly": {
+   "explanation": "Libya is in North Africa between Egypt and Tunisia, with a long Mediterranean coast and a mostly desert interior.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Libya"
+  },
+  "ma": {
+   "explanation": "Morocco is at the north-western corner of Africa, with coasts on both the Atlantic and the Mediterranean, facing Spain across the Strait of Gibraltar.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Morocco"
+  },
+  "mc": {
+   "explanation": "Monaco is a tiny city-state on the Mediterranean coast, surrounded on land by France.",
+   "source": "https://en.wikipedia.org/wiki/Monaco"
+  },
+  "md": {
+   "explanation": "Moldova is a landlocked country between Romania and Ukraine.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Moldova"
+  },
+  "me": {
+   "explanation": "Montenegro is a small mountainous country on the Adriatic coast of the Balkans.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Montenegro"
+  },
+  "mg": {
+   "explanation": "Madagascar is a very large island in the Indian Ocean, separated from mainland Africa by the Mozambique Channel.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Madagascar"
+  },
+  "mh": {
+   "explanation": "The Marshall Islands are two chains of coral atolls in the central Pacific, just north of the equator.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Marshall_Islands"
+  },
+  "mk": {
+   "explanation": "North Macedonia is a landlocked Balkan country, north of Greece.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_North_Macedonia"
+  },
+  "ml": {
+   "explanation": "Mali is a large landlocked country in West Africa. The Niger River bends through it, and the north lies in the Sahara.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Mali"
+  },
+  "mm": {
+   "explanation": "Myanmar is in Southeast Asia on the Bay of Bengal, between India, China and Thailand. The Irrawaddy River runs through it.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Myanmar"
+  },
+  "mn": {
+   "explanation": "Mongolia is a large landlocked country of steppe and desert, lying entirely between Russia and China.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Mongolia"
+  },
+  "mr": {
+   "explanation": "Mauritania is on the Atlantic coast of north-western Africa. It is largely desert and lies north of Senegal.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Mauritania"
+  },
+  "mt": {
+   "explanation": "Malta is a small island group in the central Mediterranean, south of Sicily.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Malta"
+  },
+  "mu": {
+   "explanation": "Mauritius is an island country in the Indian Ocean, east of Madagascar.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Mauritius"
+  },
+  "mv": {
+   "explanation": "The Maldives are a long chain of low coral atolls in the Indian Ocean, south-west of India.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Maldives"
+  },
+  "mw": {
+   "explanation": "Malawi is a long, narrow landlocked country in south-eastern Africa. Lake Malawi runs along much of its eastern side.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Malawi"
+  },
+  "mx": {
+   "explanation": "Mexico lies between the United States and Central America, with the Pacific on one side and the Gulf of Mexico on the other.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Mexico"
+  },
+  "my": {
+   "explanation": "Malaysia is split by the South China Sea into the Malay Peninsula and a larger part on the island of Borneo.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Malaysia"
+  },
+  "mz": {
+   "explanation": "Mozambique has a long Indian Ocean coast in south-eastern Africa, facing Madagascar across the Mozambique Channel.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Mozambique"
+  },
+  "na": {
+   "explanation": "Namibia is on the Atlantic coast of southern Africa. The Namib Desert runs along its shore, and the narrow Caprivi Strip reaches east toward Zambia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Namibia"
+  },
+  "ne": {
+   "explanation": "Niger is a large landlocked country in West Africa, mostly Saharan, with the Niger River crossing its south-west.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Niger"
+  },
+  "ng": {
+   "explanation": "Nigeria is on the Gulf of Guinea, between Benin and Cameroon. The Niger River ends there in a large delta.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Nigeria"
+  },
+  "ni": {
+   "explanation": "Nicaragua is the largest country in Central America, between Honduras and Costa Rica. Lake Nicaragua is in its south-west.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Nicaragua"
+  },
+  "nl": {
+   "explanation": "The Netherlands is a low-lying country on the North Sea, between Belgium and Germany. The map shows its European part.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Netherlands"
+  },
+  "no": {
+   "explanation": "Norway runs along the western side of the Scandinavian Peninsula, with a coast deeply cut by fjords.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Norway"
+  },
+  "np": {
+   "explanation": "Nepal is a landlocked Himalayan country between China and India, and Mount Everest stands on its northern border.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Nepal"
+  },
+  "nr": {
+   "explanation": "Nauru is a single small island in the central Pacific, just south of the equator.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Nauru"
+  },
+  "nz": {
+   "explanation": "New Zealand is made up of two main islands in the South Pacific, south-east of Australia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_New_Zealand"
+  },
+  "om": {
+   "explanation": "Oman is at the south-eastern corner of the Arabian Peninsula, facing the Arabian Sea and the Gulf of Oman.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Oman"
+  },
+  "pa": {
+   "explanation": "Panama is a narrow isthmus joining Central and South America, crossed by the Panama Canal.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Panama"
+  },
+  "pe": {
+   "explanation": "Peru is on the Pacific coast of South America, with the Andes and part of the Amazon basin.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Peru"
+  },
+  "pg": {
+   "explanation": "Papua New Guinea occupies the eastern half of the island of New Guinea, along with many smaller islands.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Papua_New_Guinea"
+  },
+  "ph": {
+   "explanation": "The Philippines are an archipelago of thousands of islands in Southeast Asia, between the South China Sea and the Pacific Ocean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Philippines"
+  },
+  "pk": {
+   "explanation": "Pakistan is in South Asia on the Arabian Sea. The Indus River runs the length of the country.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Pakistan"
+  },
+  "pl": {
+   "explanation": "Poland is in Central Europe, stretching from the Baltic Sea south to the Carpathian and Sudeten mountains.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Poland"
+  },
+  "ps": {
+   "explanation": "Palestine consists of two separate areas in the eastern Mediterranean region: the West Bank, west of the Jordan River, and the Gaza Strip on the coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Palestine"
+  },
+  "pt": {
+   "explanation": "Portugal is on the Atlantic side of the Iberian Peninsula, and Spain is its only land neighbour.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Portugal"
+  },
+  "pw": {
+   "explanation": "Palau is a group of islands in the western Pacific, east of the Philippines.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Palau"
+  },
+  "py": {
+   "explanation": "Paraguay is a landlocked South American country, between Argentina, Bolivia and Brazil.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Paraguay"
+  },
+  "qa": {
+   "explanation": "Qatar is a small peninsula jutting into the Persian Gulf from eastern Arabia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Qatar"
+  },
+  "ro": {
+   "explanation": "Romania is in south-eastern Europe on the Black Sea. The Carpathian Mountains curve through it.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Romania"
+  },
+  "rs": {
+   "explanation": "Serbia is a landlocked Balkan country where the Danube and Sava rivers meet.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Serbia"
+  },
+  "ru": {
+   "explanation": "Russia is the largest country in the world, spanning Eastern Europe and northern Asia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Russia"
+  },
+  "rw": {
+   "explanation": "Rwanda is a small, hilly landlocked country east of Lake Kivu, between Uganda and Burundi.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Rwanda"
+  },
+  "sa": {
+   "explanation": "Saudi Arabia covers most of the Arabian Peninsula, between the Red Sea and the Persian Gulf.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Saudi_Arabia"
+  },
+  "sb": {
+   "explanation": "The Solomon Islands are a chain of islands in the South Pacific, east of Papua New Guinea.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_Solomon_Islands"
+  },
+  "sc": {
+   "explanation": "Seychelles is a group of small islands in the western Indian Ocean, north-east of Madagascar.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Seychelles"
+  },
+  "sd": {
+   "explanation": "Sudan is in north-eastern Africa with a coast on the Red Sea. The Blue Nile and White Nile meet at its capital.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Sudan"
+  },
+  "se": {
+   "explanation": "Sweden runs along the eastern side of the Scandinavian Peninsula, facing the Baltic Sea.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Sweden"
+  },
+  "sg": {
+   "explanation": "Singapore is a small island city-state at the southern tip of the Malay Peninsula.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Singapore"
+  },
+  "si": {
+   "explanation": "Slovenia is a small Alpine country between Italy, Austria, Hungary and Croatia, with a short Adriatic coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Slovenia"
+  },
+  "sk": {
+   "explanation": "Slovakia is a mountainous landlocked country in Central Europe, south of Poland.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Slovakia"
+  },
+  "sl": {
+   "explanation": "Sierra Leone is a small Atlantic country in West Africa, between Guinea and Liberia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Sierra_Leone"
+  },
+  "sm": {
+   "explanation": "San Marino is a tiny country entirely surrounded by Italy, near the Adriatic coast.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_San_Marino"
+  },
+  "sn": {
+   "explanation": "Senegal is the westernmost country on the African mainland. It surrounds The Gambia on three sides.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Senegal"
+  },
+  "so": {
+   "explanation": "Somalia forms the outer edge of the Horn of Africa, with coasts on the Gulf of Aden and the Indian Ocean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Somalia"
+  },
+  "sr": {
+   "explanation": "Suriname is a small country on the northern coast of South America, between Guyana and French Guiana.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Suriname"
+  },
+  "ss": {
+   "explanation": "South Sudan is a landlocked country in north-eastern Africa, south of Sudan. The White Nile flows through it.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_South_Sudan"
+  },
+  "st": {
+   "explanation": "São Tomé and Príncipe is made up of two main islands in the Gulf of Guinea, off the west coast of Central Africa.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe"
+  },
+  "sv": {
+   "explanation": "El Salvador is the smallest country on the Central American mainland and has a coast only on the Pacific.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_El_Salvador"
+  },
+  "sy": {
+   "explanation": "Syria is in Western Asia with a short Mediterranean coast. The Euphrates River crosses its east.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Syria"
+  },
+  "sz": {
+   "explanation": "Eswatini is a small landlocked kingdom in southern Africa, enclosed by South Africa and Mozambique.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Eswatini"
+  },
+  "td": {
+   "explanation": "Chad is a large landlocked country whose north lies in the Sahara. Lake Chad sits on its western border.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Chad"
+  },
+  "tg": {
+   "explanation": "Togo is a very narrow West African country running north from the Gulf of Guinea, between Ghana and Benin.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Togo"
+  },
+  "th": {
+   "explanation": "Thailand is at the centre of mainland Southeast Asia, with a long southern arm reaching down the Malay Peninsula.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Thailand"
+  },
+  "tj": {
+   "explanation": "Tajikistan is a mountainous landlocked country in Central Asia, home to much of the Pamir range.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Tajikistan"
+  },
+  "tl": {
+   "explanation": "Timor-Leste occupies the eastern half of the island of Timor, plus a small exclave on the western side.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Timor-Leste"
+  },
+  "tm": {
+   "explanation": "Turkmenistan is a landlocked Central Asian country on the eastern shore of the Caspian Sea, much of it covered by the Karakum Desert.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Turkmenistan"
+  },
+  "tn": {
+   "explanation": "Tunisia is the northernmost country in Africa, on the Mediterranean Sea between Algeria and Libya.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Tunisia"
+  },
+  "to": {
+   "explanation": "Tonga is a Polynesian island kingdom in the South Pacific, south of Samoa.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Tonga"
+  },
+  "tr": {
+   "explanation": "Türkiye bridges Europe and Asia, with most of its land on the Anatolian peninsula between the Black and Mediterranean Seas.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Turkey"
+  },
+  "tt": {
+   "explanation": "Trinidad and Tobago is a two-island country just off the north-east coast of Venezuela.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Trinidad_and_Tobago"
+  },
+  "tv": {
+   "explanation": "Tuvalu is a tiny chain of coral islands in the South Pacific, north of Fiji.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Tuvalu"
+  },
+  "tz": {
+   "explanation": "Tanzania is on the Indian Ocean in East Africa. Mount Kilimanjaro rises near its border with Kenya.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Tanzania"
+  },
+  "ua": {
+   "explanation": "Ukraine is a large Eastern European country north of the Black Sea, divided by the Dnieper River.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Ukraine"
+  },
+  "ug": {
+   "explanation": "Uganda is a landlocked East African country on the equator, on the northern shore of Lake Victoria.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Uganda"
+  },
+  "us": {
+   "explanation": "The United States spans North America from the Atlantic to the Pacific, between Canada and Mexico. Alaska and Hawaii lie apart from the main block.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_the_United_States"
+  },
+  "uy": {
+   "explanation": "Uruguay lies on the south-eastern coast of South America, between Argentina and Brazil, near the Río de la Plata.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Uruguay"
+  },
+  "uz": {
+   "explanation": "Uzbekistan is in the heart of Central Asia. It is one of only two doubly landlocked countries in the world.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Uzbekistan"
+  },
+  "va": {
+   "explanation": "Vatican City, the territory of the Holy See, is the smallest country in the world and lies entirely within Rome.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Vatican_City"
+  },
+  "vc": {
+   "explanation": "Saint Vincent and the Grenadines is a main island and a string of smaller ones in the south-eastern Caribbean.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Saint_Vincent_and_the_Grenadines"
+  },
+  "ve": {
+   "explanation": "Venezuela is on the northern coast of South America, facing the Caribbean Sea. The Orinoco River runs through it.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Venezuela"
+  },
+  "vn": {
+   "explanation": "Vietnam is a long, narrow country curving along the eastern coast of mainland Southeast Asia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Vietnam"
+  },
+  "vu": {
+   "explanation": "Vanuatu is a Y-shaped chain of volcanic islands in the South Pacific, north-east of New Caledonia.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Vanuatu"
+  },
+  "ws": {
+   "explanation": "Samoa is an island country in the South Pacific, made up mainly of Upolu and Savai'i.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Samoa"
+  },
+  "ye": {
+   "explanation": "Yemen is at the southern end of the Arabian Peninsula, on the Red Sea and the Gulf of Aden.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Yemen"
+  },
+  "za": {
+   "explanation": "South Africa covers the southern tip of the continent, between the Atlantic and Indian Oceans. It completely surrounds Lesotho.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_South_Africa"
+  },
+  "zm": {
+   "explanation": "Zambia is a landlocked country in southern Africa. The Zambezi River and Victoria Falls lie on its southern border.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Zambia"
+  },
+  "zw": {
+   "explanation": "Zimbabwe is a landlocked country between the Zambezi and Limpopo rivers in southern Africa.",
+   "source": "https://en.wikipedia.org/wiki/Geography_of_Zimbabwe"
+  }
+ }
+}

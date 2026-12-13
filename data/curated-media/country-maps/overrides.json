@@ -640,14 +640,14 @@
    "distractors": [
     "tj",
     "uz",
-    "ge"
+    "tm"
    ]
   },
   "tj": {
    "distractors": [
     "kg",
     "af",
-    "am"
+    "tm"
    ]
   },
   "tm": {
@@ -696,7 +696,7 @@
    "distractors": [
     "tl",
     "sg",
-    "qa"
+    "kh"
    ]
   },
   "kh": {
@@ -836,7 +836,7 @@
    "distractors": [
     "am",
     "az",
-    "al"
+    "bg"
    ]
   },
   "iq": {
@@ -1060,7 +1060,7 @@
    "distractors": [
     "me",
     "mk",
-    "ge"
+    "ba"
    ]
   },
   "ad": {
@@ -1186,7 +1186,7 @@
    "distractors": [
     "be",
     "li",
-    "md"
+    "nl"
    ],
    "marker": "inset"
   },

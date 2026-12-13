@@ -1,0 +1,344 @@
+[
+  {
+    "itemId": "24e54794-6cbe-51ab-90fd-3756f0d71f56",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Australia",
+    "incorrectAnswers": [
+      "Brazil",
+      "Indonesia",
+      "South Africa"
+    ],
+    "explanation": "Australia is a country that covers a whole continent, between the Indian and Pacific Oceans.",
+    "keywords": [
+      "oceania",
+      "australia-and-new-zealand"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Australia",
+    "questionImage": {
+      "key": "curated:country-maps/9f36650cb140",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Indian Ocean, Coral Sea."
+    }
+  },
+  {
+    "itemId": "2a5e6d56-a19e-528f-bf37-3ae78feb770e",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Fiji",
+    "incorrectAnswers": [
+      "Samoa",
+      "Tonga",
+      "Vanuatu"
+    ],
+    "explanation": "Fiji is an island group in the South Pacific, north of New Zealand, with two main islands.",
+    "keywords": [
+      "oceania",
+      "melanesia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Fiji",
+    "questionImage": {
+      "key": "curated:country-maps/c78d655ebd9f",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "a4794f44-64e9-5df0-9b28-312c4a94ba4c",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Kiribati",
+    "incorrectAnswers": [
+      "Tuvalu",
+      "Marshall Islands",
+      "Micronesia"
+    ],
+    "explanation": "Kiribati is made up of islands scattered across a huge area of the central Pacific, on both sides of the equator.",
+    "keywords": [
+      "oceania",
+      "micronesia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Kiribati",
+    "questionImage": {
+      "key": "curated:country-maps/00a613456b23",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "f2462822-57e3-57ba-82d2-ca5d2ed31289",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Marshall Islands",
+    "incorrectAnswers": [
+      "Micronesia",
+      "Kiribati",
+      "Tuvalu"
+    ],
+    "explanation": "The Marshall Islands are two chains of coral atolls in the central Pacific, just north of the equator.",
+    "keywords": [
+      "oceania",
+      "micronesia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Marshall_Islands",
+    "questionImage": {
+      "key": "curated:country-maps/e4f64a5e89a1",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "f309df4c-454f-56dc-bc4c-80b65b8cde73",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Micronesia",
+    "incorrectAnswers": [
+      "Marshall Islands",
+      "Palau",
+      "Kiribati"
+    ],
+    "explanation": "Micronesia is a federation of islands spread across a wide stretch of the western Pacific. The map outlines its main group.",
+    "keywords": [
+      "oceania",
+      "micronesia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Federated_States_of_Micronesia",
+    "questionImage": {
+      "key": "curated:country-maps/26518ec4771c",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "1ebb44d7-6b6d-52cd-8ce6-4a8f5ab7e61f",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Nauru",
+    "incorrectAnswers": [
+      "Tuvalu",
+      "Palau",
+      "Singapore"
+    ],
+    "explanation": "Nauru is a single small island in the central Pacific, just south of the equator.",
+    "keywords": [
+      "oceania",
+      "micronesia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Nauru",
+    "questionImage": {
+      "key": "curated:country-maps/a036529ceeaf",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "1cc32839-709f-5454-915b-ce96220120bf",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "New Zealand",
+    "incorrectAnswers": [
+      "Australia",
+      "Japan",
+      "Papua New Guinea"
+    ],
+    "explanation": "New Zealand is made up of two main islands in the South Pacific, south-east of Australia.",
+    "keywords": [
+      "oceania",
+      "australia-and-new-zealand",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_New_Zealand",
+    "questionImage": {
+      "key": "curated:country-maps/3796ceafc568",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean, Tasman Sea."
+    }
+  },
+  {
+    "itemId": "0dc23f5d-d883-5818-b1e6-b7f7e70f1bd2",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Palau",
+    "incorrectAnswers": [
+      "Micronesia",
+      "Marshall Islands",
+      "Nauru"
+    ],
+    "explanation": "Palau is a group of islands in the western Pacific, east of the Philippines.",
+    "keywords": [
+      "oceania",
+      "micronesia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Palau",
+    "questionImage": {
+      "key": "curated:country-maps/d02c8bd9afb3",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean, Philippine Sea."
+    }
+  },
+  {
+    "itemId": "33a11465-14ac-53d2-beda-18267f74af71",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Papua New Guinea",
+    "incorrectAnswers": [
+      "Indonesia",
+      "Solomon Islands",
+      "Timor-Leste"
+    ],
+    "explanation": "Papua New Guinea occupies the eastern half of the island of New Guinea, along with many smaller islands.",
+    "keywords": [
+      "oceania",
+      "melanesia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Papua_New_Guinea",
+    "questionImage": {
+      "key": "curated:country-maps/8e99b4069524",
+      "altText": "Map showing a highlighted country marked with a question mark. Countries labelled: Australia. Waters labelled: Pacific Ocean, Coral Sea."
+    }
+  },
+  {
+    "itemId": "bc779955-685e-5325-abf5-2fa4ac1df509",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Samoa",
+    "incorrectAnswers": [
+      "Tonga",
+      "Vanuatu",
+      "Tuvalu"
+    ],
+    "explanation": "Samoa is an island country in the South Pacific, made up mainly of Upolu and Savai'i.",
+    "keywords": [
+      "oceania",
+      "polynesia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Samoa",
+    "questionImage": {
+      "key": "curated:country-maps/2b8f540fa675",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "3be6a71d-a667-5963-879c-898c41778c04",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Solomon Islands",
+    "incorrectAnswers": [
+      "Vanuatu",
+      "Fiji",
+      "Papua New Guinea"
+    ],
+    "explanation": "The Solomon Islands are a chain of islands in the South Pacific, east of Papua New Guinea.",
+    "keywords": [
+      "oceania",
+      "melanesia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_the_Solomon_Islands",
+    "questionImage": {
+      "key": "curated:country-maps/0cabdda8ddd4",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "7d19d34a-297a-5649-8890-ca7060d53d21",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Tonga",
+    "incorrectAnswers": [
+      "Samoa",
+      "Fiji",
+      "Vanuatu"
+    ],
+    "explanation": "Tonga is a Polynesian island kingdom in the South Pacific, south of Samoa.",
+    "keywords": [
+      "oceania",
+      "polynesia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Tonga",
+    "questionImage": {
+      "key": "curated:country-maps/651e1974c774",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean."
+    }
+  },
+  {
+    "itemId": "cd46d7f5-bfa3-5e7d-858b-92d8c83baa29",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Tuvalu",
+    "incorrectAnswers": [
+      "Nauru",
+      "Kiribati",
+      "Marshall Islands"
+    ],
+    "explanation": "Tuvalu is a tiny chain of coral islands in the South Pacific, north of Fiji.",
+    "keywords": [
+      "oceania",
+      "polynesia",
+      "island-countries",
+      "microstates"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Tuvalu",
+    "questionImage": {
+      "key": "curated:country-maps/4a8db4c676be",
+      "altText": "Map showing a highlighted country marked with a question mark."
+    }
+  },
+  {
+    "itemId": "bb312865-6c5d-592c-9a24-e2e75815bc21",
+    "category": "geography",
+    "navigationKeyword1": "country-maps",
+    "navigationKeyword2": "oceania",
+    "question": "Which country is marked with a question mark?",
+    "correctAnswer": "Vanuatu",
+    "incorrectAnswers": [
+      "Solomon Islands",
+      "Fiji",
+      "Samoa"
+    ],
+    "explanation": "Vanuatu is a Y-shaped chain of volcanic islands in the South Pacific, north-east of New Caledonia.",
+    "keywords": [
+      "oceania",
+      "melanesia",
+      "island-countries"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Geography_of_Vanuatu",
+    "questionImage": {
+      "key": "curated:country-maps/8efb5356222d",
+      "altText": "Map showing a highlighted country marked with a question mark. Waters labelled: Pacific Ocean, Coral Sea."
+    }
+  }
+]

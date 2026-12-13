@@ -3164,10 +3164,11 @@ Repeatable read-only API performance tests live in `tests/performance/` (usage g
 - **AC 7.20.18** [Dev tooling] [verify: unit] (#1029) The runner counts response bytes (status line, headers and body) per step and for the run, refuses to send once the total reaches the budget, and aborts at once with reason `egress-budget` (the step is reported `aborted`, not degraded). `summary.json` and `summary.md` show bytes per step, pre-flight bytes and the total. (tests: `perf-prod-stress.test.mjs`)
 - **AC 7.20.19** [Dev tooling] [verify: unit] (#1029) `--validate-only` prints the planned request count, the byte budget, and a note that client bytes only approximate Supabase egress. (tests: `perf-prod-stress.test.mjs`)
 
-### AC 7.21 Country map pictures (#1071, #1072)
+### AC 7.21 Country map pictures and questions (#1071, #1072, #1074)
 
-Offline tooling for the Country Maps picture set (epic #1070). Sources, boundary policy and regeneration: `docs/country-maps.md`. No page or API shows the pictures until questions reference them.
+Offline tooling for the Country Maps picture set (epic #1070). Sources, boundary policy and regeneration: `docs/country-maps.md`. Production shows the questions only after a release and a seed sync.
 
 - **AC 7.21.1** [Dev tooling] [verify: unit] (#1071) The registry `data/curated-media/country-maps/registry.json` holds exactly the 195 countries of the flag set, each with one UN M49 continent (Africa 54, Asia 48, Europe 44, North America 23, South America 12, Oceania 14), a unique Natural Earth feature and an opaque picture name. Source layers are pinned to a release with a SHA-256 that the loader checks. (python tests: scripts/tests/test_country_maps.py)
 - **AC 7.21.2** [Dev tooling] [verify: unit] (#1072, #1073) Every registry country has one map, all together under 10 MB. Each map is a 900x600 WebP of at most 150 KB without metadata, matches its manifest hash, is referenced by a name that does not contain the country, labels neither the answer nor any of its three wrong answers, and its marker points at the answer country. Wide and antimeridian countries do not span the world. (python tests: scripts/tests/test_country_maps.py; the marker and determinism tests need the pinned geography stack and are skipped without it)
+- **AC 7.21.3** [Dev tooling] [verify: unit] (#1074) There is exactly one seed item per registry country in geography / country-maps / <continent>, asking "Which country is marked with a question mark?", with the country as the answer, three different other countries as wrong answers, a written explanation and a source link. Item ids come from a fixed namespace and the ISO code, and the picture's alt text never names the answer. (python tests: scripts/tests/test_country_map_items.py)
 
