@@ -123,6 +123,8 @@ export function categoryDisplayName(slugOrName: string): string {
 
 // Keyword segments that are acronyms, shown in capitals (AC 3.6.4).
 const KEYWORD_ACRONYMS = new Set(["aws", "saa", "gcp", "sql", "api"]);
+// Keyword segments with their own capitals (#1078).
+const KEYWORD_SPELLINGS = new Map([["ibm", "IBM"], ["openai", "OpenAI"], ["genai", "GenAI"]]);
 
 /**
  * Display name for a navigation keyword (URLs keep the raw keyword, #713):
@@ -134,9 +136,9 @@ export function keywordDisplayName(name: string): string {
   const parts = name.trim().toLowerCase().split("-").filter(Boolean);
   let out = "";
   parts.forEach((part, i) => {
-    const word = KEYWORD_ACRONYMS.has(part) || /\d/.test(part)
+    const word = KEYWORD_SPELLINGS.get(part) ?? (KEYWORD_ACRONYMS.has(part) || /\d/.test(part)
       ? part.toUpperCase()
-      : part.charAt(0).toUpperCase() + part.slice(1);
+      : part.charAt(0).toUpperCase() + part.slice(1));
     const isCode = /^[A-Z]\d+$/.test(word) && i > 0 && /^[A-Z]+$/.test(out.split(/[ -]/).pop() ?? "");
     out += i === 0 ? word : isCode ? `-${word}` : ` ${word}`;
   });

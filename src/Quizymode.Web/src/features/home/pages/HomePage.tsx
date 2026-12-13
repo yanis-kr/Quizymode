@@ -5,12 +5,11 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import { SEO } from "@/components/SEO";
 import { categoriesApi } from "@/api/categories";
-import { collectionsApi } from "@/api/collections";
 import { featuredApi, type FeaturedSetDto } from "@/api/featured";
-import type { CollectionDiscoverItem } from "@/types/api";
+import { recentlyAddedApi, type RecentlyAddedEntry } from "@/api/recentlyAdded";
 import { useAuth } from "@/contexts/AuthContext";
 import { buildCollectionPath } from "@/utils/collectionPath";
-import { buildCategoryPath, categoryDisplayName } from "@/utils/categorySlug";
+import { buildCategoryPath, categoryDisplayName, keywordDisplayName } from "@/utils/categorySlug";
 import { questionCountLabel } from "@/utils/questionCountLabel";
 import { categorySetKey, collectionSetKey } from "@/features/progress/knownItems";
 import { useKnownCount } from "@/features/progress/useKnownCount";
@@ -65,7 +64,6 @@ function formatQuestionCount(count: number) {
 interface CatalogLanesProps {
   countsByCategory: Map<string, number>;
   featuredSets: FeaturedSetDto[];
-  publicCollections: CollectionDiscoverItem[];
 }
 
 /** "N of M known" line on a Home tile, or a completed state (#672 guests, #685 signed-in). Hidden for unplayed sets. */
@@ -86,7 +84,7 @@ function TileProgress({ setKey, total }: { setKey: string; total: number }) {
 }
 
 /** The catalog browse lanes; shown directly on the full Home and inside "Explore all topics" on the focused Home. */
-function CatalogLanes({ countsByCategory, featuredSets, publicCollections }: CatalogLanesProps) {
+function CatalogLanes({ countsByCategory, featuredSets }: CatalogLanesProps) {
   return (
     <>
       {/* ── Categories lane ── */}
@@ -215,66 +213,95 @@ function CatalogLanes({ countsByCategory, featuredSets, publicCollections }: Cat
             })}
           </div>
         </section>
-
-      {/* ── Recently Added Collections lane ── */}
-      {publicCollections.length > 0 && (
-        <section className="rounded-[24px] border border-white/10 bg-panel-deep/70 p-2 sm:p-3 shadow-xl shadow-slate-950/25">
-          <div className="mb-1.5 flex items-center justify-between gap-3">
-            <div className="text-xs font-semibold uppercase tracking-[0.22em] text-sky-ink">
-              Recently Added Collections
-            </div>
-            <Link
-              to="/collections?tab=discover"
-              className="flex items-center gap-1 text-xs font-semibold text-sky-400 transition hover:text-sky-ink"
-            >
-              Show all
-              <ArrowRightIcon className="h-3 w-3" />
-            </Link>
-          </div>
-
-          <div className="flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {publicCollections.map((collection, index) => (
-              <Link
-                key={collection.id}
-                to={buildCollectionPath(collection.id, collection.name)}
-                className="group relative min-w-0 shrink-0 basis-[calc(50%-0.3125rem)] overflow-hidden rounded-[18px] border border-white/10 bg-panel/90 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300/50 md:basis-[calc((100%-0.833rem)/3)] xl:basis-[calc((100%-1.875rem)/4)]"
-              >
-                <img
-                  src={publicCollectionCardImage(index)}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.05)_0%,rgba(2,6,23,0.78)_100%)]" />
-                <div className="relative flex h-full min-h-[80px] flex-col justify-between p-3 sm:min-h-[96px]">
-                  <div className="flex justify-end">
-                    <span className="rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
-                      {questionCountLabel(collection.itemCount)}
-                    </span>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-white">{collection.name}</h3>
-                      <ArrowRightIcon className="h-4 w-4 shrink-0 text-sky-300 transition group-hover:translate-x-1" />
-                    </div>
-                    {collection.description && (
-                      <p className="mt-0.5 text-xs text-[#cbd5e1] line-clamp-2">
-                        {collection.description}
-                      </p>
-                    )}
-                    <TileProgress setKey={collectionSetKey(collection.id)} total={collection.itemCount} />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </>
   );
 }
 
 const laneClass = "rounded-[24px] border border-white/10 bg-panel-deep/70 p-2 sm:p-3 shadow-xl shadow-slate-950/25";
 const categoryNames = new Map(homeCategoryCards.map((card) => [card.slug, card.name]));
+
+/** How a "Recently Added" entry is named, linked and pictured (#1078). */
+function recentlyAddedCard(entry: RecentlyAddedEntry, index: number) {
+  if (entry.type === "collection") {
+    const id = entry.collectionId ?? "";
+    const name = entry.name ?? "";
+    return {
+      key: `collection:${id}`,
+      kind: "Collection",
+      title: name,
+      subtitle: entry.description,
+      to: buildCollectionPath(id, name),
+      image: publicCollectionCardImage(index),
+      setKey: collectionSetKey(id),
+    };
+  }
+
+  const category = entry.categorySlug ?? "";
+  const keywords = [entry.navKeyword1, entry.navKeyword2].filter((keyword): keyword is string => !!keyword);
+  const parents = [categoryDisplayName(category), ...keywords.slice(0, -1).map(keywordDisplayName)];
+  return {
+    key: `topic:${[category, ...keywords].join("/")}`,
+    kind: "Topic",
+    title: keywordDisplayName(keywords[keywords.length - 1] ?? category),
+    subtitle: parents.join(" › "),
+    to: buildCategoryPath(category, keywords),
+    image: getCategoryThemeBySlug(category).image,
+    setKey: categorySetKey(category, keywords),
+  };
+}
+
+/** The newest topics and public collections; hidden until there is something to show. */
+function RecentlyAddedLane({ entries }: { entries: RecentlyAddedEntry[] }) {
+  if (entries.length === 0) return null;
+
+  return (
+    <section className={laneClass} aria-labelledby="recently-added-heading">
+      <h2
+        id="recently-added-heading"
+        className="mb-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-sky-ink"
+      >
+        Recently Added
+      </h2>
+      <div className="flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {entries.map((entry, index) => {
+          const card = recentlyAddedCard(entry, index);
+          return (
+            <Link
+              key={card.key}
+              to={card.to}
+              className="group relative min-w-0 shrink-0 basis-[calc(50%-0.3125rem)] overflow-hidden rounded-[18px] border border-white/10 bg-panel/90 transition duration-200 hover:-translate-y-0.5 hover:border-sky-300/50 md:basis-[calc((100%-0.833rem)/3)] xl:basis-[calc((100%-1.875rem)/4)]"
+            >
+              <img
+                src={card.image}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.3)_0%,rgba(2,6,23,0.85)_100%)]" />
+              <div className="relative flex h-full min-h-[96px] flex-col justify-between gap-2 p-3">
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="rounded-full border border-sky-300/40 bg-black/65 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                    {card.kind}
+                  </span>
+                  <span className="rounded-full border border-white/20 bg-black/55 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+                    {formatQuestionCount(entry.itemCount)}
+                  </span>
+                </div>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="min-w-0 break-words text-sm font-semibold text-white">{card.title}</h3>
+                    <ArrowRightIcon className="h-4 w-4 shrink-0 text-sky-300 transition group-hover:translate-x-1" aria-hidden="true" />
+                  </div>
+                  {card.subtitle && <p className="mt-0.5 text-xs text-[#cbd5e1] line-clamp-2">{card.subtitle}</p>}
+                  <TileProgress setKey={card.setKey} total={entry.itemCount} />
+                </div>
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 const HomePage = () => {
   const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
@@ -307,9 +334,9 @@ const HomePage = () => {
     staleTime: 5 * 60 * 1000,
   });
 
-  const { data: publicCollectionsData } = useQuery({
-    queryKey: ["home", "public-collections"],
-    queryFn: () => collectionsApi.discover({ pageSize: 6 }),
+  const { data: recentlyAddedData } = useQuery({
+    queryKey: ["home", "recently-added"],
+    queryFn: () => recentlyAddedApi.get(),
     retry: false,
     staleTime: 5 * 60 * 1000,
   });
@@ -323,7 +350,7 @@ const HomePage = () => {
 
   const featuredSets = featuredData?.sets ?? [];
 
-  const publicCollections = publicCollectionsData?.items ?? [];
+  const recentlyAdded = recentlyAddedData?.entries ?? [];
 
   const countsByCategory = useMemo(() => {
     const map = new Map<string, number>();
@@ -416,11 +443,8 @@ const HomePage = () => {
               <>
                 <TopicOnboardingPrompt onboarding={onboarding} />
                 <PersonalizedLanes featuredSets={featuredSets} hideTopicPrompt={onboarding.cardState !== "hidden"} />
-                <CatalogLanes
-                  countsByCategory={countsByCategory}
-                  featuredSets={featuredSets}
-                  publicCollections={publicCollections}
-                />
+                <CatalogLanes countsByCategory={countsByCategory} featuredSets={featuredSets} />
+                <RecentlyAddedLane entries={recentlyAdded} />
               </>
             )}
 
@@ -438,6 +462,7 @@ const HomePage = () => {
                     </Link>
                   </div>
                 )}
+                <RecentlyAddedLane entries={recentlyAdded} />
                 <details className="group">
                   <summary
                     className={`${laneClass} flex min-h-[44px] cursor-pointer list-none items-center [&::-webkit-details-marker]:hidden justify-between gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200`}
@@ -446,11 +471,7 @@ const HomePage = () => {
                     <ChevronDownIcon className="h-4 w-4 text-sky-ink transition group-open:rotate-180" aria-hidden="true" />
                   </summary>
                   <div className="mt-2 flex flex-col gap-2">
-                    <CatalogLanes
-                      countsByCategory={countsByCategory}
-                      featuredSets={featuredSets}
-                      publicCollections={publicCollections}
-                    />
+                    <CatalogLanes countsByCategory={countsByCategory} featuredSets={featuredSets} />
                   </div>
                 </details>
               </>

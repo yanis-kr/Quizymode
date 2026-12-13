@@ -4939,6 +4939,52 @@
         ]
       }
     },
+    "/home/recently-added": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Get the newest topics and public collections",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Home.GetRecentlyAdded.Response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          { },
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/items": {
       "post": {
         "tags": [
@@ -16523,6 +16569,102 @@
         },
         "description": "`collectionId` and `name` are null, and `items` empty, when no usable startup collection is set."
       },
+      "Quizymode.Api.Features.Home.GetRecentlyAdded.EntryDto": {
+        "required": [
+          "type",
+          "createdAt",
+          "itemCount",
+          "categorySlug",
+          "navKeyword1",
+          "navKeyword2",
+          "collectionId",
+          "name",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/System.DateTime"
+          },
+          "itemCount": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "categorySlug": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "navKeyword1": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "navKeyword2": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
+              }
+            ]
+          },
+          "name": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "description": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          }
+        }
+      },
+      "Quizymode.Api.Features.Home.GetRecentlyAdded.Response": {
+        "required": [
+          "entries"
+        ],
+        "type": "object",
+        "properties": {
+          "entries": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Home.GetRecentlyAdded.EntryDto"
+          }
+        }
+      },
       "Quizymode.Api.Features.Items.Add.AddItem.KeywordRequest": {
         "required": [
           "name",
@@ -22533,6 +22675,12 @@
           "$ref": "#/components/schemas/Quizymode.Api.Features.Games.GetRoster.GetGameRoster.ScopeResult"
         }
       },
+      "System.Collections.Generic.ListOfQuizymode.Api.Features.Home.GetRecentlyAdded.EntryDto": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Quizymode.Api.Features.Home.GetRecentlyAdded.EntryDto"
+        }
+      },
       "System.Collections.Generic.ListOfQuizymode.Api.Features.Items.Add.AddItem.KeywordRequest": {
         "type": "array",
         "items": {
@@ -22875,6 +23023,9 @@
       "name": "Games"
     },
     {
+      "name": "Home"
+    },
+    {
       "name": "Items"
     },
     {
@@ -22885,9 +23036,6 @@
     },
     {
       "name": "Users"
-    },
-    {
-      "name": "Home"
     },
     {
       "name": "Ratings"
