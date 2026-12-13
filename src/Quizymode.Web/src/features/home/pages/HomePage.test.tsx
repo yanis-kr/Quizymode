@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import HomePage from "./HomePage";
 import { categoriesApi } from "@/api/categories";
-import { collectionsApi } from "@/api/collections";
+import { recentlyAddedApi } from "@/api/recentlyAdded";
 import { featuredApi } from "@/api/featured";
 
 vi.mock("@/api/categories", () => ({
@@ -14,11 +14,7 @@ vi.mock("@/api/categories", () => ({
   },
 }));
 
-vi.mock("@/api/collections", () => ({
-  collectionsApi: {
-    discover: vi.fn(),
-  },
-}));
+vi.mock("@/api/recentlyAdded", () => ({ recentlyAddedApi: { get: vi.fn() } }));
 
 vi.mock("@/api/featured", () => ({
   featuredApi: {
@@ -62,7 +58,7 @@ describe("HomePage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({ items: [], totalCount: 0 });
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
   });
 
@@ -123,13 +119,13 @@ describe("HomePage", () => {
 
   it.each([
     ["featured sets", () => vi.mocked(featuredApi.get).mockRejectedValueOnce(new Error("featured down"))],
-    ["public collections", () => vi.mocked(collectionsApi.discover).mockRejectedValueOnce(new Error("collections down"))],
+    ["recently added", () => vi.mocked(recentlyAddedApi.get).mockRejectedValueOnce(new Error("recent down"))],
     [
       "all home queries",
       () => {
         vi.mocked(categoriesApi.getAll).mockRejectedValueOnce(new Error("categories down"));
         vi.mocked(featuredApi.get).mockRejectedValueOnce(new Error("featured down"));
-        vi.mocked(collectionsApi.discover).mockRejectedValueOnce(new Error("collections down"));
+        vi.mocked(recentlyAddedApi.get).mockRejectedValueOnce(new Error("recent down"));
       },
     ],
   ])("keeps the quick quiz and categories usable when %s fail", async (_name, arrangeFailure) => {
@@ -147,7 +143,7 @@ describe("HomePage", () => {
     await waitFor(() => {
       expect(categoriesApi.getAll).toHaveBeenCalledTimes(1);
       expect(featuredApi.get).toHaveBeenCalledTimes(1);
-      expect(collectionsApi.discover).toHaveBeenCalledTimes(1);
+      expect(recentlyAddedApi.get).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -185,7 +181,7 @@ describe("HomePage", () => {
 describe("HomePage Fun expressions card (#664)", () => {
   it("AC 3.0.36 shows the Fun expressions card for a guest even when there are no featured sets", async () => {
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({ items: [] } as never);
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
 
     renderPage();
@@ -199,7 +195,7 @@ describe("HomePage Fun expressions card (#664)", () => {
 
   it("AC 3.0.36 shows the Fun expressions entry in the first-visit hero", () => {
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({ items: [] } as never);
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
 
     renderPage();
@@ -215,7 +211,7 @@ describe("HomePage plain wording (#902)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({ items: [], totalCount: 0 });
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({
       sets: [
         {
@@ -274,18 +270,20 @@ describe("HomePage questions and topics wording (#922)", () => {
       averageStars: null,
     });
     const collection = (id: string, name: string, itemCount: number) => ({
-      id,
+      type: "collection" as const,
+      createdAt: "2026-01-01T00:00:00Z",
+      itemCount,
+      categorySlug: null,
+      navKeyword1: null,
+      navKeyword2: null,
+      collectionId: id,
       name,
       description: null,
-      itemCount,
-      createdBy: "someone",
-      createdAt: "2026-01-01T00:00:00Z",
     });
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [category("exams", 1), category("science", 1200)] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({
-      items: [collection("c1", "Alpha", 1), collection("c2", "Beta", 3)],
-      totalCount: 2,
-    } as never);
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({
+      entries: [collection("c1", "Alpha", 1), collection("c2", "Beta", 3)],
+    });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
 
     renderPage();

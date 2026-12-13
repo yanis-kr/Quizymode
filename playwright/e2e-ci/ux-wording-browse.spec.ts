@@ -141,6 +141,14 @@ async function stubApi(page: Page): Promise<void> {
     if (pathname === "/api/featured") return json(featured);
     if (pathname === "/api/search") return json(searchResults);
     if (pathname === "/api/home/popular-categories") return json({ categories: ["geography"] });
+    if (pathname === "/api/home/recently-added") {
+      return json({
+        entries: [
+          { type: "topic", createdAt: "2026-01-02T00:00:00Z", itemCount: 12, categorySlug: "geography", navKeyword1: "capitals", navKeyword2: null, collectionId: null, name: null, description: null },
+          { type: "collection", createdAt: "2026-01-01T00:00:00Z", itemCount: 1, categorySlug: null, navKeyword1: null, navKeyword2: null, collectionId: COLLECTION_ID, name: "Capital Clues", description: "Cities from short clues." },
+        ],
+      });
+    }
     if (pathname === "/api/collections/discover") {
       return json({
         items: [

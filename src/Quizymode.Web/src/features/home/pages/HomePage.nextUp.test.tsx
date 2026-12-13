@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import HomePage from "./HomePage";
 import { categoriesApi } from "@/api/categories";
-import { collectionsApi } from "@/api/collections";
+import { recentlyAddedApi } from "@/api/recentlyAdded";
 import { featuredApi } from "@/api/featured";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import {
@@ -16,7 +16,7 @@ import { recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/lo
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
-vi.mock("@/api/collections", () => ({ collectionsApi: { discover: vi.fn(), getById: vi.fn() } }));
+vi.mock("@/api/recentlyAdded", () => ({ recentlyAddedApi: { get: vi.fn() } }));
 vi.mock("@/api/featured", () => ({ featuredApi: { get: vi.fn() } }));
 vi.mock("@/api/learningLoop", () => ({
   interestsApi: { popularCategories: vi.fn().mockResolvedValue([]), get: vi.fn(), replace: vi.fn() },
@@ -62,7 +62,7 @@ describe("HomePage Next up (#670, AC 3.31)", () => {
     installMemoryLocalStorage();
     resetGuestHistoryMemoryForTests();
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({ items: [], totalCount: 0 });
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
   });
 

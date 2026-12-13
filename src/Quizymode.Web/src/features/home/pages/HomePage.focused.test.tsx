@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import HomePage from "./HomePage";
 import { categoriesApi } from "@/api/categories";
-import { collectionsApi } from "@/api/collections";
+import { recentlyAddedApi } from "@/api/recentlyAdded";
 import { featuredApi } from "@/api/featured";
 import { interestsApi } from "@/api/learningLoop";
 import { usersApi } from "@/api/users";
@@ -22,7 +22,7 @@ const auth = vi.hoisted(() => ({
 }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/api/categories", () => ({ categoriesApi: { getAll: vi.fn() } }));
-vi.mock("@/api/collections", () => ({ collectionsApi: { discover: vi.fn(), getById: vi.fn() } }));
+vi.mock("@/api/recentlyAdded", () => ({ recentlyAddedApi: { get: vi.fn() } }));
 vi.mock("@/api/featured", () => ({ featuredApi: { get: vi.fn() } }));
 vi.mock("@/api/users", () => ({ usersApi: { getSettings: vi.fn(), updateSetting: vi.fn() } }));
 vi.mock("@/api/studyPlans", () => ({ studyPlansApi: { list: vi.fn(), upsert: vi.fn(), remove: vi.fn() } }));
@@ -62,7 +62,7 @@ describe("HomePage personalized layout (#382)", () => {
     window.sessionStorage.clear();
     auth.value = { isAuthenticated: false, isLoading: false, userId: null };
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({ items: [], totalCount: 0 });
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
     vi.mocked(interestsApi.popularCategories).mockResolvedValue([]);
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
@@ -278,7 +278,7 @@ describe("HomePage signed-in topic prompts (#903)", () => {
     window.sessionStorage.clear();
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
-    vi.mocked(collectionsApi.discover).mockResolvedValue({ items: [], totalCount: 0 });
+    vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(interestsApi.popularCategories).mockResolvedValue([]);
