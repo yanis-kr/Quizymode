@@ -38,6 +38,7 @@ import {
   isAllCategoriesSlug,
   getAllCategoriesSlug,
   categoryDisplayName,
+  keywordLabel,
 } from "@/utils/categorySlug";
 import { buildAddItemsPathWithParams } from "@/utils/addItemsScopeUrl";
 import { ScopeFilterCombobox } from "@/components/ScopeFilterCombobox";
@@ -1766,7 +1767,7 @@ const CategoriesPage = () => {
               <BucketGridView
                 buckets={sortedKeywords.map((kw) => ({
                   id: kw.name,
-                  label: kw.name.toLowerCase() === "other" ? "Others" : kw.name,
+                  label: keywordLabel(kw.name),
                   itemCount: kw.itemCount,
                   description: kw.description ?? null,
                   averageRating: kw.averageRating ?? null,
@@ -1779,7 +1780,7 @@ const CategoriesPage = () => {
                     navigateToItems(
                       scopePathWithNav,
                       true,
-                      bucket.label,
+                      bucket.id,
                       filterKeywordsFromQuery
                     );
                   } else {
@@ -1936,10 +1937,6 @@ function CategoryPageHero({
   );
 }
 
-function breadcrumbKeywordLabel(kw: string): string {
-  return kw.toLowerCase() === "other" ? "Others" : kw;
-}
-
 function Breadcrumb({
   categoryName,
   pathKeywords,
@@ -1957,7 +1954,7 @@ function Breadcrumb({
     pathSegments.push({ label: categoryDisplayName(categoryName), path: buildCategoryPath(slug, []) });
     pathKeywords.forEach((kw, i) => {
       pathSegments.push({
-        label: breadcrumbKeywordLabel(kw),
+        label: keywordLabel(kw),
         path: buildCategoryPath(slug, pathKeywords.slice(0, i + 1)),
         description: keywordDescriptions?.[i] ?? undefined,
       });
@@ -1966,7 +1963,7 @@ function Breadcrumb({
     pathSegments.push({ label: "All categories", path: "/categories" });
     pathKeywords.forEach((kw, i) => {
       pathSegments.push({
-        label: breadcrumbKeywordLabel(kw),
+        label: keywordLabel(kw),
         path: `/categories?view=items&keywords=${pathKeywords.slice(0, i + 1).map(encodeURIComponent).join(",")}`,
       });
     });

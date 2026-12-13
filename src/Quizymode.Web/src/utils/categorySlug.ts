@@ -144,3 +144,11 @@ export function keywordDisplayName(name: string): string {
   });
   return out || categoryDisplayName(name);
 }
+
+/**
+ * Label for a topic card or breadcrumb (AC 3.6.5). A keyword stored with its own capitals is kept as is;
+ * a lower-case one is shown as in keywordDisplayName.
+ */
+export function keywordLabel(name: string): string {
+  return /[A-Z]/.test(name) && name.toLowerCase() !== "other" ? name : keywordDisplayName(name);
+}
