@@ -35,6 +35,8 @@ import { ReportCollectionButton } from "../components/ReportCollectionButton";
 import { CollectionExportControls } from "../components/CollectionExportControls";
 import { CollectionPrintView } from "../components/CollectionPrintView";
 import { PlanForTestButton } from "@/features/studyPlans/PlanForTestButton";
+import { findStarterSlot, useStarterQuiz } from "@/features/admin/hooks/useStarterQuiz";
+import { StarterSlotBadge } from "@/features/admin/components/StarterSlotBadge";
 import { collectionSearchTerm, filterCollectionItems, withCollectionSearch } from "../utils/collectionItemSearch";
 import { withQuizSize } from "@/utils/scopeStudyHref";
 import { SEO } from "@/components/SEO";
@@ -46,6 +48,8 @@ const CollectionDetailPage = () => {
   const itemId = searchParams.get("item") || null;
   const { isAuthenticated, isLoading: isLoadingAuth } = useAuth();
   const knownCount = useKnownCount(id ? collectionSetKey(id) : null);
+  // Admins only; everyone else gets undefined without a request (#1083).
+  const starterSlot = findStarterSlot(useStarterQuiz().data, id);
   const currentUserId = useCurrentUserId();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -250,6 +254,15 @@ const CollectionDetailPage = () => {
       {collectionData && trail.length > 0 && (
         <CollectionBreadcrumb trail={trail} currentName={collectionData.name} />
       )}
+      {collectionData && starterSlot !== undefined && (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <StarterSlotBadge slot={starterSlot} />
+          <span>This collection supplies a starter quiz question.</span>
+          <Link to="/admin/starter-quiz" className="inline-flex min-h-[44px] items-center font-semibold underline">
+            Back to Starter Quiz
+          </Link>
+        </div>
+      )}
       {/* #714 AC6: the tab title is the collection name. */}
       {collectionData && <SEO title={collectionData.name} />}
       {id && collectionData && (
@@ -385,6 +398,11 @@ const CollectionDetailPage = () => {
             isPublic={collectionData.isPublic ?? false}
             isDiscoverable={collectionData.isDiscoverable ?? false}
             disabled={updateCollectionMutation.isPending}
+            lockedReason={
+              starterSlot === undefined
+                ? undefined
+                : "A starter question collection must stay private and cannot be deleted. Assign another collection to its slot first."
+            }
             onChange={(patch) => {
               if (!updateCollectionMutation.isPending) {
                 updateCollectionMutation.mutate({ name: collectionData.name, ...patch });

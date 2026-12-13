@@ -123,11 +123,17 @@ public static class AddFeaturedItem
                 if (!request.CollectionId.HasValue)
                     return Result.Failure<Response>(Error.Failure("Featured.MissingCollection", "CollectionId is required."));
 
-                bool collectionExists = await db.Collections
-                    .AnyAsync(c => c.Id == request.CollectionId.Value, cancellationToken);
+                bool? isPublic = await db.Collections
+                    .Where(c => c.Id == request.CollectionId.Value)
+                    .Select(c => (bool?)c.IsPublic)
+                    .FirstOrDefaultAsync(cancellationToken);
 
-                if (!collectionExists)
+                if (isPublic is null)
                     return Result.Failure<Response>(Error.NotFound("Collection.NotFound", $"Collection {request.CollectionId} not found"));
+
+                // GET /featured is anonymous and would reveal a private collection's name and size (#1083).
+                if (isPublic == false)
+                    return Result.Failure<Response>(Error.Validation("Featured.CollectionNotPublic", "Only a public collection can be featured."));
 
                 bool isDuplicate = await db.FeaturedItems
                     .AnyAsync(f => f.Type == FeaturedItemType.Collection

@@ -21,7 +21,8 @@ public static class DeleteCollection
                 .Produces(StatusCodes.Status400BadRequest)
                 .Produces(StatusCodes.Status401Unauthorized)
                 .Produces(StatusCodes.Status403Forbidden)
-                .Produces(StatusCodes.Status404NotFound);
+                .Produces(StatusCodes.Status404NotFound)
+                .Produces(StatusCodes.Status409Conflict);
         }
 
         private static async Task<IResult> Handler(
@@ -70,6 +71,13 @@ public static class DeleteCollection
             if (accessError is not null)
             {
                 return Result.Failure(accessError);
+            }
+
+            if (await db.StarterSlots.AnyAsync(s => s.CollectionId == collectionId, cancellationToken))
+            {
+                return Result.Failure(Error.Conflict(
+                    "Collection.StarterSlot",
+                    "This collection supplies a starter quiz question. Assign another collection to its slot first."));
             }
 
             var bookmarks = await db.CollectionBookmarks

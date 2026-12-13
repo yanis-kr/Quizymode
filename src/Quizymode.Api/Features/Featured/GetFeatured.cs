@@ -87,7 +87,10 @@ public static class GetFeatured
                 .ToListAsync(cancellationToken);
 
             List<FeaturedItem> setItems = items.Where(f => f.Type == FeaturedItemType.Set).ToList();
-            List<FeaturedItem> collectionItems = items.Where(f => f.Type == FeaturedItemType.Collection).ToList();
+            // An entry whose collection is no longer public is not listed (#1083).
+            List<FeaturedItem> collectionItems = items
+                .Where(f => f.Type == FeaturedItemType.Collection && f.Collection is not { IsPublic: false })
+                .ToList();
 
             // Resolve category IDs by slug (case-insensitive name match) for sets
             List<string> categorySlugs = setItems

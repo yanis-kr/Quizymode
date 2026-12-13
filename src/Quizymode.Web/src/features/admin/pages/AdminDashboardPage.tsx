@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { adminApi } from '@/api/admin';
 import AdminOverviewPanel from '../components/AdminOverviewPanel';
 import DailyDigestCard from '../components/DailyDigestCard';
+import { StarterQuizCard } from '../components/StarterQuizCard';
 
 /** Provisioned Grafana dashboards (#641); the uid is the one in infra/grafana/<file>.json. */
 const GRAFANA_DASHBOARDS = [
@@ -32,6 +33,7 @@ const AdminDashboardPage = () => {
       <p className="text-gray-600 text-sm mb-6">
         Administrative tools for managing the application. Access review board, database monitoring, and audit logs.
       </p>
+      <StarterQuizCard />
       <AdminOverviewPanel />
       <DailyDigestCard />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

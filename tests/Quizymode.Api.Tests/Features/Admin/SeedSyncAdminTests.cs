@@ -193,6 +193,33 @@ public sealed class SeedSyncAdminTests : ItemTestFixture
     }
 
     [Fact]
+    public async Task ApplyAsync_LeavesStarterSlotsAndTheirMembershipsUnchanged()
+    {
+        await EnsureGeographyPublicWithNavAsync("seeder");
+        Guid itemId = Guid.Parse("22345678-1234-1234-1234-123456789012");
+        List<SeedSyncAdmin.SeedItemRequest> items = [BuildItem(itemId, "Capital of Peru?", "Lima", ["Quito"])];
+        (await _service.ApplyAsync(BuildRequest(items), CancellationToken.None)).IsSuccess.Should().BeTrue();
+
+        Collection slotCollection = new() { Id = Guid.NewGuid(), Name = "Starter Question 1", CreatedBy = "owner" };
+        DbContext.Collections.Add(slotCollection);
+        CollectionItem member = new() { Id = Guid.NewGuid(), CollectionId = slotCollection.Id, ItemId = itemId };
+        DbContext.CollectionItems.Add(member);
+        DbContext.StarterSlots.Add(new StarterSlot { Slot = 1, CollectionId = slotCollection.Id, UpdatedUtc = DateTime.UtcNow });
+        await DbContext.SaveChangesAsync();
+
+        // The sync changes the member question and adds a repo collection that holds it.
+        List<SeedSyncAdmin.SeedItemRequest> changed = [BuildItem(itemId, "Capital city of Peru?", "Lima", ["Bogota"])];
+        Result<SeedSyncAdmin.ApplyResponse> result = await _service.ApplyAsync(
+            BuildRequest(changed, [new SeedSyncAdmin.SeedCollectionRequest(Guid.NewGuid(), "Capitals", null, [itemId])]),
+            CancellationToken.None);
+
+        result.IsSuccess.Should().BeTrue();
+        (await DbContext.StarterSlots.AsNoTracking().SingleAsync()).CollectionId.Should().Be(slotCollection.Id);
+        (await DbContext.CollectionItems.AsNoTracking().Where(ci => ci.CollectionId == slotCollection.Id).Select(ci => ci.Id).ToListAsync())
+            .Should().Equal(member.Id);
+    }
+
+    [Fact]
     public async Task ApplyAsync_UpsertsRepoManagedPublicCollections_FromManifest()
     {
         await EnsureGeographyPublicWithNavAsync("seeder");

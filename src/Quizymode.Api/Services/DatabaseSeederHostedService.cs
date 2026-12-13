@@ -137,6 +137,9 @@ internal sealed class DatabaseSeederHostedService(
                 await EnsurePublicCollectionsAsync(db, resolvedCollectionsPath, cancellationToken);
             }
 
+            // #1083: without slots GET /starter/questions answers 503 on a fresh local or CI database.
+            await StarterSlotBootstrap.EnsureAsync(db, resolvedSeedRoot, _logger, cancellationToken);
+
             if (!hadItemsBefore)
             {
                 _logger.LogInformation("Database seeding completed successfully for an empty database.");

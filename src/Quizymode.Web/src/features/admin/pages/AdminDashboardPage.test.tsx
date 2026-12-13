@@ -10,6 +10,10 @@ vi.mock("@/api/admin", () => ({
   },
 }));
 
+vi.mock("../components/StarterQuizCard", () => ({
+  StarterQuizCard: () => <a href="/admin/starter-quiz">Starter Quiz</a>,
+}));
+
 vi.mock("../components/AdminOverviewPanel", () => ({
   default: () => <div>overview panel</div>,
 }));
@@ -93,6 +97,13 @@ describe("AdminDashboardPage", () => {
 
     expect(screen.queryByRole("heading", { name: /admin dashboard/i })).not.toBeInTheDocument();
     expect(screen.getByTestId("home")).toBeInTheDocument();
+  });
+
+  it("lists the Starter Quiz card first", () => {
+    mockUseAuth.mockReturnValue({ isAuthenticated: true, isAdmin: true });
+    renderPage();
+
+    expect(screen.getAllByRole("link")[0]).toHaveAttribute("href", "/admin/starter-quiz");
   });
 
   it("renders review-board link with correct href", () => {

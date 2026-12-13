@@ -42,6 +42,8 @@ import {
   removeLocalBookmark,
 } from "@/features/collections/localBookmarks";
 import { questionCountLabel } from "@/utils/questionCountLabel";
+import { findStarterSlot, useStarterQuiz } from "@/features/admin/hooks/useStarterQuiz";
+import { StarterSlotBadge } from "@/features/admin/components/StarterSlotBadge";
 
 type TabId = "mine" | "bookmarked" | "discover";
 
@@ -72,6 +74,8 @@ interface CollectionCardProps {
   /** When true, show average rating only (no submit). Use for anonymous users. */
   readOnlyRating?: boolean;
   onRate?: (id: string, stars: number) => void;
+  /** Set when the collection supplies a starter quiz question (admins only, #1083). */
+  starterSlot?: number;
 }
 
 function CollectionCard({
@@ -100,6 +104,7 @@ function CollectionCard({
   showRating,
   readOnlyRating,
   onRate,
+  starterSlot,
 }: CollectionCardProps) {
   const isActive = activeCollectionId === id;
   const queryClient = useQueryClient();
@@ -150,6 +155,11 @@ function CollectionCard({
   const titleArea = (
     <>
       <h3 className="text-lg font-semibold text-on-panel">{name}</h3>
+      {starterSlot !== undefined && (
+        <p className="mt-2">
+          <StarterSlotBadge slot={starterSlot} />
+        </p>
+      )}
       <p className="mt-2 text-sm text-on-panel-muted">
         {questionCountLabel(itemCount)}
       </p>
@@ -249,9 +259,10 @@ function CollectionCard({
                 e.stopPropagation();
                 onDelete(id, name);
               }}
-              disabled={isDeletePending}
-              className="p-2 text-red-400 hover:text-red-ink hover:bg-red-500/15 rounded-md disabled:opacity-50"
-              title="Delete collection"
+              disabled={isDeletePending || starterSlot !== undefined}
+              className="p-2 text-red-400 hover:text-red-ink hover:bg-red-500/15 rounded-md disabled:cursor-not-allowed disabled:opacity-50"
+              title={starterSlot === undefined ? "Delete collection" : "A starter question collection cannot be deleted"}
+              aria-label="Delete collection"
             >
               <TrashIcon className="h-5 w-5" />
             </button>
@@ -346,6 +357,11 @@ function CollectionCard({
           />
         </div>
       )}
+      {starterSlot !== undefined && (
+        <p className="mt-3 text-xs text-on-panel-muted">
+          Delete and public access are off while this collection is a starter question.
+        </p>
+      )}
       <div className="flex flex-wrap gap-2 mt-4">
         <Link
           to={collectionPath}
@@ -380,6 +396,7 @@ const CollectionsPage = () => {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const currentUserId = useCurrentUserId();
   const queryClient = useQueryClient();
+  const starterQuiz = useStarterQuiz().data;
   const { activeCollectionId, setActiveCollectionId } = useActiveCollection();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [collectionName, setCollectionName] = useState("");
@@ -699,6 +716,8 @@ const CollectionsPage = () => {
     !!discoverNav1.trim() ||
     !!discoverNav2.trim() ||
     !!discoverTags.trim();
+
+  const editingStarterSlot = findStarterSlot(starterQuiz, editingCollectionId);
 
   if (authLoading) return <LoadingSpinner />;
 
@@ -1088,6 +1107,7 @@ const CollectionsPage = () => {
                     id="edit-collection-is-public"
                     type="checkbox"
                     checked={editingIsPublic}
+                    disabled={editingStarterSlot !== undefined}
                     onChange={(e) => {
                       setEditingIsPublic(e.target.checked);
                       if (!e.target.checked) setEditingIsDiscoverable(false);
@@ -1103,7 +1123,7 @@ const CollectionsPage = () => {
                     id="edit-collection-is-discoverable"
                     type="checkbox"
                     checked={editingIsPublic && editingIsDiscoverable}
-                    disabled={!editingIsPublic}
+                    disabled={!editingIsPublic || editingStarterSlot !== undefined}
                     onChange={(e) => setEditingIsDiscoverable(e.target.checked)}
                     className="h-4 w-4 rounded border-gray-300 text-indigo-ink focus:ring-indigo-500 disabled:opacity-50"
                   />
@@ -1114,6 +1134,11 @@ const CollectionsPage = () => {
                     List in Discover (anyone can find it in search)
                   </label>
                 </div>
+                {editingStarterSlot !== undefined && (
+                  <p className="mb-4 text-sm text-amber-800">
+                    This collection is Starter Question {editingStarterSlot}, so it must stay private.
+                  </p>
+                )}
                 <div className="flex justify-end space-x-3">
                   <button
                     type="button"
@@ -1148,6 +1173,7 @@ const CollectionsPage = () => {
             {myCollections.map((c) => (
               <CollectionCard
                 key={c.id}
+                starterSlot={findStarterSlot(starterQuiz, c.id)}
                 id={c.id}
                 name={c.name}
                 description={c.description}

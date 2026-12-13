@@ -574,6 +574,96 @@
         ]
       }
     },
+    "/admin/starter-quiz": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get the starter quiz slots (Admin only)",
+        "description": "The five slots with collection, ownership, direct and eligible question counts and warnings (`empty`, `noneEligible`, `ineligibleItems`, `ignoredMembers`, `overlap`), plus a preview from the real selector or the failing slot.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminStarterQuiz.Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/admin/starter-quiz/slots/{slot}": {
+      "put": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Assign or clear a starter quiz slot (Admin only)",
+        "description": "`{collectionId}` must be the caller's own private collection that no other slot uses and that is not repo-managed; `{collectionId: null}` clears the slot. Returns 400 otherwise.",
+        "parameters": [
+          {
+            "name": "slot",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/System.Int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminStarterQuiz.UpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminStarterQuiz.Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/admin/users/{id}/settings": {
       "get": {
         "tags": [
@@ -4023,6 +4113,9 @@
           },
           "404": {
             "description": "Not Found"
+          },
+          "409": {
+            "description": "Conflict"
           }
         },
         "security": [
@@ -4116,6 +4209,9 @@
           },
           "404": {
             "description": "Not Found"
+          },
+          "409": {
+            "description": "Conflict"
           }
         },
         "security": [
@@ -7216,6 +7312,52 @@
         ]
       }
     },
+    "/starter/questions": {
+      "get": {
+        "tags": [
+          "Starter"
+        ],
+        "summary": "Get the five starter quiz questions",
+        "description": "Five questions, one per starter slot, in slot order; no item id or correct answer repeats. `seen` is an optional comma-separated list of item ids, newest last (only the newest 100 count): unseen questions are preferred, then the ones seen longest ago. Anonymous; public items only. Returns 503 `Starter.SlotUnavailable` when a slot has nothing to offer.",
+        "parameters": [
+          {
+            "name": "seen",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Starter.GetStarterQuestions.Response"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          { },
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/starter-pool": {
       "get": {
         "tags": [
@@ -9287,6 +9429,123 @@
           }
         },
         "description": "CoolingDownUntilUtc is set while the vendor is skipped after an HTTP 429 (in-memory, this API instance)."
+      },
+      "Quizymode.Api.Features.Admin.AdminStarterQuiz.Response": {
+        "required": [
+          "slots",
+          "preview",
+          "failingSlot"
+        ],
+        "type": "object",
+        "properties": {
+          "slots": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.AdminStarterQuiz.SlotResponse"
+          },
+          "preview": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Items.Get.GetItems.ItemResponse"
+              }
+            ]
+          },
+          "failingSlot": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Int32"
+              }
+            ]
+          }
+        },
+        "description": "Exactly one of `preview` (five questions) and `failingSlot` is set."
+      },
+      "Quizymode.Api.Features.Admin.AdminStarterQuiz.SlotResponse": {
+        "required": [
+          "slot",
+          "collectionId",
+          "collectionName",
+          "isOwnedByCaller",
+          "itemCount",
+          "eligibleCount",
+          "warnings"
+        ],
+        "type": "object",
+        "properties": {
+          "slot": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
+              }
+            ]
+          },
+          "collectionName": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          },
+          "isOwnedByCaller": {
+            "$ref": "#/components/schemas/System.Boolean"
+          },
+          "itemCount": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "eligibleCount": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.AdminStarterQuiz.Warning"
+          }
+        },
+        "description": "`collectionId` and `collectionName` are null for an unassigned slot."
+      },
+      "Quizymode.Api.Features.Admin.AdminStarterQuiz.UpdateRequest": {
+        "required": [
+          "collectionId"
+        ],
+        "type": "object",
+        "properties": {
+          "collectionId": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Guid"
+              }
+            ]
+          }
+        }
+      },
+      "Quizymode.Api.Features.Admin.AdminStarterQuiz.Warning": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "message": {
+            "$ref": "#/components/schemas/System.String"
+          }
+        }
       },
       "Quizymode.Api.Features.Admin.AdminUsersActivity.UserActivityResponse": {
         "required": [
@@ -20058,6 +20317,17 @@
           }
         }
       },
+      "Quizymode.Api.Features.Starter.GetStarterQuestions.Response": {
+        "required": [
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Items.Get.GetItems.ItemResponse"
+          }
+        }
+      },
       "Quizymode.Api.Features.Starter.StarterPool.StarterItemResponse": {
         "required": [
           "item",
@@ -22295,6 +22565,18 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminLlmProviders.VendorResponse"
+        }
+      },
+      "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.AdminStarterQuiz.SlotResponse": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminStarterQuiz.SlotResponse"
+        }
+      },
+      "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.AdminStarterQuiz.Warning": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Quizymode.Api.Features.Admin.AdminStarterQuiz.Warning"
         }
       },
       "System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.AdminUsersActivity.UserOverviewResponse": {
