@@ -1,0 +1,154 @@
+[
+  {
+    "itemId": "d58f7e65-a4a5-48cd-a5ff-22a9125af415",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who said this? \"To live is the rarest thing in the world. Most people exist, that is all.\"",
+    "correctAnswer": "Oscar Wilde",
+    "incorrectAnswers": [
+      "George Bernard Shaw",
+      "G. K. Chesterton",
+      "Ralph Waldo Emerson"
+    ],
+    "explanation": "Wilde argued that living fully means developing your own personality, not merely getting by.",
+    "keywords": [
+      "famous-quotes",
+      "wilde"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/1017"
+  },
+  {
+    "itemId": "89a0f761-efe7-4906-b374-8057937b19b6",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who wrote this? \"Happy families are all alike; every unhappy family is unhappy in its own way.\"",
+    "correctAnswer": "Leo Tolstoy",
+    "incorrectAnswers": [
+      "Fyodor Dostoevsky",
+      "Ivan Turgenev",
+      "Anton Chekhov"
+    ],
+    "explanation": "The famous opening line of Anna Karenina.",
+    "keywords": [
+      "famous-quotes",
+      "tolstoy"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/1399"
+  },
+  {
+    "itemId": "207b131b-1ff6-487c-a8c3-ebc982c759f1",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who said this? \"Man is the only animal that blushes. Or needs to.\"",
+    "correctAnswer": "Mark Twain",
+    "incorrectAnswers": [
+      "Ambrose Bierce",
+      "W. C. Fields",
+      "Will Rogers"
+    ],
+    "explanation": "A chapter motto attributed to \"Pudd'nhead Wilson's New Calendar\", Twain's device for delivering wry aphorisms.",
+    "keywords": [
+      "famous-quotes",
+      "twain"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/2895"
+  },
+  {
+    "itemId": "464f25a2-592f-42db-a6f7-2ebf99beec3b",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who wrote this? \"The mind is its own place, and in itself can make a Heaven of Hell, a Hell of Heaven.\"",
+    "correctAnswer": "John Milton",
+    "incorrectAnswers": [
+      "Dante Alighieri",
+      "John Donne",
+      "William Blake"
+    ],
+    "explanation": "In Paradise Lost, Satan says this as he tries to make the best of Hell.",
+    "keywords": [
+      "famous-quotes",
+      "milton"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/26"
+  },
+  {
+    "itemId": "19b717ab-2618-40dc-a273-56c972e6363d",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who wrote this? \"Experience is the name everyone gives to their mistakes.\"",
+    "correctAnswer": "Oscar Wilde",
+    "incorrectAnswers": [
+      "Noël Coward",
+      "P. G. Wodehouse",
+      "Richard Sheridan"
+    ],
+    "explanation": "The character Dumby says this in Act III of Lady Windermere's Fan.",
+    "keywords": [
+      "famous-quotes",
+      "wilde"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/790"
+  },
+  {
+    "itemId": "8a2857f9-24a8-44e1-a5aa-05bc326d761c",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who said this? \"Everybody thinks of changing humanity, and nobody thinks of changing himself.\"",
+    "correctAnswer": "Leo Tolstoy",
+    "incorrectAnswers": [
+      "Victor Hugo",
+      "Henry David Thoreau",
+      "Maxim Gorky"
+    ],
+    "explanation": "Tolstoy argued that lasting reform begins with a change inside each person.",
+    "keywords": [
+      "famous-quotes",
+      "tolstoy"
+    ],
+    "source": "https://www.marxists.org/archive/tolstoy/1900/some-social-remedies/chapter-3.html"
+  },
+  {
+    "itemId": "4c4c7282-0dac-4a4e-bb1d-2c37d455a1a8",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who wrote this? \"The world breaks every one and afterward many are strong at the broken places.\"",
+    "correctAnswer": "Ernest Hemingway",
+    "incorrectAnswers": [
+      "F. Scott Fitzgerald",
+      "John Steinbeck",
+      "William Faulkner"
+    ],
+    "explanation": "From A Farewell to Arms, a novel drawing on Hemingway's experience in the First World War.",
+    "keywords": [
+      "famous-quotes",
+      "hemingway"
+    ],
+    "source": "https://standardebooks.org/ebooks/ernest-hemingway/a-farewell-to-arms"
+  },
+  {
+    "itemId": "bbcd78ca-7c93-4e53-8268-4096e632aa55",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "authors",
+    "question": "Who wrote this? \"The fool doth think he is wise, but the wise man knows himself to be a fool.\"",
+    "correctAnswer": "William Shakespeare",
+    "incorrectAnswers": [
+      "Christopher Marlowe",
+      "Ben Jonson",
+      "Molière"
+    ],
+    "explanation": "Touchstone, the court jester, quotes this saying in As You Like It.",
+    "keywords": [
+      "famous-quotes",
+      "shakespeare"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/1523"
+  }
+]

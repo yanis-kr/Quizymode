@@ -1613,6 +1613,16 @@ The not-found page is a lazy route chunk, like the routes of AC 8.2.1.
 - **AC 3.37.3** [Anyone] [verify: unit] (#894) **Given** any existing route or legacy redirect, **then** it never shows the not-found page. Unknown category, item or collection ids inside an existing route keep that route's own message (AC 3.1.4). (frontend test: App.notFound.test.tsx)
 - **AC 3.37.4** [Anyone] [verify: e2e] (#894) **Given** a 375 px viewport on an unknown address, **then** the primary link is visible without scrolling, there is no horizontal scroll, and following it opens `/start`. (e2e: playwright/e2e-ci/ux-first-run.spec.ts)
 
+### AC 3.38 Famous Quotes content (#1079)
+
+Sources, wording notes and rights classes: `docs/famous-quotes.md`. Production shows the questions only after a release and a seed sync.
+
+- **AC 3.38.1** [Anyone] [verify: unit] (#1079) Humanities has the topic `famous-quotes` (**Famous Quotes**) with exactly the subtopics `philosophers`, `scientists` and `authors`. (backend tests: FamousQuotesSeedTests)
+- **AC 3.38.2** [Anyone] [verify: unit] (#1079) The topic holds 25 repo-managed questions (10 philosophers, 7 scientists, 8 authors), each asking who said or wrote a quoted line, with one correct answer, three different wrong answers, an explanation and a source link. (backend tests: FamousQuotesSeedTests)
+- **AC 3.38.3** [Anyone] [verify: unit] (#1079) The public collection **25 Quotes Everyone Should Know** references those 25 questions and holds no copies of them. (backend tests: FamousQuotesSeedTests)
+- **AC 3.38.4** [Dev tooling] [verify: unit] (#1079) `docs/famous-quotes.md` records author, quote, work and year, source, rights class and any wording note for every question. (backend tests: FamousQuotesSeedTests)
+- **AC 3.38.5** [Anyone] [verify: anon-ui] (#1079) **Given** the release is deployed and seed sync has run, **then** a signed-out visitor finds Famous Quotes under Humanities, can study it in List, Flashcards and Quiz, and can open the collection.
+
 ### AC 3.27 Answer rationale per option (#367)
 
 - **AC 3.27.1** [Owner/Admin] **Given** I create or edit an item (`POST /items`, `PUT /items/{id}`, or a bulk item), **then** I may send `incorrectAnswerRationale`, an object keyed by incorrect answer index (`"0"` to `"3"`), with a short "why this option is wrong" text per option (max 200 characters, trimmed). Blank entries and indexes outside the incorrect answers are dropped; a key beyond the answer count or a text over 200 characters is a 400 naming `IncorrectAnswerRationale`. Omitting it, or sending `null`, stores none (PUT replaces the whole map). The correct answer keeps `explanation`. The response and `GET /items`, `GET /items/{id}`, the admin review board and export return the map only when it has entries. (backend tests: IncorrectAnswerRationaleHelperTests)

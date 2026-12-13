@@ -1147,6 +1147,12 @@ humanities:
         epistemology: Knowledge
         ancient: Early thinkers
         modern: Modern thinkers
+    famous-quotes:
+      description: Famous quotes
+      keywords:
+        philosophers: Great thinkers
+        scientists: Science minds
+        authors: Writers
     religion-myth:
       description: Belief stories
       keywords:

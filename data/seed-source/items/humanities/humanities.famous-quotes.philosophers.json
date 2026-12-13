@@ -1,0 +1,192 @@
+[
+  {
+    "itemId": "77d71974-a45c-4805-a9c0-bed547e4da97",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"That which does not kill me, makes me stronger.\"",
+    "correctAnswer": "Friedrich Nietzsche",
+    "incorrectAnswers": [
+      "Arthur Schopenhauer",
+      "Søren Kierkegaard",
+      "Georg Hegel"
+    ],
+    "explanation": "Maxim 8 of Twilight of the Idols (1889). Nietzsche presents it as a lesson from \"the military school of life\".",
+    "keywords": [
+      "famous-quotes",
+      "nietzsche"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/52263"
+  },
+  {
+    "itemId": "01274249-8ab1-43c1-ba1e-2a00bc643787",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"I think, therefore I am.\"",
+    "correctAnswer": "René Descartes",
+    "incorrectAnswers": [
+      "Baruch Spinoza",
+      "Immanuel Kant",
+      "John Locke"
+    ],
+    "explanation": "Descartes found that even while doubting everything, he could not doubt that he was thinking. It became a starting point of modern philosophy.",
+    "keywords": [
+      "famous-quotes",
+      "descartes"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/59"
+  },
+  {
+    "itemId": "f46c709e-8843-4b61-8fd3-5b8514bf09db",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"A journey of a thousand miles begins with a single step.\"",
+    "correctAnswer": "Lao Tzu",
+    "incorrectAnswers": [
+      "Zhuangzi",
+      "Sun Tzu",
+      "Mencius"
+    ],
+    "explanation": "From chapter 64 of the Tao Te Ching: great things start small. The original says a thousand \"li\", a Chinese unit; \"miles\" is the usual English adaptation.",
+    "keywords": [
+      "famous-quotes",
+      "lao-tzu"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/216"
+  },
+  {
+    "itemId": "dd04320f-e44a-4ebd-b480-691b2eaf160d",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"What you do not want done to yourself, do not do to others.\"",
+    "correctAnswer": "Confucius",
+    "incorrectAnswers": [
+      "Siddhartha Gautama",
+      "Zoroaster",
+      "Aristotle"
+    ],
+    "explanation": "Asked for one word to live by, Confucius answered \"reciprocity\" and gave this rule, a negative form of the Golden Rule.",
+    "keywords": [
+      "famous-quotes",
+      "confucius"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/3330"
+  },
+  {
+    "itemId": "321a54d0-85b4-4d6b-9b59-6b9fcd53c35c",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"The heart has its reasons, which reason does not know.\"",
+    "correctAnswer": "Blaise Pascal",
+    "incorrectAnswers": [
+      "Jean-Jacques Rousseau",
+      "Voltaire",
+      "Michel de Montaigne"
+    ],
+    "explanation": "Pascal, also a mathematician, held that some truths are grasped by intuition as well as by argument.",
+    "keywords": [
+      "famous-quotes",
+      "pascal"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/18269"
+  },
+  {
+    "itemId": "c282f41a-3b05-4d18-ab03-7f441c5ddfa2",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"The good life is one inspired by love and guided by knowledge.\"",
+    "correctAnswer": "Bertrand Russell",
+    "incorrectAnswers": [
+      "John Stuart Mill",
+      "John Dewey",
+      "William Godwin"
+    ],
+    "explanation": "Russell argued that neither love without knowledge nor knowledge without love can produce a good life.",
+    "keywords": [
+      "famous-quotes",
+      "russell"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/73782"
+  },
+  {
+    "itemId": "76eb3239-8391-4e9e-a445-f3eb96ff7b8c",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"It is not enough to have a good mind; the main thing is to use it well.\"",
+    "correctAnswer": "René Descartes",
+    "incorrectAnswers": [
+      "Francis Bacon",
+      "Denis Diderot",
+      "David Hume"
+    ],
+    "explanation": "From the opening of the Discourse on the Method: what matters is how reason is applied. Translations differ; one reads \"a vigorous mind\".",
+    "keywords": [
+      "famous-quotes",
+      "descartes"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/59"
+  },
+  {
+    "itemId": "a6b4caa7-6875-4408-98af-01bf5a4c317d",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"To know what you know and what you do not know, that is true knowledge.\"",
+    "correctAnswer": "Confucius",
+    "incorrectAnswers": [
+      "Mencius",
+      "Siddhartha Gautama",
+      "Zeno of Citium"
+    ],
+    "explanation": "Confucius taught that honesty about the limits of what you know is itself knowledge. This English wording is the one Thoreau gives in Walden.",
+    "keywords": [
+      "famous-quotes",
+      "confucius"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/205"
+  },
+  {
+    "itemId": "b3230a83-4505-40b8-bcc9-06439b60f79d",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"We suffer more often in imagination than in reality.\"",
+    "correctAnswer": "Seneca",
+    "incorrectAnswers": [
+      "Marcus Aurelius",
+      "Cicero",
+      "Plutarch"
+    ],
+    "explanation": "The Stoic Seneca advised a friend not to be miserable ahead of a trouble that may never arrive.",
+    "keywords": [
+      "famous-quotes",
+      "seneca"
+    ],
+    "source": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13"
+  },
+  {
+    "itemId": "43e53cb0-c203-4a97-9b9f-fbdae0c9cf8f",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "philosophers",
+    "question": "Who said this? \"The art of being wise is the art of knowing what to overlook.\"",
+    "correctAnswer": "William James",
+    "incorrectAnswers": [
+      "Charles Sanders Peirce",
+      "George Santayana",
+      "Herbert Spencer"
+    ],
+    "explanation": "James compares wisdom to skilled reading, which depends on knowing what to skip.",
+    "keywords": [
+      "famous-quotes",
+      "james"
+    ],
+    "source": "https://psychclassics.yorku.ca/James/Principles/prin22.htm"
+  }
+]

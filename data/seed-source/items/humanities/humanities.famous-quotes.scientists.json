@@ -1,0 +1,135 @@
+[
+  {
+    "itemId": "dd49a803-7b0d-4ce1-82e0-933404086cb6",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "scientists",
+    "question": "Who said this? \"Wisdom is the daughter of experience.\"",
+    "correctAnswer": "Leonardo da Vinci",
+    "incorrectAnswers": [
+      "Galileo Galilei",
+      "Francis Bacon",
+      "Michelangelo"
+    ],
+    "explanation": "Leonardo trusted observation and experiment over inherited authority, and wrote this in his private notebooks.",
+    "keywords": [
+      "famous-quotes",
+      "da-vinci"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/5000"
+  },
+  {
+    "itemId": "30b31267-0525-46f5-b638-db57d336cb9d",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "scientists",
+    "question": "Who said this? \"The important thing is not to stop questioning.\"",
+    "correctAnswer": "Albert Einstein",
+    "incorrectAnswers": [
+      "Niels Bohr",
+      "Marie Curie",
+      "Max Planck"
+    ],
+    "explanation": "Einstein gave this advice to a young visitor shortly before his death: never lose a holy curiosity.",
+    "keywords": [
+      "famous-quotes",
+      "einstein"
+    ],
+    "source": "https://quoteinvestigator.com/2024/10/17/curiosity-reason/"
+  },
+  {
+    "itemId": "3f05c7ae-f0d7-4def-891a-2b379eac8bea",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "scientists",
+    "question": "Who said this? \"If I have seen further, it is by standing on the shoulders of giants.\"",
+    "correctAnswer": "Isaac Newton",
+    "incorrectAnswers": [
+      "Johannes Kepler",
+      "Robert Boyle",
+      "Gottfried Leibniz"
+    ],
+    "explanation": "Newton wrote this to his rival Robert Hooke, crediting earlier thinkers. The image is older than Newton.",
+    "keywords": [
+      "famous-quotes",
+      "newton"
+    ],
+    "source": "https://digitallibrary.hsp.org/Detail/objects/9792"
+  },
+  {
+    "itemId": "831fce6a-50be-4e50-b547-701999ccc419",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "scientists",
+    "question": "Who said this? \"Ignorance more frequently begets confidence than does knowledge.\"",
+    "correctAnswer": "Charles Darwin",
+    "incorrectAnswers": [
+      "Thomas Huxley",
+      "Alfred Russel Wallace",
+      "Gregor Mendel"
+    ],
+    "explanation": "Darwin was answering people who confidently claimed the origin of humans could never be known.",
+    "keywords": [
+      "famous-quotes",
+      "darwin"
+    ],
+    "source": "https://www.gutenberg.org/ebooks/2300"
+  },
+  {
+    "itemId": "d0d1fafe-091a-45f9-98ab-a711b5a22f76",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "scientists",
+    "question": "Who said this? \"The first principle is that you must not fool yourself—and you are the easiest person to fool.\"",
+    "correctAnswer": "Richard Feynman",
+    "incorrectAnswers": [
+      "Carl Sagan",
+      "J. Robert Oppenheimer",
+      "Stephen Hawking"
+    ],
+    "explanation": "From a 1974 Caltech commencement address about \"cargo cult science\": work that imitates science but lacks rigorous self-checking.",
+    "keywords": [
+      "famous-quotes",
+      "feynman"
+    ],
+    "source": "https://calteches.library.caltech.edu/51/2/CargoCult.htm"
+  },
+  {
+    "itemId": "1023d85e-a0be-4c9b-92f2-2cd368f09e45",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "scientists",
+    "question": "Who said this? \"Imagination is more important than knowledge.\"",
+    "correctAnswer": "Albert Einstein",
+    "incorrectAnswers": [
+      "Nikola Tesla",
+      "Werner Heisenberg",
+      "Michael Faraday"
+    ],
+    "explanation": "Einstein was describing his own scientific method and added that knowledge is limited, while imagination encircles the world.",
+    "keywords": [
+      "famous-quotes",
+      "einstein"
+    ],
+    "source": "https://quoteinvestigator.com/2013/01/01/einstein-imagination/"
+  },
+  {
+    "itemId": "1d736596-ac7a-40a4-9012-1fc8c853848d",
+    "category": "humanities",
+    "navigationKeyword1": "famous-quotes",
+    "navigationKeyword2": "scientists",
+    "question": "Who said this? \"Genius is one percent inspiration, ninety-nine percent perspiration.\"",
+    "correctAnswer": "Thomas Edison",
+    "incorrectAnswers": [
+      "Alexander Graham Bell",
+      "Henry Ford",
+      "George Westinghouse"
+    ],
+    "explanation": "Edison stressed persistent work. The saying is reported speech, and he also gave the split as 2 and 98.",
+    "keywords": [
+      "famous-quotes",
+      "edison"
+    ],
+    "source": "https://quoteinvestigator.com/2012/12/14/genius-ratio/"
+  }
+]
