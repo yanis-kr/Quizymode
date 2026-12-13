@@ -175,9 +175,18 @@ describe("CategoriesPage landing header and hidden answers (#646, #647, #650)", 
     renderAt("/categories/trivia");
 
     await within(await screen.findByTestId("scope-landing-header")).findByText("33 questions");
-    expect(await screen.findByRole("button", { name: /brain-teasers/ })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /Brain Teasers/ })).toBeInTheDocument();
     expect(screen.getAllByText("Fun facts and puzzles.")).toHaveLength(1);
     expect(screen.getByText("Browse subtopics in this scope.")).toBeInTheDocument();
+  });
+
+  it("AC 3.4.18 shows readable topic names on cards and still opens the raw keyword", async () => {
+    vi.mocked(keywordsApi.getNavigationKeywords).mockResolvedValue({
+      keywords: [{ name: "brain-teasers", itemCount: 33, averageRating: null, navigationRank: 1, description: null }],
+    } as never);
+    renderAt("/categories/trivia");
+    expect(await screen.findByText("Brain Teasers")).toBeInTheDocument();
+    expect(screen.queryByText("brain-teasers")).not.toBeInTheDocument();
   });
 
   it("falls back to the keyword display name when no Featured set matches", async () => {
@@ -513,13 +522,13 @@ describe("Empty topics (#900)", () => {
     rows[key] = [bucket("apple", 5), bucket("general", 0), bucket("zebra", 9)];
     renderAt(url);
 
-    await screen.findByRole("button", { name: /apple/ });
-    expect(tiles()).toEqual(["apple", "zebra"]);
+    await screen.findByRole("button", { name: /Apple/ });
+    expect(tiles()).toEqual(["Apple", "Zebra"]);
     expect(screen.queryByText("0 questions")).not.toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Topics" })).toBeInTheDocument();
 
     await user.selectOptions(screen.getByDisplayValue("Name"), "count");
-    await waitFor(() => expect(tiles()).toEqual(["zebra", "apple"]));
+    await waitFor(() => expect(tiles()).toEqual(["Zebra", "Apple"]));
   });
 
   it.each([
@@ -661,12 +670,12 @@ describe("CategoriesPage category display names (#902)", () => {
     await waitFor(() => expect(screen.getByTestId("location").textContent).toBe(address));
   });
 
-  it("capitalises the category eyebrow on topic tiles and keeps the topic name as stored", async () => {
+  it("capitalises the category eyebrow on topic tiles and shows the topic name readably", async () => {
     renderWithLocation("/categories/geography");
 
-    const tile = await screen.findByRole("button", { name: /capitals/ });
+    const tile = await screen.findByRole("button", { name: /Capitals/ });
     expect(within(tile).getByText("Geography")).toBeInTheDocument();
-    expect(within(tile).getByRole("heading", { name: "capitals" })).toBeInTheDocument();
+    expect(within(tile).getByRole("heading", { name: "Capitals" })).toBeInTheDocument();
   });
 
   it.each(["/categories/geography?view=sets", "/categories/geography?view=items"])(
@@ -720,7 +729,7 @@ describe("Questions and topics wording (#922)", () => {
   ])("AC 3.4.14 %s opens the Topics view with the Topics tab and the Question count sort (#922)", async (url) => {
     renderAt(url);
 
-    expect(await screen.findByRole("button", { name: /capitals/ })).toHaveTextContent("12 questions");
+    expect(await screen.findByRole("button", { name: /Capitals/ })).toHaveTextContent("12 questions");
     expect(screen.getByRole("tab", { name: "Topics" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("option", { name: "Question count" })).toHaveValue("count");
     expect(screen.queryByText("Q one")).not.toBeInTheDocument();
@@ -736,7 +745,7 @@ describe("Questions and topics wording (#922)", () => {
     expect(screen.getByRole("tab", { name: "Topics" })).toHaveAttribute("aria-selected", "false");
     expect(screen.getByText("Browse questions in this scope.")).toBeInTheDocument();
     expect(screen.getByTitle("View question details")).toHaveAttribute("href", expect.stringMatching(/^\/items\/1/));
-    expect(screen.queryByRole("button", { name: /capitals/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Capitals/ })).not.toBeInTheDocument();
   });
 
   it("AC 3.4.12 says No questions found. for an empty list (#922)", async () => {
