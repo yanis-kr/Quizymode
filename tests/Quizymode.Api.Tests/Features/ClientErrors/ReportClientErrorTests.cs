@@ -179,6 +179,9 @@ public sealed class ReportClientErrorTests : DatabaseTestFixture
         entry.Properties["ClientErrorFingerprint"].Should().Be(response.Fingerprint);
         entry.Properties["ClientAppVersion"].Should().Be("3.58.0");
         entry.Properties["ClientErrorSource"].Should().Be("boundary");
+        entry.Properties["ClientErrorOrigin"].Should().Be("unknown");
+        entry.Properties["ClientErrorImpact"].Should().Be("crash");
+        entry.Properties["ClientTranslated"].Should().BeNull();
     }
 
     [Fact]

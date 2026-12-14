@@ -79,7 +79,7 @@ const AdminClientErrorsPage = () => {
     <div className="px-4 py-6 sm:px-0">
       <h1 className="mb-2 text-3xl font-bold text-gray-900">Client errors</h1>
       <p className="mb-6 text-sm text-gray-600">
-        Front-end crashes reported by visitors' browsers, grouped by fingerprint (error name,
+        Front-end errors reported by visitors' browsers, grouped by fingerprint (error name,
         normalized message, and top stack frame). Bot and internal traffic is excluded unless you
         include it. Reports are kept for 90 days.
       </p>
