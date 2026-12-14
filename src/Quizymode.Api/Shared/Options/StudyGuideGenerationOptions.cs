@@ -70,7 +70,7 @@ internal sealed record class StudyGuideGenerationOptions
 
     /// <summary>The job lease: never shorter than one vendor call can take, so a live worker is not reclaimed mid-call.</summary>
     public int EffectiveLeaseMinutes =>
-        Math.Max(Math.Max(1, LeaseMinutes), (Math.Clamp(VendorTimeoutSeconds, 10, 600) / 60) + 1);
+        Math.Max(Math.Max(1, LeaseMinutes), (Math.Clamp(VendorTimeoutSeconds, 10, 600) + 119) / 60);
 
     /// <summary>LLM attempt log rows older than this are trimmed by the daily cleanup.</summary>
     public int AttemptRetentionDays { get; set; } = 90;

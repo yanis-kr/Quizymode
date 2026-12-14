@@ -26,7 +26,7 @@ public sealed class StudyGuideBudgetPostgresTests(PostgresContainerFixture fixtu
         await db.SectionGenerations.ExecuteDeleteAsync();
     }
 
-    private async Task<(Guid DocumentId, Guid SectionId)> SeedDocumentAsync(string userId, string? hash = null)
+    private async Task<(Guid DocumentId, Guid SectionId)> SeedDocumentAsync(string userId, string? hash = null, string text = "Paris is the capital of France and Berlin is the capital of Germany.")
     {
         Guid documentId = Guid.NewGuid();
         Guid sectionId = Guid.NewGuid();
@@ -54,7 +54,7 @@ public sealed class StudyGuideBudgetPostgresTests(PostgresContainerFixture fixtu
                     Index = 0,
                     Label = "Section 1",
                     TextSha256 = hash,
-                    Text = "Paris is the capital of France and Berlin is the capital of Germany."
+                    Text = text
                 }
             ]
         });
@@ -153,6 +153,39 @@ public sealed class StudyGuideBudgetPostgresTests(PostgresContainerFixture fixtu
             GenerateAsync(secondDocument, second, new()));
 
         results.Sum(r => r.Value!.ChargedSections).Should().Be(1, "the second request attaches to the queued retry");
+    }
+
+    [SkippableFact]
+    public async Task ClaimedJob_IsProcessedAndKeepsItsCharge()
+    {
+        Skip.If(fixture.UnavailableReason is not null, fixture.UnavailableReason);
+        await ResetAsync();
+        string userId = Guid.NewGuid().ToString();
+        (Guid, Guid) document = await SeedDocumentAsync(userId, text: StudyGuideTestData.SectionText);
+        (await GenerateAsync(document, userId, new())).IsSuccess.Should().BeTrue();
+
+        Guid generationId;
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            SectionGeneration queued = await db.SectionGenerations.SingleAsync();
+            generationId = queued.Id;
+            queued.Status = SectionGenerationStatus.Processing;
+            queued.Attempts++;
+            queued.LeaseUntilUtc = Now.AddMinutes(5);
+            await db.SaveChangesAsync();
+        }
+
+        FakeVendorHandler handler = new((_, _) => FakeVendorHandler.Completion(StudyGuideTestData.QuestionsJson()));
+        await using (ApplicationDbContext db = fixture.CreateDbContext())
+        {
+            await StudyGuideTestData.Processor(db, handler, new TestClock(Now))
+                .ProcessAsync(generationId, CancellationToken.None);
+        }
+
+        await using ApplicationDbContext read = fixture.CreateDbContext();
+        (await read.SectionGenerations.SingleAsync()).Status.Should().Be(SectionGenerationStatus.Completed);
+        (await read.LlmAttempts.SingleAsync()).Outcome.Should().Be(LlmAttemptOutcome.Success);
+        (await read.StudyGuideQuotaCharges.SingleAsync()).Cost.Should().Be(1);
     }
 
     [SkippableFact]

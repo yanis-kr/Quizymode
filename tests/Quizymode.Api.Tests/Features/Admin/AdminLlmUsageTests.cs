@@ -118,6 +118,17 @@ public sealed class AdminLlmUsageTests : DatabaseTestFixture
     }
 
     [Fact]
+    public async Task Usage_TopUsers_IgnoreRefundedCharges()
+    {
+        Guid completed = AddGeneration(10, 5);
+        Guid failed = AddGeneration(100, 50);
+        AddCharge("kept", completed);
+        AddCharge("refunded", failed, cost: 0);
+
+        (await UsageAsync()).TopUsers.Select(user => user.UserId).Should().Equal("kept");
+    }
+
+    [Fact]
     public async Task Usage_SumsTokensAsLong()
     {
         AddAttempt("OpenAI", "o-1", LlmAttemptOutcome.Success, int.MaxValue, int.MaxValue, 1);

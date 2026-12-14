@@ -3,6 +3,8 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using FluentAssertions;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Quizymode.Api.Features.Admin;
@@ -112,6 +114,17 @@ public sealed class StudyGuideDocumentHttpTests : ItemTestFixture, IAsyncLifetim
         }
 
         return form;
+    }
+
+    [Fact]
+    public void Generate_IsBoundToItsBurstLimit()
+    {
+        RouteEndpoint generate = _host.Services.GetRequiredService<EndpointDataSource>().Endpoints
+            .OfType<RouteEndpoint>()
+            .Single(endpoint => endpoint.RoutePattern.RawText!.EndsWith("/generate", StringComparison.Ordinal));
+
+        generate.Metadata.GetMetadata<EnableRateLimitingAttribute>()!.PolicyName
+            .Should().Be(GenerateStudyGuideSections.RateLimitPolicy);
     }
 
     [Fact]
