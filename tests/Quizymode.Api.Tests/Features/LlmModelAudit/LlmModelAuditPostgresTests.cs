@@ -58,9 +58,13 @@ public sealed class LlmModelAuditPostgresTests(PostgresContainerFixture fixture)
         CountingEmailSender email = new();
 
         Task<LlmModelAuditRunResult>[] runs = Enumerable.Range(0, 4)
-            .Select(_ => Task.Run(() => new LlmModelAuditRunner(
-                fixture.CreateDbContext(), LlmModelAuditTestSupport.Registry("OpenAI"), catalog, email, TimeProvider.System, NullLogger<LlmModelAuditRunner>.Instance)
-                .RunAsync(default)))
+            .Select(_ => Task.Run(() =>
+            {
+                ApplicationDbContext db = fixture.CreateDbContext();
+                return new LlmModelAuditRunner(
+                    db, LlmModelAuditTestSupport.Registry("OpenAI"), catalog, email, new LlmModelAuditStateStore(db), TimeProvider.System, NullLogger<LlmModelAuditRunner>.Instance)
+                    .RunAsync(default);
+            }))
             .ToArray();
         await Task.WhenAll(runs);
 

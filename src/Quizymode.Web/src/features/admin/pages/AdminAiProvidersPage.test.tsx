@@ -14,7 +14,14 @@ vi.mock("@/api/adminLlmProviders", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/api/adminLlmProviders")>();
   return {
     ...actual,
-    adminLlmProvidersApi: { get: vi.fn(), update: vi.fn(), getAttempts: vi.fn(), getUsage: vi.fn() },
+    adminLlmProvidersApi: {
+      get: vi.fn(),
+      update: vi.fn(),
+      getAttempts: vi.fn(),
+      getUsage: vi.fn(),
+      getModelFindings: vi.fn(),
+      runModelAudit: vi.fn(),
+    },
   };
 });
 
@@ -61,6 +68,10 @@ describe("AdminAiProvidersPage", () => {
     vi.clearAllMocks();
     mockUseAuth.mockReturnValue({ isAuthenticated: true, isAdmin: true });
     vi.mocked(adminLlmProvidersApi.get).mockResolvedValue(settings);
+    vi.mocked(adminLlmProvidersApi.getModelFindings).mockResolvedValue({
+      findings: [],
+      lastSuccessfulAuditUtc: "2026-12-13T08:00:00Z",
+    });
     vi.mocked(adminLlmProvidersApi.update).mockImplementation(async (request) => ({
       ...settings,
       vendors: settings.vendors.map((vendor) => ({
@@ -321,5 +332,43 @@ describe("AdminAiProvidersPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
     expect(await screen.findByText(/premium route needs at least one vendor/i)).toBeInTheDocument();
     expect(adminLlmProvidersApi.update).not.toHaveBeenCalled();
+  });
+  it("runs the model audit on demand and shows the per-vendor result (#1086 AC 3-4)", async () => {
+    vi.mocked(adminLlmProvidersApi.runModelAudit).mockResolvedValue({
+      newFindings: 1,
+      resolved: 0,
+      emailSent: false,
+      complete: true,
+      lastSuccessfulAuditUtc: "2026-12-14T09:00:00Z",
+      vendors: [{ vendor: "OpenAI", model: "gpt-6-luna", result: "Missing", reason: null }],
+    });
+    renderPage();
+
+    await waitFor(() =>
+      expect(screen.getByTestId("model-audit-last-success")).toHaveTextContent(new Date("2026-12-13T08:00:00Z").toLocaleString())
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Run model audit now" }));
+
+    const result = await screen.findByTestId("model-audit-result");
+    expect(within(result).getByText(/1 new finding\(s\), 0 resolved\./)).toBeInTheDocument();
+    expect(within(result).getByText("OpenAI: gpt-6-luna was not found in the vendor's model list.")).toBeInTheDocument();
+    expect(adminLlmProvidersApi.runModelAudit).toHaveBeenCalledTimes(1);
+  });
+
+  it("says a failed vendor check is not a missing model, and refreshes the banner after a save (#1086 AC 2, 5)", async () => {
+    vi.mocked(adminLlmProvidersApi.update).mockImplementation(async (request) => ({
+      ...settings,
+      routes: request.routes,
+      modelChecks: [{ vendor: "OpenAI", model: "gpt-6-luna", result: "CheckFailed", reason: "Unauthorized (HTTP 401)" }],
+    }));
+    renderPage();
+
+    await screen.findByLabelText("Model for OpenAI");
+    fireEvent.change(screen.getByLabelText("Model for OpenAI"), { target: { value: "gpt-6-luna" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+
+    const status = await screen.findByRole("status");
+    expect(within(status).getByText(/could not verify gpt-6-luna \(Unauthorized \(HTTP 401\)\)\. This is not a missing model/)).toBeInTheDocument();
+    expect(adminLlmProvidersApi.getModelFindings).toHaveBeenCalled();
   });
 });

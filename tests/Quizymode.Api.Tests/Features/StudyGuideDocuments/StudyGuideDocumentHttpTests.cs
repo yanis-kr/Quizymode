@@ -6,10 +6,13 @@ using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Quizymode.Api.Features.Admin;
+using Quizymode.Api.Features.LlmModelAudit;
 using Quizymode.Api.Features.StudyGuideDocuments;
 using Quizymode.Api.Features.StudyGuideDocuments.Extraction;
 using Quizymode.Api.Services;
+using Quizymode.Api.Shared.Email;
 using Quizymode.Api.Services.Taxonomy;
+using Quizymode.Api.Tests.Features.LlmModelAudit;
 using Quizymode.Api.Tests.TestFixtures;
 using Xunit;
 
@@ -50,6 +53,11 @@ public sealed class StudyGuideDocumentHttpTests : ItemTestFixture, IAsyncLifetim
                         provider.GetRequiredService<Microsoft.Extensions.Logging.ILogger<StudyGuideTextExtractor>>()));
 
                 new AdminLlmProviders.FeatureRegistration().AddToServiceCollection(services, configuration);
+                // Saving a changed model validates it through the audit runner (#1086); the vendor catalog is faked.
+                services.AddSingleton<ILlmModelCatalogClient>(new FakeCatalogClient());
+                services.AddSingleton<IEmailSender>(new CountingEmailSender());
+                services.AddScoped<LlmModelAuditStateStore>();
+                services.AddScoped<LlmModelAuditRunner>();
                 services.AddSingleton(StudyGuideTestData.Moderation());
                 services.AddSingleton(TaxonomyRegistry);
                 services.AddScoped<ITaxonomyItemCategoryResolver>(provider =>

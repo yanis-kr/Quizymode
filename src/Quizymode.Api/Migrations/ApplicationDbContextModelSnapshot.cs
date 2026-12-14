@@ -1523,6 +1523,22 @@ namespace Quizymode.Api.Migrations
                     b.ToTable("LlmAttempts", (string)null);
                 });
 
+            modelBuilder.Entity("Quizymode.Api.Shared.Models.LlmModelAuditState", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("LastRunUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("LastSuccessfulRunUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LlmModelAuditStates", (string)null);
+                });
+
             modelBuilder.Entity("Quizymode.Api.Shared.Models.LlmModelFinding", b =>
                 {
                     b.Property<Guid>("Id")

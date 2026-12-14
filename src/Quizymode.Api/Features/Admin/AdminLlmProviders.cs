@@ -3,6 +3,7 @@ using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Quizymode.Api.Data;
+using Quizymode.Api.Features.LlmModelAudit;
 using Quizymode.Api.Features.StudyGuideDocuments;
 using Quizymode.Api.Features.StudyGuideDocuments.Generation;
 using Quizymode.Api.Shared.Models;
@@ -24,7 +25,15 @@ public static partial class AdminLlmProviders
 
     public sealed record Routes(List<string> Free, List<string> Premium);
 
-    public sealed record Response(List<VendorResponse> Vendors, Routes Routes, int MonthlySectionBudget, int MonthlySectionsUsed);
+    /// <summary>
+    /// <c>ModelChecks</c> is set on a save: one entry per vendor whose model changed, validated against the vendor catalog (#1086).
+    /// </summary>
+    public sealed record Response(
+        List<VendorResponse> Vendors,
+        Routes Routes,
+        int MonthlySectionBudget,
+        int MonthlySectionsUsed,
+        List<LlmModelCheckResponse>? ModelChecks = null);
 
     public sealed record VendorModel(string Vendor, string Model);
 
@@ -181,6 +190,7 @@ public static partial class AdminLlmProviders
             ILlmVendorRegistry vendors,
             LlmVendorCooldowns cooldowns,
             IOptions<StudyGuideGenerationOptions> options,
+            LlmModelAuditRunner auditRunner,
             TimeProvider timeProvider,
             CancellationToken cancellationToken)
         {
@@ -190,7 +200,7 @@ public static partial class AdminLlmProviders
                 return Results.BadRequest(validation.Errors);
             }
 
-            return Results.Ok(await HandleUpdateAsync(request, db, vendors, cooldowns, options.Value, timeProvider.GetUtcNow().UtcDateTime, cancellationToken));
+            return Results.Ok(await HandleUpdateAsync(request, db, vendors, cooldowns, options.Value, auditRunner, timeProvider.GetUtcNow().UtcDateTime, cancellationToken));
         }
 
         private static async Task<IResult> AttemptsHandler(
@@ -220,10 +230,12 @@ public static partial class AdminLlmProviders
         ILlmVendorRegistry vendors,
         LlmVendorCooldowns cooldowns,
         StudyGuideGenerationOptions options,
+        LlmModelAuditRunner auditRunner,
         DateTime nowUtc,
         CancellationToken cancellationToken)
     {
         LlmProviderSettings settings = await LlmProviderSettingsStore.GetOrCreateAsync(db, cancellationToken);
+        Dictionary<string, string> before = LlmVendors.All.ToDictionary(v => v, v => LlmProviderSettingsStore.ModelFor(settings, v), StringComparer.Ordinal);
         foreach (VendorModel vendor in request.Vendors ?? [])
         {
             string? name = LlmVendors.Normalize(vendor.Vendor);
@@ -232,6 +244,11 @@ public static partial class AdminLlmProviders
                 LlmProviderSettingsStore.SetModel(settings, name, vendor.Model.Trim());
             }
         }
+
+        // Only a vendor whose model actually changed is validated (#1086 AC 1-2). Saving an unchanged form makes no vendor call.
+        List<string> changed = LlmVendors.All
+            .Where(v => LlmProviderSettingsStore.ModelFor(settings, v) != before[v])
+            .ToList();
 
         if (request.Routes is not null)
         {
@@ -242,8 +259,14 @@ public static partial class AdminLlmProviders
         settings.UpdatedUtc = nowUtc;
         await db.SaveChangesAsync(cancellationToken);
 
+        LlmModelAuditRunResult? check = changed.Count > 0
+            ? await auditRunner.CheckChangedVendorsAsync(changed, cancellationToken)
+            : null;
         int used = await StudyGuideQuota.GlobalMonthlyUsedAsync(db, nowUtc, cancellationToken);
-        return ToResponse(settings, vendors, cooldowns, options.MonthlySectionBudget, used);
+        return ToResponse(settings, vendors, cooldowns, options.MonthlySectionBudget, used) with
+        {
+            ModelChecks = check is null ? [] : LlmModelAuditAdmin.ToCheckResponses(check.Vendors)
+        };
     }
 
     internal static async Task<AttemptsResponse> HandleAttemptsAsync(
