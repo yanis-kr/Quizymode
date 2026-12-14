@@ -220,7 +220,7 @@ test("AC #998 AC1: failure classes are separate (transport, HTTP, content)", () 
   assert.deepEqual(run("categories", 429, ""), { cls: "http", reasons: ["status-429"] });
   assert.equal(run("categories", 200, "<html>").cls, "content");
   assert.equal(run("categories", 200, JSON.stringify({ categories: [] })).cls, "content");
-  assert.equal(run("categories", 200, JSON.stringify({ categories: [{ category: "Trivia", count: 15 }] })).cls, "ok");
+  assert.equal(run("categories", 200, JSON.stringify({ categories: [{ category: "Trivia", count: manifest.category.itemCount }] })).cls, "ok");
 });
 
 test("AC #998 AC1: random pages are validated against the fixture and filters, not for difference", () => {

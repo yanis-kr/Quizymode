@@ -17,7 +17,7 @@ namespace Quizymode.Api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -2438,6 +2438,28 @@ namespace Quizymode.Api.Migrations
                     b.ToTable("SeedSyncRuns", (string)null);
                 });
 
+            modelBuilder.Entity("Quizymode.Api.Shared.Models.StarterSlot", b =>
+                {
+                    b.Property<int>("Slot")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("CollectionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("UpdatedUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Slot");
+
+                    b.HasIndex("CollectionId")
+                        .IsUnique();
+
+                    b.ToTable("StarterSlots", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_StarterSlots_Slot", "\"Slot\" >= 1 AND \"Slot\" <= 5");
+                        });
+                });
+
             modelBuilder.Entity("Quizymode.Api.Shared.Models.StudyGuideAcceptedCandidate", b =>
                 {
                     b.Property<Guid>("DocumentId")
@@ -3159,6 +3181,15 @@ namespace Quizymode.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("SeedSyncRun");
+                });
+
+            modelBuilder.Entity("Quizymode.Api.Shared.Models.StarterSlot", b =>
+                {
+                    b.HasOne("Quizymode.Api.Shared.Models.Collection", null)
+                        .WithMany()
+                        .HasForeignKey("CollectionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Quizymode.Api.Shared.Models.StudyGuideAcceptedCandidate", b =>

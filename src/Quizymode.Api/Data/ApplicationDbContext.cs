@@ -91,6 +91,8 @@ public sealed class ApplicationDbContext : DbContext
 
     public DbSet<GamesStartupSettings> GamesStartupSettings => Set<GamesStartupSettings>();
 
+    public DbSet<StarterSlot> StarterSlots => Set<StarterSlot>();
+
     public DbSet<ReviewQueueEntry> ReviewQueueEntries => Set<ReviewQueueEntry>();
 
     public DbSet<UserItemProgress> UserItemProgress => Set<UserItemProgress>();

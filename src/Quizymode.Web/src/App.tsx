@@ -53,6 +53,7 @@ const AdminFeedbackPage = lazyPage(() => import("./features/admin/pages/AdminFee
 const AdminFeaturedPage = lazyPage(() => import("./features/admin/pages/AdminFeaturedPage"));
 const AdminAiProvidersPage = lazyPage(() => import("./features/admin/pages/AdminAiProvidersPage"));
 const AdminDailyQuizPage = lazyPage(() => import("./features/admin/pages/AdminDailyQuizPage"));
+const AdminStarterQuizPage = lazyPage(() => import("./features/admin/pages/AdminStarterQuizPage"));
 const AdminImportPage = lazyPage(() => import("./features/admin/pages/AdminImportPage"));
 const ReviewQueuePage = lazyPage(() => import("./features/learningLoop/pages/ReviewQueuePage"));
 const ProgressPage = lazyPage(() => import("./features/progress/ProgressPage"));
@@ -190,6 +191,7 @@ function App() {
           <Route path="/admin/featured" element={<AdminFeaturedPage />} />
           <Route path="/admin/ai-providers" element={<AdminAiProvidersPage />} />
           <Route path="/admin/daily-quiz" element={<AdminDailyQuizPage />} />
+          <Route path="/admin/starter-quiz" element={<AdminStarterQuizPage />} />
           <Route path="/admin/import" element={<AdminImportPage />} />
         </Route>
         <Route path="/about" element={<AboutPage />} />

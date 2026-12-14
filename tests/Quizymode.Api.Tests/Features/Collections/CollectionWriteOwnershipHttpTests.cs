@@ -39,6 +39,7 @@ public sealed class CollectionWriteOwnershipHttpTests : DatabaseTestFixture, IAs
             services =>
             {
                 IConfiguration configuration = new ConfigurationBuilder().Build();
+                services.AddMemoryCache();
                 new UpdateCollection.FeatureRegistration().AddToServiceCollection(services, configuration);
                 new CollectionItems.FeatureRegistration().AddToServiceCollection(services, configuration);
             },

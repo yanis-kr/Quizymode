@@ -2799,6 +2799,7 @@ A public page at `/featured` shows Admin-curated topics and Collections with mod
 - **AC 10.2.4** [Anonymous, Authenticated] (#1027) **Given** no collection is featured and a Games startup collection is set (public), **then** `GET /featured` returns exactly one `collections` entry for it with `isStarter: true`, `id` = `collectionId`, the collection's name and description, the anonymous lead `itemCount` and `lastModifiedAt`. [verify: api]
 - **AC 10.2.5** [Anonymous, Authenticated] (#1027) **Given** no Games startup collection is set (or it is no longer public, including while a cached startup setting still names it), **then** the starter is the Home sample collection `8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511` when it exists and is public; when neither is usable no starter entry is returned. [verify: api]
 - **AC 10.2.6** [Anonymous, Authenticated] (#1027) **Given** admins featured collections, **then** those entries come first in `SortOrder ASC, DisplayName ASC` with `isStarter: false`, and the starter follows with `sortOrder` = highest featured collection sortOrder + 1; **when** the starter collection is itself featured, it appears once (the manual entry) and no starter entry is added. [verify: api]
+- **AC 10.2.7** [Anonymous, Authenticated] [verify: api] (#1083) **Given** a featured collection that is not public, **then** `GET /featured` does not return it, including right after it is made private.
 
 ### AC 10.3 API — Admin
 
@@ -2812,6 +2813,7 @@ A public page at `/featured` shows Admin-curated topics and Collections with mod
 - **AC 10.3.8** [Admin] (#1013) `PUT /admin/games-startup` with a private, non-existent or empty (`00000000-…`) collection id returns 400 (`That collection is no longer public.` for a missing or non-public collection) and leaves the setting unchanged. [verify: api]
 - **AC 10.3.9** [Anyone] (#1013) Anonymous `GET /games/startup` returns `{collectionId, name}` of the selected collection, or JSON `null` when none is set or the selected collection is no longer public. The response is identical for every caller, sent with `Cache-Control: public, max-age=300` and cached in memory for 5 minutes; a successful `PUT /admin/games-startup` clears that in-memory cache. [verify: api]
 - **AC 10.3.10** [System] (#1013) The setting lives in the additive single-row `GamesStartupSettings` table (`Id` = 1, nullable `CollectionId`, `UpdatedUtc`) whose foreign key to `Collections` is `ON DELETE SET NULL`, so deleting the selected collection clears the selection; the migration `AddGamesStartupSettings` only adds this table and its index. [verify: sql]
+- **AC 10.3.11** [Admin] [verify: api] (#1083) `POST /admin/featured` with a collection that is not public returns 400 `Featured.CollectionNotPublic` and features nothing.
 
 ### AC 10.4 UI — Featured page
 
@@ -3046,7 +3048,34 @@ A public page at `/featured` shows Admin-curated topics and Collections with mod
 - **AC 17.19** [Authenticated] [verify: unit] **Given** one account, **then** it stores at most 100 settings (new keys only; existing keys can still change), 50 policy acceptance rows, 2,000 study sessions (the oldest are dropped) and 100 unexpired study guide documents (429 above). (tests: `MediumLimitTests`)
 - **AC 17.20** [Authenticated] [verify: unit] **Given** a study guide section shorter than 15 characters, **then** it is skipped and not charged. A failed section generation with 12 or more logged attempts is refused as `StudyGuideDocument.RetryLimit`. (tests: `MediumLimitTests`)
 - **AC 17.21** [Authenticated] [verify: unit] **Given** a collection, **then** adding items one at a time or in bulk counts item, child collection and topic rows against the 500 member limit, and a bulk request lists at most 500 item ids. The topic list uses a fixed number of queries. (tests: `MediumLimitTests`)
-- **AC 17.22** [Anyone] [verify: unit] **Given** automatic exclusion of questions from the daily quiz and starter pool, **then** only answers of signed-in users count, one first attempt per user. The admin report keeps counting all sessions by default. (tests: `MediumLimitTests`)
+- **AC 17.22** [Anyone] [verify: unit] **Given** automatic exclusion of questions from the daily quiz, the starter pool and the starter quiz, **then** only answers of signed-in users count, one first attempt per user. The admin report keeps counting all sessions by default. (tests: `MediumLimitTests`)
+
+---
+
+## AC 18. Starter quiz slots (#1083)
+
+Release 1: the slots, their endpoints and the admin page. `/start` and About still use the sources in AC 3.0.x until release 2.
+
+### AC 18.1 API
+
+- **AC 18.1.1** [Anyone] [verify: api] (#1083) **Given** all five slots are filled, **then** `GET /starter/questions` returns exactly five items, item *n* from slot *n*, with `Cache-Control: no-store`, empty `collections` on each item and no collection id or name anywhere in the response. No sign-in is needed.
+- **AC 18.1.2** [Anyone] [verify: unit] (#1083) **Given** `seen` ids (newest last, the newest 100 count), **then** each slot prefers an unseen question, then the one seen longest ago, at random among equals.
+- **AC 18.1.3** [Anyone] [verify: unit] (#1083) Slots are filled in order and a run never repeats an item or a correct answer (compared trimmed, ignoring case). A slot with nothing left fails; nothing is substituted or reordered.
+- **AC 18.1.4** [Anyone] [verify: api] (#1083) Only direct members of the slot collection that are public, active, approved (for pictures), playable and not flagged by the question quality report are returned.
+- **AC 18.1.5** [Anyone] [verify: api] (#1083) **Given** a slot is unassigned or has nothing to offer, **then** the response is 503 `Starter.SlotUnavailable` and a warning is logged with the slot number only.
+- **AC 18.1.6** [Anonymous, Authenticated (non-owner)] [verify: api] (#1083) A private slot collection stays private: its detail, items and bookmark routes return 404, and it is absent from discover, Featured and Recently Added.
+- **AC 18.1.7** [Admin] [verify: api] (#1083) `GET /admin/starter-quiz` returns five slots (collection id and name, whether the caller owns it, total and eligible counts, warnings) and either a five-question preview from the same selector or the failing slot. Anonymous callers get 401 and non-admins 403.
+- **AC 18.1.8** [Admin] [verify: api] (#1083) `PUT /admin/starter-quiz/slots/{slot}` assigns or clears a slot. A collection that is missing, public, repo-managed, owned by someone else or already in another slot is refused with 400, as is a slot outside 1 to 5.
+- **AC 18.1.9** [Admin, Authenticated] [verify: api] (#1083) Deleting or publishing a slot collection returns 409 `Collection.StarterSlot`.
+- **AC 18.1.10** [Admin] [verify: api] (#1083) Adding or removing a question in a slot collection changes the next response without a restart, and a seed sync changes neither the slots nor their questions.
+- **AC 18.1.11** [Developer] [verify: unit] (#1083) In Development only, startup creates five private slot collections from `data/seed-dev/starter-slots.json` for unassigned slots, and a second start changes nothing.
+
+### AC 18.2 Admin page
+
+- **AC 18.2.1** [Admin] [verify: e2e] (#1083) The Admin Dashboard shows a **Starter Quiz** card first, with readiness, which opens `/admin/starter-quiz`. Non-admins cannot reach the page and the app does not call its API for them.
+- **AC 18.2.2** [Admin] [verify: e2e] (#1083) The page always shows the five numbered slots with counts, warnings and the preview (or the failing slot), at 375 px and desktop; **Manage questions** opens the collection for its owner.
+- **AC 18.2.3** [Admin] [verify: e2e] (#1083) **Change** assigns another of the admin's own private collections; **Create collection** on an empty slot creates a private collection and assigns it, once for a double click.
+- **AC 18.2.4** [Admin] [verify: e2e] (#1083) A slot collection shows a **Starter Question n** badge in the owner's list and on its page, links back to the admin page, and has publishing and deleting turned off. Other collections are unchanged.
 
 ---
 

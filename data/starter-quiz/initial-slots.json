@@ -1,0 +1,89 @@
+{
+  "slots": [
+    {
+      "slot": 1,
+      "name": "Starter Question 1",
+      "theme": "Flag",
+      "itemIds": [
+        "9b91da7e-e952-58bd-8feb-003929e1c377",
+        "074ab447-aa50-5dce-a18b-707cc3d623eb",
+        "419f7bb4-1b5e-536c-af16-969a54bf7a68",
+        "e75f24ea-36d1-5803-a9de-ec91bfc81f9f",
+        "bac0c833-c118-5c2e-8b54-a412a9676ea8",
+        "eb950348-596a-5697-b5af-76184252da3d",
+        "980a9a20-7c91-52c8-b120-0a9ede92cfdc",
+        "2ac1ad50-a8b1-51d6-bd58-67104059e5a5",
+        "81504ef0-e453-550e-ac87-bc64b8eeacd2",
+        "0d2c133f-7970-582c-9c2e-91984fae66ba"
+      ]
+    },
+    {
+      "slot": 2,
+      "name": "Starter Question 2",
+      "theme": "Geography map",
+      "itemIds": [
+        "d1786dea-0b28-58d1-a78b-359467fef82b",
+        "3a2eec8f-c06a-54cb-bc4b-747bd50559e0",
+        "d9c87dc6-45a7-580b-b097-13ec089af3e3",
+        "c04d0630-78b8-542d-a4b9-5a091d529e1c",
+        "b2d88b9e-ce23-566d-8a6c-2ece67359e46",
+        "8935cc4c-5c3c-5a58-9c4a-f32e142f3a83",
+        "8c681042-328f-5dce-96f6-e1390cade967",
+        "5ba50aff-48fd-53dd-93dd-f68c402047da",
+        "d2fa73c2-4bd3-5f05-a388-20aaa31f0573",
+        "998c1f0b-f05f-5ed9-ab32-538ca4b386ce"
+      ]
+    },
+    {
+      "slot": 3,
+      "name": "Starter Question 3",
+      "theme": "Famous quote",
+      "itemIds": [
+        "01274249-8ab1-43c1-ba1e-2a00bc643787",
+        "f46c709e-8843-4b61-8fd3-5b8514bf09db",
+        "3f05c7ae-f0d7-4def-891a-2b379eac8bea",
+        "1023d85e-a0be-4c9b-92f2-2cd368f09e45",
+        "77d71974-a45c-4805-a9c0-bed547e4da97",
+        "1d736596-ac7a-40a4-9012-1fc8c853848d",
+        "d58f7e65-a4a5-48cd-a5ff-22a9125af415",
+        "207b131b-1ff6-487c-a8c3-ebc982c759f1",
+        "dd04320f-e44a-4ebd-b480-691b2eaf160d",
+        "b3230a83-4505-40b8-bcc9-06439b60f79d"
+      ]
+    },
+    {
+      "slot": 4,
+      "name": "Starter Question 4",
+      "theme": "Brain teaser",
+      "itemIds": [
+        "306c7852-9999-4065-a131-fea08899ab32",
+        "ca58ce2f-ed58-41ea-8f6b-dc16abd3b394",
+        "b9c9f0b4-35e8-4d45-82f3-ec32f7c8f167",
+        "0324afae-dcfd-4e64-92ad-94c0088f2a30",
+        "cd0554be-e712-4fd0-ae68-00d7480d6d97",
+        "df0f12a5-52d9-4356-b9b0-393267862a1b",
+        "51337915-d666-4daf-91d6-8f2ac3b4564b",
+        "61616dc9-04de-4eb0-a857-704dd0e24598",
+        "1d08fb12-909a-4ef5-82ab-3949398b1bc9",
+        "ce12b5e6-99b2-4b21-8a7c-441d141e3ea7"
+      ]
+    },
+    {
+      "slot": 5,
+      "name": "Starter Question 5",
+      "theme": "Surprising fact",
+      "itemIds": [
+        "913c57cf-db50-4648-a452-f9988543a7d3",
+        "2ff83110-e3dd-405a-a6db-813814ef9b4f",
+        "78a445a8-10f9-4dfd-b92f-57c97737db6b",
+        "73b8641f-5593-4dc8-8c45-09df90df932c",
+        "89e3dda5-f719-48aa-9f20-150c5a4a18fe",
+        "04326ad4-44c5-4176-9414-6300d61e9446",
+        "9160becf-9f69-4852-8b05-965475e01bb7",
+        "032be676-b972-4ca4-b4d4-64d38fde3571",
+        "c7e30f8d-ca4b-420a-8056-029ce424cfb2",
+        "32bf471b-a304-45c5-8256-322d63a572cc"
+      ]
+    }
+  ]
+}

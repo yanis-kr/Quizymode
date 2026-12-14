@@ -9,6 +9,8 @@ interface CollectionVisibilityTogglesProps {
   isPublic: boolean;
   isDiscoverable: boolean;
   disabled?: boolean;
+  /** Why both switches are off, when the collection may not change visibility (a starter quiz slot, #1083). */
+  lockedReason?: string;
   onChange: (patch: CollectionVisibilityPatch) => void;
 }
 
@@ -63,16 +65,18 @@ export function CollectionVisibilityToggles({
   isPublic,
   isDiscoverable,
   disabled = false,
+  lockedReason,
   onChange,
 }: CollectionVisibilityTogglesProps) {
   const discoverable = isPublic && isDiscoverable;
   return (
     <div className="space-y-3">
+      {lockedReason && <p className="text-sm font-medium text-amber-800">{lockedReason}</p>}
       <SwitchRow
         label="Anyone with the link can view"
         description="People you send the link to can open, study, and quiz this collection without signing in."
         checked={isPublic}
-        disabled={disabled}
+        disabled={disabled || !!lockedReason}
         onToggle={() => onChange({ isPublic: !isPublic, isDiscoverable: isPublic ? false : discoverable })}
       />
       <SwitchRow
@@ -83,7 +87,7 @@ export function CollectionVisibilityToggles({
             : "Turn on link access first to list this collection in Discover."
         }
         checked={discoverable}
-        disabled={disabled || !isPublic}
+        disabled={disabled || !!lockedReason || !isPublic}
         onToggle={() => onChange({ isPublic, isDiscoverable: !discoverable })}
       />
     </div>

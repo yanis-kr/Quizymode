@@ -36,6 +36,7 @@ public sealed class BlockedContentHttpTests : ItemTestFixture, IAsyncLifetime
             CreateDbContext,
             services =>
             {
+                services.AddMemoryCache();
                 services.AddScoped<IValidator<AddCollection.Request>, AddCollection.Validator>();
                 services.AddScoped<IValidator<UpdateCollection.Request>, UpdateCollection.Validator>();
                 services.AddScoped<IValidator<CollectionItems.AddRequest>, CollectionItems.AddRequestValidator>();

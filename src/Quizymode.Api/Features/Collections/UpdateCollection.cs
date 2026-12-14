@@ -1,6 +1,8 @@
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Quizymode.Api.Data;
+using Quizymode.Api.Shared.Caching;
 using Quizymode.Api.Shared.Helpers;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Services;
@@ -54,7 +56,8 @@ public static class UpdateCollection
                 .Produces(StatusCodes.Status400BadRequest)
                 .Produces(StatusCodes.Status401Unauthorized)
                 .Produces(StatusCodes.Status403Forbidden)
-                .Produces(StatusCodes.Status404NotFound);
+                .Produces(StatusCodes.Status404NotFound)
+                .Produces(StatusCodes.Status409Conflict);
         }
 
         private static async Task<IResult> Handler(
@@ -64,6 +67,7 @@ public static class UpdateCollection
             ApplicationDbContext db,
             IUserContext userContext,
             ITextModerationService moderation,
+            IMemoryCache cache,
             CancellationToken cancellationToken)
         {
             var validationResult = await validator.ValidateAsync(request, cancellationToken);
@@ -72,7 +76,7 @@ public static class UpdateCollection
                 return Results.BadRequest(validationResult.Errors);
             }
 
-            Result<Response> result = await HandleAsync(id, request, db, userContext, moderation, cancellationToken);
+            Result<Response> result = await HandleAsync(id, request, db, userContext, moderation, cancellationToken, cache);
 
             return result.Match(
                 value => Results.Ok(value),
@@ -90,7 +94,8 @@ public static class UpdateCollection
         ApplicationDbContext db,
         IUserContext userContext,
         ITextModerationService moderation,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        IMemoryCache? cache = null)
     {
         try
         {
@@ -115,6 +120,16 @@ public static class UpdateCollection
             {
                 return Result.Failure<Response>(accessError);
             }
+
+            if (request.IsPublic == true
+                && await db.StarterSlots.AnyAsync(s => s.CollectionId == collectionId, cancellationToken))
+            {
+                return Result.Failure<Response>(Error.Conflict(
+                    "Collection.StarterSlot",
+                    "This collection supplies a starter quiz question and must stay private."));
+            }
+
+            bool wasPublic = collection.IsPublic;
 
             string name = request.Name ?? collection.Name;
             string? description = request.Description is null
@@ -148,6 +163,11 @@ public static class UpdateCollection
             collection.UpdatedAt = DateTime.UtcNow;
 
             await db.SaveChangesAsync(cancellationToken);
+            // Featured and Recently Added are cached and must not keep showing a collection that became private (#1083).
+            if (cache is not null && wasPublic != collection.IsPublic)
+            {
+                PublicReadCache.InvalidateAll(cache);
+            }
 
             Response response = new(
                 collection.Id.ToString(),
