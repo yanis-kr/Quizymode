@@ -139,6 +139,34 @@ test("the two check definitions match the job names the rules read", () => {
   assert.equal(executions, 57600);
 });
 
+test("a group that does not exist yet (404) is treated as empty: dry-run writes nothing, apply creates it", async () => {
+  const desired = buildGroup(availabilityText, RULE_GROUPS.availability.uidPrefix);
+  const calls = [];
+  let created = null;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    calls.push(`${init.method} ${new URL(url).pathname}`);
+    if (init.method === "PUT") {
+      created = JSON.parse(init.body);
+      return { ok: true, status: 202, text: async () => "" };
+    }
+    if (created === null) return { ok: false, status: 404, text: async () => '{"message":"NotFound"}' };
+    return { ok: true, status: 200, text: async () => JSON.stringify(created) };
+  };
+  try {
+    const lines = [];
+    assert.equal(await main(["--group", "availability"], { GRAFANA_ALERTING_TOKEN: "t" }, (l) => lines.push(l)), 0);
+    assert.ok(!calls.some((c) => c.startsWith("PUT")), "dry run never writes");
+    assert.ok(lines.join("\n").includes("qm-avail-1 QuizymodeApiProbeFailing: missing in Grafana"), "dry run lists the rules to create");
+    assert.equal(await main(["--apply", "--group", "availability"], { GRAFANA_ALERTING_TOKEN: "t" }, () => {}), 0);
+    assert.equal(calls.filter((c) => c.startsWith("PUT")).length, 1);
+    assert.equal(created.rules.length, desired.rules.length);
+    assert.equal(await main(["--check", "--group", "availability"], { GRAFANA_ALERTING_TOKEN: "t" }, () => {}), 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
 test("main --group availability reads the availability group, and an unknown group is rejected", async () => {
   await assert.rejects(() => main(["--group", "nope"], { GRAFANA_ALERTING_TOKEN: "t" }, () => {}), /Unknown group/);
   const desired = buildGroup(availabilityText, RULE_GROUPS.availability.uidPrefix);
