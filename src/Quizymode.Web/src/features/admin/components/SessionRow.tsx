@@ -111,16 +111,11 @@ const SessionRow = ({
             <div className="mt-2 text-xs text-slate-500">{session.userEmail}</div>
           )}
           <div className="mt-2 text-xs text-slate-500">
-            {VISITOR_TYPE_LABELS[visitorType]}
-            {session.channel ? ` · ${session.channel}` : ""}
+            {`${VISITOR_TYPE_LABELS[visitorType]}${session.channel ? ` · ${session.channel}` : ""}`}
           </div>
           {(gamesPlayed > 0 || quizRuns > 0) && (
             <div className="mt-1 text-xs text-slate-500">
-              {gamesPlayed > 0 &&
-                `${gamesPlayed} game${gamesPlayed === 1 ? "" : "s"} (${session.gamesCompleted ?? 0} completed)`}
-              {gamesPlayed > 0 && quizRuns > 0 && " · "}
-              {quizRuns > 0 &&
-                `${quizRuns} quiz run${quizRuns === 1 ? "" : "s"} (${session.quizzesCompleted ?? 0} completed)`}
+              {`${gamesPlayed > 0 ? `${gamesPlayed} game${gamesPlayed === 1 ? "" : "s"} (${session.gamesCompleted ?? 0} completed)` : ""}${gamesPlayed > 0 && quizRuns > 0 ? " · " : ""}${quizRuns > 0 ? `${quizRuns} quiz run${quizRuns === 1 ? "" : "s"} (${session.quizzesCompleted ?? 0} completed)` : ""}`}
             </div>
           )}
         </td>
@@ -128,7 +123,7 @@ const SessionRow = ({
           <div className="max-w-xs break-all font-medium">{session.entryPath}</div>
           {!session.isBounce && (
             <div className="mt-1 max-w-xs break-all text-xs text-slate-500">
-              → {session.exitPath}
+              {`→ ${session.exitPath}`}
             </div>
           )}
         </td>
@@ -202,10 +197,10 @@ const SessionRow = ({
                         onClick={() => onFilterToVisitor(detail.visitorId as string)}
                         className="font-medium text-indigo-ink hover:text-indigo-ink"
                       >
-                        {detail.sessionsFromVisitor} sessions from this visitor
+                        {`${detail.sessionsFromVisitor ?? ""} sessions from this visitor`}
                       </button>
                     ) : (
-                      <span>{detail.sessionsFromVisitor ?? 0} session from this visitor</span>
+                      <span>{`${detail.sessionsFromVisitor ?? 0} session from this visitor`}</span>
                     )
                   ) : (
                     <span className="italic text-slate-400">Visitor history unavailable</span>
@@ -254,7 +249,7 @@ const SessionRow = ({
                             })()}
                           </div>
                           <div className="mt-0.5 text-xs text-slate-500">
-                            {formatDateTime(step.createdUtc)}
+                            <span>{formatDateTime(step.createdUtc)}</span>
                             {step.isAuthenticated && (
                               <span className="ml-2 font-medium text-emerald-700">
                                 signed in
@@ -272,7 +267,7 @@ const SessionRow = ({
                             last page — dwell unknown
                           </span>
                         ) : (
-                          <>stayed {formatDuration(step.dwellSeconds)}</>
+                          <>{`stayed ${formatDuration(step.dwellSeconds)}`}</>
                         )}
                       </div>
                     </li>
@@ -299,7 +294,7 @@ const SessionRow = ({
                             <span className="ml-2">{formatActivityContext(activity)}</span>
                           )}
                           <span className="ml-2 text-slate-500">
-                            started {formatDateTime(activity.startedUtc)}
+                            {`started ${formatDateTime(activity.startedUtc)}`}
                           </span>
                           <span className="ml-2">
                             {activity.completedUtc

@@ -44,8 +44,7 @@ class ErrorBoundary extends Component<Props, State> {
                   Error details
                 </summary>
                 <pre className="text-xs bg-gray-100 p-2 rounded overflow-auto">
-                  {this.state.error.toString()}
-                  {this.state.error.stack && `\n\n${this.state.error.stack}`}
+                  {`${this.state.error.toString()}${(this.state.error.stack && `\n\n${this.state.error.stack}`) ?? ""}`}
                 </pre>
               </details>
             )}

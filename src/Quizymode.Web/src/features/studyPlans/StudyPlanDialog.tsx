@@ -191,7 +191,7 @@ export function StudyPlanDialog({ collectionId, collectionName, plan, loading, o
               className="mt-1 block min-h-[44px] w-full rounded-md border-slate-300 text-base disabled:opacity-60"
             />
           )}
-          <p id={helpId} className="mt-1 text-xs text-slate-600">Up to {MAX_PLAN_DAYS_AHEAD} days from today.</p>
+          <p id={helpId} className="mt-1 text-xs text-slate-600">{`Up to ${MAX_PLAN_DAYS_AHEAD} days from today.`}</p>
           {shownValidation && (
             <p id={errorId} role="alert" className="mt-1 text-xs text-red-700">{shownValidation}</p>
           )}

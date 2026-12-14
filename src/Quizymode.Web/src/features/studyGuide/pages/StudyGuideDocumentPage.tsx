@@ -406,12 +406,7 @@ const StudyGuideDocumentPage = () => {
       <header className="space-y-1">
         <h1 className="text-2xl font-bold text-gray-900 break-words">{document.title}</h1>
         <p className="text-sm text-gray-600">
-          {FILE_TYPE_LABELS[document.fileType] ?? document.fileType}
-          {document.pageCount != null ? ` · ${document.pageCount} page${document.pageCount === 1 ? "" : "s"}` : ""}
-          {" · "}
-          {generatedCount} of {sections.length} section{sections.length === 1 ? "" : "s"} generated
-          {" · "}
-          {document.category} / {document.navigationKeyword1} / {document.navigationKeyword2}
+          {`${FILE_TYPE_LABELS[document.fileType] ?? document.fileType}${document.pageCount != null ? ` · ${document.pageCount} page${document.pageCount === 1 ? "" : "s"}` : ""} · ${generatedCount} of ${sections.length} section${sections.length === 1 ? "" : "s"} generated · ${document.category} / ${document.navigationKeyword1} / ${document.navigationKeyword2}`}
         </p>
         <div>
           <label className="inline-flex min-h-11 items-center gap-2 text-sm text-gray-800">
@@ -434,7 +429,7 @@ const StudyGuideDocumentPage = () => {
           )}
         </div>
         <p className="text-xs text-gray-500">
-          Text kept until {formatDate(document.expiresUtc)}. Saved questions stay in your collection after that.
+          {`Text kept until ${formatDate(document.expiresUtc)}. Saved questions stay in your collection after that.`}
         </p>
         {collectionId && (
           <div className="flex flex-wrap gap-2">
@@ -462,8 +457,7 @@ const StudyGuideDocumentPage = () => {
 
       {isDuplicate && (
         <div className="rounded-md bg-blue-50 p-3 text-sm text-blue-800" role="status">
-          You already uploaded this study guide, so here is your existing copy.
-          {fromQuickPath ? " Using the topic from your earlier upload." : ""}
+          {`You already uploaded this study guide, so here is your existing copy.${fromQuickPath ? " Using the topic from your earlier upload." : ""}`}
         </div>
       )}
 
@@ -535,9 +529,7 @@ const StudyGuideDocumentPage = () => {
 
       {generateResult && (
         <div className="rounded-md bg-green-50 p-3 text-sm text-green-800" role="status">
-          Queued {generateResult.queuedCount} section{generateResult.queuedCount === 1 ? "" : "s"}
-          {generateResult.cachedCount > 0 ? ` (${generateResult.cachedCount} ready for free)` : ""}. Used{" "}
-          {generateResult.chargedSections} of your sections.
+          {`Queued ${generateResult.queuedCount} section${generateResult.queuedCount === 1 ? "" : "s"}${generateResult.cachedCount > 0 ? ` (${generateResult.cachedCount} ready for free)` : ""}. Used ${generateResult.chargedSections} of your sections.`}
         </div>
       )}
 
@@ -574,12 +566,7 @@ const StudyGuideDocumentPage = () => {
           {acceptSummary && (
             <div className="rounded-md bg-green-50 p-4 text-sm text-green-800">
               <p role="status">
-                {acceptSummary.published ? "Published" : "Saved"} {acceptSummary.createdCount} question
-                {acceptSummary.createdCount === 1 ? "" : "s"}{" to your collection"}
-                {acceptSummary.duplicateCount > 0 ? ` (${acceptSummary.duplicateCount} already saved)` : ""}
-                {acceptSummary.failedCount > 0 ? ` · ${acceptSummary.failedCount} could not be saved` : ""}
-                {acceptSummary.skippedCount > 0 ? ` · ${acceptSummary.skippedCount} skipped as similar` : ""}
-                {acceptSummary.linkedCount > 0 ? ` · ${acceptSummary.linkedCount} linked to existing questions` : ""}.
+                {`${acceptSummary.published ? "Published" : "Saved"} ${acceptSummary.createdCount} question${acceptSummary.createdCount === 1 ? "" : "s"} to your collection${acceptSummary.duplicateCount > 0 ? ` (${acceptSummary.duplicateCount} already saved)` : ""}${acceptSummary.failedCount > 0 ? ` · ${acceptSummary.failedCount} could not be saved` : ""}${acceptSummary.skippedCount > 0 ? ` · ${acceptSummary.skippedCount} skipped as similar` : ""}${acceptSummary.linkedCount > 0 ? ` · ${acceptSummary.linkedCount} linked to existing questions` : ""}.`}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link
@@ -621,13 +608,12 @@ const StudyGuideDocumentPage = () => {
           {reviewSections.map((section) => (
             <div key={section.id} className="space-y-2">
               <h3 className="text-sm font-semibold text-gray-800">
-                {section.label}
+                <span>{section.label}</span>
                 {section.cached && <span className="ml-2 text-xs font-normal text-emerald-700">(ready, free)</span>}
               </h3>
               {section.droppedCount > 0 && (
                 <p className="text-xs text-gray-500">
-                  {section.droppedCount} question{section.droppedCount === 1 ? "" : "s"} dropped: not found in your
-                  guide.
+                  {`${section.droppedCount} question${section.droppedCount === 1 ? "" : "s"} dropped: not found in your guide.`}
                 </p>
               )}
               {section.candidates.length === 0 ? (

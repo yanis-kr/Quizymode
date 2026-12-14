@@ -119,10 +119,9 @@ export function GuestHistoryCard() {
             Your last quiz
           </h2>
           <p className="mt-1 text-sm font-semibold text-on-panel">
-            {latest.correct} / {latest.total} correct
+            {`${latest.correct} / ${latest.total} correct`}
             <span className="font-normal text-on-panel-muted">
-              {" "}
-              · {missed === 0 ? "no misses" : `${missed} missed`} ·{" "}
+              {` · ${missed === 0 ? "no misses" : `${missed} missed`} · `}
               <time dateTime={latest.completedAt}>{dateFormatter.format(completedAt)}</time>
             </span>
           </p>
@@ -151,9 +150,7 @@ export function GuestHistoryCard() {
       </button>
       {infoOpen && (
         <p id="guest-history-info" className="mt-1 text-[11px] leading-4 text-slate-400">
-          Saved in this browser only — not in an account or on other devices. Keeps your last{" "}
-          {GUEST_HISTORY_MAX_SUMMARIES} results for up to {GUEST_HISTORY_RETENTION_DAYS} days; clearing browser data
-          removes it.
+          {`Saved in this browser only — not in an account or on other devices. Keeps your last ${GUEST_HISTORY_MAX_SUMMARIES} results for up to ${GUEST_HISTORY_RETENTION_DAYS} days; clearing browser data removes it.`}
         </p>
       )}
       {clearFailed && (

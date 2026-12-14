@@ -94,8 +94,8 @@ function PictureZoomDialog({
           </button>
         </div>
         <img src={url} alt={altText} draggable={false} className="mt-3 max-h-[70vh] w-full object-contain" />
-        <p className="mt-3 break-words text-sm text-gray-700">Alt text: {altText || "none provided"}</p>
-        {attribution ? <p className="mt-1 break-words text-xs text-gray-500">Attribution: {attribution}</p> : null}
+        <p className="mt-3 break-words text-sm text-gray-700">{`Alt text: ${altText || "none provided"}`}</p>
+        {attribution ? <p className="mt-1 break-words text-xs text-gray-500">{`Attribution: ${attribution}`}</p> : null}
       </div>
     </div>,
     document.body,
@@ -215,8 +215,7 @@ function PictureTile({
         {item.question}
       </p>
       <p className="text-xs text-gray-500">
-        {item.imageReview.submittedByDisplay}
-        {item.imageReview.submittedAt ? ` · ${formatAge(secondsSince(item.imageReview.submittedAt))} ago` : ""}
+        {`${item.imageReview.submittedByDisplay ?? ""}${item.imageReview.submittedAt ? ` · ${formatAge(secondsSince(item.imageReview.submittedAt))} ago` : ""}`}
       </p>
       {item.isPrivate ? <p className="text-xs text-gray-500">Private item</p> : null}
     </li>
@@ -284,13 +283,12 @@ export function ImageReviewBulkQueue() {
         <p className="text-lg font-medium text-gray-900">
           {total === 1 ? "1 picture submission waiting for review" : `${total} picture submissions waiting for review`}
         </p>
-        {oldest ? <p className="text-sm text-gray-500">Oldest submitted {formatAge(secondsSince(oldest))} ago</p> : null}
+        {oldest ? <p className="text-sm text-gray-500">{`Oldest submitted ${formatAge(secondsSince(oldest))} ago`}</p> : null}
         <p className="mt-1 text-sm text-gray-600">
           Review against the{" "}
           <a href={PICTURE_POLICY_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-ink underline">
             Picture policy (opens GitHub)
-          </a>{" "}
-          (version {PICTURE_POLICY_VERSION}). Approving pictures does not publish the item.
+          </a>{` (version ${PICTURE_POLICY_VERSION}). Approving pictures does not publish the item.`}
         </p>
       </div>
 
@@ -315,7 +313,7 @@ export function ImageReviewBulkQueue() {
             >
               Deselect all
             </button>
-            <span className="text-sm text-gray-600">{count} selected</span>
+            <span className="text-sm text-gray-600">{`${count} selected`}</span>
           </div>
 
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -325,7 +323,7 @@ export function ImageReviewBulkQueue() {
           </ul>
 
           {total > items.length ? (
-            <p className="mt-4 text-sm text-gray-500">Showing the oldest {items.length} of {total}. Decide these to load the next ones.</p>
+            <p className="mt-4 text-sm text-gray-500">{`Showing the oldest ${items.length} of ${total}. Decide these to load the next ones.`}</p>
           ) : null}
 
           <div className="mt-4 space-y-2 rounded-lg border border-gray-200 bg-surface p-3 shadow">

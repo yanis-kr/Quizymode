@@ -65,7 +65,7 @@ const StatusBlock = ({ data, lastScheduled, warning, lastSent }: StatusBlockProp
       <div>
         <Badge tone="gray">Off</Badge>
         <p className="mt-2 text-sm text-gray-700">Daily digest is turned off.</p>
-        {data.disabledReason && <p className="text-sm text-gray-500">Reason: {data.disabledReason}</p>}
+        {data.disabledReason && <p className="text-sm text-gray-500">{`Reason: ${data.disabledReason}`}</p>}
       </div>
     );
   }
@@ -84,7 +84,7 @@ const StatusBlock = ({ data, lastScheduled, warning, lastSent }: StatusBlockProp
       )}
       {!lastScheduled ? (
         <div className="rounded-md border border-dashed border-slate-300 p-4 text-sm text-gray-600">
-          No digest has been sent yet.{nextDue ? ` The first one is due ${nextDue}.` : ""}
+          {`No digest has been sent yet.${nextDue ? ` The first one is due ${nextDue}.` : ""}`}
         </div>
       ) : (
         <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -92,14 +92,14 @@ const StatusBlock = ({ data, lastScheduled, warning, lastSent }: StatusBlockProp
             <dt className="text-gray-500">Last run</dt>
             <dd className="mt-0.5 flex flex-wrap items-center gap-2 text-gray-900">
               <Badge tone={statusOf(lastScheduled).tone}>{statusOf(lastScheduled).label}</Badge>
-              <span>for {lastScheduled.reportDate}</span>
+              <span>{`for ${lastScheduled.reportDate}`}</span>
             </dd>
           </div>
           {lastSent?.sentUtc && (
             <div>
               <dt className="text-gray-500">Last sent</dt>
               <dd className="mt-0.5 text-gray-900">
-                <time dateTime={lastSent.sentUtc}>{formatInZone(lastSent.sentUtc, zone)}</time> for {lastSent.reportDate}
+                <time dateTime={lastSent.sentUtc}>{formatInZone(lastSent.sentUtc, zone)}</time>{` for ${lastSent.reportDate}`}
               </dd>
             </div>
           )}
@@ -113,7 +113,7 @@ const StatusBlock = ({ data, lastScheduled, warning, lastSent }: StatusBlockProp
             <div>
               <dt className="text-gray-500">Attempts</dt>
               <dd className="mt-0.5 text-gray-900">
-                {lastScheduled.attempts} of {MAX_ATTEMPTS}
+                <span>{`${lastScheduled.attempts} of ${MAX_ATTEMPTS}`}</span>
                 {lastScheduled.nextAttemptUtc && (
                   <>
                     {" "}
@@ -124,7 +124,7 @@ const StatusBlock = ({ data, lastScheduled, warning, lastSent }: StatusBlockProp
             </div>
           )}
           {lastScheduled.status === "Missed" && (
-            <div className="sm:col-span-2 text-gray-900">The digest for {lastScheduled.reportDate} was not sent.</div>
+            <div className="sm:col-span-2 text-gray-900">{`The digest for ${lastScheduled.reportDate} was not sent.`}</div>
           )}
           {nextDue && (
             <div>
@@ -139,8 +139,7 @@ const StatusBlock = ({ data, lastScheduled, warning, lastSent }: StatusBlockProp
       {warning && (
         <div role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-800">
           <span aria-hidden="true">! </span>
-          No digest sent in the last 26 hours. Last sent:{" "}
-          {lastSent?.sentUtc ? formatInZone(lastSent.sentUtc, zone) : "never"}.
+          {`No digest sent in the last 26 hours. Last sent: ${lastSent?.sentUtc ? formatInZone(lastSent.sentUtc, zone) : "never"}.`}
         </div>
       )}
     </div>
@@ -332,12 +331,12 @@ const DailyDigestCard = () => {
               preview.data && (
                 <>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-semibold text-gray-900">Preview for {preview.data.reportDate}</h3>
+                    <h3 className="text-base font-semibold text-gray-900">{`Preview for ${preview.data.reportDate}`}</h3>
                     <button type="button" className={SECONDARY} onClick={() => setShowPreview(false)}>
                       Close preview
                     </button>
                   </div>
-                  <p className="mt-1 text-sm text-gray-600">Subject: {preview.data.subject}</p>
+                  <p className="mt-1 text-sm text-gray-600">{`Subject: ${preview.data.subject}`}</p>
                   <div role="tablist" aria-label="Preview format" className="mt-2 flex gap-2">
                     {(["text", "html"] as const).map((tab) => (
                       <button

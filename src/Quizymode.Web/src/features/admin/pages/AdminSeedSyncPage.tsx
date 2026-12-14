@@ -149,7 +149,7 @@ function ChangeTable({
               <td className="px-4 py-3 text-sm text-gray-600">
                 <div>{change.category}</div>
                 <div className="text-xs text-gray-500">
-                  {change.navigationKeyword1} / {change.navigationKeyword2}
+                  {`${change.navigationKeyword1} / ${change.navigationKeyword2}`}
                 </div>
               </td>
               <td className="px-4 py-3 text-sm text-gray-700">
@@ -228,9 +228,7 @@ function ResultsPanel({
         <div>
           <h2 className="text-lg font-medium text-gray-900">{title}</h2>
           <p className="text-sm text-gray-600">
-            {response.repositoryOwner}/{response.repositoryName}
-            {" · "}
-            Ref <span className="font-mono">{response.gitRef}</span>
+            {`${response.repositoryOwner}/${response.repositoryName} · Ref `}<span className="font-mono">{response.gitRef}</span>
             {" · "}
             Commit <span className="font-mono">{response.resolvedCommitSha.slice(0, 12)}</span>
           </p>
@@ -241,10 +239,9 @@ function ResultsPanel({
               <span className="font-mono">
                 {("historyRunId" in response && response.historyRunId) || ""}
               </span>
-              {" | "}
-              {formatUtcDateTime(
+              {` | ${formatUtcDateTime(
                 ("historyRecordedUtc" in response && response.historyRecordedUtc) || ""
-              )}
+              )}`}
             </p>
           )}
         </div>
@@ -335,12 +332,10 @@ function HistoryPanel({ history }: { history: SeedSyncHistoryResponse }) {
               <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
                 <div>
                   <div className="text-sm font-medium text-gray-900">
-                    {run.repositoryOwner}/{run.repositoryName}
+                    {`${run.repositoryOwner}/${run.repositoryName}`}
                   </div>
                   <div className="text-sm text-gray-500">
-                    {formatUtcDateTime(run.createdUtc)}
-                    {" | "}
-                    Triggered by {run.triggeredByUserId ?? "system"}
+                    {`${formatUtcDateTime(run.createdUtc)} | Triggered by ${run.triggeredByUserId ?? "system"}`}
                   </div>
                   <div className="text-xs text-gray-500">
                     Ref <span className="font-mono">{run.gitRef}</span>
@@ -697,7 +692,7 @@ const AdminSeedSyncPage = () => {
             />
             <span className="text-sm">
               <span className="font-medium text-gray-900">Incremental sync</span>
-              {" — "}
+              <span>{" — "}</span>
               {lastSyncCommitSha ? (
                 <span className="text-gray-600">
                   sync only source files changed since commit{" "}
@@ -710,7 +705,7 @@ const AdminSeedSyncPage = () => {
           </label>
           {!useIncrementalSync && (
             <p className="mt-2 rounded bg-amber-50 px-3 py-2 text-xs text-amber-800 border border-amber-200">
-              Full sync processes all source files in batches of {FILE_BATCH_SIZE}. Use only for initial setup or recovery.
+              {`Full sync processes all source files in batches of ${FILE_BATCH_SIZE}. Use only for initial setup or recovery.`}
             </p>
           )}
         </div>
@@ -832,12 +827,10 @@ const AdminSeedSyncPage = () => {
           <div className="mt-4 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3">
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-medium text-indigo-ink">
-                Full sync in progress — batch {Math.ceil(fullSyncProgress.processedFiles / FILE_BATCH_SIZE)} of {Math.ceil(fullSyncProgress.totalFiles / FILE_BATCH_SIZE)}
+                {`Full sync in progress — batch ${Math.ceil(fullSyncProgress.processedFiles / FILE_BATCH_SIZE)} of ${Math.ceil(fullSyncProgress.totalFiles / FILE_BATCH_SIZE)}`}
               </span>
               <span className="text-indigo-ink">
-                {fullSyncProgress.processedFiles.toLocaleString()} / {fullSyncProgress.totalFiles.toLocaleString()} files
-                {" · "}
-                {(fullSyncProgress.createdCount + fullSyncProgress.updatedCount).toLocaleString()} items synced
+                {`${fullSyncProgress.processedFiles.toLocaleString()} / ${fullSyncProgress.totalFiles.toLocaleString()} files · ${(fullSyncProgress.createdCount + fullSyncProgress.updatedCount).toLocaleString()} items synced`}
               </span>
             </div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-indigo-200">

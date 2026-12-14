@@ -123,10 +123,9 @@ export function GuestReviewView() {
       <>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-sm text-gray-700">
           <p>
-            This browser only.
-            {session.all.length > query.data.items.length
+            {`This browser only.${session.all.length > query.data.items.length
               ? ` Showing ${query.data.items.length} of ${session.all.length}.`
-              : ` ${query.data.items.length} to review.`}
+              : ` ${query.data.items.length} to review.`}`}
           </p>
           <button type="button" onClick={clearList} className="font-semibold text-indigo-ink underline">
             Clear list

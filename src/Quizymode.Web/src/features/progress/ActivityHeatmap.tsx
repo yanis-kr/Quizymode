@@ -89,7 +89,7 @@ export function ActivityHeatmap({ activity, today, showDailyMarker = false }: Ac
                       data-level={cell.level}
                       className={`${CELL} ${LEVEL_CLASS[cell.level]}`}
                     >
-                      {cell.sessions > 0 ? (cell.sessions > 9 ? "9+" : cell.sessions) : null}
+                      <span>{cell.sessions > 0 ? (cell.sessions > 9 ? "9+" : cell.sessions) : null}</span>
                       {cell.hasDaily && (
                         <span
                           data-testid="daily-marker"
@@ -107,7 +107,7 @@ export function ActivityHeatmap({ activity, today, showDailyMarker = false }: Ac
 
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-600" aria-label="Legend" role="group">
         <span className="flex items-center gap-1">
-          Fewer
+          <span>Fewer</span>
           {INTENSITY_LEVELS.map((level) => (
             <span key={level} className="flex items-center gap-1">
               <span className={`${CELL} ${LEVEL_CLASS[level]}`} aria-hidden="true">
@@ -116,7 +116,7 @@ export function ActivityHeatmap({ activity, today, showDailyMarker = false }: Ac
               <span className="sr-only">{INTENSITY_LABELS[level]}</span>
             </span>
           ))}
-          More
+          <span>More</span>
         </span>
         <span>Number in a square = sessions that day (9+ for more).</span>
         {showDailyMarker && (

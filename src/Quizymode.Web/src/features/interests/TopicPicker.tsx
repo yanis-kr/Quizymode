@@ -83,11 +83,11 @@ export function TopicPicker({ initial, status, saving, error, onSave, retrying, 
           <h2 id="topic-picker-title" className="text-lg font-semibold">My topics</h2>
           {selected !== null && (
             <span aria-live="polite" aria-atomic="true" className="text-xs font-semibold text-on-panel-muted">
-              {selected.length} of {MAX_INTERESTS}
+              {`${selected.length} of ${MAX_INTERESTS}`}
             </span>
           )}
         </div>
-        <p className="mt-1 text-xs text-on-panel-muted">Pick up to {MAX_INTERESTS}. Your picks come first on Home.</p>
+        <p className="mt-1 text-xs text-on-panel-muted">{`Pick up to ${MAX_INTERESTS}. Your picks come first on Home.`}</p>
         {selected === null && status === "loading" && (
           <div role="status" className="mt-3 flex flex-wrap gap-2">
             <span className="sr-only">Loading your topics…</span>
@@ -140,7 +140,7 @@ export function TopicPicker({ initial, status, saving, error, onSave, retrying, 
           <>
             {selected.filter(path => path.includes("/") || !homeCategoryCards.some(card => card.slug === path)).map(path => (
               <button key={path} type="button" aria-label={`Remove ${topicLabel(path)}`} onClick={() => setSelected(current => current?.filter(value => value !== path) ?? null)} className="mt-2 min-h-[44px] rounded-full border border-sky-300 bg-sky-500/30 px-4 py-2 text-sm font-semibold">
-                {topicLabel(path)} ×
+                {`${topicLabel(path)} ×`}
               </button>
             ))}
             <TopicRefinements selected={selected} onAdd={path => setSelected(current => current === null ? current : [...current.filter(value => !topicsOverlap(value, path)), path])} />

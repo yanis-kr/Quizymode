@@ -158,13 +158,13 @@ const AdminDashboardPage = () => {
           className="bg-surface shadow rounded-lg p-6 hover:shadow-lg transition-shadow cursor-pointer"
         >
           <h3 className="text-lg font-medium text-gray-900 mb-2">
-            Feedback
+            <span>Feedback</span>
             {feedbackSummary.data && (
               <span
                 className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800"
                 aria-label={`${feedbackSummary.data.newCount} new feedback submissions`}
               >
-                {feedbackSummary.data.newCount} new
+                {`${feedbackSummary.data.newCount} new`}
               </span>
             )}
           </h3>

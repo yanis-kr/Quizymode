@@ -53,20 +53,16 @@ const FunnelTab = ({ days, includeBots, includeInternal = false }: FunnelTabProp
       <div className="border-b border-slate-200 px-5 py-4">
         <h2 className="text-lg font-semibold text-gray-900">Conversion Funnel</h2>
         <p className="mt-1 text-sm text-gray-600">
-          Unique sessions that recorded each event. Steps are counted independently, so a
-          later step can exceed an earlier one (for example sign-ins by returning users).{" "}
-          {data.sessionsWithEvents} session{data.sessionsWithEvents === 1 ? "" : "s"} recorded
-          at least one event.
+          {`Unique sessions that recorded each event. Steps are counted independently, so a later step can exceed an earlier one (for example sign-ins by returning users). ${data.sessionsWithEvents} session${data.sessionsWithEvents === 1 ? "" : "s"} recorded at least one event.`}
         </p>
         {data.botsExcluded && data.botSessions > 0 && (
           <p className="mt-2 text-xs text-slate-500">
-            {data.botSessions} bot session{data.botSessions === 1 ? " was" : "s were"} excluded.
+            {`${data.botSessions} bot session${data.botSessions === 1 ? " was" : "s were"} excluded.`}
           </p>
         )}
         {data.internalExcluded && data.internalSessions > 0 && (
           <p className="mt-2 text-xs text-slate-500">
-            {data.internalSessions} internal session{data.internalSessions === 1 ? " was" : "s were"}{" "}
-            excluded: admins, users flagged internal, and browsers marked as internal.
+            {`${data.internalSessions} internal session${data.internalSessions === 1 ? " was" : "s were"} excluded: admins, users flagged internal, and browsers marked as internal.`}
           </p>
         )}
       </div>
@@ -103,7 +99,7 @@ const FunnelTab = ({ days, includeBots, includeInternal = false }: FunnelTabProp
                     style={{ width: `${Math.max(2, (step.sessions / maxSessions) * 100)}%` }}
                     aria-hidden="true"
                   />
-                  <div className="mt-1 text-xs text-slate-500">{step.events} events</div>
+                  <div className="mt-1 text-xs text-slate-500">{`${step.events} events`}</div>
                 </td>
                 <td className="px-5 py-4 text-sm text-slate-700">
                   {formatPercent(step.conversionFromPreviousPercent)}

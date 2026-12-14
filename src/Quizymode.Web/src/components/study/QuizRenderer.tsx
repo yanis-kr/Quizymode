@@ -321,7 +321,7 @@ export function QuizRenderer({
                   {isNeutralSelected && (
                     <CheckCircleIcon className="absolute right-0 top-0 h-5 w-5 text-slate-700" aria-hidden="true" />
                   )}
-                  <span className="font-medium">{letter}.</span>{" "}
+                  <span className="font-medium">{`${letter}.`}</span>{" "}
                   <ForeignPhraseText text={option} />
                   {revealFeedback && (
                     <PronunciationHint
@@ -353,7 +353,7 @@ export function QuizRenderer({
         <div className="p-3 bg-blue-50 rounded-lg">
           <div className="flex items-center gap-1.5">
             <p className="text-sm font-medium text-blue-900">
-              Correct Answer: {item.correctAnswer}
+              {`Correct Answer: ${item.correctAnswer}`}
             </p>
             <SpeakButton
               text={item.correctAnswer}

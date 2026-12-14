@@ -35,7 +35,7 @@ const DepthHistogram = ({ buckets, totalSessions }: DepthHistogramProps) => {
             <div className="flex items-center justify-between text-sm text-slate-700">
               <span className="font-medium">{bucket.label}</span>
               <span>
-                {bucket.totalSessions} sessions ({sharePercent}%)
+                {`${bucket.totalSessions} sessions (${sharePercent}%)`}
               </span>
             </div>
 

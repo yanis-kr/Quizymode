@@ -125,7 +125,7 @@ function CardLines({ plan, countdown, model }: { plan: PlanView; countdown: stri
   return (
     <span className="min-w-0">
       <span className="block truncate text-xs text-on-panel-muted" title={name}>
-        {name} · {countdown}
+        {`${name} · ${countdown}`}
       </span>
       <span className="block text-sm font-semibold text-on-panel">{model.title}</span>
       {model.detail && <span className="block text-xs text-on-panel">{model.detail}</span>}

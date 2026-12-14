@@ -13,7 +13,7 @@ export function StreakMilestoneCelebration({ streak }: { streak: number }) {
   if (milestone === null) return null;
   return (
     <p role="status" className="inline-flex rounded-full bg-amber-500 px-3 py-1 text-sm font-bold text-white">
-      🎉 {milestone}-day streak milestone! Keep it going.
+      {`🎉 ${milestone}-day streak milestone! Keep it going.`}
     </p>
   );
 }

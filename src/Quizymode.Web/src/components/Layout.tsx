@@ -243,7 +243,7 @@ const LayoutContent = ({ children }: LayoutProps) => {
                   aria-label={`${streak}-day streak`}
                   className="ml-2 flex items-center self-center rounded-full bg-amber-100 px-2.5 py-1 text-sm font-semibold text-amber-900 hover:bg-amber-200"
                 >
-                  <span aria-hidden="true">🔥 {streak}</span>
+                  <span aria-hidden="true">{`🔥 ${streak}`}</span>
                 </Link>
               )}
               <div className="hidden lg:ml-6 lg:flex lg:space-x-5 xl:space-x-8">

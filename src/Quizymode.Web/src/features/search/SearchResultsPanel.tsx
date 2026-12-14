@@ -125,7 +125,7 @@ const SearchResultsPanel = ({
   } else if (status === "empty") {
     body = (
       <div className="px-3 py-4 text-sm">
-        <p className="font-medium text-slate-900">No results for “{query}”</p>
+        <p className="font-medium text-slate-900">{`No results for “${query}”`}</p>
         <p className="mt-1 text-slate-600">Check the spelling or try fewer words.</p>
         <Link
           to="/categories"
@@ -159,7 +159,7 @@ const SearchResultsPanel = ({
               {group.seeAll && (
                 <div {...optionProps(group.seeAll)}>
                   <span className="flex flex-1 items-center gap-1 font-medium text-indigo-ink">
-                    See all {GROUP_LABELS[group.view.id].toLowerCase()}
+                    {`See all ${GROUP_LABELS[group.view.id].toLowerCase()}`}
                     <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -170,7 +170,7 @@ const SearchResultsPanel = ({
         {model.all && (
           <div {...optionProps(model.all)} className={`${optionProps(model.all).className} mt-1 border-t border-t-slate-100`}>
             <MagnifyingGlassIcon className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
-            <span className="min-w-0 flex-1 truncate">See all results for “{query}”</span>
+            <span className="min-w-0 flex-1 truncate">{`See all results for “${query}”`}</span>
             <span aria-hidden="true" className="shrink-0 text-xs text-slate-500">
               ↵
             </span>

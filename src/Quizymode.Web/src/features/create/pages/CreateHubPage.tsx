@@ -136,8 +136,7 @@ const CreateHubPage = () => {
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold">{document.title}</p>
                       <p className="text-xs text-slate-400">
-                        {document.acceptedCount} question{document.acceptedCount === 1 ? "" : "s"} saved · Last
-                        activity {formatDate(document.lastActivityUtc)}
+                        {`${document.acceptedCount} question${document.acceptedCount === 1 ? "" : "s"} saved · Last activity ${formatDate(document.lastActivityUtc)}`}
                       </p>
                     </div>
                     <Link

@@ -70,9 +70,7 @@ function GuestProgress() {
   return (
     <Page>
       <p className="mb-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" data-testid="guest-scope-note">
-        This browser only. This calendar is built from quiz results saved in this browser (your last{" "}
-        {GUEST_HISTORY_MAX_SUMMARIES} results for up to {GUEST_HISTORY_RETENTION_DAYS} days). It is not in an account and
-        is not shared with other devices.
+        {`This browser only. This calendar is built from quiz results saved in this browser (your last ${GUEST_HISTORY_MAX_SUMMARIES} results for up to ${GUEST_HISTORY_RETENTION_DAYS} days). It is not in an account and is not shared with other devices.`}
       </p>
       <SignupPrompt reason="track-progress" className="mb-4" />
       <dl className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -164,8 +162,7 @@ function SignedInProgress() {
           <li>Sessions are kept for 365 days.</li>
           {summary && summary.importedSessions > 0 && (
             <li>
-              {summary.importedSessions} {summary.importedSessions === 1 ? "session was" : "sessions were"} imported from this
-              browser. Imported runs are unverified, but they do count toward your calendar and streaks.
+              {`${summary.importedSessions} ${summary.importedSessions === 1 ? "session was" : "sessions were"} imported from this browser. Imported runs are unverified, but they do count toward your calendar and streaks.`}
             </li>
           )}
         </ul>

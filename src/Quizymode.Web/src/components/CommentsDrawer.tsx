@@ -253,9 +253,9 @@ export function CommentsDrawer({
                                 {comment.createdByName || comment.createdBy}
                               </span>
                               <span className="text-xs text-gray-500 shrink-0">
-                                {new Date(
+                                <span>{new Date(
                                   comment.createdAt
-                                ).toLocaleDateString()}
+                                ).toLocaleDateString()}</span>
                                 {comment.updatedAt &&
                                   comment.updatedAt !== comment.createdAt && (
                                   <span className="ml-1">(edited)</span>

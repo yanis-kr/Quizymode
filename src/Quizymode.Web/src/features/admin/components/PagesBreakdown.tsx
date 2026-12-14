@@ -35,7 +35,7 @@ export const FeatureAreaTable = ({ rows }: { rows: FeatureAreaRow[] }) => {
               <td className="py-3 text-right text-sm text-slate-700">{row.sessions}</td>
               <td className="py-3 text-right text-sm text-slate-700">{row.hits}</td>
               <td className="py-3 text-right text-sm text-slate-700">
-                {row.sessionSharePercent}%
+                {`${row.sessionSharePercent}%`}
               </td>
             </tr>
           ))}

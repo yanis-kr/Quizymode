@@ -169,7 +169,7 @@ function CollectionCard({
         </p>
       )}
       <p className="mt-1 text-sm text-slate-400">
-        Created {new Date(createdAt).toLocaleDateString()}
+        {`Created ${new Date(createdAt).toLocaleDateString()}`}
       </p>
     </>
   );
@@ -1136,7 +1136,7 @@ const CollectionsPage = () => {
                 </div>
                 {editingStarterSlot !== undefined && (
                   <p className="mb-4 text-sm text-amber-800">
-                    This collection is Starter Question {editingStarterSlot}, so it must stay private.
+                    {`This collection is Starter Question ${editingStarterSlot}, so it must stay private.`}
                   </p>
                 )}
                 <div className="flex justify-end space-x-3">
@@ -1241,8 +1241,7 @@ const CollectionsPage = () => {
           ) : discoverItems.length > 0 ? (
             <>
               <p className="mb-4 text-sm text-on-panel-muted">
-                {discoverTotal} public collection{discoverTotal !== 1 ? "s" : ""} found.
-                {isAuthenticated && " Make your collection public in its settings to appear here."}
+                {`${discoverTotal} public collection${discoverTotal !== 1 ? "s" : ""} found.${isAuthenticated ? " Make your collection public in its settings to appear here." : ""}`}
               </p>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {discoverItems.map((c: CollectionDiscoverItem) => (
@@ -1285,7 +1284,7 @@ const CollectionsPage = () => {
                     Previous
                   </button>
                   <span className="py-2 text-sm text-on-panel-muted">
-                    Page {discoverPage} of {Math.ceil(discoverTotal / 12)}
+                    {`Page ${discoverPage} of ${Math.ceil(discoverTotal / 12)}`}
                   </span>
                   <button
                     type="button"

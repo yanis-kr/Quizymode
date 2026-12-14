@@ -49,13 +49,12 @@ const QuestionQualityTab = ({ days, includeBots, includeInternal = false }: Ques
         </label>
         {data && data.botsExcluded && data.botSessions > 0 && (
           <p className="mt-2 text-xs text-slate-500">
-            {data.botSessions} bot session{data.botSessions === 1 ? " was" : "s were"} excluded.
+            {`${data.botSessions} bot session${data.botSessions === 1 ? " was" : "s were"} excluded.`}
           </p>
         )}
         {data && data.internalExcluded && data.internalSessions > 0 && (
           <p className="mt-2 text-xs text-slate-500">
-            {data.internalSessions} internal session{data.internalSessions === 1 ? " was" : "s were"}{" "}
-            excluded.
+            {`${data.internalSessions} internal session${data.internalSessions === 1 ? " was" : "s were"} excluded.`}
           </p>
         )}
       </div>
@@ -68,8 +67,7 @@ const QuestionQualityTab = ({ days, includeBots, includeInternal = false }: Ques
 
       {data && data.items.length === 0 && (
         <div className="px-5 py-10 text-center text-sm text-slate-500">
-          No questions have {minAnswers} or more first-attempt answers since their last edit in this
-          window.
+          {`No questions have ${minAnswers} or more first-attempt answers since their last edit in this window.`}
         </div>
       )}
 
@@ -101,14 +99,14 @@ const QuestionQualityTab = ({ days, includeBots, includeInternal = false }: Ques
                   <td className={TD}>{item.collections.length ? item.collections.join(", ") : "—"}</td>
                   <td className={TD}>{item.answers}</td>
                   <td className={TD}>
-                    {item.correctRatePercent}%
+                    <span>{`${item.correctRatePercent}%`}</span>
                     {item.checkAnswerKey && (
                       <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">
                         Check answer key
                       </span>
                     )}
                     <div className="text-xs text-slate-500">
-                      random guess {item.randomGuessPercent}%
+                      {`random guess ${item.randomGuessPercent}%`}
                     </div>
                   </td>
                   <td className={TD}>

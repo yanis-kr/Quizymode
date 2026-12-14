@@ -348,11 +348,7 @@ export default function PhotoOcrPanel({
             id="study-guide-photos-hint"
             className="mt-2 text-xs text-gray-500"
           >
-            JPEG, PNG or browser-supported HEIC · up to 20 photos · up to 10 MB
-            each, or one PDF · up to 20 pages · up to{" "}
-            {maxFileBytes.toLocaleString()} bytes. English text only. Text is
-            read on your device; photos and scans are not uploaded for
-            recognition.
+            {`JPEG, PNG or browser-supported HEIC · up to 20 photos · up to 10 MB each, or one PDF · up to 20 pages · up to ${maxFileBytes.toLocaleString()} bytes. English text only. Text is read on your device; photos and scans are not uploaded for recognition.`}
           </p>
         </div>
       )}
@@ -362,7 +358,7 @@ export default function PhotoOcrPanel({
       {pages.length > 0 && (
         <>
           <p className="text-sm">
-            Selected {pages.length} page{pages.length === 1 ? "" : "s"}.
+            {`Selected ${pages.length} page${pages.length === 1 ? "" : "s"}.`}
           </p>
           <ol className="space-y-2">
             {pages.map((page, index) => (
@@ -372,8 +368,7 @@ export default function PhotoOcrPanel({
                 className="min-w-0 rounded-md border border-gray-200 p-3 text-sm [overflow-wrap:anywhere]"
               >
                 <p>
-                  {page.name} · {page.state}
-                  {page.omitted ? " · Omitted" : ""}
+                  {`${page.name} · ${page.state}${page.omitted ? " · Omitted" : ""}`}
                 </p>
                 {page.error && (
                   <p role="alert" className="text-red-700">
@@ -392,7 +387,7 @@ export default function PhotoOcrPanel({
                         disabled={disabled}
                         onClick={() => void run([index])}
                       >
-                        Retry page {index + 1}
+                        {`Retry page ${index + 1}`}
                       </button>
                       <button
                         type="button"
@@ -400,7 +395,7 @@ export default function PhotoOcrPanel({
                         disabled={disabled}
                         onClick={() => omit(index)}
                       >
-                        Continue without page {index + 1}
+                        {`Continue without page ${index + 1}`}
                       </button>
                     </div>
                   )}
@@ -463,7 +458,7 @@ export default function PhotoOcrPanel({
               disabled={disabled}
               onClick={() => omit(index)}
             >
-              Continue without page {index + 1}
+              {`Continue without page ${index + 1}`}
             </button>
           ))}
         </div>

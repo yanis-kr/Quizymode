@@ -49,10 +49,10 @@ export function StudyGuideSectionPicker({
           data-testid="study-guide-quota-counter"
         >
           <div className="font-medium">
-            {quota.dailyUsed + selectedCount} of {quota.dailyLimit} sections today
+            {`${quota.dailyUsed + selectedCount} of ${quota.dailyLimit} sections today`}
           </div>
           <div className="text-xs">
-            {quota.monthlyUsed + selectedCount} of {quota.monthlyLimit} this month · {quota.tier} plan
+            {`${quota.monthlyUsed + selectedCount} of ${quota.monthlyLimit} this month · ${quota.tier} plan`}
           </div>
         </div>
       </div>
@@ -140,16 +140,16 @@ export function StudyGuideSectionPicker({
             : `Generate ${selectedCount} section${selectedCount === 1 ? "" : "s"}`}
         </button>
         <span className="text-sm text-gray-600">
-          {quota.remainingToday} section{quota.remainingToday === 1 ? "" : "s"} left today
+          {`${quota.remainingToday} section${quota.remainingToday === 1 ? "" : "s"} left today`}
         </span>
         {overQuota && (
           <span className="text-sm font-medium text-red-700" role="alert">
-            You selected more sections than you have left today. Unselect {selectedCount - quota.remainingToday}.
+            {`You selected more sections than you have left today. Unselect ${selectedCount - quota.remainingToday}.`}
           </span>
         )}
         {!overQuota && overBatch && (
           <span className="text-sm font-medium text-red-700" role="alert">
-            Select at most {MAX_SECTIONS_PER_GENERATE} sections at a time.
+            {`Select at most ${MAX_SECTIONS_PER_GENERATE} sections at a time.`}
           </span>
         )}
       </div>

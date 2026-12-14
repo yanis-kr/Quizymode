@@ -3111,6 +3111,8 @@ Browser translation tools replace the text nodes React created. A page must keep
 - **AC 19.1.5** [Anyone] [verify: unit] (#1090) **Given** keyboard focus is inside the quiz card, **when** the card is rebuilt for another question, **then** focus moves to the question heading.
 - **AC 19.1.4** [Developer] [verify: unit] (#1090) Component tests replace rendered text nodes, re-render, and assert no throw and current text for the Show answers toggle, item text, the Quiz, Learn, Swipe Blitz and Survival cards, the study position counter, the fixed-set score, the Test clock, the next-daily countdown, the typed-answer override, boss fight hit points, and the controls that show a mark or icon beside their label (flashcard grade, save misses, favorite, topic pick, flag for review).
 - **AC 19.1.6** [Anyone] [verify: unit] (#1090) The Swipe Blitz score and clock and the Match Race counter and clock are separate block elements with no text beside them, so translation cannot leave a frozen copy of an earlier time on screen.
+- **AC 19.1.7** [Anyone] [verify: e2e] (#1091) **Given** the page is translated (simulated), **then** home, categories, search, collections, the games hub, Swipe Blitz, Match Race, Survival, Bucket Drop, Sort It, `/start` and `/daily` load and respond without the error page, and React writes to no text node the translator replaced.
+- **AC 19.1.8** [Developer] [verify: unit] (#1091) Lint fails on visitor and signed-in pages, and warns on admin pages, when JSX renders a run of text as several text nodes, puts content that appears, disappears or is swapped beside bare text, or puts a changing value in an inline element inside bare text. An exception needs an `eslint-disable` comment with its reason.
 
 ---
 

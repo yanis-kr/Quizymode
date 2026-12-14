@@ -201,7 +201,7 @@ const SearchPage = () => {
   if (!isSearchable) {
     body = (
       <p className="text-sm text-slate-600">
-        Type at least {MIN_QUERY_LENGTH} characters to search topics, collections and questions.
+        {`Type at least ${MIN_QUERY_LENGTH} characters to search topics, collections and questions.`}
       </p>
     );
   } else if (query.isError) {
@@ -232,7 +232,7 @@ const SearchPage = () => {
       <LoadingSpinner />
     ) : isAll ? (
       <div className="rounded-[24px] border border-dashed border-slate-300 bg-surface/80 px-6 py-12 text-center">
-        <p className="font-medium text-slate-900">No results for “{trimmed}”</p>
+        <p className="font-medium text-slate-900">{`No results for “${trimmed}”`}</p>
         <p className="mt-1 text-sm text-slate-600">Check the spelling or try fewer words.</p>
         <p className="mt-3 flex justify-center gap-4 text-sm font-medium text-indigo-ink">
           <Link to="/categories" className="hover:text-indigo-ink">
@@ -246,7 +246,7 @@ const SearchPage = () => {
     ) : (
       <div className="rounded-[24px] border border-dashed border-slate-300 bg-surface/80 px-6 py-12 text-center">
         <p className="font-medium text-slate-900">
-          No {EMPTY_NOUN[tab as Exclude<SearchTab, "all">]} for “{trimmed}”
+          {`No ${EMPTY_NOUN[tab as Exclude<SearchTab, "all">]} for “${trimmed}”`}
         </p>
         <button
           type="button"
@@ -285,7 +285,7 @@ const SearchPage = () => {
                 onClick={() => goTo(GROUP_TABS[view.id])}
                 className="mt-1 px-3 py-2 text-sm font-medium text-indigo-ink hover:text-indigo-ink"
               >
-                See all {GROUP_LABELS[view.id].toLowerCase()}
+                {`See all ${GROUP_LABELS[view.id].toLowerCase()}`}
               </button>
             )}
           </section>
@@ -323,7 +323,7 @@ const SearchPage = () => {
           >
             Previous
           </button>
-          <span className="text-sm text-slate-600">Page {page}</span>
+          <span className="text-sm text-slate-600">{`Page ${page}`}</span>
           <button
             type="button"
             disabled={!hasMore}

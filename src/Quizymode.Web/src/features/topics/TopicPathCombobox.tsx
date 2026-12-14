@@ -158,7 +158,7 @@ const TopicPathCombobox = ({
     } else if (!hasOptions) {
       panelBody = (
         <p className="px-3 py-3 text-sm text-slate-600">
-          No topics match “{trimmed}”. Try a shorter word, or{" "}
+          <span>{`No topics match “${trimmed}”. Try a shorter word, or `}</span>
           <button
             type="button"
             onMouseDown={(event) => event.preventDefault()}
@@ -170,7 +170,7 @@ const TopicPathCombobox = ({
           >
             browse all topics
           </button>
-          .
+          <span>.</span>
         </p>
       );
     } else {

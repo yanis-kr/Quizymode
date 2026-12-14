@@ -23,11 +23,11 @@ export const CollectionPrintView = ({ title, items, hideAnswers, collectionId }:
           ) : (
             <>
               <p>
-                <span className="font-semibold">Answer:</span> {item.correctAnswer}
+                <span className="font-semibold">Answer:</span>{` ${item.correctAnswer}`}
               </p>
               {item.explanation && item.explanation.trim() !== "" && (
                 <p className="text-sm">
-                  <span className="font-semibold">Explanation:</span> {item.explanation}
+                  <span className="font-semibold">Explanation:</span>{` ${item.explanation}`}
                 </p>
               )}
               {item.explanationImage && <QuestionImage collectionId={collectionId} itemId={item.id} image={item.explanationImage} slot="explanation" showEnlarge={false} />}

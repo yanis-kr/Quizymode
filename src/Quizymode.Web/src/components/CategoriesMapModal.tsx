@@ -156,7 +156,7 @@ function TreeNode({
             </Link>
             {node.description ? (
               <span className="min-w-0 text-xs text-slate-500">
-                / {node.description}
+                {`/ ${node.description}`}
               </span>
             ) : null}
             {effectiveCount != null ? (

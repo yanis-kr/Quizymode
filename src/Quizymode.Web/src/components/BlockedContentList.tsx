@@ -59,10 +59,10 @@ const BlockedContentList = ({ entries }: { entries: BlockedContent[] }) => {
           >
             {items[index]?.data?.question ?? `Question ${index + 1}`}
           </a>
-          : {[...fields].join(", ")}
+          {`: ${[...fields].join(", ")}`}
         </li>
       ))}
-      {more > 0 && <li>and {more} more</li>}
+      {more > 0 && <li>{`and ${more} more`}</li>}
     </ul>
   );
 };
