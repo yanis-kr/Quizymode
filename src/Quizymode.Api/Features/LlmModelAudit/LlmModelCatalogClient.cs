@@ -10,7 +10,19 @@ internal enum LlmCatalogOutcome
     Failed
 }
 
-internal sealed record LlmCatalogResult(LlmCatalogOutcome Outcome, IReadOnlySet<string> Models);
+/// <summary>Why a catalog check failed. Only the kind is shown to admins; no vendor body or key is stored (#1086).</summary>
+internal enum LlmCatalogFailure
+{
+    None,
+    Unauthorized,
+    HttpError,
+    Timeout,
+    Network,
+    Invalid,
+    TooLarge
+}
+
+internal sealed record LlmCatalogResult(LlmCatalogOutcome Outcome, IReadOnlySet<string> Models, LlmCatalogFailure Failure = LlmCatalogFailure.None, int? HttpStatus = null);
 
 internal interface ILlmModelCatalogClient
 {
@@ -41,14 +53,19 @@ internal sealed class HttpLlmModelCatalogClient(HttpClient httpClient, ILogger<H
             }
 
             using HttpResponseMessage response = await httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+            if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
+            {
+                return Failed(endpoint.Vendor, LlmCatalogFailure.Unauthorized, (int)response.StatusCode);
+            }
+
             if (response.StatusCode != HttpStatusCode.OK)
             {
-                return Failed(endpoint.Vendor, $"HTTP {(int)response.StatusCode}");
+                return Failed(endpoint.Vendor, LlmCatalogFailure.HttpError, (int)response.StatusCode);
             }
 
             if (response.Content.Headers.ContentLength > MaxBodyBytes)
             {
-                return Failed(endpoint.Vendor, "response too large");
+                return Failed(endpoint.Vendor, LlmCatalogFailure.TooLarge, null);
             }
 
             await using Stream stream = await response.Content.ReadAsStreamAsync(cancellationToken);
@@ -59,7 +76,7 @@ internal sealed class HttpLlmModelCatalogClient(HttpClient httpClient, ILogger<H
             {
                 if (buffer.Length + read > MaxBodyBytes)
                 {
-                    return Failed(endpoint.Vendor, "response too large");
+                    return Failed(endpoint.Vendor, LlmCatalogFailure.TooLarge, null);
                 }
 
                 buffer.Write(chunk, 0, read);
@@ -69,11 +86,11 @@ internal sealed class HttpLlmModelCatalogClient(HttpClient httpClient, ILogger<H
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            return Failed(endpoint.Vendor, "timeout");
+            return Failed(endpoint.Vendor, LlmCatalogFailure.Timeout, null);
         }
         catch (HttpRequestException)
         {
-            return Failed(endpoint.Vendor, "network error");
+            return Failed(endpoint.Vendor, LlmCatalogFailure.Network, null);
         }
     }
 
@@ -113,7 +130,7 @@ internal sealed class HttpLlmModelCatalogClient(HttpClient httpClient, ILogger<H
         }
         catch (JsonException)
         {
-            return Failed(vendor, "invalid response");
+            return Failed(vendor, LlmCatalogFailure.Invalid, null);
         }
     }
 
@@ -122,9 +139,9 @@ internal sealed class HttpLlmModelCatalogClient(HttpClient httpClient, ILogger<H
             ? value.GetString()
             : null;
 
-    private LlmCatalogResult Failed(string vendor, string reason)
+    private LlmCatalogResult Failed(string vendor, LlmCatalogFailure failure, int? httpStatus)
     {
-        logger.LogWarning("LlmModelAudit: model list check failed for {Vendor}: {Reason}", vendor, reason);
-        return new LlmCatalogResult(LlmCatalogOutcome.Failed, new HashSet<string>());
+        logger.LogWarning("LlmModelAudit: model list check failed for {Vendor}: {Failure} {HttpStatus}", vendor, failure, httpStatus);
+        return new LlmCatalogResult(LlmCatalogOutcome.Failed, new HashSet<string>(), failure, httpStatus);
     }
 }

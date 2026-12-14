@@ -14,8 +14,8 @@ internal sealed class FakeCatalogClient : ILlmModelCatalogClient
     public void SetModels(string vendor, params string[] models) =>
         _results[vendor] = new LlmCatalogResult(LlmCatalogOutcome.Ok, models.ToHashSet(StringComparer.Ordinal));
 
-    public void SetFailed(string vendor) =>
-        _results[vendor] = new LlmCatalogResult(LlmCatalogOutcome.Failed, new HashSet<string>());
+    public void SetFailed(string vendor, LlmCatalogFailure failure = LlmCatalogFailure.HttpError, int? httpStatus = 503) =>
+        _results[vendor] = new LlmCatalogResult(LlmCatalogOutcome.Failed, new HashSet<string>(), failure, httpStatus);
 
     public Task<LlmCatalogResult> ListModelsAsync(LlmVendorEndpoint endpoint, CancellationToken cancellationToken)
     {
@@ -24,7 +24,10 @@ internal sealed class FakeCatalogClient : ILlmModelCatalogClient
             Calls.Add(endpoint.Vendor);
         }
 
-        return Task.FromResult(_results[endpoint.Vendor]);
+        // A vendor a test did not set up is unreachable, so the check fails rather than throwing.
+        return Task.FromResult(_results.TryGetValue(endpoint.Vendor, out LlmCatalogResult? result)
+            ? result
+            : new LlmCatalogResult(LlmCatalogOutcome.Failed, new HashSet<string>(), LlmCatalogFailure.Network));
     }
 }
 

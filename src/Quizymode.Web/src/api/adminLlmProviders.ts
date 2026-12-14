@@ -34,6 +34,19 @@ export interface LlmProvidersResponse {
   routes: LlmRoutes;
   monthlySectionBudget: number;
   monthlySectionsUsed: number;
+  /** Set on a save: one entry per vendor whose model changed (#1086). */
+  modelChecks?: LlmModelCheck[];
+}
+
+/** Result of checking one configured vendor model against its vendor catalog (#1086). */
+export type LlmModelCheckResult = "NotConfigured" | "Present" | "Missing" | "CheckFailed";
+
+export interface LlmModelCheck {
+  vendor: string;
+  model: string;
+  result: LlmModelCheckResult;
+  /** Failure kind only (for example "Unauthorized (HTTP 401)"); never a vendor message or key. */
+  reason: string | null;
 }
 
 export interface UpdateLlmProvidersRequest {
@@ -90,6 +103,17 @@ export interface LlmModelFinding {
 
 export interface LlmModelFindingsResponse {
   findings: LlmModelFinding[];
+  /** UTC time of the last full audit that checked every configured vendor, or null. */
+  lastSuccessfulAuditUtc: string | null;
+}
+
+export interface LlmModelAuditRunResponse {
+  newFindings: number;
+  resolved: number;
+  emailSent: boolean;
+  complete: boolean;
+  lastSuccessfulAuditUtc: string | null;
+  vendors: LlmModelCheck[];
 }
 
 export const adminLlmProvidersApi = {
@@ -119,6 +143,11 @@ export const adminLlmProvidersApi = {
 
   getModelFindings: async (): Promise<LlmModelFindingsResponse> => {
     const response = await apiClient.get<LlmModelFindingsResponse>("/admin/llm-model-findings");
+    return response.data;
+  },
+
+  runModelAudit: async (): Promise<LlmModelAuditRunResponse> => {
+    const response = await apiClient.post<LlmModelAuditRunResponse>("/admin/llm-model-audit/run");
     return response.data;
   },
 };
