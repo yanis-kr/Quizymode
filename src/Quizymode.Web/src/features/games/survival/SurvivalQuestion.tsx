@@ -22,7 +22,8 @@ export function SurvivalQuestion({ question, options, correctAnswer, picked, onA
   const answered: boolean = picked !== null;
 
   return (
-    <div>
+    // Keyed by question so a translated card is rebuilt, not patched, when the question changes (#1090).
+    <div key={question}>
       <p
         id={`${id}-q`}
         ref={questionRef}

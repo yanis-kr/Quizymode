@@ -231,12 +231,11 @@ export function FixedSetQuiz({
     <section className="mx-auto max-w-2xl rounded-lg bg-surface p-4 shadow sm:p-6" aria-label="Quiz">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600">
         <p ref={questionHeadingRef} tabIndex={-1} className="font-semibold text-gray-800 focus:outline-none" aria-live="polite">
-          Question {index + 1} of {items.length}
+          {`Question ${index + 1} of ${items.length}`}
         </p>
         <div className="flex items-center gap-2">
           <p>
-            {summary.correct} correct · {summary.answered} answered
-            {summary.skipped > 0 && ` · ${summary.skipped} skipped`}
+            {`${summary.correct} correct · ${summary.answered} answered${summary.skipped > 0 ? ` · ${summary.skipped} skipped` : ""}`}
           </p>
           <StudyHotkeysHint onClick={openHelp} />
         </div>

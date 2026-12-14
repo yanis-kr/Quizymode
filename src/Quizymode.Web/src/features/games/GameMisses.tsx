@@ -67,7 +67,7 @@ export function GameMisses({ runId, misses }: GameMissesProps) {
             } ${RING}`}
           >
             {done && review.added > 0 && <CheckIcon className="h-5 w-5" aria-hidden="true" />}
-            {label}
+            <span>{label}</span>
           </button>
           <p role="status" className={`mt-2 text-sm ${isError ? "text-red-700" : "text-green-800"}`}>
             {status}

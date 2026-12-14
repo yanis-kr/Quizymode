@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { StudyShell } from "./StudyShell";
+import { simulateTranslation, visibleText } from "@/test/simulateTranslation";
 
 vi.mock("@/components/ItemRatingsComments", () => ({
   default: () => <div>Ratings</div>,
@@ -170,5 +171,33 @@ describe("StudyShell", () => {
     screen.getByTitle("Next question").click();
     expect(onPrev).toHaveBeenCalledTimes(1);
     expect(onNext).toHaveBeenCalledTimes(1);
+  });
+
+  it("#1090 updates the position counter after the page was translated", () => {
+    const shell = (currentIndex: number) => (
+      <MemoryRouter>
+        <StudyShell
+          currentIndex={currentIndex}
+          totalCount={3}
+          onPrev={() => {}}
+          onNext={() => {}}
+          isPrevDisabled={false}
+          isNextDisabled={false}
+          currentItem={item}
+          onOpenComments={() => {}}
+          onOpenManageCollections={() => {}}
+          isAuthenticated={false}
+        >
+          <div>Body</div>
+        </StudyShell>
+      </MemoryRouter>
+    );
+    const { container, rerender } = render(shell(0));
+    simulateTranslation(container);
+
+    rerender(shell(1));
+
+    expect(visibleText(container)).toContain("2 of 3");
+    expect(visibleText(container)).not.toContain("1 of 3");
   });
 });

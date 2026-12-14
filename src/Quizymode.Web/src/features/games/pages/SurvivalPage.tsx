@@ -240,7 +240,7 @@ const SurvivalPage = () => {
                 ),
               )}
             </span>
-            <span className="text-sm font-semibold text-gray-800 tabular-nums sm:text-base">Streak {run.streak}</span>
+            <span className="text-sm font-semibold text-gray-800 tabular-nums sm:text-base">{`Streak ${run.streak}`}</span>
           </div>
         </div>
         {ghostMarks && (

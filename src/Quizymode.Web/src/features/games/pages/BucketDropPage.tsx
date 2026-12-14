@@ -245,7 +245,7 @@ const BucketDropPage = () => {
                 ),
               )}
             </span>
-            <span className="text-sm font-semibold text-gray-800 tabular-nums sm:text-base">Score {run.score}</span>
+            <span className="text-sm font-semibold text-gray-800 tabular-nums sm:text-base">{`Score ${run.score}`}</span>
           </div>
         </div>
         <div

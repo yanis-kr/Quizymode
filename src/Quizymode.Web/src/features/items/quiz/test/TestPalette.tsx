@@ -89,7 +89,7 @@ export function TestPalettePanel({ palette, currentIndex, onSelect }: TestPalett
         className="flex w-full items-center justify-between gap-2 rounded-md border border-gray-300 px-3 py-2 text-left text-sm text-gray-800 sm:hidden"
       >
         <span>
-          Questions {currentIndex + 1} of {palette.entries.length} · {palette.answered} answered · {palette.flagged} flagged
+          {`Questions ${currentIndex + 1} of ${palette.entries.length} · ${palette.answered} answered · ${palette.flagged} flagged`}
         </span>
         <span className="font-semibold text-indigo-ink">Show</span>
       </button>

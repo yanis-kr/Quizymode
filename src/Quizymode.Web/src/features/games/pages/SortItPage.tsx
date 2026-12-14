@@ -253,7 +253,7 @@ const SortItPage = () => {
                 ),
               )}
             </span>
-            <span className="text-sm font-semibold text-gray-800 tabular-nums sm:text-base">Score {run.score}</span>
+            <span className="text-sm font-semibold text-gray-800 tabular-nums sm:text-base">{`Score ${run.score}`}</span>
           </div>
         </div>
         <div className="relative mt-4 h-72 touch-none select-none overflow-hidden rounded-lg border-2 border-gray-200 bg-gray-50 sm:h-80">

@@ -132,7 +132,7 @@ export function TestRunView({
               }`}
             >
               {isFlagged ? <FlagSolidIcon className="h-4 w-4" aria-hidden="true" /> : <FlagOutlineIcon className="h-4 w-4" aria-hidden="true" />}
-              Flag for review
+              <span>Flag for review</span>
             </button>
           </>
         )}

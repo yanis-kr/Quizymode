@@ -137,7 +137,7 @@ export function StudyShell({
                 className="text-sm text-gray-500 min-w-[72px] text-center"
                 aria-label={roundLabel ? `${currentIndex + 1} of ${totalCount}, ${roundLabel} round` : undefined}
               >
-                {currentIndex + 1} of {totalCount}
+                {`${currentIndex + 1} of ${totalCount}`}
               </span>
               {roundLabel && (
                 <span className="hidden text-xs font-medium text-indigo-ink sm:inline" aria-hidden="true">

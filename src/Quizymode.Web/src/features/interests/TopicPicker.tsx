@@ -130,7 +130,7 @@ export function TopicPicker({ initial, status, saving, error, onSave, retrying, 
                     onChange={() => toggle(card.slug)}
                   />
                   {checked && <span aria-hidden="true">✓ </span>}
-                  {card.name}
+                  <span>{card.name}</span>
                 </label>
               );
             })}

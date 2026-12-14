@@ -186,7 +186,7 @@ export function ExploreRenderer({
                   onClick={() => setExplanationExpanded((e) => !e)}
                   className="mt-2 flex items-center gap-1 text-xs font-medium text-indigo-ink hover:text-indigo-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 rounded"
                 >
-                  {explanationExpanded ? "Show less" : "Show more"}
+                  <span>{explanationExpanded ? "Show less" : "Show more"}</span>
                   <ChevronDownIcon
                     className={`h-3.5 w-3.5 transition-transform duration-200 ${
                       explanationExpanded ? "rotate-180" : ""
@@ -239,7 +239,8 @@ export function ExploreRenderer({
                         }`}
                       >
                         {pressed && <CheckIcon className="h-4 w-4" aria-hidden="true" />}
-                        {option.label}
+                        {/* An element, so the check mark can be inserted before it under translation (#1090). */}
+                        <span>{option.label}</span>
                       </button>
                     );
                   })}

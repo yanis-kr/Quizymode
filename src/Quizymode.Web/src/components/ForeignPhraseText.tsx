@@ -23,7 +23,8 @@ export function ForeignPhraseText({ text, linkify = false, className }: ForeignP
   const segments = parseForeignPhrases(text);
 
   return (
-    <span className={className}>
+    // Keyed by text: browser translation replaces the text nodes, so React cannot update them in place (#1090).
+    <span key={text} className={className}>
       {segments.map((seg, i) => (
         <SegmentView key={i} segment={seg} linkify={linkify} />
       ))}

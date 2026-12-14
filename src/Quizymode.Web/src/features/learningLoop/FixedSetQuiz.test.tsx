@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { FixedSetQuiz } from "./FixedSetQuiz";
+import { simulateTranslation, visibleText } from "@/test/simulateTranslation";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import { resetStudyHotkeysPreferenceForTests } from "@/components/study/studyHotkeysPreference";
 
@@ -229,5 +230,28 @@ describe("FixedSetQuiz answer feedback card (#648)", () => {
     answer("Right");
     fireEvent.click(screen.getByText("Because."));
     expect(screen.getByText("Question 1 of 2")).toBeInTheDocument();
+  });
+});
+
+describe("FixedSetQuiz after browser translation (#1090)", () => {
+  beforeEach(() => {
+    installMemoryLocalStorage();
+    resetStudyHotkeysPreferenceForTests();
+  });
+
+  it("updates the position, the score and the question", () => {
+    const { container } = renderQuiz();
+    simulateTranslation(container);
+
+    press({ key: "1", code: "Digit1" });
+    expect(visibleText(container)).toContain("1 answered");
+    expect(visibleText(container)).not.toContain("0 answered");
+
+    simulateTranslation(container);
+    press({ key: "ArrowRight" });
+    const text = visibleText(container);
+    expect(text).toContain("Question 2 of 2");
+    expect(text).toContain("Question i2");
+    expect(text).not.toContain("Question i1");
   });
 });

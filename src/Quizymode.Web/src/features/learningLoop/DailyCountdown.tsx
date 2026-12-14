@@ -22,7 +22,7 @@ export function DailyCountdown({ quizDate, onPlayToday, variant, trailing }: Dai
     <div className={isPanel ? "mt-4 rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-700" : "mt-1 text-sm text-emerald-800"}>
       {!isReady && (
         <p>
-          Next daily quiz in {text}.{trailing ? ` ${trailing}` : ""}
+          {`Next daily quiz in ${text}.${trailing ? ` ${trailing}` : ""}`}
         </p>
       )}
       <div role="status">
