@@ -308,7 +308,7 @@ public static partial class AdminLlmProviders
     {
         var pairs = db.StudyGuideQuotaCharges
             .AsNoTracking()
-            .Where(charge => charge.ChargedUtc >= since)
+            .Where(charge => charge.ChargedUtc >= since && charge.Cost > 0)
             .GroupBy(charge => new { charge.UserId, charge.GenerationId })
             .Select(group => new { group.Key.UserId, group.Key.GenerationId, Cost = group.Sum(charge => charge.Cost) });
 

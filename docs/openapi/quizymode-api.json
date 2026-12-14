@@ -7628,7 +7628,7 @@
           "StudyGuideDocuments"
         ],
         "summary": "Queue question generation for selected sections of my study guide",
-        "description": "Returns 202 with queued/cached/charged counts and the updated quota. 429 StudyGuideDocument.QuotaExceeded when the charge would exceed the daily or monthly section quota (nothing is queued); 503 StudyGuideDocument.Disabled when no vendor in the caller's tier route has an API key (nothing is charged or queued) or StudyGuideDocument.BudgetReached when the global monthly budget is used up.",
+        "description": "Returns 202 with queued/cached/charged counts and the updated quota. 429 StudyGuideDocument.QuotaExceeded when the charge would exceed the daily or monthly section quota, or StudyGuideDocument.AttemptLimitReached after too many queued or failed sections (nothing is queued); 503 StudyGuideDocument.Disabled when no vendor in the caller's tier route has an API key (nothing is charged or queued) or StudyGuideDocument.BudgetReached when the global monthly budget is used up.",
         "parameters": [
           {
             "name": "id",

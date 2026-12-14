@@ -12,7 +12,9 @@ internal sealed record StudyGuideQuotaSnapshot(
     int DailyLimit,
     int DailyUsed,
     int MonthlyLimit,
-    int MonthlyUsed)
+    int MonthlyUsed,
+    int QueuedToday = 0,
+    int FailedThisMonth = 0)
 {
     public int RemainingToday => Math.Max(0, Math.Min(DailyLimit - DailyUsed, MonthlyLimit - MonthlyUsed));
 
@@ -89,7 +91,15 @@ internal static class StudyGuideQuota
 
         int monthlyUsed = charges.Sum(charge => charge.Cost);
         int dailyUsed = charges.Where(charge => charge.ChargedUtc >= dayStart).Sum(charge => charge.Cost);
-        return new StudyGuideQuotaSnapshot(tier, Math.Max(0, dailyLimit), dailyUsed, Math.Max(0, monthlyLimit), monthlyUsed);
+        // A refunded failure keeps its row at cost 0: it no longer counts as usage but still counts as an attempt.
+        return new StudyGuideQuotaSnapshot(
+            tier,
+            Math.Max(0, dailyLimit),
+            dailyUsed,
+            Math.Max(0, monthlyLimit),
+            monthlyUsed,
+            charges.Count(charge => charge.ChargedUtc >= dayStart),
+            charges.Count(charge => charge.Cost == 0));
     }
 
     /// <summary>Section generations queued (created or retried) in the current UTC month across all users.</summary>
@@ -97,5 +107,37 @@ internal static class StudyGuideQuota
     {
         DateTime monthStart = MonthStart(nowUtc);
         return db.SectionGenerations.CountAsync(generation => generation.QueuedUtc >= monthStart, cancellationToken);
+    }
+
+    /// <summary>
+    /// True when one more vendor call would exceed the monthly attempt or token budget (AC 6.6.69). Every logged call counts.
+    /// A token count the vendor did not report is estimated, except for a 4xx refusal (other than 408), where no model ran.
+    /// </summary>
+    public static async Task<bool> IsResourceBudgetExhaustedAsync(
+        ApplicationDbContext db,
+        StudyGuideGenerationOptions options,
+        DateTime nowUtc,
+        CancellationToken cancellationToken)
+    {
+        DateTime monthStart = MonthStart(nowUtc);
+        int unknownInput = Math.Max(0, options.UnknownInputTokens);
+        int unknownOutput = Math.Max(0, options.MaxTokens);
+        var used = await db.LlmAttempts
+            .Where(attempt => attempt.CreatedUtc >= monthStart)
+            .GroupBy(attempt => 1)
+            .Select(group => new
+            {
+                Attempts = group.Count(),
+                Input = group.Sum(attempt => (long)(attempt.InputTokens ??
+                    (attempt.HttpStatus >= 400 && attempt.HttpStatus < 500 && attempt.HttpStatus != 408 ? 0 : unknownInput))),
+                Output = group.Sum(attempt => (long)(attempt.OutputTokens ??
+                    (attempt.HttpStatus >= 400 && attempt.HttpStatus < 500 && attempt.HttpStatus != 408 ? 0 : unknownOutput)))
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        long attempts = used?.Attempts ?? 0;
+        long tokens = used is null ? 0 : used.Input + used.Output;
+        return attempts + 1 > options.MonthlyAttemptBudget ||
+               tokens + unknownInput + unknownOutput > options.MonthlyTokenBudget;
     }
 }
