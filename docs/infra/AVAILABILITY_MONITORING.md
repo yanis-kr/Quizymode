@@ -15,7 +15,7 @@ Alerts: `QuizymodeApiProbeFailing` and `QuizymodeWebProbeFailing` (critical: eve
 
 ## Cost
 
-Test executions = probes x checks x (43,200 minutes / frequency in minutes). Two checks, two probe locations, every 3 minutes: 2 x 2 x 14,400 = **57,600 executions per 30-day month**, one execution per probe run (each takes under a minute). Check the Synthetic Monitoring usage calculator in the check editor and Cost Management and Billing, Usage, before enabling, and confirm 57,600 sits inside the stack's free allowance. Do not raise the frequency or add probe locations without redoing this sum.
+Test executions = probes x checks x (43,200 minutes / frequency in minutes). Two checks, two probe locations, every 3 minutes: 2 x 2 x 14,400 = **57,600 executions per 30-day month** (59,520 in a 31-day month), one execution per probe run (each takes under a minute). The free allowance is 100,000 included check executions per month (`grafanacloud_org_sm_included_check_executions`); the billable counter `grafanacloud_org_sm_billable_check_executions` must stay at 0. Verified 2026-12-13 in the stack's usage metrics: included 100,000, billable 0. The two checks add about 136 active series to the stack's 1,762. Do not raise the frequency or add probe locations without redoing this sum: at 1 minute from 2 locations the total would be 172,800, above the allowance.
 
 ## One-time setup (owner)
 

@@ -189,7 +189,8 @@ export function diffGroups(desired, live) {
   return differences;
 }
 
-async function request(method, url, token, body) {
+/** Returns the parsed body, or null when allowMissing is set and Grafana answers 404 (the group does not exist yet). */
+async function request(method, url, token, body, allowMissing = false) {
   const response = await fetch(url, {
     method,
     headers: {
@@ -200,6 +201,7 @@ async function request(method, url, token, body) {
     body: body ? JSON.stringify(body) : undefined
   });
   const text = await response.text();
+  if (allowMissing && response.status === 404) return null;
   if (!response.ok) throw new Error(`${method} ${new URL(url).pathname} failed: ${response.status} ${text.slice(0, 300)}`);
   return text ? JSON.parse(text) : null;
 }
@@ -217,7 +219,8 @@ export async function main(argv, env, log = console.log) {
   const desired = buildGroup(readFileSync(join(root, "infra", "grafana", target.file), "utf8"), target.uidPrefix);
   const groupUrl = `${baseUrl}/api/v1/provisioning/folder/${desired.folderUid}/rule-groups/${desired.title}`;
 
-  const live = await request("GET", groupUrl, token);
+  // A group that does not exist yet (first apply of a new group, #1055) reads as empty, so dry-run lists every rule as to be created.
+  const live = (await request("GET", groupUrl, token, undefined, true)) ?? { title: desired.title, interval: null, rules: [] };
   const differences = diffGroups(desired, live);
   log(`Group ${desired.title}: ${desired.rules.length} rules in the repo, ${live.rules?.length ?? 0} live.`);
   if (differences.length === 0) log("No drift: live rules match the repo.");
