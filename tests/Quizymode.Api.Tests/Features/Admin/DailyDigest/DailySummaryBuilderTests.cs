@@ -277,7 +277,7 @@ public sealed class DailySummaryBuilderTests : DatabaseTestFixture
     {
         DbContext.ClientErrors.AddRange(
             Error("f1", "e1", Mid),
-            Error("f1", "e2", Mid),
+            Error("f1", "e2", Mid, source: "boundary"),
             Error("f0", "e3", Mid),
             Error("f0", "old", Start.AddDays(-3)),
             Error("fb", "eb", Mid, isBot: true),
@@ -290,7 +290,7 @@ public sealed class DailySummaryBuilderTests : DatabaseTestFixture
 
         DaySummary day = await BuildAsync();
 
-        day.Problems.Should().Be(new ProblemsSection(3, 3, 0, 1, 1, 1, 0));
+        day.Problems.Should().Be(new ProblemsSection(3, 3, 0, 1, 1, 1, 0, null, CrashReports: 1, CrashSessions: 1, BackgroundSessions: 2));
     }
 
     [Fact]

@@ -10,3 +10,4 @@ This folder holds environment and platform setup notes for the production and lo
 - [LIGHTSAIL.md](./LIGHTSAIL.md): API container hosting notes
 - [GITHUB_ACTIONS_DEPLOY.md](./GITHUB_ACTIONS_DEPLOY.md): CI/CD pipeline and AWS OIDC setup
 - [SUPABASE.md](./SUPABASE.md): managed Postgres ownership and operational notes
+- [CLIENT_ERROR_DECODING.md](./CLIENT_ERROR_DECODING.md): decoding a reported front-end stack with the deployed source maps

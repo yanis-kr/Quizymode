@@ -78,7 +78,10 @@ internal sealed record ProblemsSection(
     int ProblemReports,
     int OtherFeedback,
     int PictureReports,
-    List<FeedbackExcerpt>? Feedback = null);
+    List<FeedbackExcerpt>? Feedback = null,
+    int? CrashReports = null,
+    int? CrashSessions = null,
+    int? BackgroundSessions = null);
 
 internal sealed record FeedbackExcerpt(string Type, string Message);
 

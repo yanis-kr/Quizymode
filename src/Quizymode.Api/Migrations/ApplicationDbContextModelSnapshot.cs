@@ -348,6 +348,13 @@ namespace Quizymode.Api.Migrations
                         .HasMaxLength(32)
                         .HasColumnType("character varying(32)");
 
+                    b.Property<string>("Impact")
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasComputedColumnSql("CASE WHEN \"Source\" = 'boundary' THEN 'crash' ELSE 'background' END", true);
+
                     b.Property<bool>("IsAuthenticated")
                         .HasColumnType("boolean");
 
@@ -369,6 +376,13 @@ namespace Quizymode.Api.Migrations
                     b.Property<DateTime>("OccurredUtc")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Origin")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasDefaultValue("unknown");
+
                     b.Property<string>("Path")
                         .IsRequired()
                         .HasMaxLength(512)
@@ -387,6 +401,9 @@ namespace Quizymode.Api.Migrations
                     b.Property<string>("Stack")
                         .HasMaxLength(4000)
                         .HasColumnType("character varying(4000)");
+
+                    b.Property<bool?>("Translated")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("UserAgent")
                         .HasMaxLength(512)

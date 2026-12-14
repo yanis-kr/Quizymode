@@ -92,6 +92,49 @@ public sealed class ReportClientErrorHttpTests : DatabaseTestFixture, IAsyncLife
         (await db.ClientErrors.Select(row => row.Path).ToListAsync()).Should().OnlyContain(path => path == "/quiz");
     }
 
+    private static object Classified(string sessionId, string source, bool? translated, string? origin) => new
+    {
+        source,
+        message = "boom",
+        path = "/quiz",
+        sessionId,
+        translated,
+        origin
+    };
+
+    [Fact]
+    public async Task Post_StoresTranslationAndOrigin_AndAcceptsOldOrUnrecognizedPayloads()
+    {
+        using HttpResponseMessage current = await _client.PostAsJsonAsync("/client-errors", Classified("s-new", "boundary", true, "third-party"));
+        using HttpResponseMessage old = await _client.PostAsJsonAsync("/client-errors", Body("s-old"));
+        using HttpResponseMessage junk = await _client.PostAsJsonAsync("/client-errors", Classified("s-junk", "promise", false, "somewhere-else"));
+
+        current.StatusCode.Should().Be(HttpStatusCode.Accepted);
+        old.StatusCode.Should().Be(HttpStatusCode.Accepted);
+        junk.StatusCode.Should().Be(HttpStatusCode.Accepted);
+
+        await using ApplicationDbContext db = CreateDbContext();
+        var rows = await db.ClientErrors
+            .Select(row => new { row.SessionId, row.Source, row.Translated, row.Origin })
+            .ToDictionaryAsync(row => row.SessionId);
+        rows["s-new"].Translated.Should().BeTrue();
+        rows["s-new"].Origin.Should().Be("third-party");
+        ReportClientError.ImpactFor(rows["s-new"].Source).Should().Be("crash");
+        rows["s-old"].Translated.Should().BeNull();
+        rows["s-old"].Origin.Should().Be("unknown");
+        ReportClientError.ImpactFor(rows["s-old"].Source).Should().Be("background");
+        rows["s-junk"].Translated.Should().BeFalse();
+        rows["s-junk"].Origin.Should().Be("unknown");
+    }
+
+    [Fact]
+    public void Sanitize_KeepsWebKitAtFramesByteForByte()
+    {
+        const string stack = "ra@https://www.quizymode.com/assets/index-BvA9x2_q.js:12:3456\nNa@\n@[native code]\nglobal code@";
+
+        ReportClientError.Sanitize(stack).Should().Be(stack);
+    }
+
     [Fact]
     public async Task Post_InvalidPayloads_Return400AndStoreNothing()
     {

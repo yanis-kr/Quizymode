@@ -72,6 +72,16 @@ internal sealed class ClientErrorConfiguration : IEntityTypeConfiguration<Client
         builder.Property(clientError => clientError.OccurredUtc)
             .IsRequired();
 
+        builder.Property(clientError => clientError.Origin)
+            .IsRequired()
+            .HasMaxLength(16)
+            .HasDefaultValue(ClientError.UnknownOrigin);
+
+        builder.Property(clientError => clientError.Impact)
+            .IsRequired()
+            .HasMaxLength(16)
+            .HasComputedColumnSql("CASE WHEN \"Source\" = 'boundary' THEN 'crash' ELSE 'background' END", stored: true);
+
         builder.HasIndex(clientError => clientError.OccurredUtc);
         builder.HasIndex(clientError => new { clientError.Fingerprint, clientError.OccurredUtc });
         // The database, not check-then-insert, guarantees one row per error per session under concurrency.

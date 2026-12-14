@@ -1823,7 +1823,7 @@
           "Admin"
         ],
         "summary": "Get front-end errors grouped by fingerprint (Admin only)",
-        "description": "Groups SPA error reports in the selected window by fingerprint with count, affected sessions, first and last seen, latest app version, top paths, browser and device mix, and a sample stack. Optional appVersion filter. Bot reports are excluded unless includeBots=true, and internal sessions unless includeInternal=true.",
+        "description": "Groups SPA error reports in the selected window by fingerprint with count, affected sessions, first and last seen, latest app version, top paths, browser and device mix, and a sample stack. Each group also reports its origin mix, crash (error boundary) count and translated-page count. Optional appVersion, origin (app, third-party, extension, injected, unknown), impact (crash, background) and translated filters. Bot reports are excluded unless includeBots=true, and internal sessions unless includeInternal=true.",
         "parameters": [
           {
             "name": "days",
@@ -1854,6 +1854,27 @@
             "schema": {
               "default": false,
               "$ref": "#/components/schemas/System.Boolean"
+            }
+          },
+          {
+            "name": "origin",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
+            }
+          },
+          {
+            "name": "impact",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
+            }
+          },
+          {
+            "name": "translated",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.NullableOfSystem.Boolean"
             }
           }
         ],
@@ -10751,6 +10772,36 @@
                 "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.DailyDigest.FeedbackExcerpt"
               }
             ]
+          },
+          "crashReports": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Int32"
+              }
+            ]
+          },
+          "crashSessions": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Int32"
+              }
+            ]
+          },
+          "backgroundSessions": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.Int32"
+              }
+            ]
           }
         }
       },
@@ -11568,6 +11619,22 @@
           },
           "sampleSessionId": {
             "$ref": "#/components/schemas/System.String"
+          },
+          "origins": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.GetClientErrors.ValueCount"
+              }
+            ]
+          },
+          "crashReports": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "translatedReports": {
+            "$ref": "#/components/schemas/System.Int32"
           }
         }
       },
@@ -11625,6 +11692,9 @@
           },
           "groups": {
             "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.Admin.GetClientErrors.GroupResponse"
+          },
+          "crashReports": {
+            "$ref": "#/components/schemas/System.Int32"
           }
         }
       },
@@ -15253,6 +15323,28 @@
               {
                 "description": "Client-asserted internal-browser marker, as on page views (#121); it can only remove the sender's own errors from reports.",
                 "$ref": "#/components/schemas/System.NullableOfSystem.Boolean"
+              }
+            ]
+          },
+          "translated": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Whether the page looked machine-translated; null when the client did not say.",
+                "$ref": "#/components/schemas/System.NullableOfSystem.Boolean"
+              }
+            ]
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Client's guess at where the error came from: app, third-party, extension, injected, or unknown.\nA missing or unrecognized value is stored as unknown.",
+                "$ref": "#/components/schemas/System.String"
               }
             ]
           }

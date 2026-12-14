@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Navigate } from "react-router-dom";
 import {
   adminApi,
+  type ClientErrorFilters,
   type ClientErrorGroup,
   type ClientErrorValueCount,
 } from "@/api/admin";
@@ -23,6 +24,16 @@ const SOURCE_LABELS: Record<string, string> = {
   promise: "Promise",
 };
 
+const ORIGIN_LABELS: Record<string, string> = {
+  app: "App",
+  "third-party": "Third-party",
+  extension: "Extension",
+  injected: "Anonymous or injected",
+  unknown: "Unknown",
+};
+
+const FILTER_SELECT_CLASS = "mt-1 rounded-md border border-gray-300 px-3 py-2";
+
 function formatDateTime(value: string): string {
   return new Date(value).toLocaleString();
 }
@@ -37,10 +48,26 @@ const AdminClientErrorsPage = () => {
   const [appVersion, setAppVersion] = useState("");
   const [includeBots, setIncludeBots] = useState(false);
   const [includeInternal, setIncludeInternal] = useState(false);
+  const [origin, setOrigin] = useState("");
+  const [impact, setImpact] = useState("");
+  const [translation, setTranslation] = useState("");
+
+  const filters: ClientErrorFilters = {
+    ...(origin ? { origin: origin as ClientErrorFilters["origin"] } : {}),
+    ...(impact ? { impact: impact as ClientErrorFilters["impact"] } : {}),
+    ...(translation ? { translated: translation === "translated" } : {}),
+  };
+  const hasClassificationFilter = Boolean(origin || impact || translation);
+
+  const clearFilters = () => {
+    setOrigin("");
+    setImpact("");
+    setTranslation("");
+  };
 
   const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ["admin", "client-errors", days, appVersion, includeBots, includeInternal],
-    queryFn: () => adminApi.getClientErrors(days, appVersion, includeBots, includeInternal),
+    queryKey: ["admin", "client-errors", days, appVersion, includeBots, includeInternal, filters],
+    queryFn: () => adminApi.getClientErrors(days, appVersion, includeBots, includeInternal, filters),
     enabled: isAuthenticated && isAdmin,
   });
 
@@ -57,7 +84,7 @@ const AdminClientErrorsPage = () => {
         include it. Reports are kept for 90 days.
       </p>
 
-      <div className="mb-6 flex flex-wrap items-end gap-4 rounded-lg bg-surface p-4 shadow">
+      <div className="mb-6 flex flex-col gap-4 rounded-lg bg-surface p-4 shadow sm:flex-row sm:flex-wrap sm:items-end">
         <label className="flex flex-col text-sm text-gray-700">
           Time window
           <select
@@ -87,6 +114,37 @@ const AdminClientErrorsPage = () => {
             ))}
           </select>
         </label>
+        <label className="flex flex-col text-sm text-gray-700">
+          Origin
+          <select className={FILTER_SELECT_CLASS} value={origin} onChange={(event) => setOrigin(event.target.value)}>
+            <option value="">All origins</option>
+            {Object.entries(ORIGIN_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex flex-col text-sm text-gray-700">
+          Impact
+          <select className={FILTER_SELECT_CLASS} value={impact} onChange={(event) => setImpact(event.target.value)}>
+            <option value="">All</option>
+            <option value="crash">Crashes</option>
+            <option value="background">Background</option>
+          </select>
+        </label>
+        <label className="flex flex-col text-sm text-gray-700">
+          Translation
+          <select
+            className={FILTER_SELECT_CLASS}
+            value={translation}
+            onChange={(event) => setTranslation(event.target.value)}
+          >
+            <option value="">Any</option>
+            <option value="translated">Translated</option>
+            <option value="not-translated">Not translated</option>
+          </select>
+        </label>
         <label className="flex items-center gap-2 text-sm text-gray-700">
           <input
             type="checkbox"
@@ -110,8 +168,9 @@ const AdminClientErrorsPage = () => {
 
       {data && (
         <>
-          <div className="mb-4 grid gap-4 sm:grid-cols-3">
+          <div className="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <SummaryCard label="Reports" value={data.totalReports} />
+            <SummaryCard label="Crash reports" value={data.crashReports ?? 0} />
             <SummaryCard label="Error groups" value={data.totalGroups} />
             <SummaryCard label="New groups" value={data.newGroups} detail="First seen in this window" />
           </div>
@@ -126,7 +185,16 @@ const AdminClientErrorsPage = () => {
 
           {data.groups.length === 0 ? (
             <div className="rounded-lg bg-surface p-6 text-sm text-gray-600 shadow">
-              No client errors in this window.
+              {hasClassificationFilter ? (
+                <>
+                  <p>No client errors match these filters.</p>
+                  <button type="button" className="mt-2 font-medium text-indigo-ink" onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                </>
+              ) : (
+                "No client errors in this window."
+              )}
             </div>
           ) : (
             <ul className="space-y-4">
@@ -174,7 +242,10 @@ const ClientErrorGroupCard = ({
           </h2>
           <p className="mt-1 font-mono text-xs text-gray-500">{group.fingerprint}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {(group.crashReports ?? 0) > 0 && (
+            <span className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Crash</span>
+          )}
           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
             {SOURCE_LABELS[group.source] ?? group.source}
           </span>
@@ -193,6 +264,13 @@ const ClientErrorGroupCard = ({
         <Fact label="Top paths" value={describeMix(group.topPaths)} />
         <Fact label="Browsers" value={describeMix(group.browsers)} />
         <Fact label="Devices" value={describeMix(group.devices)} />
+        <Fact
+          label="Origin"
+          value={describeMix(
+            (group.origins ?? []).map((item) => ({ ...item, value: ORIGIN_LABELS[item.value] ?? item.value }))
+          )}
+        />
+        <Fact label="Translated" value={`${group.translatedReports ?? 0} of ${group.count} reports`} />
       </dl>
 
       <details className="mt-4">
