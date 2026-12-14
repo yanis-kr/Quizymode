@@ -242,6 +242,14 @@ describe("SwipeBlitzPage", () => {
       expect(trackedEvents("game_started")).toHaveLength(0);
     });
 
+    it("keeps the score and clock as separate blocks for translation", async () => {
+      renderPage();
+      // Translation copies an inline element that sits beside text, leaving a frozen copy of it behind (#1090).
+      const line = (await screen.findByLabelText("Score 0")).parentElement as HTMLElement;
+      expect(Array.from(line.children, (child) => child.tagName)).toEqual(["DIV", "DIV", "DIV"]);
+      expect(Array.from(line.childNodes).every((node) => node instanceof HTMLElement)).toBe(true);
+    });
+
     it("scores a right call by button, starts the clock and reports game_started once with the deck size", async () => {
       await openPage();
       decideRight();

@@ -3107,6 +3107,7 @@ Browser translation tools replace the text nodes React created. A page must keep
 - **AC 19.1.3** [Anyone] [verify: e2e] (#1090) **Given** the page is translated (simulated), **then** the scores on Swipe Blitz, `/start` and `/daily` and the Match Race matched counter show the current value.
 - **AC 19.1.5** [Anyone] [verify: unit] (#1090) **Given** keyboard focus is inside the quiz card, **when** the card is rebuilt for another question, **then** focus moves to the question heading.
 - **AC 19.1.4** [Developer] [verify: unit] (#1090) Component tests replace rendered text nodes, re-render, and assert no throw and current text for the Show answers toggle, item text, the Quiz, Learn, Swipe Blitz and Survival cards, the study position counter, the fixed-set score, the Test clock, the next-daily countdown, the typed-answer override, boss fight hit points, and the controls that show a mark or icon beside their label (flashcard grade, save misses, favorite, topic pick, flag for review).
+- **AC 19.1.6** [Anyone] [verify: unit] (#1090) The Swipe Blitz score and clock and the Match Race counter and clock are separate block elements with no text beside them, so translation cannot leave a frozen copy of an earlier time on screen.
 
 ---
 
