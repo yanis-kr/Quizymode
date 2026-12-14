@@ -26,9 +26,7 @@ export function BossFightHeader({ hp, maxHp, dueCount, hitCount, flash }: BossFi
         <p className="flex items-center gap-2 text-sm font-semibold tabular-nums text-red-900">
           {flash === "hit" && <span className="text-green-800">Hit!</span>}
           {flash === "miss" && <span className="text-gray-700">Missed</span>}
-          <span>
-            {hp} / {maxHp} HP
-          </span>
+          <span>{`${hp} / ${maxHp} HP`}</span>
         </p>
       </div>
       <div
@@ -47,7 +45,7 @@ export function BossFightHeader({ hp, maxHp, dueCount, hitCount, flash }: BossFi
       </div>
       {dueCount > maxHp && (
         <p className="mt-2 text-xs text-red-800">
-          {dueCount} due, fighting {maxHp}
+          {`${dueCount} due, fighting ${maxHp}`}
         </p>
       )}
     </div>

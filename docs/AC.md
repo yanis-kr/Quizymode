@@ -3096,9 +3096,10 @@ Release 1 added the slots, their endpoints and the admin page. Release 2 moved `
 Browser translation tools replace the text nodes React created. A page must keep working and keep showing current content while a translator is active.
 
 - **AC 19.1.1** [Anyone] [verify: e2e] (#1090) **Given** the page is translated (simulated), **then** **Show answers** turns on and off on a list, and Swipe Blitz moves past a revealed miss to the next card, without the error page.
-- **AC 19.1.2** [Anyone] [verify: e2e] (#1090) **Given** the page is translated (simulated), **when** Quiz, Flashcards, Learn, `/start` or `/daily` moves to another item, **then** the question, options or answer and position counter are the new item's and no text of the earlier item remains.
-- **AC 19.1.3** [Anyone] [verify: e2e] (#1090) **Given** the page is translated (simulated), **then** the scores on Swipe Blitz, `/start` and `/daily` show the current value.
-- **AC 19.1.4** [Developer] [verify: unit] (#1090) Component tests replace rendered text nodes, re-render, and assert no throw and current text for the Show answers toggle, item text, the Quiz, Learn, Swipe Blitz and Survival cards, the study position counter and the fixed-set score.
+- **AC 19.1.2** [Anyone] [verify: e2e] (#1090) **Given** the page is translated (simulated), **when** Quiz, Flashcards, Learn, `/start` or `/daily` moves to another item, **then** the question, options or answer and position counter are the new item's and no text of the earlier item remains. The Flashcards **Added to Review** message clears without the error page.
+- **AC 19.1.3** [Anyone] [verify: e2e] (#1090) **Given** the page is translated (simulated), **then** the scores on Swipe Blitz, `/start` and `/daily` and the Match Race matched counter show the current value.
+- **AC 19.1.5** [Anyone] [verify: unit] (#1090) **Given** keyboard focus is inside the quiz card, **when** the card is rebuilt for another question, **then** focus moves to the question heading.
+- **AC 19.1.4** [Developer] [verify: unit] (#1090) Component tests replace rendered text nodes, re-render, and assert no throw and current text for the Show answers toggle, item text, the Quiz, Learn, Swipe Blitz and Survival cards, the study position counter, the fixed-set score, the Test clock, the next-daily countdown, the typed-answer override, boss fight hit points, and the controls that show a mark or icon beside their label (flashcard grade, save misses, favorite, topic pick, flag for review).
 
 ---
 

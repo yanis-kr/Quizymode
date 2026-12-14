@@ -174,6 +174,27 @@ for (const profile of ["Desktop Chrome", "Pixel 7"] as const) {
       expect(score).toBeGreaterThan(0);
     });
 
+    test("AC 19.1.1 @e2e flashcards: the Added to Review message clears without crashing", async ({ page }) => {
+      const errors = await open(page, "/explore/exams", "Stem number");
+      await page.getByRole("button", { name: "Show answer and explanation" }).click();
+      await page.getByRole("button", { name: /Still learning/ }).click();
+      await shows(page, "Added to Review");
+      await expectHealthy(page, errors);
+      await expect.poll(() => screenText(page), { timeout: 8_000 }).not.toContain("Added to Review");
+      await expectHealthy(page, errors);
+    });
+
+    test("AC 19.1.3 @e2e Match Race: the matched counter keeps up", async ({ page }) => {
+      const errors = await open(page, "/games/match-race/exams", "Stem number");
+      const tile = (text: string) => page.getByRole("button", { name: text });
+      const first = Number(/Stem number (\d)\?/.exec(await screenText(page))?.[1]);
+      await shows(page, "0 / ");
+      await tile(`Stem number ${first}?`).click();
+      await tile(`Right answer ${first}`).click();
+      await shows(page, "1 / ");
+      await expectHealthy(page, errors);
+    });
+
     for (const path of ["/start", "/daily"]) {
       test(`AC 19.1.2 AC 19.1.3 @e2e ${path}: the score and position stay current`, async ({ page }) => {
         const errors = await open(page, path, "Stem number 1?");

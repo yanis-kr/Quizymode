@@ -239,7 +239,7 @@ const MatchRacePage = () => {
           </h1>
           <p className="text-sm text-gray-700 tabular-nums">
             <span aria-label={`${run.clearedItemIds.length} of ${run.pairCount} matched`}>
-              {run.clearedItemIds.length} / {run.pairCount}
+              {`${run.clearedItemIds.length} / ${run.pairCount}`}
             </span>{" "}
             · <span aria-hidden="true">{formatGameTime(elapsedNow)}</span>
           </p>

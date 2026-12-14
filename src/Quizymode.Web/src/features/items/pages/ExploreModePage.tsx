@@ -1065,10 +1065,11 @@ const ExploreModePage = () => {
             <p role="status" aria-live="polite" className="min-h-5 text-sm text-gray-600">
               {enqueueStatus?.itemId === currentItem.id && (
                 <>
-                  {enqueueStatus.kind === "added" && "Added to Review"}
-                  {enqueueStatus.kind === "unavailable" && "This card can't be added to Review"}
+                  {/* Elements, not bare text: these are removed again, and translation replaces text nodes (#1090). */}
+                  {enqueueStatus.kind === "added" && <span>Added to Review</span>}
+                  {enqueueStatus.kind === "unavailable" && <span>This card can't be added to Review</span>}
                   {enqueueStatus.kind === "failed" && (
-                    <>
+                    <span>
                       Couldn't add to Review. It stays in this session's pile.{" "}
                       <button
                         type="button"
@@ -1080,7 +1081,7 @@ const ExploreModePage = () => {
                       >
                         Retry
                       </button>
-                    </>
+                    </span>
                   )}
                 </>
               )}

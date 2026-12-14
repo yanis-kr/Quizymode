@@ -23,7 +23,7 @@ export function TestTimer({ remainingSec }: TestTimerProps) {
     <>
       <div role="timer" aria-live="off" className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm tabular-nums ${style}`}>
         {(urgent || warning) && <ClockIcon className="h-4 w-4" aria-hidden="true" />}
-        <span>Time left {formatDuration(remainingSec)}</span>
+        <span>{`Time left ${formatDuration(remainingSec)}`}</span>
       </div>
       <div role="status" aria-live="polite" className="sr-only">
         {announcement}

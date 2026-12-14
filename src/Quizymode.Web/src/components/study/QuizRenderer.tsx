@@ -2,7 +2,7 @@
  * Renders a single item in Quiz mode: question, answer options, feedback.
  */
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { ItemResponse } from "@/types/api";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useSpeech } from "@/hooks/useSpeech";
@@ -97,7 +97,7 @@ function TypedAnswerPanel({
       <div role="status" aria-live="polite">
         {result && (
           <p className={result.correct ? "font-medium text-green-800" : "font-medium text-red-800"}>
-            {result.correct ? "Correct." : "Incorrect."} Accepted answer: {toPlainText(item.correctAnswer)}
+            {`${result.correct ? "Correct." : "Incorrect."} Accepted answer: ${toPlainText(item.correctAnswer)}`}
           </p>
         )}
       </div>
@@ -178,14 +178,40 @@ export function QuizRenderer({
   const hasPanel = answerPanel !== undefined && !typedActive;
   const panelShowing = hasPanel && showAnswer;
 
+  // The card is rebuilt for each item (below), which drops focus held inside it. Hand it to the question heading.
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const focusWithin = useRef(false);
+  useLayoutEffect(() => {
+    if (focusWithin.current && document.activeElement === document.body) {
+      headingRef.current?.focus({ preventScroll: true });
+    }
+  }, [item.id]);
+  const setHeading = useCallback(
+    (node: HTMLHeadingElement | null) => {
+      headingRef.current = node;
+      if (questionHeadingRef) questionHeadingRef.current = node;
+    },
+    [questionHeadingRef],
+  );
+
   return (
     // Keyed by item so a translated card is rebuilt, not patched, when the question changes (#1090).
-    <div key={item.id} className="space-y-3">
+    <div
+      key={item.id}
+      className="space-y-3"
+      onFocus={() => {
+        focusWithin.current = true;
+      }}
+      onBlur={(event) => {
+        // A removed element blurs with no related target, so only a move to another element counts as leaving.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) focusWithin.current = false;
+      }}
+    >
       <div>
         <div className="flex items-center gap-1.5 mb-1">
           <h3
-            ref={questionHeadingRef}
-            tabIndex={questionHeadingRef ? -1 : undefined}
+            ref={setHeading}
+            tabIndex={-1}
             className="text-base font-medium text-gray-900 focus:outline-none"
           >
             Question

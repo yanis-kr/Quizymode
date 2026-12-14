@@ -44,7 +44,7 @@ export function FavoriteCollectionButton({ collectionId }: FavoriteCollectionBut
         className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1 rounded-md border border-slate-300 bg-surface px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-60"
       >
         <Icon className={`h-4 w-4 ${favorite ? "text-rose-600" : ""}`} aria-hidden="true" />
-        {favorite ? "Remove from favorites" : "Add to favorites"}
+        <span>{favorite ? "Remove from favorites" : "Add to favorites"}</span>
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {announcement}

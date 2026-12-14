@@ -710,6 +710,8 @@ const LearnModePage = () => {
         <MasteryProgress mastered={summary.mastered} total={summary.total} caption={caption} />
         {currentItem && (
           <LearnQuestion
+            // The same item can follow itself across rounds, so the card is rebuilt per position (#1090).
+            key={positionKey}
             item={currentItem}
             options={options}
             selectedAnswer={currentAttempt ? (options[currentAttempt.selectedIndex] ?? null) : null}
