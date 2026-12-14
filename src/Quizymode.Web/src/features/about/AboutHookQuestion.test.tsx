@@ -7,46 +7,37 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import type { StarterPool, StarterPoolEntry } from "@/api/starter";
 import { starterApi } from "@/api/starter";
 import type { ItemResponse } from "@/types/api";
 import AboutPage from "./pages/AboutPage";
 import { AboutHookQuestion } from "./AboutHookQuestion";
-import { FALLBACK_HOOK_QUESTION, hookQuestionsFrom, isUsableHookEntry, pickAnotherId, shuffleOptions } from "./aboutHook";
+import { FALLBACK_HOOK_QUESTION, hookQuestionFrom, isUsableHookItem, shuffleOptions } from "./aboutHook";
 
 vi.mock("@/api/starter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/starter")>()),
-  starterApi: { getPool: vi.fn() },
+  starterApi: { getQuestions: vi.fn() },
 }));
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: () => ({ isAuthenticated: false, isLoading: false, logout: vi.fn(), username: null, email: null, isAdmin: false }),
 }));
 
-const getPool = vi.mocked(starterApi.getPool);
+const getQuestions = vi.mocked(starterApi.getQuestions);
 
-function entry(id: string, overrides: Partial<ItemResponse> = {}, wowLine = `Why ${id}.`): StarterPoolEntry {
+function entry(id: string, overrides: Partial<ItemResponse> = {}): ItemResponse {
   return {
-    world: "space",
-    wowLine,
-    item: {
-      id,
-      category: "science",
-      isPrivate: false,
-      question: `Question ${id}?`,
-      correctAnswer: `Right ${id}`,
-      incorrectAnswers: [`Wrong A ${id}`, `Wrong B ${id}`, `Wrong C ${id}`],
-      explanation: "",
-      createdAt: "2026-01-01T00:00:00Z",
-      keywords: [],
-      collections: [],
-      source: `https://example.org/${id}`,
-      ...overrides,
-    },
+    id,
+    category: "science",
+    isPrivate: false,
+    question: `Question ${id}?`,
+    correctAnswer: `Right ${id}`,
+    incorrectAnswers: [`Wrong A ${id}`, `Wrong B ${id}`, `Wrong C ${id}`],
+    explanation: `Why ${id}.`,
+    createdAt: "2026-01-01T00:00:00Z",
+    keywords: [],
+    collections: [],
+    source: `https://example.org/${id}`,
+    ...overrides,
   };
-}
-
-function pool(items: StarterPoolEntry[]): StarterPool {
-  return { version: "test", items };
 }
 
 function renderHook(): void {
@@ -65,12 +56,12 @@ async function questionText(): Promise<string> {
 }
 
 function optionButtons(): HTMLElement[] {
-  return within(screen.getByTestId("about-hook")).getAllByRole("button").filter((b) => !/Another one/.test(b.textContent ?? ""));
+  return within(screen.getByTestId("about-hook")).getAllByRole("button");
 }
 
 describe("AboutHookQuestion (#884)", () => {
   beforeEach(() => {
-    getPool.mockReset();
+    getQuestions.mockReset();
   });
 
   afterEach(() => {
@@ -78,7 +69,7 @@ describe("AboutHookQuestion (#884)", () => {
   });
 
   it("AC 3.0.52 a right answer is marked, explained, sourced and announced, and focus moves to the result", async () => {
-    getPool.mockResolvedValue(pool([entry("one")]));
+    getQuestions.mockResolvedValue([entry("one")]);
     renderHook();
     expect(await questionText()).toBe("Question one?");
     const options = optionButtons();
@@ -100,7 +91,7 @@ describe("AboutHookQuestion (#884)", () => {
   });
 
   it("AC 3.0.52 a wrong answer marks my pick and the right answer with text, not colour alone", async () => {
-    getPool.mockResolvedValue(pool([entry("one")]));
+    getQuestions.mockResolvedValue([entry("one")]);
     renderHook();
     await questionText();
     await userEvent.click(screen.getByRole("button", { name: "Wrong A one" }));
@@ -111,7 +102,7 @@ describe("AboutHookQuestion (#884)", () => {
   });
 
   it("AC 3.0.53 works by keyboard alone, every target is 44 px, and nothing takes focus on load", async () => {
-    getPool.mockResolvedValue(pool([entry("one"), entry("two")]));
+    getQuestions.mockResolvedValue([entry("one"), entry("two")]);
     renderHook();
     await questionText();
     expect(document.body).toHaveFocus();
@@ -122,14 +113,11 @@ describe("AboutHookQuestion (#884)", () => {
     await user.keyboard("{Enter}");
     const result = screen.getByTestId("about-hook-result");
     await waitFor(() => expect(result).toHaveFocus());
-    const another = screen.getByRole("button", { name: "Another one" });
     const playAll = screen.getByRole("link", { name: "Play all 5" });
-    expect(another).toHaveClass("min-h-[44px]");
     expect(playAll).toHaveClass("min-h-[44px]");
-    another.focus();
-    await user.keyboard(" ");
-    await waitFor(() => expect(screen.queryByTestId("about-hook-result")).not.toBeInTheDocument());
-    await waitFor(() => expect(screen.getByTestId("about-hook-question")).toHaveFocus());
+    await user.tab();
+    await user.tab();
+    expect(playAll).toHaveFocus();
   });
 
   it("AC 3.0.54 never picks a picture question, a question with fewer than 2 or more than 4 options, or one without a source", () => {
@@ -138,20 +126,19 @@ describe("AboutHookQuestion (#884)", () => {
     const fiveOptions = entry("five", { incorrectAnswers: ["a", "b", "c", "d"] });
     const noSource = entry("nosrc", { source: null });
     const badSource = entry("badsrc", { source: "not a url" });
-    expect(isUsableHookEntry(picture)).toBe(false);
-    expect(isUsableHookEntry(twoOptions)).toBe(true);
-    expect(isUsableHookEntry(fiveOptions)).toBe(false);
-    expect(isUsableHookEntry(noSource)).toBe(false);
-    expect(isUsableHookEntry(badSource)).toBe(false);
+    expect(isUsableHookItem(picture)).toBe(false);
+    expect(isUsableHookItem(twoOptions)).toBe(true);
+    expect(isUsableHookItem(fiveOptions)).toBe(false);
+    expect(isUsableHookItem(noSource)).toBe(false);
+    expect(isUsableHookItem(badSource)).toBe(false);
     const duplicate = entry("dup", { correctAnswer: "Same", incorrectAnswers: ["Same", "Other"] });
-    expect(isUsableHookEntry(duplicate)).toBe(false);
-    expect(isUsableHookEntry(entry("ok"))).toBe(true);
-    const ids = hookQuestionsFrom([picture, twoOptions, fiveOptions, noSource, badSource]).map((q) => q.id);
-    expect(ids).toEqual(["two"]);
+    expect(isUsableHookItem(duplicate)).toBe(false);
+    expect(isUsableHookItem(entry("ok"))).toBe(true);
+    expect(hookQuestionFrom([picture, fiveOptions, noSource, badSource, twoOptions]).id).toBe("two");
   });
 
-  it("AC 3.0.55 shows the static fallback as a normal question when the pool fails, with no error banner", async () => {
-    getPool.mockRejectedValue(new Error("offline"));
+  it("AC 3.0.55 shows the static fallback as a normal question when the request fails, with no error banner", async () => {
+    getQuestions.mockRejectedValue(new Error("offline"));
     renderHook();
     expect(await questionText()).toBe(FALLBACK_HOOK_QUESTION.question);
     expect(optionButtons()).toHaveLength(4);
@@ -161,54 +148,32 @@ describe("AboutHookQuestion (#884)", () => {
       "href",
       FALLBACK_HOOK_QUESTION.source
     );
-    // One question only, so there is no Another one.
-    expect(screen.queryByRole("button", { name: "Another one" })).not.toBeInTheDocument();
   });
 
-  it("AC 3.0.55 shows the fallback when the pool has no usable question", async () => {
-    getPool.mockResolvedValue(pool([entry("nosrc", { source: "" })]));
+  it("AC 3.0.55 shows the fallback when no question is usable", async () => {
+    getQuestions.mockResolvedValue([entry("nosrc", { source: "" })]);
     renderHook();
     expect(await questionText()).toBe(FALLBACK_HOOK_QUESTION.question);
   });
 
-  it("AC 3.0.56 Another one shows a different question each time, and Play all 5 links to /start", async () => {
-    getPool.mockResolvedValue(pool([entry("one"), entry("two"), entry("three")]));
+  it("AC 3.0.56 shows only the first text question, with Play all 5 linking to /start and no Another one", async () => {
+    getQuestions.mockResolvedValue([entry("pic", { questionImage: {} as ItemResponse["questionImage"] }), entry("one"), entry("two")]);
     renderHook();
-    let previous = await questionText();
-    for (let round = 0; round < 6; round += 1) {
-      const options = optionButtons();
-      await userEvent.click(options[0]);
-      expect(screen.getByRole("link", { name: "Play all 5" })).toHaveAttribute("href", "/start");
-      await userEvent.click(screen.getByRole("button", { name: "Another one" }));
-      const next = await questionText();
-      expect(next).not.toBe(previous);
-      previous = next;
-    }
-  });
-
-  it("AC 3.0.56 Another one is hidden when only one usable question exists", async () => {
-    getPool.mockResolvedValue(pool([entry("one"), entry("pic", { questionImage: {} as ItemResponse["questionImage"] })]));
-    renderHook();
-    await questionText();
+    expect(await questionText()).toBe("Question one?");
     await userEvent.click(optionButtons()[0]);
-    expect(screen.queryByRole("button", { name: "Another one" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Play all 5" })).toHaveAttribute("href", "/start");
-  });
-
-  it("AC 3.0.56 pickAnotherId never repeats the current question and returns null when there is no other", () => {
-    const questions = hookQuestionsFrom([entry("one"), entry("two")]);
-    for (const seed of [0, 0.3, 0.7, 0.999]) expect(pickAnotherId(questions, "one", seed)).toBe("two");
-    expect(pickAnotherId(hookQuestionsFrom([entry("one")]), "one", 0.5)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Another one" })).not.toBeInTheDocument();
+    expect(getQuestions).toHaveBeenCalledTimes(1);
     expect(shuffleOptions(["a", "b", "c", "d"], 0.42)).toEqual(shuffleOptions(["a", "b", "c", "d"], 0.42));
     expect([...shuffleOptions(["a", "b", "c", "d"], 0.42)].sort()).toEqual(["a", "b", "c", "d"]);
   });
 
-  it("AC 3.0.57 while the pool is pending the page copy and links are rendered and the hook shows a labelled loading state", async () => {
+  it("AC 3.0.57 while the request is pending the page copy and links are rendered and the hook shows a labelled loading state", async () => {
     vi.stubGlobal("__ABOUT_HTML__", "<p>Image credits.</p>");
     vi.stubGlobal("__APP_VERSION__", "9.9.9");
     vi.stubGlobal("__BUILD_LABEL__", "test");
     vi.stubGlobal("__BUILD_TIME__", "2026-01-01");
-    getPool.mockReturnValue(new Promise<StarterPool>(() => undefined));
+    getQuestions.mockReturnValue(new Promise<ItemResponse[]>(() => undefined));
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
       <HelmetProvider>
@@ -219,7 +184,7 @@ describe("AboutHookQuestion (#884)", () => {
         </QueryClientProvider>
       </HelmetProvider>
     );
-    await waitFor(() => expect(getPool).toHaveBeenCalled());
+    await waitFor(() => expect(getQuestions).toHaveBeenCalled());
     expect(screen.getByRole("status", { name: "Loading a sample question" })).toBeInTheDocument();
     expect(screen.getByTestId("about-hook")).toHaveClass("min-h-[20rem]");
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();

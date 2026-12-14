@@ -6,9 +6,9 @@ import {
   writeStoredStarterRun,
 } from "./starterRunStorage";
 
-import { poolEntry } from "./starterTestUtils";
+import { starterItems } from "./starterTestUtils";
 
-const ENTRIES = [1, 2, 3, 4, 5].map((n) => poolEntry("space", n));
+const ITEMS = starterItems();
 
 describe("starterRunStorage", () => {
   beforeEach(() => {
@@ -16,12 +16,12 @@ describe("starterRunStorage", () => {
   });
 
   it("round-trips the nonce and the five questions in order", () => {
-    writeStoredStarterRun({ nonce: "n-1", entries: ENTRIES });
-    expect(readStoredStarterRun()).toEqual({ nonce: "n-1", entries: ENTRIES });
+    writeStoredStarterRun({ nonce: "n-1", items: ITEMS });
+    expect(readStoredStarterRun()).toEqual({ nonce: "n-1", items: ITEMS });
   });
 
   it("clears the saved run", () => {
-    writeStoredStarterRun({ nonce: "n-1", entries: ENTRIES });
+    writeStoredStarterRun({ nonce: "n-1", items: ITEMS });
     clearStoredStarterRun();
     expect(readStoredStarterRun()).toBeNull();
   });
@@ -29,13 +29,13 @@ describe("starterRunStorage", () => {
   it.each([
     ["missing", null],
     ["not JSON", "{oops"],
-    ["old version", JSON.stringify({ version: 1, nonce: "n", itemIds: ["a", "b", "c", "d", "e"] })],
-    ["no nonce", JSON.stringify({ version: 2, entries: ENTRIES })],
-    ["four questions", JSON.stringify({ version: 2, nonce: "n", entries: ENTRIES.slice(0, 4) })],
-    ["repeated question", JSON.stringify({ version: 2, nonce: "n", entries: [ENTRIES[0], ...ENTRIES.slice(0, 4)] })],
-    ["broken question", JSON.stringify({ version: 2, nonce: "n", entries: [{ item: {} }, ...ENTRIES.slice(1)] })],
-    ["oversized", JSON.stringify({ version: 2, nonce: "n", entries: ENTRIES, pad: "x".repeat(70000) })],
-  ])("treats a %s saved run as missing", (_label, raw) => {
+    ["old version", JSON.stringify({ version: 2, nonce: "n", entries: ITEMS.map((item) => ({ item, world: "flags", wowLine: "" })) })],
+    ["no nonce", JSON.stringify({ version: 3, items: ITEMS })],
+    ["four questions", JSON.stringify({ version: 3, nonce: "n", items: ITEMS.slice(0, 4) })],
+    ["repeated question", JSON.stringify({ version: 3, nonce: "n", items: [ITEMS[0], ...ITEMS.slice(0, 4)] })],
+    ["broken question", JSON.stringify({ version: 3, nonce: "n", items: [{}, ...ITEMS.slice(1)] })],
+    ["oversized", JSON.stringify({ version: 3, nonce: "n", items: ITEMS, pad: "x".repeat(70000) })],
+  ])("AC 18.3.2 treats a %s saved run as missing", (_label, raw) => {
     if (raw !== null) window.sessionStorage.setItem(STARTER_RUN_STORAGE_KEY, raw);
     expect(readStoredStarterRun()).toBeNull();
   });

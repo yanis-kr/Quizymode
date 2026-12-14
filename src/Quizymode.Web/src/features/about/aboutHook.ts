@@ -1,4 +1,4 @@
-import type { StarterPoolEntry } from "@/api/starter";
+import type { ItemResponse } from "@/types/api";
 
 /** One answerable question for the About hook (#884). */
 export interface HookQuestion {
@@ -11,8 +11,7 @@ export interface HookQuestion {
 }
 
 /**
- * Used when the pool request fails, is empty or has no usable entry (AC-A4). Same question as the starter pool's Saturn
- * entry; the claim was checked on 2026-11-26 against NASA's Saturn facts page, which says Saturn is the only planet with
+ * Used when the starter questions request fails or has no usable question (AC-A4). The claim was checked on 2026-11-26 against NASA's Saturn facts page, which says Saturn is the only planet with
  * an average density less than water and could float in a bathtub.
  */
 export const FALLBACK_HOOK_QUESTION: HookQuestion = {
@@ -35,8 +34,7 @@ function httpUrl(raw: string | null | undefined): string | null {
 }
 
 /** Text-only, 2 to 4 options, with a source URL (AC-A3b). A picture question has `questionImage` (AC 1.14.4). */
-export function isUsableHookEntry(entry: StarterPoolEntry): boolean {
-  const { item } = entry;
+export function isUsableHookItem(item: ItemResponse): boolean {
   if (item.questionImage) return false;
   const optionCount = 1 + item.incorrectAnswers.length;
   if (optionCount < 2 || optionCount > 4) return false;
@@ -44,27 +42,21 @@ export function isUsableHookEntry(entry: StarterPoolEntry): boolean {
   return httpUrl(item.source) !== null && item.question.trim().length > 0;
 }
 
-export function toHookQuestion(entry: StarterPoolEntry): HookQuestion {
-  const { item } = entry;
+export function toHookQuestion(item: ItemResponse): HookQuestion {
   return {
     id: item.id,
     question: item.question,
     correctAnswer: item.correctAnswer,
     options: [item.correctAnswer, ...item.incorrectAnswers],
-    explanation: entry.wowLine.trim() || item.explanation || "",
+    explanation: item.explanation || "",
     source: httpUrl(item.source) ?? "",
   };
 }
 
-/** Usable pool questions, or the static fallback when there are none. */
-export function hookQuestionsFrom(entries: StarterPoolEntry[] | undefined): HookQuestion[] {
-  const usable = (entries ?? []).filter(isUsableHookEntry).map(toHookQuestion);
-  return usable.length > 0 ? usable : [FALLBACK_HOOK_QUESTION];
-}
-
-/** Picks an index in [0, count) from a seed in [0, 1). */
-export function seededIndex(seed: number, count: number): number {
-  return Math.min(count - 1, Math.max(0, Math.floor(seed * count)));
+/** The first usable text question, or the static fallback when there is none. */
+export function hookQuestionFrom(items: ItemResponse[] | undefined): HookQuestion {
+  const usable = items?.find(isUsableHookItem);
+  return usable ? toHookQuestion(usable) : FALLBACK_HOOK_QUESTION;
 }
 
 /** Deterministic shuffle so a re-render keeps the option order (mulberry32 from the seed). */
@@ -83,13 +75,6 @@ export function shuffleOptions(options: string[], seed: number): string[] {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
-}
-
-/** A different question than `currentId` (never the same twice in a row), or null when there is no other. */
-export function pickAnotherId(questions: HookQuestion[], currentId: string, seed: number): string | null {
-  const others = questions.filter((question) => question.id !== currentId);
-  if (others.length === 0) return null;
-  return others[seededIndex(seed, others.length)].id;
 }
 
 export function sourceHost(url: string): string {

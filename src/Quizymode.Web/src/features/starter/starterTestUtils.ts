@@ -41,3 +41,26 @@ export function fullPool(perWorld = 3): StarterPoolEntry[] {
   }
   return entries;
 }
+
+/** Five items as GET /starter/questions returns them: slot order, first keyword = navigation keyword, no pictures. */
+export function starterItems(from = 1): ItemResponse[] {
+  const slots = [
+    ["geography", "flags"],
+    ["geography", "maps"],
+    ["humanities", "quotes"],
+    ["trivia", "brain-teasers"],
+    ["trivia", "surprising-facts"],
+  ] as const;
+  return slots.map(([category, keyword], index) => {
+    const n = from + index;
+    return {
+      ...poolEntry("space", n).item,
+      category,
+      question: `Slot question ${n}`,
+      correctAnswer: `Right ${n}`,
+      incorrectAnswers: [`Wrong ${n}`],
+      explanation: `Why ${n}`,
+      keywords: [{ id: guid(900 + index), name: keyword, isPrivate: false }],
+    };
+  });
+}

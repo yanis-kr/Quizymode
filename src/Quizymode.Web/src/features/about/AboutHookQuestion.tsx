@@ -2,28 +2,20 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
-import { STARTER_POOL_QUERY_KEY, starterApi } from "@/api/starter";
+import { starterApi } from "@/api/starter";
 import { AboutExternalLink, AboutSection } from "./AboutSection";
-import { aboutBodyClass, aboutLinkClass, aboutPrimaryCtaClass, aboutSecondaryCtaClass } from "./aboutStyles";
-import { hookQuestionsFrom, pickAnotherId, seededIndex, shuffleOptions, sourceHost } from "./aboutHook";
-
-interface Choice {
-  id: string;
-  seed: number;
-}
+import { aboutBodyClass, aboutLinkClass, aboutPrimaryCtaClass } from "./aboutStyles";
+import { hookQuestionFrom, shuffleOptions, sourceHost } from "./aboutHook";
 
 /**
- * Section 2 of `/about` (#884): one text-only starter-pool question answered in place. Nothing is stored and no analytics
- * event is sent. The pool is shared with `/start` through the same query key; the request starts after first paint.
+ * Section 2 of `/about` (#884): the first text starter question (#1083), answered in place. Nothing is stored and no
+ * analytics event is sent. The request starts after first paint.
  */
 export const AboutHookQuestion = () => {
   const [ready, setReady] = useState(false);
-  const [initialSeed] = useState<number>(() => Math.random());
-  const [choice, setChoice] = useState<Choice | null>(null);
+  const [seed] = useState<number>(() => Math.random());
   const [picked, setPicked] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
-  const questionRef = useRef<HTMLParagraphElement>(null);
-  const focusQuestionNext = useRef(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setReady(true), 0);
@@ -31,42 +23,25 @@ export const AboutHookQuestion = () => {
   }, []);
 
   const query = useQuery({
-    queryKey: STARTER_POOL_QUERY_KEY,
-    queryFn: () => starterApi.getPool(),
+    queryKey: ["starter-questions", "about"],
+    queryFn: () => starterApi.getQuestions(),
     retry: 0,
     staleTime: 5 * 60 * 1000,
+    // The server picks anew on every call; a refetch would swap the question being read.
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
     enabled: ready,
   });
 
   const settled = query.data !== undefined || query.isError;
-  const questions = useMemo(() => (settled ? hookQuestionsFrom(query.data?.items) : []), [settled, query.data]);
-  const current =
-    (choice ? questions.find((question) => question.id === choice.id) : undefined) ??
-    (questions.length > 0 ? questions[seededIndex(initialSeed, questions.length)] : undefined);
-  const optionSeed = choice?.seed ?? initialSeed;
-  const options = useMemo(() => (current ? shuffleOptions(current.options, optionSeed) : []), [current, optionSeed]);
+  const current = useMemo(() => (settled ? hookQuestionFrom(query.data) : undefined), [settled, query.data]);
+  const options = useMemo(() => (current ? shuffleOptions(current.options, seed) : []), [current, seed]);
 
   useEffect(() => {
     if (picked !== null) resultRef.current?.focus();
   }, [picked]);
 
-  useEffect(() => {
-    if (!focusQuestionNext.current) return;
-    focusQuestionNext.current = false;
-    questionRef.current?.focus();
-  }, [current?.id]);
-
   const isCorrect = current !== undefined && picked === current.correctAnswer;
-  const canShowAnother = current !== undefined && questions.length > 1;
-
-  const handleAnother = () => {
-    if (!current) return;
-    const nextId = pickAnotherId(questions, current.id, Math.random());
-    if (!nextId) return;
-    focusQuestionNext.current = true;
-    setPicked(null);
-    setChoice({ id: nextId, seed: Math.random() });
-  };
 
   return (
     <AboutSection id="about-hook" title="Here's one. Nobody is keeping score.">
@@ -80,12 +55,7 @@ export const AboutHookQuestion = () => {
           </div>
         ) : (
           <>
-            <p
-              ref={questionRef}
-              tabIndex={-1}
-              data-testid="about-hook-question"
-              className="text-base font-semibold text-slate-900 focus:outline-none"
-            >
+            <p data-testid="about-hook-question" className="text-base font-semibold text-slate-900">
               {current.question}
             </p>
             <ul className="mt-3 flex flex-col gap-2">
@@ -134,11 +104,6 @@ export const AboutHookQuestion = () => {
                   </AboutExternalLink>
                 </p>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                  {canShowAnother && (
-                    <button type="button" onClick={handleAnother} className={aboutSecondaryCtaClass}>
-                      Another one
-                    </button>
-                  )}
                   <Link to="/start" className={aboutPrimaryCtaClass}>
                     Play all 5
                   </Link>

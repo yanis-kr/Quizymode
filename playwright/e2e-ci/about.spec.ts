@@ -1,38 +1,41 @@
 /**
- * About page (#883, #884, #885). The API is stubbed, so the page does not depend on the catalog or the starter pool content.
+ * About page (#883, #884, #885). The API is stubbed, so the page does not depend on the catalog or the starter slot content.
  */
 import { test, expect } from "../fixtures";
 import type { Page, Route } from "@playwright/test";
 
-const textEntry = {
-  world: "space",
-  wowLine: "Venus takes longer to spin once than to go around the Sun.",
-  item: {
-    id: "00000000-0000-0000-0000-0000000000a1",
-    category: "science",
-    isPrivate: false,
-    question: "Which planet takes longer to spin once than to orbit the Sun?",
-    correctAnswer: "Venus",
-    incorrectAnswers: ["Mars", "Mercury", "Neptune"],
-    explanation: "",
-    createdAt: "2026-01-01T00:00:00Z",
-    keywords: [],
-    collections: [],
-    source: "https://science.nasa.gov/venus/",
-  },
+const textItem = {
+  id: "00000000-0000-0000-0000-0000000000a1",
+  category: "science",
+  isPrivate: false,
+  question: "Which planet takes longer to spin once than to orbit the Sun?",
+  correctAnswer: "Venus",
+  incorrectAnswers: ["Mars", "Mercury", "Neptune"],
+  explanation: "Venus takes longer to spin once than to go around the Sun.",
+  createdAt: "2026-01-01T00:00:00Z",
+  keywords: [],
+  collections: [],
+  source: "https://science.nasa.gov/venus/",
 };
 // A picture question the hook must skip.
-const pictureEntry = {
-  world: "flags",
-  wowLine: "A flag.",
-  item: { ...textEntry.item, id: "00000000-0000-0000-0000-0000000000a2", question: "Whose flag is this?", questionImage: { url: "/m/x.webp", width: 4, height: 3 } },
+const pictureItem = {
+  ...textItem,
+  id: "00000000-0000-0000-0000-0000000000a2",
+  question: "Whose flag is this?",
+  questionImage: { key: "curated:flags/fr", altText: "Flag" },
 };
+// GET /starter/questions always returns five.
+const starterItems = [
+  pictureItem,
+  textItem,
+  ...[3, 4, 5].map((n) => ({ ...textItem, id: `00000000-0000-0000-0000-0000000000a${n}`, question: `Later question ${n}?` })),
+];
 
-type PoolMode = { kind: "pool"; items: unknown[] } | { kind: "fail" };
+type StarterMode = { kind: "questions"; items: unknown[] } | { kind: "fail" };
 
 async function stubApi(
   page: Page,
-  poolMode: PoolMode = { kind: "fail" },
+  starterMode: StarterMode = { kind: "fail" },
   collections: Record<string, unknown> = {}
 ): Promise<void> {
   await page.route("**/*", async (route: Route) => {
@@ -40,9 +43,9 @@ async function stubApi(
     // Only API calls are stubbed; source modules under /src/ must load normally.
     if (!pathname.startsWith("/api/")) return route.fallback();
     const json = (body: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
-    if (pathname.endsWith("/api/starter-pool")) {
-      if (poolMode.kind === "fail") return route.fulfill({ status: 500, contentType: "application/json", body: "{}" });
-      return json({ version: "test", items: poolMode.items });
+    if (pathname.endsWith("/api/starter/questions")) {
+      if (starterMode.kind === "fail") return route.fulfill({ status: 503, contentType: "application/json", body: "{}" });
+      return json({ items: starterMode.items });
     }
     if (pathname.endsWith("/api/users/settings")) return json({ settings: {} });
     // GET /collections/{id} for the About cards: listed ids answer, any other id fails with 500.
@@ -73,19 +76,19 @@ test("AC 3.0.37 at 390x844 the About heading and Try 5 questions are above the f
   await expect(page.getByRole("link", { name: "Browse topics" })).toHaveAttribute("href", "/categories");
 });
 
-test("AC 3.0.52 the hook shows one text question, marks my pick, reveals the answer, explanation and source, announces the result and moves focus to it", async ({ page }) => {
-  await stubApi(page, { kind: "pool", items: [pictureEntry, textEntry] });
+test("AC 3.0.52 AC 18.3.5 the hook shows the first text question, marks my pick, reveals the answer, explanation and source, announces the result and moves focus to it", async ({ page }) => {
+  await stubApi(page, { kind: "questions", items: starterItems });
   await page.goto("/about");
 
   const hook = page.getByTestId("about-hook");
-  await expect(hook.getByTestId("about-hook-question")).toHaveText(textEntry.item.question);
+  await expect(hook.getByTestId("about-hook-question")).toHaveText(textItem.question);
   const options = hook.locator("ul button");
   await expect(options).toHaveCount(4);
 
   await hook.getByRole("button", { name: "Mars" }).click();
   const result = page.getByTestId("about-hook-result");
   await expect(result).toContainText("Not quite. Now you know, which was the point.");
-  await expect(result).toContainText(textEntry.wowLine);
+  await expect(result).toContainText(textItem.explanation);
   await expect(hook.getByRole("button", { name: /Mars/ })).toContainText("Your pick");
   await expect(hook.getByRole("button", { name: /Venus/ })).toContainText("Right answer");
   const source = result.getByRole("link", { name: "science.nasa.gov" });
@@ -99,7 +102,7 @@ test("AC 3.0.52 the hook shows one text question, marks my pick, reveals the ans
   await expect(result.getByRole("link", { name: "Play all 5" })).toHaveAttribute("href", "/start");
 });
 
-test("AC 3.0.55 when the starter pool request fails the hook shows the static fallback question and the rest of the page is unaffected", async ({ page }) => {
+test("AC 3.0.55 when the starter questions request fails the hook shows the static fallback question and the rest of the page is unaffected", async ({ page }) => {
   await stubApi(page, { kind: "fail" });
   await page.goto("/about");
 

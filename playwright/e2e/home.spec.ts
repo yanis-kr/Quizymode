@@ -13,11 +13,10 @@ test("AC 3.0 @smoke - anonymous visitor can start the five-question home quiz", 
 
   await quickQuizLink.click();
 
-  // /start (#462) plays the starter pool, or falls back to the fixed Fun Trivia Facts quiz until the pool is seeded.
-  await expect(page).toHaveURL(
-    /\/start|\/quiz\/collections\/8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511\/fun\+trivia\+facts/
-  );
-  // Role + exact name: the collection description on the quiz page also contains "question" (#152).
+  // /start (#1083) plays the five starter slot questions and never redirects.
+  await expect(page).toHaveURL(/\/start$/);
+  await expect(page.getByText("Question 1 of 5")).toBeVisible({ timeout: 10_000 });
+  // Role + exact name: other text on the page also contains "question" (#152).
   await expect(page.getByRole("heading", { name: "Question", exact: true })).toBeVisible({
     timeout: 10_000,
   });
@@ -65,7 +64,7 @@ test.describe("guest history return card", () => {
   test("AC 3.0.15 - anonymous completion shows one return card after reload and can be cleared", async ({
     page,
   }) => {
-    // The home action opens /start (random starter pool, #462); this test needs the fixed collection, which /start falls back to.
+    // The home action opens /start (a random starter run); this test needs a fixed collection.
     await page.goto("/quiz/collections/8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511/fun+trivia+facts");
     await expect(page.getByRole("heading", { name: "Question", exact: true })).toBeVisible({
       timeout: 10_000,

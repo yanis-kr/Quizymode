@@ -287,7 +287,7 @@ public sealed class TrackAnalyticsEventsTests : DatabaseTestFixture
     {
         TrackAnalyticsEvents.Request request = new("session",
         [
-            new(AnalyticsEventCatalog.StarterNextClicked, "/start", "home", "next:flags", RunId: "r", Position: 1)
+            new(AnalyticsEventCatalog.StarterNextClicked, "/start", "home", "next:geography/flags", RunId: "r", Position: 1)
         ]);
 
         new TrackAnalyticsEvents.Validator().Validate(request).IsValid.Should().BeTrue();

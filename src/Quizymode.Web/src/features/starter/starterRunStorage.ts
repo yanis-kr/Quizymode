@@ -1,5 +1,6 @@
-import type { StarterPoolEntry } from "@/api/starter";
-import { STARTER_RUN_SIZE } from "./composeStarterRun";
+import type { ItemResponse } from "@/types/api";
+
+export const STARTER_RUN_SIZE = 5;
 
 /**
  * The /start run in progress for this tab (#570): `quizymode.starter.run.v1` in sessionStorage. Stores the run nonce and
@@ -7,21 +8,19 @@ import { STARTER_RUN_SIZE } from "./composeStarterRun";
  * Cleared when the run completes. Reads tolerate missing or corrupt data by returning null; writes and clears never throw.
  */
 export const STARTER_RUN_STORAGE_KEY = "quizymode.starter.run.v1";
-const DOCUMENT_VERSION = 2;
+/** 3 (#1083): the run holds the questions themselves; an older document is discarded. */
+const DOCUMENT_VERSION = 3;
 const MAX_DOCUMENT_LENGTH = 64 * 1024;
 
 export interface StoredStarterRun {
   nonce: string;
-  entries: StarterPoolEntry[];
+  items: ItemResponse[];
 }
 
 /** Checks only what a quiz run needs to render. */
-function isEntry(value: unknown): value is StarterPoolEntry {
-  const entry = value as Partial<StarterPoolEntry> | null;
-  const item = entry?.item;
+function isItem(value: unknown): value is ItemResponse {
+  const item = value as Partial<ItemResponse> | null;
   return (
-    typeof entry?.world === "string" &&
-    typeof entry.wowLine === "string" &&
     typeof item?.id === "string" &&
     typeof item.question === "string" &&
     typeof item.correctAnswer === "string" &&
@@ -34,11 +33,11 @@ export function readStoredStarterRun(): StoredStarterRun | null {
   try {
     const raw = window.sessionStorage.getItem(STARTER_RUN_STORAGE_KEY);
     if (!raw || raw.length > MAX_DOCUMENT_LENGTH) return null;
-    const doc = JSON.parse(raw) as { version?: unknown; nonce?: unknown; entries?: unknown };
-    if (!doc || doc.version !== DOCUMENT_VERSION || typeof doc.nonce !== "string" || !Array.isArray(doc.entries)) return null;
-    const entries = doc.entries.filter(isEntry);
-    if (entries.length !== STARTER_RUN_SIZE || new Set(entries.map((entry) => entry.item.id)).size !== STARTER_RUN_SIZE) return null;
-    return { nonce: doc.nonce, entries };
+    const doc = JSON.parse(raw) as { version?: unknown; nonce?: unknown; items?: unknown };
+    if (!doc || doc.version !== DOCUMENT_VERSION || typeof doc.nonce !== "string" || !Array.isArray(doc.items)) return null;
+    const items = doc.items.filter(isItem);
+    if (items.length !== STARTER_RUN_SIZE || new Set(items.map((item) => item.id)).size !== STARTER_RUN_SIZE) return null;
+    return { nonce: doc.nonce, items };
   } catch {
     return null;
   }
