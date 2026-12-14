@@ -9218,8 +9218,19 @@
           },
           "monthlySectionsUsed": {
             "$ref": "#/components/schemas/System.Int32"
+          },
+          "modelChecks": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.LlmModelAudit.LlmModelCheckResponse"
+              }
+            ]
           }
-        }
+        },
+        "description": "`ModelChecks` is set on a save: one entry per vendor whose model changed, validated against the vendor catalog (#1086)."
       },
       "Quizymode.Api.Features.Admin.AdminLlmProviders.Routes": {
         "required": [
@@ -19396,20 +19407,35 @@
       },
       "Quizymode.Api.Features.LlmModelAudit.LlmModelAuditAdmin.FindingsResponse": {
         "required": [
-          "findings"
+          "findings",
+          "lastSuccessfulAuditUtc"
         ],
         "type": "object",
         "properties": {
           "findings": {
             "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.LlmModelAudit.LlmModelAuditAdmin.FindingResponse"
+          },
+          "lastSuccessfulAuditUtc": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.DateTime"
+              }
+            ]
           }
-        }
+        },
+        "description": "Open findings plus the last full audit that checked every configured vendor (#1086), UTC, or null."
       },
       "Quizymode.Api.Features.LlmModelAudit.LlmModelAuditAdmin.RunResponse": {
         "required": [
           "newFindings",
           "resolved",
-          "emailSent"
+          "emailSent",
+          "complete",
+          "lastSuccessfulAuditUtc",
+          "vendors"
         ],
         "type": "object",
         "properties": {
@@ -19421,8 +19447,55 @@
           },
           "emailSent": {
             "$ref": "#/components/schemas/System.Boolean"
+          },
+          "complete": {
+            "$ref": "#/components/schemas/System.Boolean"
+          },
+          "lastSuccessfulAuditUtc": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.NullableOfSystem.DateTime"
+              }
+            ]
+          },
+          "vendors": {
+            "$ref": "#/components/schemas/System.Collections.Generic.ListOfQuizymode.Api.Features.LlmModelAudit.LlmModelCheckResponse"
           }
         }
+      },
+      "Quizymode.Api.Features.LlmModelAudit.LlmModelCheckResponse": {
+        "required": [
+          "vendor",
+          "model",
+          "result",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "model": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "result": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "reason": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/System.String"
+              }
+            ]
+          }
+        },
+        "description": "One configured vendor model as checked by a run, for the admin UI. `Result` is Present, Missing, CheckFailed or NotConfigured."
       },
       "Quizymode.Api.Features.Media.MediaAdvisoryEndpoints.Request": {
         "required": [
@@ -23004,6 +23077,12 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Quizymode.Api.Features.LlmModelAudit.LlmModelAuditAdmin.FindingResponse"
+        }
+      },
+      "System.Collections.Generic.ListOfQuizymode.Api.Features.LlmModelAudit.LlmModelCheckResponse": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Quizymode.Api.Features.LlmModelAudit.LlmModelCheckResponse"
         }
       },
       "System.Collections.Generic.ListOfQuizymode.Api.Features.Personalization.GetTopicActivity.TopicDto": {

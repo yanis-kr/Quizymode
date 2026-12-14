@@ -1,10 +1,13 @@
 import * as React from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { isAxiosError } from "axios";
 import { useAuth } from "@/contexts/AuthContext";
 import {
   LLM_VENDORS,
   adminLlmProvidersApi,
+  type LlmModelAuditRunResponse,
+  type LlmModelCheck,
   type LlmProvidersResponse,
   type LlmVendor,
 } from "@/api/adminLlmProviders";
@@ -21,6 +24,26 @@ import {
 } from "../aiProvidersSchema";
 
 const ATTEMPT_RANGES = [1, 7, 30];
+
+const MODEL_FINDINGS_KEY = ["admin", "llm-model-findings"] as const;
+
+/** Plain-language line for one model check. Shows the failure kind only, never a vendor message or key (#1086). */
+function describeModelCheck(check: LlmModelCheck): string {
+  switch (check.result) {
+    case "Present":
+      return `${check.vendor}: ${check.model} is in the vendor's model list.`;
+    case "Missing":
+      return `${check.vendor}: ${check.model} was not found in the vendor's model list.`;
+    case "CheckFailed":
+      return `${check.vendor}: could not verify ${check.model} (${check.reason ?? "vendor check failed"}). This is not a missing model; check the vendor key and connectivity.`;
+    case "NotConfigured":
+      return `${check.vendor}: no key or base URL configured, so the model was not checked.`;
+  }
+}
+
+function formatAuditTime(utc: string | null): string {
+  return utc ? new Date(utc).toLocaleString() : "never";
+}
 
 function toForm(data: LlmProvidersResponse): AiProvidersForm {
   return {
@@ -147,6 +170,7 @@ function ProvidersForm({ data }: ProvidersFormProps) {
   const [form, setForm] = React.useState<AiProvidersForm>(() => toForm(data));
   const [formError, setFormError] = React.useState<string | null>(null);
   const [saved, setSaved] = React.useState(false);
+  const [modelChecks, setModelChecks] = React.useState<LlmModelCheck[]>([]);
   const [now, setNow] = React.useState(Date.now);
   const keyConfigured = Object.fromEntries(data.vendors.map((entry) => [entry.vendor, entry.keyConfigured]));
   const coolingDownUntil = Object.fromEntries(data.vendors.map((entry) => [entry.vendor, entry.coolingDownUntilUtc ?? null]));
@@ -169,7 +193,10 @@ function ProvidersForm({ data }: ProvidersFormProps) {
       }),
     onSuccess: (response) => {
       setSaved(true);
+      setModelChecks(response.modelChecks ?? []);
       queryClient.setQueryData(["admin", "llm-providers"], response);
+      // A changed model can clear or raise the admin warning banner straight away (#1086 AC 5).
+      void queryClient.invalidateQueries({ queryKey: MODEL_FINDINGS_KEY });
     },
     onError: (error) => setFormError(readApiError(error, "Failed to save AI provider settings.").message),
   });
@@ -177,6 +204,7 @@ function ProvidersForm({ data }: ProvidersFormProps) {
   const update = (next: AiProvidersForm) => {
     setForm(next);
     setSaved(false);
+    setModelChecks([]);
     setFormError(null);
   };
 
@@ -302,9 +330,14 @@ function ProvidersForm({ data }: ProvidersFormProps) {
 
       {formError && <ErrorMessage message={formError} />}
       {saved && (
-        <p className="text-sm text-emerald-700" role="status">
-          AI provider settings saved.
-        </p>
+        <div role="status" className="space-y-1 text-sm">
+          <p className="text-emerald-700">AI provider settings saved.</p>
+          {modelChecks.map((check) => (
+            <p key={`${check.vendor}-${check.model}`} className={check.result === "Missing" ? "text-amber-800" : "text-gray-700"}>
+              {describeModelCheck(check)}
+            </p>
+          ))}
+        </div>
       )}
       <button
         type="submit"
@@ -314,6 +347,72 @@ function ProvidersForm({ data }: ProvidersFormProps) {
         {saveMutation.isPending ? "Saving…" : "Save settings"}
       </button>
     </form>
+  );
+}
+
+/** Manual model audit and the last successful audit time (#1086 AC 3-5). */
+function ModelAuditPanel() {
+  const queryClient = useQueryClient();
+  const [runResult, setRunResult] = React.useState<LlmModelAuditRunResponse | null>(null);
+  const [runError, setRunError] = React.useState<string | null>(null);
+  const findings = useQuery({
+    queryKey: MODEL_FINDINGS_KEY,
+    queryFn: () => adminLlmProvidersApi.getModelFindings(),
+    retry: false,
+    staleTime: 5 * 60 * 1000,
+  });
+
+  const runMutation = useMutation({
+    mutationFn: () => adminLlmProvidersApi.runModelAudit(),
+    onSuccess: (response) => {
+      setRunResult(response);
+      setRunError(null);
+      void queryClient.invalidateQueries({ queryKey: MODEL_FINDINGS_KEY });
+    },
+    onError: (error) => {
+      setRunResult(null);
+      // A 429 carries a plain { error } message (the cooldown), not a problem document.
+      const cooldown = isAxiosError<{ error?: unknown }>(error) ? error.response?.data?.error : undefined;
+      setRunError(typeof cooldown === "string" ? cooldown : readApiError(error, "The model audit could not run.").message);
+    },
+  });
+
+  return (
+    <section className="rounded-lg bg-surface p-5 shadow" aria-labelledby="model-audit-heading">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="model-audit-heading" className="text-base font-semibold text-gray-900">
+          Model audit
+        </h2>
+        <button
+          type="button"
+          onClick={() => runMutation.mutate()}
+          disabled={runMutation.isPending}
+          className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+        >
+          {runMutation.isPending ? "Running…" : "Run model audit now"}
+        </button>
+      </div>
+      <p className="mt-1 text-sm text-gray-600">
+        Last successful audit:{" "}
+        <span data-testid="model-audit-last-success">{formatAuditTime(findings.data?.lastSuccessfulAuditUtc ?? null)}</span>
+      </p>
+      {runError && (
+        <div className="mt-3">
+          <ErrorMessage message={runError} />
+        </div>
+      )}
+      {runResult && (
+        <div role="status" data-testid="model-audit-result" className="mt-3 space-y-1 text-sm text-gray-700">
+          <p>
+            {runResult.newFindings} new finding(s), {runResult.resolved} resolved.
+            {runResult.complete ? "" : " Some vendor checks failed, so this run is not marked as a successful audit."}
+          </p>
+          {runResult.vendors.map((check) => (
+            <p key={`${check.vendor}-${check.model}`}>{describeModelCheck(check)}</p>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -426,6 +525,7 @@ const AdminAiProvidersPage = () => {
       ) : (
         <ProvidersForm data={data} />
       )}
+      {isAuthenticated && isAdmin && !isLoading && <ModelAuditPanel />}
       {isAuthenticated && isAdmin && !isLoading && <AttemptsTable />}
       {isAuthenticated && isAdmin && !isLoading && <LlmUsagePanel />}
     </div>

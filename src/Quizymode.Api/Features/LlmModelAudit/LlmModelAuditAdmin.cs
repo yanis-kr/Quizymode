@@ -11,9 +11,13 @@ internal static class LlmModelAuditAdmin
 {
     public sealed record FindingResponse(Guid Id, string Vendor, string Model, string Kind, DateTime FirstSeenUtc, DateTime LastSeenUtc);
 
-    public sealed record FindingsResponse(List<FindingResponse> Findings);
+    /// <summary>Open findings plus the last full audit that checked every configured vendor (#1086), UTC, or null.</summary>
+    public sealed record FindingsResponse(List<FindingResponse> Findings, DateTime? LastSuccessfulAuditUtc);
 
-    public sealed record RunResponse(int NewFindings, int Resolved, bool EmailSent);
+    public sealed record RunResponse(int NewFindings, int Resolved, bool EmailSent, bool Complete, DateTime? LastSuccessfulAuditUtc, List<LlmModelCheckResponse> Vendors);
+
+    internal static List<LlmModelCheckResponse> ToCheckResponses(IEnumerable<LlmVendorCheck> checks) =>
+        checks.Select(check => new LlmModelCheckResponse(check.Vendor, check.Model, check.Result.ToString(), check.Reason)).ToList();
 
     /// <summary>Enforces the minimum gap between manual runs (singleton, per API instance).</summary>
     public sealed class RunCooldown(TimeProvider timeProvider)
@@ -62,21 +66,23 @@ internal static class LlmModelAuditAdmin
                 .Produces(StatusCodes.Status429TooManyRequests);
         }
 
-        private static async Task<IResult> GetFindingsHandler(ApplicationDbContext db, CancellationToken cancellationToken)
+        private static async Task<IResult> GetFindingsHandler(ApplicationDbContext db, LlmModelAuditStateStore stateStore, CancellationToken cancellationToken)
         {
             List<LlmModelFinding> open = await db.LlmModelFindings
                 .AsNoTracking()
                 .Where(f => f.Status == LlmModelFindingStatus.Open)
                 .ToListAsync(cancellationToken);
+            LlmModelAuditState? state = await stateStore.GetAsync(cancellationToken);
             return Results.Ok(new FindingsResponse(open
                 .OrderBy(f => f.Vendor, StringComparer.Ordinal)
                 .ThenBy(f => f.Model, StringComparer.Ordinal)
                 .Select(f => new FindingResponse(f.Id, f.Vendor, f.Model, f.Kind.ToString(), f.FirstSeenUtc, f.LastSeenUtc))
-                .ToList()));
+                .ToList(), state?.LastSuccessfulRunUtc));
         }
 
         private static async Task<IResult> RunHandler(
             LlmModelAuditRunner runner,
+            LlmModelAuditStateStore stateStore,
             RunCooldown cooldown,
             IOptions<LlmModelAuditOptions> options,
             HttpContext httpContext,
@@ -90,7 +96,14 @@ internal static class LlmModelAuditAdmin
             }
 
             LlmModelAuditRunResult result = await runner.RunAsync(cancellationToken);
-            return Results.Ok(new RunResponse(result.NewFindings, result.Resolved, result.EmailSent));
+            LlmModelAuditState? state = await stateStore.GetAsync(cancellationToken);
+            return Results.Ok(new RunResponse(
+                result.NewFindings,
+                result.Resolved,
+                result.EmailSent,
+                result.Complete,
+                state?.LastSuccessfulRunUtc,
+                ToCheckResponses(result.Vendors)));
         }
     }
 
@@ -101,6 +114,7 @@ internal static class LlmModelAuditAdmin
             services.AddOptions<LlmModelAuditOptions>().Bind(configuration.GetSection(LlmModelAuditOptions.SectionName));
             services.TryAddSingleton(TimeProvider.System);
             services.AddSingleton<RunCooldown>();
+            services.AddScoped<LlmModelAuditStateStore>();
             services.AddScoped<LlmModelAuditRunner>();
 #pragma warning disable EXTEXP0001 // RemoveAllResilienceHandlers is marked experimental; the 15 s HttpClient timeout is the only bound wanted here.
             services.AddHttpClient<ILlmModelCatalogClient, HttpLlmModelCatalogClient>(client => client.Timeout = TimeSpan.FromSeconds(15))

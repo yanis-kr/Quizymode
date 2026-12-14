@@ -65,3 +65,13 @@ internal sealed class LlmModelFindingConfiguration : IEntityTypeConfiguration<Ll
             .HasFilter("\"Status\" = 'Open'");
     }
 }
+
+internal sealed class LlmModelAuditStateConfiguration : IEntityTypeConfiguration<LlmModelAuditState>
+{
+    public void Configure(EntityTypeBuilder<LlmModelAuditState> builder)
+    {
+        builder.ToTable("LlmModelAuditStates");
+        builder.HasKey(x => x.Id);
+        builder.Property(x => x.Id).ValueGeneratedNever();
+    }
+}

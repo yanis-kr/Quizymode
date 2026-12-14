@@ -2,6 +2,7 @@ using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Quizymode.Api.Features.LlmModelAudit;
+using Quizymode.Api.Data;
 using Quizymode.Api.Features.StudyGuideDocuments.Generation;
 using Quizymode.Api.Shared.Models;
 using Quizymode.Api.Tests.TestFixtures;
@@ -15,8 +16,11 @@ public sealed class LlmModelAuditRunnerTests : DatabaseTestFixture
     private readonly FakeCatalogClient _catalog = new();
     private readonly CountingEmailSender _email = new();
 
-    private LlmModelAuditRunner Runner(params string[] keyedVendors) =>
-        new(CreateDbContext(), LlmModelAuditTestSupport.Registry(keyedVendors), _catalog, _email, TimeProvider.System, NullLogger<LlmModelAuditRunner>.Instance);
+    private LlmModelAuditRunner Runner(params string[] keyedVendors)
+    {
+        ApplicationDbContext db = CreateDbContext();
+        return new(db, LlmModelAuditTestSupport.Registry(keyedVendors), _catalog, _email, new LlmModelAuditStateStore(db), TimeProvider.System, NullLogger<LlmModelAuditRunner>.Instance);
+    }
 
     private Task<List<LlmModelFinding>> FindingsAsync() => DbContext.LlmModelFindings.AsNoTracking().ToListAsync();
 

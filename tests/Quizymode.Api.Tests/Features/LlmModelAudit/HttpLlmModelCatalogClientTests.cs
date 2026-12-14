@@ -70,6 +70,20 @@ public sealed class HttpLlmModelCatalogClientTests
         (await client.ListModelsAsync(Endpoint("Groq"), default)).Outcome.Should().Be(LlmCatalogOutcome.Failed);
     }
 
+    [Theory]
+    [InlineData(HttpStatusCode.Unauthorized, "Unauthorized")]
+    [InlineData(HttpStatusCode.Forbidden, "Unauthorized")]
+    [InlineData(HttpStatusCode.InternalServerError, "HttpError")]
+    public async Task ErrorStatus_IsClassifiedSoAdminCanTellItFromAMissingModel(HttpStatusCode status, string expected)
+    {
+        (HttpLlmModelCatalogClient client, _) = Create(_ => Json("{}", status));
+
+        LlmCatalogResult result = await client.ListModelsAsync(Endpoint("Groq"), default);
+
+        result.Failure.ToString().Should().Be(expected);
+        result.HttpStatus.Should().Be((int)status);
+    }
+
     [Fact]
     public async Task Timeout_IsFailed()
     {
