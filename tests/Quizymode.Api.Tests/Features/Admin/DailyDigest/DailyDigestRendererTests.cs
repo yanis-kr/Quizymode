@@ -252,6 +252,46 @@ public sealed class DailyDigestRendererTests
     }
 
     [Fact]
+    public void Attention_SeparatesCrashesFromBackgroundErrors_AndOmitsTheZeroLine()
+    {
+        string both = DailyDigestRenderer.Body(
+            Report(Day(problems: new ProblemsSection(6, 3, 1, 2, 0, 0, 0, null, CrashReports: 2, CrashSessions: 1, BackgroundSessions: 3))),
+            AdminUrl);
+        string backgroundOnly = DailyDigestRenderer.Body(
+            Report(Day(problems: new ProblemsSection(4, 2, 0, 0, 0, 0, 0, null, CrashReports: 0, CrashSessions: 0, BackgroundSessions: 2))),
+            AdminUrl);
+        string crashOnly = DailyDigestRenderer.Body(
+            Report(Day(problems: new ProblemsSection(1, 1, 0, 0, 0, 0, 0, null, CrashReports: 1, CrashSessions: 1, BackgroundSessions: 0))),
+            AdminUrl);
+
+        both.Should().Contain("Front-end crashes: 2 in 1 session")
+            .And.Contain("Background front-end errors: 4 in 3 sessions")
+            .And.Contain($"{AdminUrl}/admin/client-errors")
+            .And.NotContain("Front-end error reports");
+        backgroundOnly.Should().Contain("Background front-end errors: 4 in 2 sessions")
+            .And.Contain($"{AdminUrl}/admin/client-errors")
+            .And.NotContain("Front-end crashes");
+        crashOnly.Should().Contain("Front-end crashes: 1 in 1 session")
+            .And.Contain($"{AdminUrl}/admin/client-errors")
+            .And.NotContain("Background front-end errors");
+    }
+
+    [Fact]
+    public void Attention_KeepsTheOldErrorLine_ForADigestPersistedWithoutTheCrashSplit()
+    {
+        DigestReport current = Report(Day(problems: new ProblemsSection(6, 3, 1, 2, 0, 0, 0)));
+        JsonNode snapshot = JsonNode.Parse(DailyDigestService.Serialize(current))!;
+        JsonObject problems = snapshot["current"]!["problems"]!.AsObject();
+        problems.Remove("crashReports");
+        problems.Remove("crashSessions");
+        problems.Remove("backgroundSessions");
+
+        string text = DailyDigestRenderer.Body(DailyDigestService.Deserialize(snapshot.ToJsonString()), AdminUrl);
+
+        text.Should().Contain("Front-end error reports: 6 in 3 sessions").And.NotContain("Front-end crashes");
+    }
+
+    [Fact]
     public void AdminLinks_AreOnlyShownWhenAnAdminBaseUrlIsSet()
     {
         DailyDigestRenderer.Body(Report(), null).Should().NotContain("http");

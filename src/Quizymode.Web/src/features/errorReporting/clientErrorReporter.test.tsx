@@ -9,6 +9,7 @@ import {
   sanitize,
   type ClientErrorPayload,
 } from "./clientErrorReporter";
+import { classifyOrigin, type ClientErrorOrigin } from "./classifyError";
 
 const { mockGetToken, mockIsInternalBrowser, mockGetVisitorId } = vi.hoisted(() => ({
   mockGetVisitorId: vi.fn<() => string | null>(() => null),
@@ -16,6 +17,20 @@ const { mockGetToken, mockIsInternalBrowser, mockGetVisitorId } = vi.hoisted(() 
   mockIsInternalBrowser: vi.fn(() => false),
 }));
 
+const { classifierFailure } = vi.hoisted(() => ({ classifierFailure: { current: false } }));
+
+vi.mock("./classifyError", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./classifyError")>();
+  return {
+    ...actual,
+    classifyOrigin: (input: Parameters<typeof actual.classifyOrigin>[0]) => {
+      if (classifierFailure.current) {
+        throw new Error("classifier blew up");
+      }
+      return actual.classifyOrigin(input);
+    },
+  };
+});
 vi.mock("@/api/client", () => ({ API_URL: "/api" }));
 vi.mock("@/utils/visitorId", () => ({ getVisitorId: mockGetVisitorId }));
 vi.mock("@/utils/tokenStorage", () => ({ getToken: mockGetToken }));
@@ -46,6 +61,9 @@ describe("clientErrorReporter", () => {
     mockGetToken.mockReturnValue(null);
     mockIsInternalBrowser.mockReturnValue(false);
     mockGetVisitorId.mockReturnValue(null);
+    classifierFailure.current = false;
+    document.documentElement.removeAttribute("class");
+    document.documentElement.setAttribute("lang", "en");
     Object.defineProperty(navigator, "sendBeacon", { value: sendBeacon, configurable: true, writable: true });
     vi.stubGlobal("fetch", fetchMock);
     vi.stubGlobal("__APP_VERSION__", "9.9.9");
@@ -137,7 +155,7 @@ describe("clientErrorReporter", () => {
   it("captures failed script (chunk) loads without their query strings", () => {
     installClientErrorReporting();
     const script = document.createElement("script");
-    script.src = "https://quizymode.test/assets/Quiz-abc123.js?v=1";
+    script.src = `${window.location.origin}/assets/Quiz-abc123.js?v=1`;
     document.body.appendChild(script);
 
     script.dispatchEvent(new Event("error"));
@@ -146,7 +164,8 @@ describe("clientErrorReporter", () => {
       expect.objectContaining({
         source: "window",
         name: "ChunkLoadError",
-        message: "Failed to load script https://quizymode.test/assets/Quiz-abc123.js",
+        message: `Failed to load script ${window.location.origin}/assets/Quiz-abc123.js`,
+        origin: "app",
       }),
     ]);
     script.remove();
@@ -272,6 +291,190 @@ describe("clientErrorReporter", () => {
     expect(sanitize("redirect to /quiz#answer-3 failed")).toBe("redirect to /quiz failed");
     expect(sanitize("bad params ?code=123456&state=abc here")).toBe("bad params  here");
     expect(sanitize("ratio 3/4 is fine")).toBe("ratio 3/4 is fine");
+  });
+
+  function failResource(element: HTMLScriptElement | HTMLLinkElement): ClientErrorPayload {
+    installClientErrorReporting();
+    document.body.appendChild(element);
+    element.dispatchEvent(new Event("error"));
+    element.remove();
+    return beaconPayloads()[0];
+  }
+
+  it("reports a failed third-party stylesheet as ResourceLoadError with a reduced URL", () => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `https://www.gstatic.com/translate/${"p".repeat(400)}.css?key=secret#frag`;
+
+    const payload = failResource(link);
+
+    expect(payload).toMatchObject({ source: "window", name: "ResourceLoadError", origin: "third-party" });
+    const url = payload.message.replace("Failed to load stylesheet ", "");
+    expect(url.startsWith("https://www.gstatic.com/translate/ppp")).toBe(true);
+    expect(url).toHaveLength(200);
+    expect(payload.message).not.toContain("secret");
+  });
+
+  it.each([
+    ["moz-extension://0f8c2b1a-1111-2222-3333-444455556666/x.js", "moz-extension:", "extension"],
+    ["data:text/javascript,alert(1)", "data:", "unknown"],
+    ["blob:https://quizymode.test/0f8c2b1a-1111", "blob:", "unknown"],
+  ])("keeps only the scheme of a failed %s resource", (src, scheme, origin) => {
+    const script = document.createElement("script");
+    script.src = src;
+
+    const payload = failResource(script);
+
+    expect(payload).toMatchObject({ name: "ResourceLoadError", message: `Failed to load script ${scheme}`, origin });
+    expect(JSON.stringify(payload)).not.toContain("0f8c2b1a");
+  });
+
+  it("still reports a failed resource whose URL cannot be parsed", () => {
+    const script = document.createElement("script");
+    Object.defineProperty(script, "src", { value: "http://[" });
+
+    expect(failResource(script)).toMatchObject({
+      name: "ResourceLoadError",
+      message: "Failed to load script",
+      origin: "unknown",
+    });
+  });
+
+  it("classifies an app error by its frames, however third-party its message looks, and sends it", () => {
+    const error = new Error("Failed to load stylesheet https://www.gstatic.com/translate_http/x.css");
+    error.stack = `Error: ${error.message}\n    at run (${window.location.origin}/assets/index-abc.js:1:2)`;
+
+    reportClientError("window", error);
+
+    expect(beaconPayloads()[0]).toMatchObject({ origin: "app", name: "Error" });
+  });
+
+  const own = () => window.location.origin;
+
+  it.each<[string, () => string, ClientErrorOrigin]>([
+    ["a V8 frame in our bundle", () => `at run (${own()}/assets/a.js?v=2:1:2)`, "app"],
+    ["an async frame without parentheses", () => `at async ${own()}/src/a.tsx:1:2`, "app"],
+    ["a single WebKit frame in our bundle", () => `ra@${own()}/assets/a.js:1:2`, "app"],
+    ["a WebKit frame on the page URL", () => `ra@${own()}/categories:1:23`, "injected"],
+    ["a WebKit frame without a URL", () => "ra@\nNa@", "injected"],
+    ["native and anonymous frames", () => "map@[native code]\n    at <anonymous>:1:1", "injected"],
+    ["eval'd code", () => `at eval (eval at run (${own()}/assets/a.js:1:2), <anonymous>:1:1)`, "injected"],
+    ["an extension frame", () => "at x (chrome-extension://abc/c.js:1:2)\n    at <anonymous>:1:1", "extension"],
+    ["a masked WebKit extension URL", () => "ra@webkit-masked-url://hidden/:1:2", "extension"],
+    ["a third-party script", () => "https://cdn.example.com/lib.js:1:2\n    at <anonymous>:1:1", "third-party"],
+    ["a bare third-party URL with @ in its path", () => "https://unpkg.com/react@18/index.js:1:2", "third-party"],
+    [
+      "extension and our own frames",
+      () => `at x (chrome-extension://abc/c.js:1:2)\n    at y (${own()}/assets/a.js:1:2)`,
+      "app",
+    ],
+  ])("classifies %s", (_label, stack, expected) => {
+    expect(classifyOrigin({ source: "window", name: "Error", message: "boom", stack: stack() })).toBe(expected);
+  });
+
+  it("skips the V8 header line of a multi-line message only when the stack starts with it", () => {
+    const message = "Failed\nhttps://www.gstatic.com/x.js";
+
+    expect(
+      classifyOrigin({ source: "window", name: "Error", message, stack: `Error: ${message}\n    at <anonymous>:1:1` })
+    ).toBe("injected");
+    expect(
+      classifyOrigin({ source: "window", name: "Error", message: "", stack: `Error\n    at ${own()}/assets/a.js:1:2` })
+    ).toBe("app");
+  });
+
+  it("falls back to the filename, then the source, when there are no frames", () => {
+    const base = { name: "Error", message: "boom" };
+
+    expect(classifyOrigin({ ...base, source: "window", filename: `${own()}/assets/a.js` })).toBe("app");
+    expect(classifyOrigin({ ...base, source: "window", filename: `${own()}/categories` })).toBe("injected");
+    expect(classifyOrigin({ ...base, source: "window", filename: "https://cdn.example.com/a.js" })).toBe("third-party");
+    expect(classifyOrigin({ ...base, source: "boundary" })).toBe("app");
+    expect(classifyOrigin({ ...base, source: "promise" })).toBe("unknown");
+  });
+
+  it("uses ErrorEvent.filename for an Error without a stack, without ignoring it", () => {
+    installClientErrorReporting();
+    const error = new Error("from a library");
+    error.stack = undefined;
+
+    window.dispatchEvent(
+      new ErrorEvent("error", { error, message: "from a library", filename: "chrome-extension://abc/c.js" })
+    );
+
+    expect(beaconPayloads()[0]).toMatchObject({ message: "from a library", origin: "extension" });
+  });
+
+  it("keeps WebKit @ frames byte for byte", () => {
+    const stack = "ra@https://www.quizymode.com/assets/index-BvA9x2_q.js:12:3456\nNa@\n@[native code]\nglobal code@";
+
+    expect(sanitize(stack)).toBe(stack);
+  });
+
+  it.each<[string, string | null, boolean]>([
+    ["no translation", "en", false],
+    ["a regional English page", "en-GB", false],
+    ["a changed lang", "es", true],
+  ])("marks translated for %s", (_label, lang, expected) => {
+    document.documentElement.setAttribute("lang", lang!);
+
+    reportClientError("window", new Error("x"));
+
+    expect(beaconPayloads()[0].translated).toBe(expected);
+  });
+
+  it.each(["translated-ltr", "translated-rtl"])("marks translated for the %s class", (className) => {
+    document.documentElement.classList.add(className);
+
+    reportClientError("window", new Error("x"));
+
+    expect(beaconPayloads()[0].translated).toBe(true);
+  });
+
+  it("still sends when the classifier throws", () => {
+    classifierFailure.current = true;
+
+    reportClientError("window", new Error("still sent"));
+
+    expect(beaconPayloads()[0]).toMatchObject({ message: "still sent", origin: "unknown" });
+  });
+
+  it.each<[string, () => void]>([
+    ["fetch rejects", () => fetchMock.mockRejectedValue(new Error("network down"))],
+    [
+      "fetch throws synchronously",
+      () =>
+        fetchMock.mockImplementation(() => {
+          throw new Error("fetch blew up");
+        }),
+    ],
+    [
+      "storage throws on get and set",
+      () => {
+        vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+          throw new Error("storage blocked");
+        });
+        vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+          throw new Error("storage blocked");
+        });
+      },
+    ],
+  ])("makes at most one send attempt and no new report when %s", async (_label, arrange) => {
+    sendBeacon.mockReturnValue(false);
+    arrange();
+    installClientErrorReporting();
+    const unhandled = vi.fn();
+    window.addEventListener("unhandledrejection", unhandled);
+
+    const error = new Error("one error");
+    reportClientError("window", error);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    reportClientError("window", error);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(unhandled).not.toHaveBeenCalled();
+    window.removeEventListener("unhandledrejection", unhandled);
   });
 
   it("sanitizes URLs, emails and bearer tokens", () => {

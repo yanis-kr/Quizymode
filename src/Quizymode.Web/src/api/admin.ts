@@ -1042,6 +1042,17 @@ export interface ClientErrorGroup {
   sampleStack: string | null;
   sampleComponentStack: string | null;
   sampleSessionId: string;
+  origins?: ClientErrorValueCount[] | null;
+  /** Reports from an error boundary. */
+  crashReports?: number;
+  /** Reports from a page that looked machine-translated. */
+  translatedReports?: number;
+}
+
+export interface ClientErrorFilters {
+  origin?: "app" | "third-party" | "extension" | "injected" | "unknown";
+  impact?: "crash" | "background";
+  translated?: boolean;
 }
 
 export interface ClientErrorsResponse {
@@ -1057,6 +1068,7 @@ export interface ClientErrorsResponse {
   truncated: boolean;
   appVersions: string[];
   groups: ClientErrorGroup[];
+  crashReports?: number;
 }
 
 export const adminApi = {
@@ -1284,7 +1296,8 @@ export const adminApi = {
     days: number = 7,
     appVersion: string = "",
     includeBots: boolean = false,
-    includeInternal: boolean = false
+    includeInternal: boolean = false,
+    filters: ClientErrorFilters = {}
   ): Promise<ClientErrorsResponse> => {
     const params: Record<string, number | boolean | string> = { days };
     if (appVersion) {
@@ -1295,6 +1308,16 @@ export const adminApi = {
     }
     if (includeInternal) {
       params.includeInternal = true;
+    }
+
+    if (filters.origin) {
+      params.origin = filters.origin;
+    }
+    if (filters.impact) {
+      params.impact = filters.impact;
+    }
+    if (filters.translated !== undefined) {
+      params.translated = filters.translated;
     }
 
     const response = await apiClient.get<ClientErrorsResponse>("/admin/client-errors", { params });

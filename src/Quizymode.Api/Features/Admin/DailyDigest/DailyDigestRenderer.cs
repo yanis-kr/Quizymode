@@ -284,7 +284,22 @@ internal static class DailyDigestRenderer
 
         if (report.Current.Problems is { } p)
         {
-            if (p.ErrorReports > 0)
+            // Digests persisted before the crash split have no crash counts and must not read as "0 crashes".
+            if (p is { CrashReports: { } crashes, CrashSessions: { } crashSessions, BackgroundSessions: { } backgroundSessions })
+            {
+                if (crashes > 0)
+                {
+                    lines.Add($"Front-end crashes: {crashes} in {Count(crashSessions, "session")}");
+                    errorLine = true;
+                }
+
+                if (p.ErrorReports > crashes)
+                {
+                    lines.Add($"Background front-end errors: {p.ErrorReports - crashes} in {Count(backgroundSessions, "session")}");
+                    errorLine = true;
+                }
+            }
+            else if (p.ErrorReports > 0)
             {
                 lines.Add($"Front-end error reports: {p.ErrorReports} in {Count(p.ErrorSessions, "session")}");
                 errorLine = true;

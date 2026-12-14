@@ -46,10 +46,39 @@ public static partial class ReportClientError
         SourcePromise
     };
 
+    public const string OriginApp = "app";
+    public const string OriginThirdParty = "third-party";
+    public const string OriginExtension = "extension";
+    public const string OriginInjected = "injected";
+    public const string OriginUnknown = ClientError.UnknownOrigin;
+
+    public static readonly IReadOnlySet<string> Origins = new HashSet<string>(StringComparer.Ordinal)
+    {
+        OriginApp,
+        OriginThirdParty,
+        OriginExtension,
+        OriginInjected,
+        OriginUnknown
+    };
+
+    public const string ImpactCrash = "crash";
+    public const string ImpactBackground = "background";
+
+    public static readonly IReadOnlySet<string> Impacts = new HashSet<string>(StringComparer.Ordinal)
+    {
+        ImpactCrash,
+        ImpactBackground
+    };
+
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
     /// <param name="InternalBrowser">
     /// Client-asserted internal-browser marker, as on page views (#121); it can only remove the sender's own errors from reports.
+    /// </param>
+    /// <param name="Translated">Whether the page looked machine-translated; null when the client did not say.</param>
+    /// <param name="Origin">
+    /// Client's guess at where the error came from: app, third-party, extension, injected, or unknown.
+    /// A missing or unrecognized value is stored as unknown.
     /// </param>
     public sealed record Request(
         string? Source,
@@ -61,7 +90,9 @@ public static partial class ReportClientError
         string? AppVersion = null,
         string? SessionId = null,
         string? VisitorId = null,
-        bool? InternalBrowser = null);
+        bool? InternalBrowser = null,
+        bool? Translated = null,
+        string? Origin = null);
 
     /// <param name="Stored">False when the same error was already stored for this session, or the session hit its limit.</param>
     /// <param name="Reason"><c>duplicate</c> or <c>session_limit</c> when not stored (<c>global_limit</c> is answered with 429).</param>
@@ -327,7 +358,9 @@ public static partial class ReportClientError
             DeviceClass = UserAgentClassifier.DeviceClass(userAgent),
             IsBot = BotUserAgentDetector.IsBot(userAgent),
             IsInternal = isInternal,
-            OccurredUtc = DateTime.UtcNow
+            OccurredUtc = DateTime.UtcNow,
+            Translated = request.Translated,
+            Origin = request.Origin is { } origin && Origins.Contains(origin) ? origin : OriginUnknown
         };
 
         db.ClientErrors.Add(row);
@@ -352,16 +385,22 @@ public static partial class ReportClientError
         }
 
         logger.LogWarning(
-            "Client error {ClientErrorFingerprint} ({ClientErrorName}) from {ClientErrorSource} on {ClientErrorPath} in app version {ClientAppVersion}: {ClientErrorMessage}",
+            "Client error {ClientErrorFingerprint} ({ClientErrorName}) from {ClientErrorSource} on {ClientErrorPath} in app version {ClientAppVersion} (origin {ClientErrorOrigin}, impact {ClientErrorImpact}, translated {ClientTranslated}): {ClientErrorMessage}",
             row.Fingerprint,
             row.ErrorName,
             row.Source,
             row.Path,
             row.AppVersion ?? "unknown",
+            row.Origin,
+            ImpactFor(row.Source),
+            row.Translated,
             row.Message);
 
         return new Response(true, null, fingerprint);
     }
+
+    /// <summary>An error boundary replaced the page; everything else happened in the background.</summary>
+    internal static string ImpactFor(string source) => source == SourceBoundary ? ImpactCrash : ImpactBackground;
 
     /// <summary>
     /// Removes secrets and identifiers that must never be stored: query strings and fragments of absolute
