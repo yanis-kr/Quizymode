@@ -237,12 +237,15 @@ const MatchRacePage = () => {
           <h1 ref={headingRef} tabIndex={-1} className="text-lg font-semibold text-gray-900 focus:outline-none">
             Match Race
           </h1>
-          <p className="text-sm text-gray-700 tabular-nums">
-            <span aria-label={`${run.clearedItemIds.length} of ${run.pairCount} matched`}>
+          {/* Separate blocks, not one sentence: translation copies inline elements it finds beside text, and the
+              copy keeps the old time on screen (#1090). */}
+          <div className="flex gap-1 text-sm text-gray-700 tabular-nums">
+            <div aria-label={`${run.clearedItemIds.length} of ${run.pairCount} matched`}>
               {`${run.clearedItemIds.length} / ${run.pairCount}`}
-            </span>{" "}
-            · <span aria-hidden="true">{formatGameTime(elapsedNow)}</span>
-          </p>
+            </div>
+            <div aria-hidden="true">·</div>
+            <div aria-hidden="true">{formatGameTime(elapsedNow)}</div>
+          </div>
         </div>
         {ghostMarks && (
           <GhostTrack
