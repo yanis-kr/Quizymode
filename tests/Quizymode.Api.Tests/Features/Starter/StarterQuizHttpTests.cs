@@ -184,6 +184,53 @@ public sealed class StarterQuizHttpTests : DatabaseTestFixture, IAsyncLifetime
         }
     }
 
+    /// <summary>AC 18.3.4: the web app builds "Explore next" from each item's first keyword.</summary>
+    [Fact]
+    public async Task Questions_ListTheNavigationKeywordFirst()
+    {
+        (_, List<Item> items) = await SeedSlotsAsync();
+        Keyword navigation = new() { Id = Guid.NewGuid(), Name = "flags", CreatedBy = "seed", CreatedAt = DateTime.UtcNow };
+        Keyword tag = new() { Id = Guid.NewGuid(), Name = "tag", CreatedBy = "seed", CreatedAt = DateTime.UtcNow };
+        DbContext.Keywords.AddRange(navigation, tag);
+        items[0].NavigationKeywordId1 = navigation.Id;
+        DbContext.ItemKeywords.AddRange(
+            new ItemKeyword { Id = Guid.NewGuid(), ItemId = items[0].Id, KeywordId = tag.Id, AddedAt = DateTime.UtcNow },
+            new ItemKeyword { Id = Guid.NewGuid(), ItemId = items[0].Id, KeywordId = navigation.Id, AddedAt = DateTime.UtcNow });
+        await DbContext.SaveChangesAsync();
+
+        (HttpStatusCode status, string body, _) = await SendAsync(HttpMethod.Get, "/starter/questions");
+
+        status.Should().Be(HttpStatusCode.OK, body);
+        Json(body).GetProperty("items")[0].GetProperty("keywords").EnumerateArray()
+            .Select(k => k.GetProperty("name").GetString())
+            .Should().Equal("flags", "tag");
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Questions_ListNoKeywords_WithoutAPublicNavigationKeyword(bool privateNavigation)
+    {
+        (_, List<Item> items) = await SeedSlotsAsync();
+        Keyword tag = new() { Id = Guid.NewGuid(), Name = "tag", CreatedBy = "seed", CreatedAt = DateTime.UtcNow };
+        DbContext.Keywords.Add(tag);
+        DbContext.ItemKeywords.Add(new ItemKeyword { Id = Guid.NewGuid(), ItemId = items[0].Id, KeywordId = tag.Id, AddedAt = DateTime.UtcNow });
+        if (privateNavigation)
+        {
+            Keyword hidden = new() { Id = Guid.NewGuid(), Name = "hidden-topic", IsPrivate = true, CreatedBy = "seed", CreatedAt = DateTime.UtcNow };
+            DbContext.Keywords.Add(hidden);
+            items[0].NavigationKeywordId1 = hidden.Id;
+        }
+
+        await DbContext.SaveChangesAsync();
+
+        (HttpStatusCode status, string body, _) = await SendAsync(HttpMethod.Get, "/starter/questions");
+
+        status.Should().Be(HttpStatusCode.OK, body);
+        Json(body).GetProperty("items")[0].GetProperty("keywords").GetArrayLength().Should().Be(0);
+        body.Should().NotContain("hidden-topic");
+    }
+
     [Fact]
     public async Task Questions_PrefersUnseenItems_FromTheSeenList()
     {

@@ -177,11 +177,9 @@ async function stubApi(page: Page): Promise<void> {
         isPublic: true,
       });
     }
-    if (pathname === "/api/starter-pool") {
-      return json({
-        version: "test",
-        items: [{ world: "geography", wowLine: "A short fact.", item: { ...questions[0], source: "https://example.org/capitals" } }],
-      });
+    if (pathname === "/api/starter/questions") {
+      const hook = { ...questions[0], source: "https://example.org/capitals" };
+      return json({ items: [hook, ...[2, 3, 4, 5].map((n) => ({ ...hook, id: `00000000-0000-4000-8000-00000000001${n}` }))] });
     }
     if (/^\/api\/ratings\/[^/]+\/me$/.test(pathname)) return json(null);
     if (/^\/api\/ratings\/[^/]+$/.test(pathname)) return json({ stats: { count: 0, averageStars: null, itemId: null } });

@@ -49,7 +49,9 @@ internal static class StarterQuizSource
 
     /// <summary>
     /// The chosen items in the given order, mapped as an anonymous caller. An id that stopped being eligible since it
-    /// was chosen is missing from the result.
+    /// was chosen is missing from the result. The first keyword of each item is its first navigation keyword (the
+    /// web app builds its "Explore next" topic links from it). An item without a public navigation keyword is
+    /// returned with no keywords, so another tag is never taken for its topic.
     /// </summary>
     public static async Task<List<GetItems.ItemResponse>> LoadItemsAsync(
         ApplicationDbContext db, IReadOnlyList<Guid> itemIds, CancellationToken cancellationToken)
@@ -57,6 +59,7 @@ internal static class StarterQuizSource
         List<Item> entities = await EligibleItems(db).AsNoTracking()
             .Include(i => i.Category)
             .Include(i => i.ItemKeywords).ThenInclude(ik => ik.Keyword)
+            .Include(i => i.NavigationKeyword1)
             .Where(i => itemIds.Contains(i.Id))
             .AsSplitQuery()
             .ToListAsync(cancellationToken);
@@ -66,8 +69,28 @@ internal static class StarterQuizSource
         ItemResponseMapper mapper = new(AnonymousUserContext.Instance);
         return itemIds
             .Where(byId.ContainsKey)
-            .Select(id => mapper.MapToResponse(byId[id], new List<GetItems.CollectionResponse>()))
+            .Select(id => NavigationKeywordFirst(
+                byId[id], mapper.MapToResponse(byId[id], new List<GetItems.CollectionResponse>())))
             .ToList();
+    }
+
+    private static GetItems.ItemResponse NavigationKeywordFirst(Item item, GetItems.ItemResponse response)
+    {
+        Keyword? navigation = item.NavigationKeyword1;
+        if (navigation is null || navigation.IsPrivate)
+        {
+            return response with { Keywords = [] };
+        }
+
+        string navigationId = navigation.Id.ToString();
+        return response with
+        {
+            Keywords =
+            [
+                new GetItems.KeywordResponse(navigationId, navigation.Name, false),
+                .. response.Keywords.Where(keyword => keyword.Id != navigationId)
+            ]
+        };
     }
 
     private static IQueryable<Item> EligibleItems(ApplicationDbContext db) =>

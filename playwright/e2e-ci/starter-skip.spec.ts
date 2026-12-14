@@ -1,22 +1,18 @@
 import { test, expect } from "../fixtures";
 import type { Page, Route } from "@playwright/test";
 
-const entries = ["flags", "places", "space", "animals", "food"].map((world, index) => ({
-  world,
-  wowLine: `A fact about ${world}.`,
-  item: {
-    id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
-    category: "trivia",
-    isPrivate: false,
-    question: `Starter ${world} question`,
-    correctAnswer: "Fixture correct answer",
-    incorrectAnswers: ["Fixture wrong answer"],
-    explanation: "The fixture answer is correct.",
-    createdAt: "2026-01-01T00:00:00Z",
-    keywords: [],
-    collections: [],
-    questionImage: world === "flags" ? { key: "curated:flags/fr", altText: "Fixture French flag" } : null,
-  },
+const items = ["flags", "maps", "quotes", "teasers", "facts"].map((topic, index) => ({
+  id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
+  category: "trivia",
+  isPrivate: false,
+  question: `Starter ${topic} question`,
+  correctAnswer: "Fixture correct answer",
+  incorrectAnswers: ["Fixture wrong answer"],
+  explanation: "The fixture answer is correct.",
+  createdAt: "2026-01-01T00:00:00Z",
+  keywords: [],
+  collections: [],
+  questionImage: topic === "flags" ? { key: "curated:flags/fr", altText: "Fixture French flag" } : null,
 }));
 
 async function prepareSignedOutFixture(page: Page): Promise<void> {
@@ -32,8 +28,8 @@ async function prepareSignedOutFixture(page: Page): Promise<void> {
   await page.route("**/*", async (route: Route) => {
     const pathname = new URL(route.request().url()).pathname;
     if (!pathname.startsWith("/api/")) return route.fallback();
-    const body = pathname.endsWith("/games/startup/questions")
-      ? { collectionId: "44444444-4444-4444-8444-444444444444", name: "Starter", items: entries.map((entry) => entry.item) }
+    const body = pathname.endsWith("/starter/questions")
+      ? { items }
       : { settings: {}, keywords: [], names: [], sets: [], collections: [], items: [], categories: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 0 };
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
   });

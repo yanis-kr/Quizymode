@@ -1,6 +1,6 @@
 /**
  * About page copy, structure, links and images (#883, #884, #885). The AC ids in the test names are the ids in docs/AC.md.
- * The starter pool request fails here, so the hook shows its static fallback question.
+ * The starter questions request fails here, so the hook shows its static fallback question.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,7 +18,7 @@ import type { CollectionResponse } from "@/types/api";
 
 vi.mock("@/api/starter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/starter")>()),
-  starterApi: { getPool: vi.fn(() => Promise.reject(new Error("offline"))) },
+  starterApi: { getQuestions: vi.fn(() => Promise.reject(new Error("offline"))) },
 }));
 vi.mock("@/api/collections", () => ({
   collectionsApi: { getById: vi.fn() },

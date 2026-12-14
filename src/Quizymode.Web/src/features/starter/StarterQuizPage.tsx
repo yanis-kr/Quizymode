@@ -1,11 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SEO } from "@/components/SEO";
-import { gamesApi } from "@/api/games";
-import { STARTER_POOL_QUERY_KEY, starterApi, type StarterPoolEntry } from "@/api/starter";
+import { starterApi } from "@/api/starter";
 import { useAuth } from "@/contexts/AuthContext";
-import { HOME_SAMPLE_COLLECTION_ID, HOME_SAMPLE_COLLECTION_NAME } from "@/features/home/homePageData";
 import { createAnalyticsId, trackEventOnce } from "@/features/analytics/analyticsEvents";
 import { isGuestEligible, recordGuestCompletion } from "@/features/guestHistory/guestHistoryStorage";
 import { recordAuthenticatedCompletion } from "@/features/studySessions/recordStudySession";
@@ -13,11 +11,8 @@ import { summarizeQuizRun, type QuizCompletionSnapshot, type QuizRunState } from
 import { buildGlobalShare } from "@/features/items/quiz/resultShare";
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { FixedSetQuiz } from "@/features/learningLoop/FixedSetQuiz";
-import { buildCollectionStudyPath } from "@/utils/collectionPath";
-import { composeStarterRun, STARTER_RUN_SIZE } from "./composeStarterRun";
-import { toStarterEntry } from "./toStarterEntry";
 import { readStarterSeen, markStarterSeen } from "./starterSeen";
-import { clearStoredStarterRun, readStoredStarterRun, writeStoredStarterRun, type StoredStarterRun } from "./starterRunStorage";
+import { clearStoredStarterRun, readStoredStarterRun, writeStoredStarterRun, STARTER_RUN_SIZE, type StoredStarterRun } from "./starterRunStorage";
 import { StarterEndCards } from "./StarterEndCards";
 
 const STILL_LOADING_MS = 4000;
@@ -27,28 +22,27 @@ const GIVE_UP_MS = 8000;
 const STARTER_HISTORY_SCOPE = { kind: "collection", collectionId: "starter" } as const;
 
 /**
- * /start (#462, #1044, AC 3.0.2): a five-question quiz picked by the server from the admin-chosen startup collection,
- * with a short "did you know" card after each answer and explore-next cards at the end. When that request fails or
- * returns fewer than five, the run comes from the seed-managed starter pool; when that fails too (or after 8 seconds)
- * the visitor gets the legacy quick quiz.
+ * /start (#462, #1083, AC 3.0.2): the five starter quiz questions, one per admin-managed slot, in slot order, with a
+ * short "did you know" card after each answer and explore-next cards at the end. One request; when it fails or takes
+ * over 8 seconds the visitor can retry or browse topics.
  */
 const StarterQuizPage = () => {
-  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { isAuthenticated, isLoading: isAuthLoading, userId } = useAuth();
   const identityKey = isAuthenticated ? `user:${userId ?? "unknown"}` : "guest";
   // A run saved in this tab (AC 3.0.32) is restored on mount, so a reload keeps the same five questions.
   const [storedRun] = useState<StoredStarterRun | null>(() => readStoredStarterRun());
   const [nonce, setNonce] = useState<string>(() => storedRun?.nonce ?? createAnalyticsId());
-  const [stillLoading, setStillLoading] = useState(false);
-  const fallenBack = useRef(false);
+  // Both timers belong to one run, so a retry or a new run starts them again.
+  const [slowNonce, setSlowNonce] = useState<string | null>(null);
+  const [timedOutNonce, setTimedOutNonce] = useState<string | null>(null);
 
   // A restored run needs no request.
-  const restored = storedRun && nonce === storedRun.nonce ? storedRun.entries : null;
-  const startupQuery = useQuery({
-    queryKey: ["starter-startup-questions", nonce],
+  const restored = storedRun && nonce === storedRun.nonce ? storedRun.items : null;
+  const questionsQuery = useQuery({
+    queryKey: ["starter-questions", "run", nonce],
     // The seen list is read at request time, so a new run avoids what the last one showed.
-    queryFn: () => gamesApi.getStartupQuestions({ seen: readStarterSeen() }),
+    queryFn: () => starterApi.getQuestions({ seen: readStarterSeen() }),
     enabled: !restored,
     retry: 0,
     staleTime: Infinity,
@@ -56,54 +50,29 @@ const StarterQuizPage = () => {
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
   });
-  const startupShort = startupQuery.isError || (startupQuery.data?.items.length ?? STARTER_RUN_SIZE) < STARTER_RUN_SIZE;
 
-  // The starter pool is downloaded only when it is needed.
-  const poolQuery = useQuery({
-    queryKey: STARTER_POOL_QUERY_KEY,
-    queryFn: () => starterApi.getPool(),
-    enabled: !restored && startupShort,
-    retry: 0,
-    staleTime: 5 * 60 * 1000,
-  });
-
-  const run = useMemo((): StarterPoolEntry[] | null => {
-    if (restored) return restored;
-    if (startupQuery.isPending) return null;
-    if (!startupShort) return (startupQuery.data?.items ?? []).slice(0, STARTER_RUN_SIZE).map(toStarterEntry);
-    if (poolQuery.isPending) return null;
-    return poolQuery.data ? composeStarterRun(poolQuery.data.items, readStarterSeen(), nonce) : [];
-  }, [restored, startupShort, startupQuery.isPending, startupQuery.data, poolQuery.isPending, poolQuery.data, nonce]);
+  // An answer that arrives after giving up is ignored, so the retry screen does not change under the visitor.
+  const failed = !restored && (questionsQuery.isError || timedOutNonce === nonce);
+  const run = restored ?? (failed ? null : questionsQuery.data ?? null);
 
   useEffect(() => {
     if (!run || run.length < STARTER_RUN_SIZE) return;
-    writeStoredStarterRun({ nonce, entries: run });
+    writeStoredStarterRun({ nonce, items: run });
   }, [run, nonce]);
 
-  const fallbackNeeded = run !== null && run.length < STARTER_RUN_SIZE;
-  useEffect(() => {
-    if (!fallbackNeeded || fallenBack.current) return;
-    fallenBack.current = true;
-    navigate(buildCollectionStudyPath("quiz", HOME_SAMPLE_COLLECTION_ID, HOME_SAMPLE_COLLECTION_NAME), { replace: true });
-  }, [fallbackNeeded, navigate]);
-
-  const waiting = !run && !fallbackNeeded;
+  const waiting = !run && !failed;
   useEffect(() => {
     if (!waiting) return;
-    const slow = window.setTimeout(() => setStillLoading(true), STILL_LOADING_MS);
-    const giveUp = window.setTimeout(() => {
-      if (fallenBack.current) return;
-      fallenBack.current = true;
-      navigate(buildCollectionStudyPath("quiz", HOME_SAMPLE_COLLECTION_ID, HOME_SAMPLE_COLLECTION_NAME), { replace: true });
-    }, GIVE_UP_MS);
+    const slow = window.setTimeout(() => setSlowNonce(nonce), STILL_LOADING_MS);
+    const giveUp = window.setTimeout(() => setTimedOutNonce(nonce), GIVE_UP_MS);
     return () => {
       window.clearTimeout(slow);
       window.clearTimeout(giveUp);
     };
-  }, [waiting, navigate]);
+  }, [waiting, nonce]);
 
   const wowLines = useMemo(
-    () => Object.fromEntries((run ?? []).map((entry) => [entry.item.id, entry.wowLine])),
+    () => Object.fromEntries((run ?? []).map((item) => [item.id, item.explanation || ""])),
     [run],
   );
 
@@ -148,6 +117,62 @@ const StarterQuizPage = () => {
     setNonce(createAnalyticsId());
   };
 
+  const renderContent = () => {
+    if (run && !isAuthLoading) {
+      return (
+        <FixedSetQuiz
+          key={`${nonce}:${identityKey}`}
+          items={run}
+          identityKey={identityKey}
+          analytics={{ contextType: "home", contextId: "starter" }}
+          browsePath="/categories"
+          browseLabel="Explore all topics"
+          feedback="wow"
+          wowLines={wowLines}
+          onQuestionShown={(item) => markStarterSeen([item.id])}
+          onComplete={handleComplete}
+          onRestart={handleRestart}
+          endExtras={(finished) => <StarterEndCards run={run} runId={finished.runId} />}
+          share={(finished) => {
+            const summary = summarizeQuizRun(finished);
+            return buildGlobalShare({ correct: summary.correct, total: summary.scoredTotal, origin: window.location.origin, path: "/start" });
+          }}
+        />
+      );
+    }
+    if (failed) {
+      return (
+        <div role="alert" className="mx-auto max-w-2xl rounded-lg bg-surface p-4 text-center shadow sm:p-6">
+          <h2 className="text-base font-semibold text-gray-900">We couldn&apos;t load your five questions.</h2>
+          <p className="mt-1 text-sm text-gray-600">Try again, or pick a topic instead.</p>
+          <div className="mt-4 flex flex-col justify-center gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => setNonce(createAnalyticsId())}
+              className="min-h-[44px] rounded-md bg-indigo-600 px-6 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            >
+              Retry
+            </button>
+            <Link
+              to="/categories"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-gray-300 px-6 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            >
+              Browse topics
+            </Link>
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div role="status" className="mx-auto max-w-2xl">
+        <span className="sr-only">Loading your quiz</span>
+        <div aria-hidden="true" className="h-64 animate-pulse rounded-lg bg-surface p-4 shadow" />
+        <p className="mt-3 text-center text-sm text-gray-600">Getting your five questions ready...</p>
+        {slowNonce === nonce && <p className="mt-1 text-center text-sm text-gray-600">Still loading. One moment.</p>}
+      </div>
+    );
+  };
+
   return (
     <>
       <SEO
@@ -159,33 +184,7 @@ const StarterQuizPage = () => {
       <div className="mx-auto max-w-3xl px-3 py-4 sm:px-6">
         {/* The page's one h1 (AC 3.0.35); visually hidden so the quiz layout is unchanged. */}
         <h1 className="sr-only">Play a 5-question quiz</h1>
-        {run && run.length >= STARTER_RUN_SIZE && !isAuthLoading ? (
-          <FixedSetQuiz
-            key={`${nonce}:${identityKey}`}
-            items={run.map((entry) => entry.item)}
-            identityKey={identityKey}
-            analytics={{ contextType: "home", contextId: "starter" }}
-            browsePath="/categories"
-            browseLabel="Explore all topics"
-            feedback="wow"
-            wowLines={wowLines}
-            onQuestionShown={(item) => markStarterSeen([item.id])}
-            onComplete={handleComplete}
-            onRestart={handleRestart}
-            endExtras={(finished) => <StarterEndCards run={run} runId={finished.runId} />}
-            share={(finished) => {
-              const summary = summarizeQuizRun(finished);
-              return buildGlobalShare({ correct: summary.correct, total: summary.scoredTotal, origin: window.location.origin, path: "/start" });
-            }}
-          />
-        ) : (
-          <div role="status" className="mx-auto max-w-2xl">
-            <span className="sr-only">Loading your quiz</span>
-            <div aria-hidden="true" className="h-64 animate-pulse rounded-lg bg-surface p-4 shadow" />
-            <p className="mt-3 text-center text-sm text-gray-600">Getting your five questions ready...</p>
-            {stillLoading && <p className="mt-1 text-center text-sm text-gray-600">Still loading. One moment.</p>}
-          </div>
-        )}
+        {renderContent()}
       </div>
     </>
   );

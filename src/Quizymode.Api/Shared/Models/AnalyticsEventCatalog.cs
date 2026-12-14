@@ -107,7 +107,7 @@ public static class AnalyticsEventCatalog
             EventFields.RunId | EventFields.Score | EventFields.Total,
             EventFields.RunId | EventFields.Score | EventFields.Total),
         // Start page end screen: Position 1-3 is an explore-next card, 4 is "Another random five", 5 is "Explore all
-        // topics"; the context id is next:{world} for cards. One per run per session.
+        // topics"; the context id is next:{categorySlug}/{keywordSlug} for cards. One per run per session.
         [StarterNextClicked] = new(EventFields.RunId | EventFields.Position, EventFields.RunId | EventFields.Position),
         // Completion screen of a normal run (#711): one per click. Position is the tile or button, context next:same,
         // next:related:{scope} or next:pace:{scope}. Not a funnel step.

@@ -6,7 +6,6 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import { starterApi } from "@/api/starter";
-import { gamesApi } from "@/api/games";
 import { recordAuthenticatedCompletion } from "@/features/studySessions/recordStudySession";
 import { trackEventOnce } from "@/features/analytics/analyticsEvents";
 import {
@@ -17,7 +16,7 @@ import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
 import StarterQuizPage from "./StarterQuizPage";
 import { readStarterSeen } from "./starterSeen";
 import { STARTER_RUN_STORAGE_KEY as STORAGE_KEY } from "./starterRunStorage";
-import { fullPool, guid, poolEntry } from "./starterTestUtils";
+import { guid, starterItems } from "./starterTestUtils";
 
 const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: false, userId: null as string | null } }));
 
@@ -26,9 +25,8 @@ vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/media/curatedImages", () => ({ resolveCuratedImage: () => "/assets/m/flag.webp" }));
 vi.mock("@/api/starter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/starter")>()),
-  starterApi: { getPool: vi.fn() },
+  starterApi: { getQuestions: vi.fn() },
 }));
-vi.mock("@/api/games", () => ({ gamesApi: { getStartupQuestions: vi.fn() } }));
 vi.mock("@/features/studySessions/recordStudySession", () => ({
   recordAuthenticatedCompletion: vi.fn().mockResolvedValue(true),
   saveStudySession: vi.fn().mockResolvedValue(true),
@@ -39,9 +37,6 @@ vi.mock("@/features/analytics/analyticsEvents", async (importOriginal) => ({
   trackEventDeferredOnce: vi.fn(),
   flushDeferredAnalyticsEvents: vi.fn(),
 }));
-
-// The picture gate would block answering until a real image loads; the pool here has no pictures.
-const pool = fullPool(3).map((entry) => ({ ...entry, item: { ...entry.item, questionImage: null } }));
 
 function LocationDisplay() {
   const location = useLocation();
@@ -82,34 +77,13 @@ async function finishRun() {
   await screen.findByRole("heading", { name: "Quiz complete" });
 }
 
-const NO_STARTUP = { collectionId: null, name: null, items: [] };
+const getQuestions = vi.mocked(starterApi.getQuestions);
 
-/** Five questions as GET /games/startup/questions returns them; `picture` puts a flag first. */
-function startupResponse(from = 1, picture = false) {
-  const items = [0, 1, 2, 3, 4].map(
-    (n) =>
-      poolEntry("space", from + n, {
-        question: `Collection ${from + n}`,
-        questionImage: picture && n === 0 ? { key: "k", altText: "flag" } : undefined,
-      }).item,
+/** The same five with a flag picture in slot 1. */
+function withPicture() {
+  return starterItems().map((item, index) =>
+    index === 0 ? { ...item, questionImage: { key: "k", altText: "flag" } } : item,
   );
-  return { collectionId: "c1", name: "Starter", items };
-}
-
-/** The world named in the shown question; the fallback run's order is random (#1044). */
-async function shownWorld() {
-  const text = (await screen.findByText(/^Question [a-z]+ \d+$/)).textContent ?? "";
-  return text.split(" ")[1];
-}
-
-/** Startup questions with a flag first, so the end cards have a known order. */
-function flagsFirstResponse() {
-  const items = ["flags", "space", "animals", "food", "time"].map((world, n) => {
-    const category = world === "flags" ? "geography" : world === "time" ? "history" : "trivia";
-    const keyword = { space: "astronomy", food: "food-drink" }[world] ?? world;
-    return poolEntry(world, n + 1, { category, keywords: [{ id: guid(900 + n), name: keyword, isPrivate: false }] }).item;
-  });
-  return { collectionId: "c1", name: "Starter", items };
 }
 
 describe("StarterQuizPage", () => {
@@ -119,48 +93,93 @@ describe("StarterQuizPage", () => {
     window.sessionStorage.clear();
     resetGuestHistoryMemoryForTests();
     auth.value = { isAuthenticated: false, isLoading: false, userId: null };
-    vi.mocked(starterApi.getPool).mockResolvedValue({ version: "v1", items: pool });
-    // No startup collection by default, so the starter-pool fallback is exercised.
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(NO_STARTUP);
+    getQuestions.mockReset();
+    getQuestions.mockResolvedValue(starterItems());
   });
 
-  it("AC 3.0.2 plays the five startup questions in the server's order without loading the starter pool", async () => {
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(startupResponse());
+  it("AC 18.3.1 makes one request and plays the five questions in slot order", async () => {
     renderPage();
-    expect(await screen.findByText("Collection 1")).toBeInTheDocument();
-    await finishRun();
+    for (let question = 1; question <= 5; question += 1) {
+      expect(await screen.findByText(`Slot question ${question}`)).toBeInTheDocument();
+      await answer(true);
+      fireEvent.click(await screen.findByRole("button", { name: question === 5 ? "See my score" : "Next" }));
+    }
+    await screen.findByRole("heading", { name: "Quiz complete" });
 
+    expect(getQuestions).toHaveBeenCalledTimes(1);
     expect([...readStarterSeen()].sort()).toEqual([1, 2, 3, 4, 5].map(guid));
-    expect(starterApi.getPool).not.toHaveBeenCalled();
   });
 
   it("sends the seen ids with the request", async () => {
     window.localStorage.setItem("quizymode.starter.v1", JSON.stringify({ version: 1, seen: [guid(7), guid(8)] }));
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(startupResponse());
     renderPage();
     await screen.findByText("Question 1 of 5");
 
-    expect(gamesApi.getStartupQuestions).toHaveBeenCalledWith({ seen: [guid(7), guid(8)] });
+    expect(getQuestions).toHaveBeenCalledWith({ seen: [guid(7), guid(8)] });
   });
 
-  it("uses the starter pool when the startup request fails", async () => {
-    vi.mocked(gamesApi.getStartupQuestions).mockRejectedValue(new Error("down"));
+  it("offers Retry and Browse topics when the request fails, and Retry asks again", async () => {
+    getQuestions.mockRejectedValueOnce(new Error("down"));
     renderPage();
+
+    const retry = await screen.findByRole("button", { name: "Retry" });
+    expect(screen.getByRole("link", { name: "Browse topics" })).toHaveAttribute("href", "/categories");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.queryByTestId("location")).not.toBeInTheDocument();
+    fireEvent.click(retry);
 
     expect(await screen.findByText("Question 1 of 5")).toBeInTheDocument();
-    expect(starterApi.getPool).toHaveBeenCalled();
+    expect(getQuestions).toHaveBeenCalledTimes(2);
   });
 
-  it("restores the startup questions after a reload without asking the server again (AC 3.0.32)", async () => {
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(startupResponse());
+  it("treats an answer without five questions as a failure (AC 3.0.2)", async () => {
+    const { starterApi: real } = await vi.importActual<typeof import("@/api/starter")>("@/api/starter");
+    const { apiClient } = await import("@/api/client");
+    const get = vi.spyOn(apiClient, "get").mockResolvedValue({ data: { items: starterItems().slice(0, 4) } });
+
+    await expect(real.getQuestions()).rejects.toThrow();
+    get.mockRestore();
+  });
+
+  it("says Still loading at 4 seconds and gives up at 8", async () => {
+    vi.useFakeTimers();
+    try {
+      getQuestions.mockReturnValue(new Promise(() => undefined));
+      renderPage();
+
+      await act(() => vi.advanceTimersByTimeAsync(3999));
+      expect(screen.queryByText("Still loading. One moment.")).not.toBeInTheDocument();
+      await act(() => vi.advanceTimersByTimeAsync(1));
+      expect(screen.getByText("Still loading. One moment.")).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+      await act(() => vi.advanceTimersByTimeAsync(4000));
+      expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("AC 18.3.2 restores the same five questions after a reload without asking the server again (AC 3.0.32)", async () => {
     const first = renderPage();
-    await screen.findByText("Collection 1");
+    await screen.findByText("Slot question 1");
     first.unmount();
-    vi.mocked(gamesApi.getStartupQuestions).mockClear();
+    getQuestions.mockClear();
 
     renderPage();
-    expect(await screen.findByText("Collection 1")).toBeInTheDocument();
-    expect(gamesApi.getStartupQuestions).not.toHaveBeenCalled();
+    expect(await screen.findByText("Slot question 1")).toBeInTheDocument();
+    expect(screen.getByText("Question 1 of 5")).toBeInTheDocument();
+    expect(getQuestions).not.toHaveBeenCalled();
+  });
+
+  it("AC 18.3.2 discards a stored run of the old version and loads a new one", async () => {
+    window.sessionStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ version: 2, nonce: "old", entries: starterItems(20).map((item) => ({ item, world: "flags", wowLine: "x" })) }),
+    );
+    renderPage();
+
+    expect(await screen.findByText("Slot question 1")).toBeInTheDocument();
+    expect(getQuestions).toHaveBeenCalledTimes(1);
   });
 
   it("AC 3.0.35 has exactly one h1 while loading, on the question view, and on the results view", async () => {
@@ -189,14 +208,13 @@ describe("StarterQuizPage", () => {
   it("replaces the options with a wow card in a live region, focuses Next, and Enter advances exactly once", async () => {
     const user = userEvent.setup({ delay: null });
     renderPage();
-    const world = await shownWorld();
     await answer(true);
 
     const card = await screen.findByTestId("answer-feedback-card");
     expect(card).toHaveTextContent("Correct!");
-    expect(card).toHaveTextContent(`Answer: Right ${world}`);
+    expect(card).toHaveTextContent("Answer: Right 1");
     expect(card).toHaveTextContent("Did you know?");
-    expect(card).toHaveTextContent(`Wow ${world}`);
+    expect(card).toHaveTextContent("Why 1");
     expect(card.closest("[aria-live='polite']")).toHaveAttribute("role", "status");
     expect(screen.queryByRole("group", { name: "Answer options" })).not.toBeInTheDocument();
     // Exactly one "Answer:" line: the card's. A leftover blue "Correct Answer:" box would make it two.
@@ -214,12 +232,11 @@ describe("StarterQuizPage", () => {
 
   it("explains a wrong answer and advances when the card itself is tapped", async () => {
     renderPage();
-    const world = await shownWorld();
     await answer(false);
 
     const card = await screen.findByTestId("answer-feedback-card");
     expect(card).toHaveTextContent("Not quite.");
-    expect(card).toHaveTextContent(`You picked: Wrong ${world}`);
+    expect(card).toHaveTextContent("You picked: Wrong 1");
     fireEvent.click(card);
 
     expect(await screen.findByText("Question 2 of 5")).toBeInTheDocument();
@@ -236,8 +253,7 @@ describe("StarterQuizPage", () => {
     expect(readStarterSeen()).toHaveLength(2);
   });
 
-  it("finishes with a one-line score, three explore cards, and records a source-less guest run", async () => {
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(flagsFirstResponse());
+  it("AC 18.3.3 finishes with a one-line score, three explore cards, and records a source-less guest run", async () => {
     renderPage();
     for (let question = 1; question <= 5; question += 1) {
       await answer(question !== 3);
@@ -258,8 +274,10 @@ describe("StarterQuizPage", () => {
     expect(links).toHaveLength(3);
     expect(links[0]).toHaveAttribute(
       "href",
-      "/quiz/geography?nav=flags%2Ccountries&keywords=flags%2Ccountries&size=10",
+      "/quiz/geography?nav=flags&keywords=flags&size=5",
     );
+    expect(links[1]).toHaveAttribute("href", "/quiz/geography?nav=maps&keywords=maps&size=5");
+    expect(links[2]).toHaveAttribute("href", "/quiz/humanities?nav=quotes&keywords=quotes&size=5");
     expect(screen.getByRole("link", { name: "Explore all topics" })).toHaveAttribute("href", "/categories");
     expect(screen.getByRole("button", { name: "Another random five" })).toBeInTheDocument();
     expect(screen.queryByText(/% correct/)).not.toBeInTheDocument();
@@ -270,16 +288,15 @@ describe("StarterQuizPage", () => {
     expect(history[0]?.missedItemIds).toHaveLength(1);
   });
 
-  it("sends starter_next_clicked once for the explore card that is tapped", async () => {
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(flagsFirstResponse());
+  it("AC 18.3.4 sends starter_next_clicked once with the topic of the explore card that is tapped", async () => {
     renderPage();
     await finishRun();
 
-    fireEvent.click(screen.getByRole("link", { name: /Guess 10 more flags/ }));
+    fireEvent.click(screen.getByRole("link", { name: /Flags/ }));
 
     expect(trackEventOnce).toHaveBeenCalledWith(
       expect.any(String),
-      expect.objectContaining({ name: "starter_next_clicked", position: 1, contextType: "home", contextId: "next:flags" }),
+      expect.objectContaining({ name: "starter_next_clicked", position: 1, contextType: "home", contextId: "next:geography/flags" }),
     );
     expect(vi.mocked(trackEventOnce).mock.calls.filter(([, event]) => event.name === "starter_next_clicked")).toHaveLength(1);
   });
@@ -296,27 +313,31 @@ describe("StarterQuizPage", () => {
     );
   });
 
-  it("Another random five starts a new run with different questions and reports position 4", async () => {
+  it("AC 18.3.3 Another random five asks for a new run and reports position 4", async () => {
+    getQuestions.mockResolvedValueOnce(starterItems()).mockResolvedValueOnce(starterItems(11));
     renderPage();
-    const firstQuestions: string[] = [];
-    for (let question = 1; question <= 5; question += 1) {
-      firstQuestions.push((await screen.findByText(/^Question (flags|genai|space|animals|food|time|body|places) \d+$/)).textContent ?? "");
-      await answer(true);
-      fireEvent.click(await screen.findByRole("button", { name: question === 5 ? "See my score" : "Next" }));
-    }
-    await screen.findByRole("heading", { name: "Quiz complete" });
+    await finishRun();
 
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Another random five" }));
     });
 
-    expect(await screen.findByText("Question 1 of 5")).toBeInTheDocument();
+    expect(await screen.findByText("Slot question 11")).toBeInTheDocument();
+    expect(getQuestions).toHaveBeenCalledTimes(2);
+    expect(getQuestions.mock.calls[1]?.[0]?.seen).toContain(guid(5));
     expect(trackEventOnce).toHaveBeenCalledWith(
       expect.any(String),
       expect.objectContaining({ name: "starter_next_clicked", position: 4, contextType: "home", contextId: "starter" }),
     );
-    const secondFirst = (await screen.findByText(/^Question (flags|genai|space|animals|food|time|body|places) \d+$/)).textContent;
-    expect(secondFirst).not.toBe(firstQuestions[0]);
+  });
+
+  it("AC 18.3.3 shares /start", async () => {
+    renderPage();
+    await finishRun();
+    fireEvent.click(screen.getByRole("button", { name: "Share result" }));
+
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog.innerHTML).toContain("/start?utm_source=share");
   });
 
   it("saves a signed-in run through the study-session API with no browse source", async () => {
@@ -332,46 +353,6 @@ describe("StarterQuizPage", () => {
       expect.objectContaining({ correct: 5, total: 5, scope: { kind: "collection", collectionId: "starter" } }),
     );
     expect(readGuestHistory()).toHaveLength(0);
-  });
-
-  it("falls back to the legacy quick quiz when the request fails", async () => {
-    vi.mocked(starterApi.getPool).mockRejectedValue(new Error("boom"));
-    renderPage();
-
-    await waitFor(() =>
-      expect(screen.getByTestId("location")).toHaveTextContent(
-        "/quiz/collections/8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511/fun+trivia+facts",
-      ),
-    );
-  });
-
-  it("falls back when the pool has fewer than five usable questions", async () => {
-    vi.mocked(starterApi.getPool).mockResolvedValue({ version: "v1", items: pool.slice(0, 4) });
-    renderPage();
-
-    await waitFor(() => expect(screen.getByTestId("location")).toHaveTextContent("/quiz/collections/"));
-  });
-
-  it("skips unknown worlds when composing the run", async () => {
-    const withUnknown = [{ ...pool[0]!, world: "mystery" }, ...pool];
-    vi.mocked(starterApi.getPool).mockResolvedValue({ version: "v1", items: withUnknown });
-    renderPage();
-
-    expect(await screen.findByText("Question 1 of 5")).toBeInTheDocument();
-    expect(screen.queryByText(/mystery/)).not.toBeInTheDocument();
-  });
-
-  it("restores the same five questions after a reload in this tab (AC 3.0.32)", async () => {
-    const first = renderPage();
-    expect(await screen.findByText("Question 1 of 5")).toBeInTheDocument();
-    const firstQuestion = (await screen.findByText(/^Question (flags|genai|space|animals|food|time|body|places) \d+$/)).textContent;
-    const firstIds = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) ?? "{}").entries;
-    first.unmount();
-
-    renderPage();
-    expect(await screen.findByText("Question 1 of 5")).toBeInTheDocument();
-    expect((await screen.findByText(/^Question (flags|genai|space|animals|food|time|body|places) \d+$/)).textContent).toBe(firstQuestion);
-    expect(JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) ?? "{}").entries).toEqual(firstIds);
   });
 
   it("forgets the saved run when it completes, so the next visit composes a fresh five", async () => {
@@ -396,7 +377,7 @@ describe("StarterQuizPage", () => {
   });
 
   it("does not offer Skip on a picture question once it is answered (AC 3.21.10)", async () => {
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(startupResponse(1, true));
+    getQuestions.mockResolvedValue(withPicture());
     renderPage();
     expect(await screen.findByText("Question 1 of 5")).toBeInTheDocument();
     fireEvent.load(await screen.findByAltText("flag"));
@@ -407,11 +388,11 @@ describe("StarterQuizPage", () => {
   });
 
   it("allows a loaded picture to be skipped and gives neutral starter results (AC 3.21.10)", async () => {
-    vi.mocked(gamesApi.getStartupQuestions).mockResolvedValue(startupResponse(1, true));
+    getQuestions.mockResolvedValue(withPicture());
     renderPage();
     await screen.findByText("Question 1 of 5");
     fireEvent.load(await screen.findByAltText("flag"));
-    expect(await screen.findByRole("button", { name: /Right space/ })).toBeEnabled();
+    expect(await screen.findByRole("button", { name: /Right 1/ })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Skip question" }));
 
     for (let question = 2; question <= 5; question += 1) {
