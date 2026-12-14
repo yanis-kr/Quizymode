@@ -12,6 +12,23 @@ internal sealed record class StudyGuideGenerationOptions
     /// <summary>Maximum number of section generations queued (cache misses) per UTC calendar month across all users.</summary>
     public int MonthlySectionBudget { get; set; } = 1000;
 
+    /// <summary>Maximum vendor calls, successful or not, per UTC calendar month across all users (AC 6.6.69).</summary>
+    public int MonthlyAttemptBudget { get; set; } = 10_000;
+
+    /// <summary>Maximum vendor tokens (input plus output) per UTC calendar month across all users (AC 6.6.69).</summary>
+    public long MonthlyTokenBudget { get; set; } = 40_000_000;
+
+    /// <summary>Input tokens assumed for a vendor call that reported none; unreported output counts as <see cref="MaxTokens"/>.</summary>
+    public int UnknownInputTokens { get; set; } = 8_000;
+
+    /// <summary>A user may queue at most their daily section limit times this many sections per UTC day, failed ones included (AC 6.6.70).</summary>
+    public int AttemptMultiplier { get; set; } = 2;
+
+    /// <summary>A free-tier user with this many failed sections in the UTC month cannot queue more (AC 6.6.70).</summary>
+    public int FreeMonthlyFailedSections { get; set; } = 30;
+
+    public int PremiumMonthlyFailedSections { get; set; } = 100;
+
     public int FreeDailySections { get; set; } = 10;
 
     public int FreeMonthlySections { get; set; } = 60;
@@ -50,6 +67,10 @@ internal sealed record class StudyGuideGenerationOptions
     public double Temperature { get; set; } = 0.2;
 
     public int VendorTimeoutSeconds { get; set; } = 120;
+
+    /// <summary>The job lease: never shorter than one vendor call can take, so a live worker is not reclaimed mid-call.</summary>
+    public int EffectiveLeaseMinutes =>
+        Math.Max(Math.Max(1, LeaseMinutes), (Math.Clamp(VendorTimeoutSeconds, 10, 600) / 60) + 1);
 
     /// <summary>LLM attempt log rows older than this are trimmed by the daily cleanup.</summary>
     public int AttemptRetentionDays { get; set; } = 90;

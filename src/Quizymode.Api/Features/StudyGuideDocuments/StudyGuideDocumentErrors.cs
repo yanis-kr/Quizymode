@@ -8,6 +8,7 @@ internal static class StudyGuideDocumentErrors
     public const string QuotaExceededCode = "StudyGuideDocument.QuotaExceeded";
     public const string DisabledCode = "StudyGuideDocument.Disabled";
     public const string BudgetReachedCode = "StudyGuideDocument.BudgetReached";
+    public const string AttemptLimitCode = "StudyGuideDocument.AttemptLimitReached";
 
     public static readonly Error UnsupportedType = Error.Validation(
         "StudyGuideDocument.UnsupportedType",
@@ -71,6 +72,8 @@ internal static class StudyGuideDocumentErrors
 
     public static Error QuotaExceeded(string detail) => new(QuotaExceededCode, detail, ErrorType.Failure);
 
+    public static Error AttemptLimit(string detail) => new(AttemptLimitCode, detail, ErrorType.Failure);
+
     public static readonly Error Disabled = new(
         DisabledCode,
         "AI study guide generation is not available right now.",
@@ -88,7 +91,7 @@ internal static class StudyGuideDocumentResults
     public static IResult Problem(Result result) =>
         result.Error.Code switch
         {
-            StudyGuideDocumentErrors.QuotaExceededCode => Results.Problem(
+            StudyGuideDocumentErrors.QuotaExceededCode or StudyGuideDocumentErrors.AttemptLimitCode => Results.Problem(
                 title: result.Error.Code,
                 detail: result.Error.Description,
                 statusCode: StatusCodes.Status429TooManyRequests),

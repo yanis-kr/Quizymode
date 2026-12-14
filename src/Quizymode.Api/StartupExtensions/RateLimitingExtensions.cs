@@ -90,6 +90,10 @@ internal static partial class StartupExtensions
         AddFixedWindowPolicy(options, "study-guide-documents", Rule(20, TimeSpan.FromHours(1)),
             "Too many study guide uploads. Please wait a while and try again.");
 
+        // Study guide generation (AC 6.6.70): a burst limit in front of the durable per-user attempt limits.
+        AddFixedWindowPolicy(options, "study-guide-generate", Rule(30, TimeSpan.FromMinutes(10)),
+            "Too many generation requests. Please wait a few minutes and try again.");
+
         // Picture uploads (AC 3.24): decoding is CPU- and memory-bound, so uploads are capped per user. In-memory per
         // instance; durable per-account quotas are #405.
         AddFixedWindowPolicy(options, "media-uploads", Rule(20, TimeSpan.FromHours(1)),

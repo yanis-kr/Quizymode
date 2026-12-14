@@ -35,7 +35,10 @@ public enum LlmAttemptOutcome
     AuthError = 6,
 
     /// <summary>The vendor answered HTTP 429 (rate limit or quota exhausted); the vendor is put on a cooldown. Stored as an int: never renumber.</summary>
-    RateLimited = 7
+    RateLimited = 7,
+
+    /// <summary>Recorded before the vendor call and replaced by its result; it stays when no result was recorded (the worker stopped mid-call).</summary>
+    Unknown = 8
 }
 
 /// <summary>One vendor call made for a section generation (kept 90 days).</summary>

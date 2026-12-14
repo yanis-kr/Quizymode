@@ -238,7 +238,7 @@ public static class QuickStudyGuideDocument
 
         if (generated.IsFailure)
         {
-            string outcome = generated.Error.Code == StudyGuideDocumentErrors.QuotaExceededCode
+            string outcome = generated.Error.Code is StudyGuideDocumentErrors.QuotaExceededCode or StudyGuideDocumentErrors.AttemptLimitCode
                 ? OverAllowance
                 : generated.Error.Code == StudyGuideDocumentErrors.SectionExpired.Code
                     ? NeedsChoice

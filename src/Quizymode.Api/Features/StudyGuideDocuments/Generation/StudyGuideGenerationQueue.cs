@@ -25,7 +25,7 @@ internal sealed class StudyGuideGenerationQueue(
     public async Task<List<Guid>> ClaimDueAsync(int maxJobs, CancellationToken cancellationToken)
     {
         DateTime now = _timeProvider.GetUtcNow().UtcDateTime;
-        DateTime leaseUntil = now.AddMinutes(Math.Max(1, _options.LeaseMinutes));
+        DateTime leaseUntil = now.AddMinutes(_options.EffectiveLeaseMinutes);
         int limit = Math.Max(1, maxJobs);
 
         if (_db.Database.IsNpgsql())
