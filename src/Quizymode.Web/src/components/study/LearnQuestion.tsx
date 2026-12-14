@@ -41,7 +41,8 @@ export function LearnQuestion({
   const pictureBlocked = questionPicture?.blocked ?? false;
 
   return (
-    <div className="space-y-3">
+    // Keyed by item so a translated card is rebuilt, not patched, when the question changes (#1090).
+    <div key={item.id} className="space-y-3">
       <div>
         <div className="mb-1 flex items-center gap-1.5">
           <h3 ref={headingRef} tabIndex={-1} className="text-base font-medium text-gray-900 focus:outline-none">

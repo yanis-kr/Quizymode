@@ -23,7 +23,8 @@ export function ShowAnswersToggle({ showAnswers, onToggle, disabled = false }: S
       }`}
     >
       {showAnswers && <span aria-hidden="true">✓</span>}
-      Show answers
+      {/* An element, not bare text: the check mark is inserted before it, and translation replaces text nodes (#1090). */}
+      <span>Show answers</span>
     </button>
   );
 }

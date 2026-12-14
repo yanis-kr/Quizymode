@@ -179,7 +179,8 @@ export function QuizRenderer({
   const panelShowing = hasPanel && showAnswer;
 
   return (
-    <div className="space-y-3">
+    // Keyed by item so a translated card is rebuilt, not patched, when the question changes (#1090).
+    <div key={item.id} className="space-y-3">
       <div>
         <div className="flex items-center gap-1.5 mb-1">
           <h3
@@ -357,11 +358,9 @@ export function QuizRenderer({
       {revealFeedback && (!hasPanel || showScoreWithPanel) && (
         <div className="px-3 py-2 bg-gray-50 rounded-lg">
           <div className="text-sm text-gray-600">
-            Score: {stats.correct} / {stats.total} correct
+            <span>{`Score: ${stats.correct} / ${stats.total} correct`}</span>
             {stats.total > 0 && (
-              <span className="ml-2">
-                ({Math.round((stats.correct / stats.total) * 100)}%)
-              </span>
+              <span className="ml-2">{`(${Math.round((stats.correct / stats.total) * 100)}%)`}</span>
             )}
           </div>
         </div>

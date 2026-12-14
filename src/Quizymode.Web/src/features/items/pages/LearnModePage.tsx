@@ -704,7 +704,7 @@ const LearnModePage = () => {
         {header}
         <div className="flex items-center justify-between text-sm text-gray-500">
           <span>
-            Round {activeRun.round.number} · {activeRun.round.position + 1} of {activeRun.round.itemIds.length}
+            {`Round ${activeRun.round.number} · ${activeRun.round.position + 1} of ${activeRun.round.itemIds.length}`}
           </span>
         </div>
         <MasteryProgress mastered={summary.mastered} total={summary.total} caption={caption} />

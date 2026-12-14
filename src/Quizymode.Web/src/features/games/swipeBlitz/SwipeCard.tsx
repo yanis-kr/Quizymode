@@ -47,6 +47,8 @@ export function SwipeCard({ question, shownAnswer, revealAnswer, onSwipe, cardRe
         revealed ? "border-red-500 bg-red-50 motion-safe:animate-wrong-shake" : "border-gray-300 bg-surface"
       }`}
     >
+      {/* Rebuilt on every change: browser translation replaces text nodes, so React cannot patch them (#1090). */}
+      <div key={JSON.stringify([question, shownAnswer, revealAnswer])}>
       {revealed && <XCircleIcon className="absolute right-3 top-3 h-6 w-6 text-red-600" aria-hidden="true" />}
       <p id={`${id}-q`} className="text-base text-gray-800 sm:text-lg">
         <ForeignPhraseText text={question} />
@@ -64,6 +66,7 @@ export function SwipeCard({ question, shownAnswer, revealAnswer, onSwipe, cardRe
             </p>
           </>
         )}
+      </div>
       </div>
     </div>
   );

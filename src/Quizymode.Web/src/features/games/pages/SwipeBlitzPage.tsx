@@ -275,7 +275,7 @@ const SwipeBlitzPage = () => {
             Swipe Blitz
           </h1>
           <p className="text-sm text-gray-700 tabular-nums sm:text-base">
-            <span aria-label={`Score ${run.score}`}>Score {run.score}</span> ·{" "}
+            <span aria-label={`Score ${run.score}`}>{`Score ${run.score}`}</span> ·{" "}
             <span aria-hidden="true" className={low ? "font-semibold text-red-700" : undefined}>
               {formatCountdown(remainingMs)}
             </span>
