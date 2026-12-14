@@ -1,6 +1,6 @@
 namespace Quizymode.Api.Features.Starter;
 
-/// <summary>Allowed starter-quiz "world" values (#462). Mirrored by the web app's world map.</summary>
+/// <summary>Allowed values of the seed-managed <c>starterWorld</c> item field (#462). Checked by seed sync.</summary>
 public static class StarterWorlds
 {
     public const int MaxWorldLength = 24;

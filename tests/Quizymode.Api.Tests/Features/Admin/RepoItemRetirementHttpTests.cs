@@ -9,7 +9,6 @@ using Quizymode.Api.Features.Admin;
 using Quizymode.Api.Features.DailyQuiz;
 using Quizymode.Api.Features.Items.Get;
 using Quizymode.Api.Features.Items.GetById;
-using Quizymode.Api.Features.Starter;
 using Quizymode.Api.Services.Taxonomy;
 using Quizymode.Api.Services.Taxonomy.Suggestions;
 using Quizymode.Api.Shared.Helpers;
@@ -76,19 +75,16 @@ public sealed class RepoItemRetirementHttpTests : DatabaseTestFixture
         });
         await DbContext.SaveChangesAsync();
 
-        (await StarterPool.GetAsync(DbContext, cache, default)).Items.Select(row => row.Item.Id).Should().Contain(item.Id.ToString());
         cache.Set(TaxonomySearchCounts.CacheKey, true);
         Guid missing = Guid.NewGuid();
         RepoItemRetirement.Request request = new("languages", "english", "idioms", [item.Id, missing], true);
 
         RepoItemRetirement.Response preview = await SuccessAsync(host, PreviewPath, request, admin);
         preview.Items.Select(row => row.Outcome).Should().Equal("WouldChange", "Missing");
-        cache.TryGetValue(StarterPool.CacheKey, out _).Should().BeTrue();
         DbContext.Audits.Should().BeEmpty();
         (await DbContext.Items.AsNoTracking().SingleAsync(row => row.Id == item.Id)).IsRetired.Should().BeFalse();
 
         (await SuccessAsync(host, ApplyPath, request, admin)).Items.Select(row => row.Outcome).Should().Equal("Changed", "Missing");
-        cache.TryGetValue(StarterPool.CacheKey, out _).Should().BeFalse();
         cache.TryGetValue(TaxonomySearchCounts.CacheKey, out _).Should().BeFalse();
         (await SuccessAsync(host, ApplyPath, request, admin)).Items.Select(row => row.Outcome).Should().Equal("Unchanged", "Missing");
 
@@ -105,7 +101,6 @@ public sealed class RepoItemRetirementHttpTests : DatabaseTestFixture
             DbContext, [explicitCollection.Id, topicCollection.Id], null, default);
         counts[explicitCollection.Id].ItemCount.Should().Be(1);
         counts[topicCollection.Id].ItemCount.Should().Be(1);
-        (await StarterPool.GetAsync(DbContext, cache, default)).Items.Select(row => row.Item.Id).Should().Equal(active.Id.ToString());
         (await DailyQuiz.RankCandidatesAsync(DbContext, DateOnly.FromDateTime(DateTime.UtcNow), [], default))
             .Should().Contain(active.Id).And.NotContain(item.Id);
 
