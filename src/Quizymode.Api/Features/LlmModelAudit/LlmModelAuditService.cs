@@ -92,8 +92,8 @@ internal sealed class LlmModelAuditService(
             LlmModelAuditRunner runner = scope.ServiceProvider.GetRequiredService<LlmModelAuditRunner>();
             LlmModelAuditRunResult result = await runner.RunAsync(cancellationToken);
             logger.LogInformation(
-                "LlmModelAudit: run finished, {New} new finding(s), {Resolved} resolved, email sent {EmailSent}, complete {Complete}",
-                result.NewFindings, result.Resolved, result.EmailSent, result.Complete);
+                "LlmModelAudit: run finished, {New} new finding(s), {Resolved} resolved, complete {Complete}",
+                result.NewFindings, result.Resolved, result.Complete);
             return true;
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
