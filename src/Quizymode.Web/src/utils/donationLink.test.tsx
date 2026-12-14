@@ -20,7 +20,7 @@ vi.mock("@/api/learningLoop", async (importOriginal) => ({
 }));
 vi.mock("@/api/starter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/starter")>()),
-  starterApi: { getPool: vi.fn(() => Promise.reject(new Error("offline"))) },
+  starterApi: { getQuestions: vi.fn(() => Promise.reject(new Error("offline"))) },
 }));
 vi.mock("@/components/UserProfileModal", () => ({ default: () => null }));
 vi.mock("@/features/feedback/components/FeedbackDialog", () => ({ default: () => null }));

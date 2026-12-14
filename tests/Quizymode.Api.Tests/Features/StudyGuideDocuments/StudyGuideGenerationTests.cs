@@ -405,7 +405,7 @@ public sealed class StudyGuideGenerationTests : DatabaseTestFixture
         failed.Error.Should().NotContain("boom");
         failed.SourceText.Should().BeNull();
         failed.Candidates.Should().BeEmpty();
-        (await DbContext.StudyGuideQuotaCharges.AnyAsync()).Should().BeFalse();
+        (await DbContext.StudyGuideQuotaCharges.AsNoTracking().Select(c => c.Cost).ToListAsync()).Should().Equal([0, 0, 0], "refunded");
         Attempts().Should().HaveCount(3).And.OnlyContain(a => a.Outcome == LlmAttemptOutcome.ProviderError);
     }
 

@@ -71,7 +71,7 @@ public sealed class RateLimitHttpTests
     private static readonly string[] ExistingPolicies =
     [
         "analytics-events", "client-errors", "search", "taxonomy-suggest", "feedback-submissions", "study-guide-documents",
-        "media-uploads", "media-reports", "media-reads", "review-queue-enqueue", "username-availability"
+        "media-uploads", "media-reports", "media-reads", "review-queue-enqueue", "username-availability", "study-guide-generate"
     ];
 
     private static async Task<HttpStatusCode> StatusAsync(JwtHttpTestHost host, HttpMethod method, string path)

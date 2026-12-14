@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Quizymode.Api.Data;
-using Quizymode.Api.Features.Starter;
 using Quizymode.Api.Services;
 using Quizymode.Api.Services.Taxonomy;
 using Quizymode.Api.Services.Taxonomy.Suggestions;
@@ -109,7 +108,6 @@ public static class RepoItemRetirement
             await transaction.CommitAsync(cancellationToken);
             if (result.Value.Items.Any(item => item.Outcome == Changed))
             {
-                cache.Remove(StarterPool.CacheKey);
                 cache.Remove(TaxonomySearchCounts.CacheKey);
                 topicSuggestionInvalidator.Invalidate();
             }

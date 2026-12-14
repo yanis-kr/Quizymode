@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Quizymode.Api.Data;
@@ -17,7 +18,9 @@ namespace Quizymode.Api.Features.StudyGuideDocuments.Generation;
 /// than half kept). Every attempt is logged in <c>LlmAttempts</c> with its outcome and the vendor's HTTP status. On success the candidates are saved, the source text is
 /// cleared, and tokens/vendor/model are recorded. When every vendor fails, the best low-yield result is kept if it has
 /// at least one verified question; otherwise the job is Failed with a user-safe error and its quota charges are refunded.
-/// Idempotent: jobs that are missing or no longer Processing are skipped.
+/// Each attempt is logged before the call, so it counts against the monthly resource budget even if the worker stops; when
+/// that budget is used up no further vendor is called. Idempotent: jobs that are missing or no longer Processing are skipped,
+/// and nothing is written for a job another worker has since claimed or finished.
 /// </summary>
 internal sealed class SectionGenerationProcessor(
     ApplicationDbContext db,
@@ -120,13 +123,30 @@ internal sealed class SectionGenerationProcessor(
             request.Temperature);
 
         (string Vendor, string Model, ChatCompletionResult Result, CandidateParseResult Parsed)? best = null;
+        bool budgetExhausted = false;
         foreach (string vendor in route)
         {
+            if (budgetExhausted)
+            {
+                break;
+            }
+
             string model = LlmProviderSettingsStore.ModelFor(settings, vendor);
             for (int pass = 1; pass <= 2; pass++)
             {
-                generation.LeaseUntilUtc = Now().AddMinutes(Math.Max(1, _options.LeaseMinutes));
-                await _db.SaveChangesAsync(cancellationToken);
+                (LlmAttempt? attempt, bool claimLost) = await ReserveAttemptAsync(generation, vendor, model, cancellationToken);
+                if (claimLost)
+                {
+                    LogClaimLost(generation.Id);
+                    return;
+                }
+
+                if (attempt is null)
+                {
+                    _logger.LogWarning("StudyGuideGeneration: {GenerationId} stopped: the monthly resource budget is used up.", generation.Id);
+                    budgetExhausted = true;
+                    break;
+                }
 
                 ChatCompletionResult result = await _chatClient.CompleteAsync(_vendors.Get(vendor), model, pass == 1 ? request : retryRequest, cancellationToken);
                 LlmAttemptOutcome outcome = result.Outcome;
@@ -158,19 +178,13 @@ internal sealed class SectionGenerationProcessor(
                     }
                 }
 
-                _db.LlmAttempts.Add(new LlmAttempt
-                {
-                    Id = Guid.NewGuid(),
-                    GenerationId = generation.Id,
-                    Vendor = vendor,
-                    Model = model,
-                    Outcome = outcome,
-                    InputTokens = result.InputTokens,
-                    OutputTokens = result.OutputTokens,
-                    DurationMs = result.DurationMs,
-                    HttpStatus = result.HttpStatus,
-                    CreatedUtc = Now()
-                });
+                attempt.Outcome = outcome;
+                attempt.InputTokens = result.InputTokens;
+                attempt.OutputTokens = result.OutputTokens;
+                attempt.DurationMs = result.DurationMs;
+                attempt.HttpStatus = result.HttpStatus;
+                // The call has been made: record what it used even if the worker is stopping.
+                await _db.SaveChangesAsync(CancellationToken.None);
                 LogAttempt(generation.Id, vendor, model, outcome, result);
                 if (parsed is not null)
                 {
@@ -190,8 +204,6 @@ internal sealed class SectionGenerationProcessor(
                     return;
                 }
 
-                await _db.SaveChangesAsync(cancellationToken);
-
                 if (outcome != LlmAttemptOutcome.LowQuoteYield)
                 {
                     break;
@@ -208,6 +220,66 @@ internal sealed class SectionGenerationProcessor(
         await FailAsync(generation, cancellationToken);
     }
 
+    /// <summary>
+    /// In one transaction: renews this worker's lease, checks the monthly resource budget and logs the attempt about to be
+    /// made. <c>ClaimLost</c> when the job is no longer ours; a null attempt with no lost claim means the budget is used up.
+    /// </summary>
+    private async Task<(LlmAttempt? Attempt, bool ClaimLost)> ReserveAttemptAsync(
+        SectionGeneration generation,
+        string vendor,
+        string model,
+        CancellationToken cancellationToken)
+    {
+        await using IDbContextTransaction transaction = await _db.Database.BeginTransactionAsync(cancellationToken);
+        if (_db.Database.IsNpgsql())
+        {
+            await _db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(1066, 2)", cancellationToken);
+        }
+
+        if (!await HoldClaimAsync(generation, cancellationToken))
+        {
+            return (null, true);
+        }
+
+        LlmAttempt? attempt = null;
+        if (!await StudyGuideQuota.IsResourceBudgetExhaustedAsync(_db, _options, Now(), cancellationToken))
+        {
+            attempt = new LlmAttempt
+            {
+                Id = Guid.NewGuid(),
+                GenerationId = generation.Id,
+                Vendor = vendor,
+                Model = model,
+                Outcome = LlmAttemptOutcome.Unknown,
+                CreatedUtc = Now()
+            };
+            _db.LlmAttempts.Add(attempt);
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+
+        await transaction.CommitAsync(cancellationToken);
+        return (attempt, false);
+    }
+
+    /// <summary>
+    /// Renews the lease only while the job is still the one this worker claimed. The update locks the row until the open
+    /// transaction ends, so what follows in that transaction cannot race another worker or a new queueing.
+    /// </summary>
+    private async Task<bool> HoldClaimAsync(SectionGeneration generation, CancellationToken cancellationToken)
+    {
+        DateTime leaseUntil = Now().AddMinutes(_options.EffectiveLeaseMinutes);
+        int held = await _db.SectionGenerations
+            .Where(g => g.Id == generation.Id &&
+                        g.Status == SectionGenerationStatus.Processing &&
+                        g.Attempts == generation.Attempts &&
+                        g.QueuedUtc == generation.QueuedUtc)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(g => g.LeaseUntilUtc, leaseUntil), cancellationToken);
+        return held == 1;
+    }
+
+    private void LogClaimLost(Guid generationId) =>
+        _logger.LogWarning("StudyGuideGeneration: {GenerationId} was claimed or finished by another worker; nothing written.", generationId);
+
     private async Task CompleteAsync(
         SectionGeneration generation,
         string vendor,
@@ -216,6 +288,13 @@ internal sealed class SectionGenerationProcessor(
         CandidateParseResult parsed,
         CancellationToken cancellationToken)
     {
+        await using IDbContextTransaction transaction = await _db.Database.BeginTransactionAsync(cancellationToken);
+        if (!await HoldClaimAsync(generation, cancellationToken))
+        {
+            LogClaimLost(generation.Id);
+            return;
+        }
+
         DateTime now = Now();
         generation.Status = SectionGenerationStatus.Completed;
         generation.Vendor = vendor;
@@ -247,6 +326,7 @@ internal sealed class SectionGenerationProcessor(
         }));
 
         await _db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
         _logger.LogInformation(
             "StudyGuideGeneration: {GenerationId} ({Mode}) completed by {Vendor} ({Model}) with {Kept} question(s), {Dropped} dropped.",
             generation.Id,
@@ -280,9 +360,20 @@ internal sealed class SectionGenerationProcessor(
             result.OutputTokens?.ToString() ?? "n/a");
     }
 
-    /// <summary>Marks the job Failed with a user-safe error and refunds every quota charge attached to it.</summary>
+    /// <summary>
+    /// Marks the job Failed with a user-safe error and refunds every quota charge attached to it. When a vendor was called,
+    /// each charge row stays at cost 0 so it still counts toward the user's attempt limits (AC 6.6.70); when none was, the
+    /// rows are removed.
+    /// </summary>
     internal async Task FailAsync(SectionGeneration generation, CancellationToken cancellationToken)
     {
+        await using IDbContextTransaction transaction = await _db.Database.BeginTransactionAsync(cancellationToken);
+        if (!await HoldClaimAsync(generation, cancellationToken))
+        {
+            LogClaimLost(generation.Id);
+            return;
+        }
+
         DateTime now = Now();
         generation.Status = SectionGenerationStatus.Failed;
         generation.Error = FailureMessage;
@@ -291,10 +382,22 @@ internal sealed class SectionGenerationProcessor(
         generation.CompletedUtc = now;
 
         List<StudyGuideQuotaCharge> charges = await _db.StudyGuideQuotaCharges
-            .Where(charge => charge.GenerationId == generation.Id)
+            .Where(charge => charge.GenerationId == generation.Id && charge.Cost > 0)
             .ToListAsync(cancellationToken);
-        _db.StudyGuideQuotaCharges.RemoveRange(charges);
+        bool vendorCalled = await _db.LlmAttempts.AnyAsync(
+            attempt => attempt.GenerationId == generation.Id && attempt.CreatedUtc >= generation.QueuedUtc,
+            cancellationToken);
+        if (vendorCalled)
+        {
+            charges.ForEach(charge => charge.Cost = 0);
+        }
+        else
+        {
+            _db.StudyGuideQuotaCharges.RemoveRange(charges);
+        }
+
         await _db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
         _logger.LogInformation(
             "StudyGuideGeneration: {GenerationId} failed after {Attempts} attempt(s); refunded {Count} charge(s).",

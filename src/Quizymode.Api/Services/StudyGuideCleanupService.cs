@@ -97,7 +97,8 @@ internal sealed class StudyGuideCleanupService : BackgroundService
                 !db.StudyGuideAcceptedCandidates.Any(accepted => accepted.DocumentId == document.Id))
             .ExecuteDeleteAsync(cancellationToken);
 
-        DateTime attemptCutoff = nowUtc.AddDays(-Math.Max(1, attemptRetentionDays));
+        // The attempt log is also the monthly resource ledger (AC 6.6.69), so it is never trimmed within a calendar month.
+        DateTime attemptCutoff = nowUtc.AddDays(-Math.Max(32, attemptRetentionDays));
         int attempts = await db.LlmAttempts
             .Where(attempt => attempt.CreatedUtc < attemptCutoff)
             .ExecuteDeleteAsync(cancellationToken);

@@ -363,6 +363,14 @@ public sealed class StudyGuideQuickPathTests : StudyGuideDocumentFixture
         manual.Error.Code.Should().Be("StudyGuideDocument.InvalidEdit");
     }
 
+    /// <summary>Only a claimed job can be failed, as in the worker.</summary>
+    private async Task<SectionGeneration> ClaimAsync(SectionGeneration generation)
+    {
+        generation.Status = SectionGenerationStatus.Processing;
+        await DbContext.SaveChangesAsync();
+        return generation;
+    }
+
     [Fact]
     public async Task AutoSave_WaitsForCompletionAndNeverSavesFailedGenerations()
     {
@@ -374,7 +382,7 @@ public sealed class StudyGuideQuickPathTests : StudyGuideDocumentFixture
 
         SectionGeneration failed = await DbContext.SectionGenerations.OrderBy(g => g.CreatedUtc).FirstAsync();
         await StudyGuideTestData.Processor(DbContext, new FakeVendorHandler((_, _) => FakeVendorHandler.Status(System.Net.HttpStatusCode.InternalServerError)), Clock)
-            .FailAsync(failed, CancellationToken.None);
+            .FailAsync(await ClaimAsync(failed), CancellationToken.None);
 
         (await saver.SweepAsync(CancellationToken.None)).Should().Be(0);
         (await DbContext.Items.CountAsync()).Should().Be(0);
@@ -392,7 +400,7 @@ public sealed class StudyGuideQuickPathTests : StudyGuideDocumentFixture
         QuickStudyGuideDocument.Response response = await QuickAsync(MultiSectionText(1), saver);
         SectionGeneration generation = await DbContext.SectionGenerations.SingleAsync();
         await StudyGuideTestData.Processor(DbContext, new FakeVendorHandler((_, _) => FakeVendorHandler.Status(System.Net.HttpStatusCode.InternalServerError)), Clock)
-            .FailAsync(generation, CancellationToken.None);
+            .FailAsync(await ClaimAsync(generation), CancellationToken.None);
 
         (await GenerateAsync(response.Document, response.Document.Sections)).IsSuccess.Should().BeTrue();
         await CompleteAllAsync(response.Document);

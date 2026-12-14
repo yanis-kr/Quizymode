@@ -15,14 +15,16 @@ namespace Quizymode.Api.Features.StudyGuideDocuments;
 /// POST /study-guides/documents/{id}/generate: queue question generation for selected sections. Sections whose text was
 /// already generated (by anyone) attach to the shared cached generation for free; sections already queued attach for free
 /// (a premium caller moves the job to the front); everything else is charged one section of quota and queued (free tier
-/// after a delay, premium immediately). All-or-nothing: if the charge would exceed the daily or monthly quota, nothing is
-/// queued. Rejected with 503 Disabled, before anything is charged, when no vendor in the caller's tier route has an API key.
+/// after a delay, premium immediately). All-or-nothing: if the charge would exceed the daily or monthly quota or the
+/// per-user attempt limit, nothing is queued. The charge is a reservation that is returned if generation fails. Rejected with 503 Disabled, before anything is charged, when no vendor in the caller's tier route has an API key.
 /// </summary>
 public static class GenerateStudyGuideSections
 {
     private const int MaxLoggedAttemptsPerGeneration = 12;
 
     public const int MaxSectionsPerRequest = 50;
+
+    public const string RateLimitPolicy = "study-guide-generate";
 
     /// <summary>Question style (#368): <c>Recall</c> (default when null) or <c>ClinicalScenario</c>.</summary>
     public sealed record Request(List<Guid>? SectionIds, string? QuestionStyle = null);
@@ -53,9 +55,11 @@ public static class GenerateStudyGuideSections
                 .WithTags("StudyGuideDocuments")
                 .WithSummary("Queue question generation for selected sections of my study guide")
                 .WithDescription("Returns 202 with queued/cached/charged counts and the updated quota. 429 StudyGuideDocument.QuotaExceeded " +
-                    "when the charge would exceed the daily or monthly section quota (nothing is queued); 503 StudyGuideDocument.Disabled " +
+                    "when the charge would exceed the daily or monthly section quota, or StudyGuideDocument.AttemptLimitReached after too many " +
+                    "queued or failed sections (nothing is queued); 503 StudyGuideDocument.Disabled " +
                     "when no vendor in the caller's tier route has an API key (nothing is charged or queued) or StudyGuideDocument.BudgetReached when the global monthly budget is used up.")
                 .RequireAuthorization()
+                .RequireRateLimiting(RateLimitPolicy)
                 .Produces<Response>(StatusCodes.Status202Accepted)
                 .Produces(StatusCodes.Status400BadRequest)
                 .Produces(StatusCodes.Status401Unauthorized)
@@ -134,8 +138,9 @@ public static class GenerateStudyGuideSections
             return Result.Failure<Response?>(StudyGuideDocumentErrors.Disabled);
         }
 
-        // Serialize generate requests per user (Postgres only) so concurrent calls cannot both pass the quota check.
-        // The transaction-scoped advisory lock is released on commit, or on rollback when an early return disposes it.
+        // Serialize generate requests (Postgres only): per user so concurrent calls cannot both pass the quota check, then
+        // across users so the shared monthly budget and the retry of a shared failed generation are decided one at a time.
+        // The transaction-scoped advisory locks are released on commit, or on rollback when an early return disposes it.
         await using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction? quotaLock = db.Database.IsNpgsql()
             ? await db.Database.BeginTransactionAsync(cancellationToken)
             : null;
@@ -145,6 +150,8 @@ public static class GenerateStudyGuideSections
             await db.Database.ExecuteSqlInterpolatedAsync(
                 $"SELECT pg_advisory_xact_lock(hashtext({lockKey}))",
                 cancellationToken);
+            // Two-key form: a separate key space from the per-user lock above.
+            await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(1066, 1)", cancellationToken);
         }
 
         List<Guid> sectionIds = (request.SectionIds ?? []).Distinct().ToList();
@@ -307,8 +314,22 @@ public static class GenerateStudyGuideSections
 
         if (chargedCount > 0)
         {
+            int attemptLimit = quota.DailyLimit * Math.Max(1, options.AttemptMultiplier);
+            if (quota.QueuedToday + chargedCount > attemptLimit)
+            {
+                return Result.Failure<Response?>(StudyGuideDocumentErrors.AttemptLimit(
+                    "Too many generation attempts today, including ones that failed. Please try again tomorrow."));
+            }
+
+            if (quota.FailedThisMonth >= (premium ? options.PremiumMonthlyFailedSections : options.FreeMonthlyFailedSections))
+            {
+                return Result.Failure<Response?>(StudyGuideDocumentErrors.AttemptLimit(
+                    "Too many sections have failed to generate this month. Please try again next month."));
+            }
+
             int budgetUsed = await StudyGuideQuota.GlobalMonthlyUsedAsync(db, nowUtc, cancellationToken);
-            if (budgetUsed + chargedCount > options.MonthlySectionBudget)
+            if (budgetUsed + chargedCount > options.MonthlySectionBudget ||
+                await StudyGuideQuota.IsResourceBudgetExhaustedAsync(db, options, nowUtc, cancellationToken))
             {
                 return Result.Failure<Response?>(StudyGuideDocumentErrors.BudgetReached);
             }
