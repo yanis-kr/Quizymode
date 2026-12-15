@@ -172,6 +172,15 @@ describe("DailyQuizPage", () => {
     });
   });
 
+  it("AC10 (#1111): a /start completion written to the ledger makes /daily show Done with that score", async () => {
+    recordLocalDailyCompletion({ date: "2026-10-18", correct: 1, total: 2 });
+    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: "2026-10-18", items, completion: null, streak: null });
+
+    renderWithProviders(<DailyQuizPage />);
+
+    expect(await screen.findByText("Done for today: 1 / 2")).toBeInTheDocument();
+  });
+
   it("shows the done state when today is already counted and lets the learner practice", async () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(dailyQuizApi.get).mockResolvedValue({

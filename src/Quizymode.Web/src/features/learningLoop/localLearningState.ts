@@ -99,6 +99,20 @@ export function computeStreak(dates: Iterable<string>, today: string): number {
   return streak;
 }
 
+/** Longest run of consecutive UTC days in the set (the browser-local ledger holds at most 60 days). */
+export function computeLongestStreak(dates: Iterable<string>): number {
+  const days = [...new Set(dates)].sort();
+  let longest = 0;
+  let run = 0;
+  let previous: string | null = null;
+  for (const day of days) {
+    run = previous !== null && addDays(previous, 1) === day ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    previous = day;
+  }
+  return longest;
+}
+
 export function utcToday(now: Date = new Date()): string {
   return now.toISOString().slice(0, 10);
 }

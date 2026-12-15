@@ -5,7 +5,7 @@ import { dailyQuizApi } from "@/api/learningLoop";
 import { trackEventOnce } from "@/features/analytics/analyticsEvents";
 import DailyArchivePage from "./DailyArchivePage";
 import { DailyArchiveLink } from "../DailyArchiveLink";
-import { readDailyCompletions } from "../localLearningState";
+import { readDailyCompletions, recordLocalDailyCompletion } from "../localLearningState";
 import { readArchiveResults } from "../archiveLocalState";
 import { renderWithProviders, testItem } from "../learningLoopTestUtils";
 
@@ -50,6 +50,21 @@ describe("DailyArchivePage", () => {
       expect.objectContaining({ name: "quiz_completed", contextType: "daily", contextId: "archive:2026-11-18", score: 2, total: 2 }),
     );
     expect(readArchiveResults()).toEqual([{ date: "2026-11-18", correct: 2, total: 2 }]);
+  });
+
+  it("AC10 (#1111): a guest's /start completion counts as played for that date", async () => {
+    recordLocalDailyCompletion({ date: "2026-11-18", correct: 4, total: 5 });
+    vi.mocked(dailyQuizApi.archive).mockResolvedValue({
+      days: [
+        { date: "2026-11-18", total: 5, completion: null },
+        { date: "2026-11-17", total: 5, completion: null },
+      ],
+    });
+
+    renderWithProviders(<DailyArchivePage />);
+
+    expect(await screen.findByText("Played: 4 / 5")).toBeInTheDocument();
+    expect(screen.getByText("Not played")).toBeInTheDocument();
   });
 
   it("#694: a guest archive score excludes skipped questions, like the daily screen", async () => {

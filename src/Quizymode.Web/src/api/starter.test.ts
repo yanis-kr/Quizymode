@@ -63,4 +63,22 @@ describe("starterApi", () => {
     await expect(starterApi.getQuestions()).rejects.toBeTruthy();
     expect(get).toHaveBeenCalledTimes(1);
   });
+
+  it("AC1 posts the completion to /daily-questions/completions and parses created and streak (#1111)", async () => {
+    const post = vi.spyOn(apiClient, "post").mockResolvedValue({ data: { created: true, streak: 3 } });
+    const request = { date: "2026-12-15", correct: 4, total: 5, skipped: 1 };
+    await expect(starterApi.complete(request)).resolves.toEqual({ created: true, streak: 3 });
+    expect(post).toHaveBeenCalledWith("/daily-questions/completions", request);
+  });
+
+  it("AC12 getStreak returns null on 404 and rethrows other failures (#1111)", async () => {
+    const get = vi.spyOn(apiClient, "get");
+    get.mockResolvedValueOnce({ data: { streak: 2, completedToday: true } });
+    await expect(starterApi.getStreak()).resolves.toEqual({ streak: 2, completedToday: true });
+    get.mockRejectedValueOnce({ response: { status: 404 } });
+    await expect(starterApi.getStreak()).resolves.toBeNull();
+    get.mockRejectedValueOnce({ response: { status: 500 } });
+    await expect(starterApi.getStreak()).rejects.toBeDefined();
+    expect(get).toHaveBeenCalledWith("/daily-questions/streak");
+  });
 });

@@ -239,7 +239,7 @@ const LayoutContent = ({ children }: LayoutProps) => {
               </Link>
               {streak >= 1 && (
                 <Link
-                  to="/daily"
+                  to="/progress"
                   data-testid="streak-chip"
                   aria-label={`${streak}-day streak`}
                   className="group relative ml-2 flex items-center self-center rounded px-1.5 py-1 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"

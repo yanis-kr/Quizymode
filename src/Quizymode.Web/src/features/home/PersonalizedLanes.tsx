@@ -14,7 +14,8 @@ import { buildCategoryPath } from "@/utils/categorySlug";
 import { getCategoryThemeBySlug } from "@/features/categories/categoryThemes";
 import { readGuestHistory, readGuestRunSummary } from "@/features/guestHistory/guestHistoryStorage";
 import { buildGuestPracticePath, describeGuestTopic } from "@/features/guestHistory/guestHistoryLinks";
-import { computeStreak, readDailyCompletions, utcToday } from "@/features/learningLoop/localLearningState";
+import { utcToday } from "@/features/learningLoop/localLearningState";
+import { useStreak } from "@/features/learningLoop/useStreak";
 import { useInterests, useLocalVersion } from "@/features/interests/useInterests";
 import { useTopicEditor } from "@/features/interests/topicEditorContext";
 import { DAILY_QUIZ_QUERY_KEY } from "@/features/learningLoop/pages/DailyQuizPage";
@@ -178,10 +179,9 @@ export function PersonalizedLanes({
     }
   }, [suggestionChoice, cardState]);
 
-  const today = utcToday();
-  const localDaily = signedIn ? [] : readDailyCompletions();
-  const dailyDone = signedIn ? Boolean(dailyQuery.data?.completion) : localDaily.some((entry) => entry.date === today);
-  const streak = signedIn ? dailyQuery.data?.streak ?? 0 : computeStreak(localDaily.map((entry) => entry.date), today);
+  // #1111: one streak number everywhere; today also counts when this browser's ledger says so.
+  const { streak, playedToday } = useStreak();
+  const dailyDone = (signedIn && Boolean(dailyQuery.data?.completion)) || playedToday;
   const review = signedIn ? reviewQuery.data : undefined;
   // Guest review list (AC 3.14.14): read on each render; localVersion re-renders when the list changes.
   const guestReviewCount = signedIn ? 0 : readLocalReviewList().length;

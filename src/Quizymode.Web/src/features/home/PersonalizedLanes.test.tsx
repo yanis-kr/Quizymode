@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
+import { starterApi } from "@/api/starter";
 import { dailyQuizApi, interestsApi, reviewQueueApi } from "@/api/learningLoop";
 import { studySessionsApi } from "@/api/studySessions";
 import { topicActivityApi } from "@/api/topicActivity";
@@ -32,6 +33,7 @@ vi.mock("@/api/learningLoop", () => ({
   reviewQueueApi: { getSummary: vi.fn() },
   interestsApi: { get: vi.fn(), replace: vi.fn(), popularCategories: vi.fn() },
 }));
+vi.mock("@/api/starter", () => ({ starterApi: { getStreak: vi.fn().mockResolvedValue(null) } }));
 vi.mock("@/api/studySessions", () => ({ studySessionsApi: { list: vi.fn() } }));
 vi.mock("@/api/topicActivity", () => ({ topicActivityApi: { get: vi.fn().mockResolvedValue({ windowDays: 30, topics: [] }) } }));
 vi.mock("@/api/studyPlans", () => ({ studyPlansApi: { list: vi.fn(), upsert: vi.fn(), remove: vi.fn() } }));
@@ -188,6 +190,7 @@ describe("PersonalizedLanes", () => {
     vi.mocked(interestsApi.replace).mockResolvedValue(["history", "trivia"]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 4, totalCount: 9, nextDueAt: null });
     vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 5 });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 5, completedToday: false });
     vi.mocked(studySessionsApi.list).mockResolvedValue([
       {
         id: "s1",
