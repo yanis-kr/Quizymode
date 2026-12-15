@@ -104,7 +104,9 @@ public sealed class FamousQuotesSeedTests
         string file = Path.Combine(RepoRoot.Value, "data", "seed-source", "collections", "public", "quotes-everyone-should-know.json");
         using JsonDocument document = JsonDocument.Parse(File.ReadAllText(file));
 
-        Text(document.RootElement, "name").Should().Be("25 Quotes Everyone Should Know");
+        Text(document.RootElement, "collectionId").Should().Be("a3f6d595-fccc-4387-979f-c053eaca7827");
+        Text(document.RootElement, "name").Should().Be("Memorable Quotes from Great Minds");
+        Text(document.RootElement, "description").Should().StartWith("Guess who said it: 25 memorable lines");
         List<string> ids = document.RootElement.GetProperty("itemIds").EnumerateArray().Select(i => i.GetString()!).ToList();
         ids.Should().OnlyHaveUniqueItems().And.BeEquivalentTo(Questions.Value.Select(q => q.ItemId));
     }

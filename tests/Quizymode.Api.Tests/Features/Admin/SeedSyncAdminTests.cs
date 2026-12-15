@@ -262,6 +262,34 @@ public sealed class SeedSyncAdminTests : ItemTestFixture
     }
 
     [Fact]
+    public async Task ApplyAsync_RenamedCollection_UpdatesInPlaceAndCreatesNoSecondCollection()
+    {
+        await EnsureGeographyPublicWithNavAsync("seeder");
+
+        Guid itemId = Guid.Parse("12345678-1234-1234-1234-123456789013");
+        Guid collectionId = Guid.Parse("a3f6d595-fccc-4387-979f-c053eaca7827");
+        List<SeedSyncAdmin.SeedItemRequest> items =
+            [BuildItem(itemId, "What is the capital of Austria?", "Vienna", ["Salzburg", "Graz", "Linz"])];
+
+        (await _service.ApplyAsync(
+            BuildRequest(items, [new SeedSyncAdmin.SeedCollectionRequest(collectionId, "25 Quotes Everyone Should Know", "Old description", [itemId])]),
+            CancellationToken.None)).IsSuccess.Should().BeTrue();
+
+        Result<SeedSyncAdmin.ApplyResponse> renamed = await _service.ApplyAsync(
+            BuildRequest(items, [new SeedSyncAdmin.SeedCollectionRequest(collectionId, "Memorable Quotes from Great Minds", "New description", [itemId])]),
+            CancellationToken.None);
+
+        renamed.IsSuccess.Should().BeTrue();
+        renamed.Value!.CollectionCreatedCount.Should().Be(0);
+        List<Collection> collections = await DbContext.Collections.AsNoTracking().Where(c => c.IsRepoManaged).ToListAsync();
+        collections.Should().ContainSingle();
+        collections[0].Id.Should().Be(collectionId);
+        collections[0].Name.Should().Be("Memorable Quotes from Great Minds");
+        collections[0].Description.Should().Be("New description");
+        DbContext.CollectionItems.Count(l => l.CollectionId == collectionId).Should().Be(1);
+    }
+
+    [Fact]
     public async Task PreviewAsync_AfterInitialSeed_ReturnsOnlyDelta()
     {
         await EnsureGeographyPublicWithNavAsync("seeder");
