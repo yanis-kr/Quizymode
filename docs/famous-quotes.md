@@ -1,7 +1,7 @@
 # Famous Quotes: sources and rights
 
 Provenance for the questions under **Humanities > Famous Quotes** and the public collection
-**25 Quotes Everyone Should Know** (#1079). One row per question.
+**Memorable Quotes from Great Minds** (#1079, renamed in #1115). One row per question.
 
 ## Rights classes
 
