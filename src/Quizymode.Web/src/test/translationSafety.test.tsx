@@ -1,13 +1,12 @@
-import { act, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { ItemResponse } from "@/types/api";
 import { ForeignPhraseText } from "@/components/ForeignPhraseText";
 import { ShowAnswersToggle } from "@/components/ShowAnswersToggle";
 import { LearnQuestion } from "@/components/study/LearnQuestion";
 import { QuizRenderer } from "@/components/study/QuizRenderer";
 import { TestTimer } from "@/features/items/quiz/test/TestTimer";
-import { DailyCountdown } from "@/features/learningLoop/DailyCountdown";
 import { SurvivalQuestion } from "@/features/games/survival/SurvivalQuestion";
 import { SwipeCard } from "@/features/games/swipeBlitz/SwipeCard";
 import { simulateTranslation, visibleText } from "./simulateTranslation";
@@ -163,23 +162,6 @@ describe("rendering after browser translation", () => {
     rerender(<TestTimer remainingSec={599} />);
 
     expect(visibleText(container)).toBe(visibleText(fresh));
-  });
-
-  it("updates the next daily quiz countdown", () => {
-    vi.useFakeTimers({ now: new Date("2026-12-01T10:00:00Z") });
-    try {
-      const { container } = render(<DailyCountdown quizDate="2026-12-01" variant="panel" onPlayToday={() => {}} />);
-      const before = visibleText(container);
-      simulateTranslation(container);
-
-      act(() => {
-        vi.advanceTimersByTime(3_600_000);
-      });
-
-      expect(visibleText(container)).not.toBe(before);
-    } finally {
-      vi.useRealTimers();
-    }
   });
 
   it("changes a typed answer from Incorrect to Correct on the same question", () => {

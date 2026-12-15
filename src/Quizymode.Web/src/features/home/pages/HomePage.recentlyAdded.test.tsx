@@ -15,7 +15,6 @@ vi.mock("@/api/featured", () => ({ featuredApi: { get: vi.fn() } }));
 vi.mock("@/api/recentlyAdded", () => ({ recentlyAddedApi: { get: vi.fn() } }));
 vi.mock("@/api/learningLoop", () => ({
   interestsApi: { popularCategories: vi.fn().mockResolvedValue([]), get: vi.fn(), replace: vi.fn() },
-  dailyQuizApi: { get: vi.fn() },
   reviewQueueApi: { getSummary: vi.fn() },
 }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ isAuthenticated: false }) }));

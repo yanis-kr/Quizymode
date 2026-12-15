@@ -31,8 +31,9 @@ function Onboarding() {
 const render = () =>
   renderWithProviders(
     <TopicEditorProvider>
-      <a href="/daily">Daily quiz</a>
+      <a href="/before">Before the card</a>
       <Onboarding />
+      <a href="/start">Play a 5-question quiz</a>
     </TopicEditorProvider>,
   );
 
@@ -157,12 +158,12 @@ describe("TopicOnboardingPrompt", () => {
     expect(await screen.findByRole("dialog", { name: "My topics" })).toBeInTheDocument();
   });
 
-  it("Not now hides the card at once, records it, and moves focus to the next control", async () => {
+  it("Not now hides the card at once, records it, and moves focus to the next control after the card in document order, not an earlier one", async () => {
     render();
     fireEvent.click(await screen.findByRole("button", { name: "Not now" }));
 
     expect(card()).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Daily quiz" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Play a 5-question quiz" })).toHaveFocus();
     expect(usersApi.updateSetting).toHaveBeenCalledWith({ key: "TopicOnboarding", value: "dismissed" });
   });
 

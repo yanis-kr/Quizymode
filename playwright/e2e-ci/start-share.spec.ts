@@ -1,12 +1,12 @@
-/** Spoiler-free daily share (#674, AC 3.34.2): copy on desktop, the native share sheet where the browser has one. */
+/** Spoiler-free /start result share (#674, #1113, AC 3.34.2): copy on desktop, the native share sheet where the browser has one. */
 import { test, expect } from "../fixtures";
 import type { Page } from "@playwright/test";
 
-const DATE = "2026-11-02";
+const ids = ["a", "b", "c", "d", "e"];
 
 function item(id: string) {
   return {
-    id,
+    id: `00000000-0000-0000-0000-00000000000${ids.indexOf(id) + 1}`,
     category: "trivia",
     isPrivate: false,
     question: `Share question ${id}`,
@@ -19,50 +19,38 @@ function item(id: string) {
   };
 }
 
-/** A fixed two-question day, so the test does not depend on the seeded roster; completion is answered by a stub too. */
-async function stubDailyQuiz(page: Page): Promise<void> {
-  await page.route("**/api/daily-quiz", async (route) => {
-    if (route.request().method() !== "GET") return route.continue();
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ date: DATE, items: [item("a"), item("b")], completion: null, streak: null }),
-    });
-  });
-  await page.route("**/api/daily-quiz/completions", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        created: true,
-        streak: 3,
-        completion: { correct: 1, total: 2, completedAt: "2026-11-02T10:00:00Z" },
-      }),
-    });
+/** A fixed five-question /start, so the test does not depend on the seeded pool; the completion routes are stubbed too. */
+async function stubStart(page: Page): Promise<void> {
+  await page.route("**/api/daily-questions**", async (route) => {
+    const { pathname } = new URL(route.request().url());
+    const json = (body: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+    if (pathname.endsWith("/streak")) return json({ streak: 3, completedToday: true });
+    if (pathname.endsWith("/completions")) return json({ created: true, streak: 3 });
+    return json({ items: ids.map(item) });
   });
 }
 
-/** Answers the first question right and the second wrong, then opens the share dialog. */
+/** Answers the first four questions right and the last one wrong, then opens the share dialog. */
 async function finishAndOpenShare(page: Page): Promise<void> {
-  await page.goto("/daily");
-  await page.getByRole("button", { name: /Share right a/ }).click({ timeout: 15_000 });
-  await page.getByRole("button", { name: "Next" }).click();
-  await page.getByRole("button", { name: /Share wrong b/ }).click();
+  await page.goto("/start");
+  for (const id of ids.slice(0, 4)) {
+    await page.getByRole("button", { name: new RegExp(`Share right ${id}`) }).click({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Next" }).click();
+  }
+  await page.getByRole("button", { name: /Share wrong e/ }).click();
   await page.getByRole("button", { name: "See my score" }).click();
   await page.getByRole("button", { name: "Share result" }).click();
 }
 
 function expectSpoilerFree(text: string): void {
-  expect(text).toContain(`Quizymode Daily ${DATE} 1/2`);
-  expect(text).toContain("\u{1F7E9}\u2B1C");
-  expect(text).toMatch(/\d+-day streak/);
-  expect(text).toContain("/daily");
+  expect(text).toContain("I scored 4/5 on a Quizymode quiz");
+  expect(text).toContain("/start");
   expect(text).not.toMatch(/Share question|Share right|Share wrong/);
 }
 
 test("AC 3.34.2 desktop: Copy writes the spoiler-free text to the clipboard", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await stubDailyQuiz(page);
+  await stubStart(page);
   await finishAndOpenShare(page);
 
   await page.getByRole("button", { name: "Copy", exact: true }).click();
@@ -81,7 +69,7 @@ test("AC 3.34.2 mobile: Share via... hands the spoiler-free text to the native s
       },
     });
   });
-  await stubDailyQuiz(page);
+  await stubStart(page);
   await finishAndOpenShare(page);
 
   await page.getByRole("button", { name: "Share via…" }).click();

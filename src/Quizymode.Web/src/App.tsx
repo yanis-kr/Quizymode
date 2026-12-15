@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Layout from "./components/Layout";
 import HomePage from "./features/home/pages/HomePage";
 import CategoriesPage from "./features/categories/pages/CategoriesPage";
@@ -20,8 +20,6 @@ import RedirectWithSearch from "./components/RedirectWithSearch";
 import { LazyRoute } from "./components/LazyRoute";
 import { lazyPage } from "./utils/lazyPage";
 import FeaturedPage from "./features/featured/pages/FeaturedPage";
-import DailyQuizPage from "./features/learningLoop/pages/DailyQuizPage";
-import DailyArchivePage from "./features/learningLoop/pages/DailyArchivePage";
 import StarterQuizPage from "./features/starter/StarterQuizPage";
 
 // Route-level code splitting (PERF-001): anonymous landing/study pages stay eager; admin, authoring,
@@ -52,7 +50,6 @@ const TermsOfServicePage = lazyPage(() => import("./features/legal/pages/TermsOf
 const AdminFeedbackPage = lazyPage(() => import("./features/admin/pages/AdminFeedbackPage"));
 const AdminFeaturedPage = lazyPage(() => import("./features/admin/pages/AdminFeaturedPage"));
 const AdminAiProvidersPage = lazyPage(() => import("./features/admin/pages/AdminAiProvidersPage"));
-const AdminDailyQuizPage = lazyPage(() => import("./features/admin/pages/AdminDailyQuizPage"));
 const AdminStarterQuizPage = lazyPage(() => import("./features/admin/pages/AdminStarterQuizPage"));
 const AdminImportPage = lazyPage(() => import("./features/admin/pages/AdminImportPage"));
 const ReviewQueuePage = lazyPage(() => import("./features/learningLoop/pages/ReviewQueuePage"));
@@ -140,8 +137,9 @@ function App() {
         <Route path="/games/sort-it/collections/:collectionId/:slug?" element={<SortItPage />} />
         <Route path="/games/sort-it/:category?" element={<SortItPage />} />
         <Route path="/games/:category?" element={<GamesHubPage />} />
-        <Route path="/daily" element={<DailyQuizPage />} />
-        <Route path="/daily/archive" element={<DailyArchivePage />} />
+        {/* The Daily quiz is retired (#1113): old links and bookmarks open the one quiz. */}
+        <Route path="/daily" element={<Navigate to="/start" replace />} />
+        <Route path="/daily/*" element={<Navigate to="/start" replace />} />
         <Route path="/start" element={<StarterQuizPage />} />
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -190,7 +188,6 @@ function App() {
           <Route path="/admin/feedback" element={<AdminFeedbackPage />} />
           <Route path="/admin/featured" element={<AdminFeaturedPage />} />
           <Route path="/admin/ai-providers" element={<AdminAiProvidersPage />} />
-          <Route path="/admin/daily-quiz" element={<AdminDailyQuizPage />} />
           <Route path="/admin/starter-quiz" element={<AdminStarterQuizPage />} />
           <Route path="/admin/import" element={<AdminImportPage />} />
         </Route>

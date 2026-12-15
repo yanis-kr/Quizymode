@@ -12,7 +12,7 @@ import { summarizeQuizRun, type QuizCompletionSnapshot, type QuizRunState } from
 import { buildGlobalShare } from "@/features/items/quiz/resultShare";
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { FixedSetQuiz } from "@/features/learningLoop/FixedSetQuiz";
-import { DAILY_QUIZ_QUERY_KEY, DAILY_STREAK_QUERY_KEY } from "@/features/learningLoop/dailyQuizQueryKey";
+import { DAILY_STREAK_QUERY_KEY } from "@/features/learningLoop/dailyQuizQueryKey";
 import { addPendingDailyCompletion, clearPendingDailyCompletion, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import { saveStarterCompletion } from "./saveStarterCompletion";
 import { StarterStreakStatus } from "./StarterStreakStatus";
@@ -109,7 +109,6 @@ const StarterQuizPage = () => {
     const markerUserId = userId;
     addPendingDailyCompletion(markerUserId, date);
     void saveStarterCompletion({ date, correct: summary.correct, total: summary.total, skipped: summary.skipped }).then(async (saved) => {
-      void queryClient.invalidateQueries({ queryKey: DAILY_QUIZ_QUERY_KEY });
       if (!saved) {
         void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
         return;

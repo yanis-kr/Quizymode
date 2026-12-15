@@ -7,9 +7,9 @@ import path from "node:path";
 import {
   APPROVALS, ConfigError, PRODUCTION_LIMITS, buildExecutor, buildThresholds, classifyTarget, parseArgs, resolveConfig, sanitizeRunId,
 } from "../../tests/performance/lib/config.mjs";
-import { loadManifest, verifyFixtures, verifyManifestShape } from "../../tests/performance/lib/fixtures.mjs";
+import { DAILY_PER_SLOT, dailyQuestionText, loadManifest, verifyFixtures, verifyManifestShape } from "../../tests/performance/lib/fixtures.mjs";
 import { buildStepResult, buildSummary, redact, renderMarkdown, writeReports } from "../../tests/performance/lib/report.mjs";
-import { ENTRIES, entriesFor, pickEntry, buildRequest, totalWeight } from "../../tests/performance/k6/catalog.js";
+import { ENTRIES, WORKLOAD_VERSION, dailyHistory, encodeHistory, entriesFor, pickEntry, buildRequest, totalWeight } from "../../tests/performance/k6/catalog.js";
 import { classify } from "../../tests/performance/k6/checks.js";
 
 const repoRoot = path.resolve(import.meta.dirname, "..", "..");
@@ -335,4 +335,58 @@ test("AC #998 AC3: redaction removes tokens and headers, and a leaking report is
     const text = fs.readFileSync(path.join(dir, "summary.json"), "utf8");
     assert.ok(!/authorization|bearer |devtest perf|"question"|correctAnswer/i.test(text));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ---- #1109 AC9: the read-only daily_questions entry ---------------------------------------------------------------------
+const guid = (n) => `${String(n).padStart(8, "0")}-0000-4000-8000-${(0xabc00000 + n).toString(16).padStart(12, "0")}`;
+
+test("AC #1109 AC9b: encodeHistory matches the API vectors and 200 ids give 1,067 characters", () => {
+  assert.equal(encodeHistory(["a3f6d595-fccc-4387-979f-c053eaca7827"]), "6sp4Jw");
+  assert.equal(encodeHistory(["57b0b625-841b-4e47-8dd8-f6777cfaab98"]), "fPqrmA");
+  assert.equal(encodeHistory(["ffffffff-ffff-ffff-ffff-ffffffffffff"]), "_____w");
+  assert.equal(encodeHistory(["00000000-0000-0000-0000-000000000000"]), "AAAAAA");
+  assert.equal(encodeHistory(["8F9B8C14-8D30-4D94-9B20-4C7BB7F7F511"]), "t_f1EQ");
+  assert.equal(encodeHistory(["a3f6d595-fccc-4387-979f-c053eaca7827", "57b0b625-841b-4e47-8dd8-f6777cfaab98"]), "6sp4J3z6q5g");
+  assert.equal(encodeHistory(Array.from({ length: 200 }, (_, i) => guid(i))).length, 1067);
+});
+
+test("AC #1109 AC9b: daily_questions is a read-only GET with two lists and a bumped workload version", () => {
+  const e = ENTRIES.find((x) => x.key === "daily_questions");
+  assert.ok(e && !e.auth && !e.smokeOnly && !e.large && e.weight > 0);
+  assert.ok(WORKLOAD_VERSION >= 2);
+  const req = buildRequest(e, { ...manifest, runtime: {} });
+  assert.equal(req.path, "/daily-questions");
+  assert.deepEqual(Object.keys(req.query).sort(), ["answered", "seen"]);
+  assert.ok(/^[A-Za-z0-9_-]+$/.test(req.query.seen) && /^[A-Za-z0-9_-]+$/.test(req.query.answered));
+  // Provisioned lists are used as given.
+  const full = { seen: "A".repeat(1067), answered: "B".repeat(1067) };
+  assert.deepEqual(dailyHistory({ ...manifest, runtime: { dailyQuestions: full } }), full);
+  // Allowed in production smoke (read-only), and the production request ceiling is unchanged.
+  assert.ok(entriesFor("smoke", { production: true }).some((x) => x.key === "daily_questions"));
+  assert.equal(PRODUCTION_LIMITS.maxRequests, 60);
+  assert.ok(entriesFor("smoke", { production: true }).length + PRODUCTION_LIMITS.probeRequests <= PRODUCTION_LIMITS.maxRequests);
+  assert.doesNotThrow(() => prod());
+});
+
+test("AC #1109 AC9b: the daily_questions check needs HTTP 200 with five questions in slot order", () => {
+  const slotItemIds = [1, 2, 3, 4, 5].map((s) => [guid(s * 10), guid(s * 10 + 1)]);
+  const runtime = { dailyQuestions: { seen: "x", answered: "y", slotItemIds } };
+  const q = (id) => ({ id, question: "q", correctAnswer: "a", incorrectAnswers: ["b"], collections: [] });
+  const body = (ids) => JSON.stringify({ items: ids.map(q) });
+  const check = (status, text, rt = runtime) => classify(entry("daily_questions"), status, text, {}, { ...manifest, runtime: rt });
+  const good = slotItemIds.map((ids) => ids[0]);
+  assert.equal(check(200, body(good)).cls, "ok");
+  assert.equal(check(200, body(good), {}).cls, "ok", "without a provisioned pool only the shape is checked");
+  assert.equal(check(500, "").cls, "http");
+  assert.ok(check(200, body(good.slice(1))).reasons.includes("daily-count"));
+  assert.ok(check(200, body([...good].reverse())).reasons.includes("slot-order"));
+  assert.ok(check(200, body([good[0], good[0], ...good.slice(2)])).reasons.includes("duplicate-item"));
+  assert.ok(check(200, JSON.stringify({ items: "x" })).reasons.includes("daily-shape"));
+});
+
+test("AC #1109 AC9: pool question text is deterministic per run and unique", () => {
+  const a = Array.from({ length: DAILY_PER_SLOT }, (_, i) => dailyQuestionText("run-a", 1000 + i));
+  assert.equal(new Set(a).size, DAILY_PER_SLOT);
+  assert.equal(dailyQuestionText("run-a", 1000), a[0]);
+  assert.notEqual(dailyQuestionText("run-b", 1000), a[0]);
 });

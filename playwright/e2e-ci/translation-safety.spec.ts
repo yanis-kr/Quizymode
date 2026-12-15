@@ -53,8 +53,6 @@ async function stubApi(page: Page, roster: unknown[]): Promise<void> {
       return json({ categories: [{ category: "exams", count: items.length, description: "Exams", averageRating: null }] });
     }
     if (pathname.endsWith("/api/daily-questions")) return json({ items });
-    if (pathname.endsWith("/api/daily-quiz/archive")) return json({ days: [], signedIn: true });
-    if (pathname.endsWith("/api/daily-quiz")) return json({ date: "2026-12-01", items, completion: null, streak: null });
     if (pathname.endsWith("/api/users/settings")) return json({ settings: {} });
     if (pathname.endsWith("/api/games/roster")) return json({ items: roster, scopes: [] });
     if (pathname.endsWith("/api/search")) return json(searchResponse(new URL(route.request().url()).searchParams.get("q") ?? ""));
@@ -213,7 +211,7 @@ for (const profile of ["Desktop Chrome", "Pixel 7"] as const) {
       await expectHealthy(page, errors);
     });
 
-    for (const path of ["/start", "/daily"]) {
+    for (const path of ["/start"]) {
       test(`AC 19.1.2 AC 19.1.3 @e2e ${path}: the score and position stay current`, async ({ page }) => {
         const errors = await open(page, path, "Stem number 1?");
         await shows(page, "0 correct · 0 answered");
@@ -261,7 +259,6 @@ for (const profile of ["Desktop Chrome", "Pixel 7"] as const) {
       { path: "/games/bucket-drop/exams", ready: "Stem number", act: (page) => page.keyboard.press("1") },
       { path: "/games/sort-it/exams", ready: "Alpha", roster: groupedItems, act: (page) => page.keyboard.press("1") },
       { path: "/start", ready: "Stem number 1?", act: (page) => page.getByRole("button", { name: /Right answer 1/ }).click() },
-      { path: "/daily", ready: "Stem number 1?", act: (page) => page.getByRole("button", { name: /Right answer 1/ }).click() },
     ];
     for (const route of routes) {
       test(`AC 19.1.7 @e2e translated ${route.path} stays current and does not crash`, async ({ page }) => {

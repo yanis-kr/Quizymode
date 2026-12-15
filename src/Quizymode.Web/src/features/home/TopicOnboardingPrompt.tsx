@@ -1,6 +1,8 @@
-import { useId } from "react";
+import { useId, useRef } from "react";
 import { useTopicEditor } from "@/features/interests/topicEditorContext";
 import type { useTopicOnboarding } from "./useTopicOnboarding";
+
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 /**
  * One-time "Make Home yours" card for signed-in visitors with no topics (#382). It never blocks: "Not now" hides it
@@ -10,16 +12,19 @@ import type { useTopicOnboarding } from "./useTopicOnboarding";
 export function TopicOnboardingPrompt({ onboarding }: { onboarding: ReturnType<typeof useTopicOnboarding> }) {
   const topicEditor = useTopicEditor();
   const headingId = useId();
+  const cardRef = useRef<HTMLElement>(null);
   if (onboarding.cardState !== "shown") return null;
 
   const dismiss = () => {
-    // Move focus to the next control before the card disappears, so it never falls back to the page body.
+    // Move focus to the next focusable control after the card in page order before it disappears, so it never falls
+    // back to the page body; without one, the main region takes it.
+    const card = cardRef.current;
     const next =
-      document.querySelector<HTMLElement>('a[href="/daily"]') ??
-      document.querySelector<HTMLElement>("main") ??
-      document.querySelector<HTMLElement>("h1");
+      Array.from(document.querySelectorAll<HTMLElement>(FOCUSABLE)).find(
+        (el) => card !== null && !card.contains(el) && Boolean(card.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+      ) ?? document.querySelector<HTMLElement>("main");
     if (next) {
-      if (!next.matches("a,button,input,[tabindex]")) next.tabIndex = -1;
+      if (!next.matches(FOCUSABLE)) next.tabIndex = -1;
       next.focus();
     }
     onboarding.dismiss();
@@ -27,6 +32,7 @@ export function TopicOnboardingPrompt({ onboarding }: { onboarding: ReturnType<t
 
   return (
     <section
+      ref={cardRef}
       role="region"
       aria-labelledby={headingId}
       className="rounded-[24px] border border-sky-300/30 bg-sky-500/10 p-2 shadow-xl shadow-slate-950/25 sm:flex sm:items-center sm:justify-between sm:gap-4 sm:p-3"

@@ -1,19 +1,32 @@
 // Starter-world collections and questions used by the user-guide capture (#563).
 // Generated from data/seed-source/collections/public/starter-<world>.json and the starter items in data/seed-source/items.
 // Each capture scenario picks its question by ID from here, never by button position.
+// GUIDE_COLLECTIONS (below) holds the three public collections the collection walkthroughs open; their items are
+// reserved by id only, so the duplicate-stem guard does not compare their stems with the starter questions.
 
-export const STARTER_COLLECTION_IDS = {
-  flags: "e0833a55-36dc-4a57-9ead-6c96a1d19794",
-  genai: "bf386e8c-c944-4c7f-a35c-4e31c0c0733e",
-  space: "ec1ede23-a733-4bdb-b239-7662e590ccc2",
-  animals: "3497b6c9-9cf9-4fde-9a67-c37a9f61be32",
-  food: "4dd0aa9b-e8e1-4eab-b9c0-a3e18305cd6f",
-  time: "3b4655ca-d14a-413a-98d4-dc80d57225dc",
-  body: "694fb631-71c0-4c0b-b131-6b332103be21",
-  places: "22bddc42-0017-4ebe-941c-39355cab4f6f",
+/** The eight starter-world names. Their public "Starter:" collections are retired (#1120); only their questions remain. */
+export type StarterWorld = "flags" | "genai" | "space" | "animals" | "food" | "time" | "body" | "places";
+
+/**
+ * Public repo-managed collections the guide opens for the collection walkthroughs (#1120). They are not the retired
+ * "Starter:" collections, which are private after Seed Sync.
+ */
+export const GUIDE_COLLECTIONS = {
+  detail: {
+    id: "8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511",
+    itemIds: ["8fa4a171-1328-4e98-9048-c98edddaff2f", "b9aaa60d-33ec-4b02-b313-3720665a01f9", "ab50d87c-eb2a-4953-a34b-f2c6facaa139", "9c536e25-e9e7-4356-b675-52d729469441", "365b5b12-6803-48e9-b907-2b40c1d487f5"],
+  },
+  flashcards: {
+    id: "c7a1d3e5-4f82-4b96-a0e3-2d8f1c5b9a47",
+    itemIds: ["b53d581f-479c-8ae0-b580-3c79f780fd1e", "fff0b231-4e3c-6921-2649-004a0aac3a3f", "d8d09235-becb-5cf1-fafb-313e37a8104a", "3feb3e03-6991-af5f-4a17-4e436b35de42", "d15f76c0-af26-8475-5a49-9d6f0f16f1f1", "9ea7d936-60ac-3d02-b9ff-15dd9b7bca61", "5c0c7cc1-6ff6-b73f-f1e2-d990641e0895", "b88dc851-d1e3-8878-870b-0c1160eb1c96", "fe08c323-0f97-7069-fe86-1103cb5ed7b4", "a25302c1-8045-9520-689e-53e0afcf63ea", "1c950c26-1f0d-f08d-577c-7feeac9abde0", "4f53104e-6560-b090-aae6-bbce86cb5184", "27a67a6a-dc3d-f662-ab6c-0a0e850e52f0", "2ecbf211-93e8-4818-e87e-4d4ba77f240a", "0bf70b81-1fe0-c450-b921-b27471a524a6", "0e1fe5f6-2404-1c5e-93c6-6d44ec9ca7cb", "4bed4b7a-43e7-12f0-3278-9eeecd0a5a55", "8f180f78-ee5a-d764-6ba2-eb82e0f34243", "927f1cd2-3408-2214-7065-6f067467901d", "92bbcacc-8268-dd5d-8109-51b95785a6f4", "d98362b1-8a5e-d4d8-c7d0-f4de8c817425", "1c44e798-8e86-fa20-4676-f97301348eb8", "bc45a6d6-61bd-0914-c43e-174a77181e9c", "de11e142-2c71-277e-a0d1-c0c5bfbe1ac2", "955b1be6-fe05-2bbe-6917-28ebbb5b9beb", "f2bc1025-17a6-2335-b244-42b07ef97358", "786f9ef2-d6f7-058f-919b-b1cb9c20e03f", "29792d36-9f01-75e5-c5f1-4c5604a5de80", "b954263b-02ee-bce6-3cac-0b386adef7d3", "01b32fb0-81f1-a377-e3fb-ae9458ff01c8", "ea6274cf-27f7-3e38-5073-27334088da18", "6d21990f-b05d-2d05-6849-dc92e1687d40", "0de954cf-d4e4-d739-948a-c343a3be737f", "35a0cf81-fe16-4c69-4d2c-e855352c6639", "28434b3f-c66e-ae46-f2aa-b091c3c1b657", "b636d000-a417-7f4c-c22a-d274946f6c8a", "79c3b1a9-6d7a-10d3-8202-8075c743c3fa", "7fb5e5b8-c69b-06cc-9f95-ae629ad879b5", "c4b2658d-45dc-f47e-b188-c907ed2585fc", "d76a076e-3d33-a86b-e95d-760b4ef2ae39", "86aa6ce1-0be8-1be3-daa5-708cc593e08b", "6f8d31d3-f0b2-7f6c-b9bf-ced7b78f674f", "9a821d7e-ec0c-c114-646e-16cd9bf30a57", "f1822a72-4869-bbff-2609-54e6a8be57ad", "8de4fd9b-9483-db6a-79a4-00d81a998cbc", "268ebe37-c5db-56a9-f8b0-deaf3c2e206e", "17e75158-cf56-c690-ab31-a6b6343c75fb", "b45bb5e0-4e6a-bbbb-8a72-67d130f7d47c", "0eb580e3-3a33-720b-248c-370b46097713", "f1e137a8-fd22-5132-1a59-0d75b3309249", "d9f4a18a-ea11-1567-076c-2a37b4fcc2b8", "e734dc73-de37-84c7-571b-bf24b8dd9740", "e2c4680d-58b2-1fbd-6010-b810a9b42195", "19bfe0bb-92a7-9be8-6bf6-962dae5d6801", "e5394471-1794-fe01-2765-a45a05d552dc", "dd869b92-c731-8106-7e69-ad7301eb78d1", "dd649093-21b2-8567-5867-84bc679e6223", "f760bad3-2919-eb76-9924-5747761fcf19", "82e3187e-5733-fee0-4689-ca7d174185f5", "d2627673-9b8e-10a2-8076-28fa27e38c25", "8b566093-8b75-6e92-653f-df15c641e138", "c2b19eca-8131-7360-375d-d9893336adf5", "118bdf28-c661-5706-e37a-10b6a7579386", "11890cff-749e-e09f-289a-5d18145adec0", "263229a7-cc72-ebc7-dbd1-1adcae8e51d9", "31bd01e4-351f-16a5-acbd-2133c5c4ead8", "43c93ab4-889b-5324-7cdf-a88bba659f90", "03fd62fb-cb0e-08de-256e-831962b92218", "e454f54c-4361-5754-dc25-89fd4f0b8bfd", "feb7698f-a983-5325-4f65-07007bde3607", "57880586-cf05-be62-d25e-fa38fa11113f", "740b98f1-372b-5c15-0e05-10c893b00151", "c4859140-3c00-741b-0283-174c65533959", "f0af0a11-1c0e-f38f-fdba-46bf2a1bcdbd", "aa7cd421-2e3a-6cab-4797-0caa2054a854", "257ae532-fac6-4408-4e76-e3ccf45d4fc5", "936926c6-e0f2-f261-050d-47f552af3546", "2258c6ac-8e17-f127-e127-c82808481eaa", "9137b09b-3c63-a51b-923a-b679d183e326", "d492d4d8-303f-570b-e4ec-dae991c80a8c", "ed4f08c9-463a-5f4e-c5cb-e208260f9e2d", "9afcbc4f-9581-5d99-d34a-5c5633109707", "bef8ceb1-ab30-b798-55e1-9a9eae93f78c", "1eefd37d-10d5-2f5b-f7f8-6ce9405bdcc3", "8c6145f5-0145-09db-a1f9-13c438df5883", "9f1ae54c-d21f-e9df-c557-dbcd0816d167", "57752622-88f6-3302-aa25-b1f1c926820e", "278d61ce-ebe1-57c7-be60-553658791291", "34d93a7b-1a53-bb44-2b0e-8af97750873b", "f99ace4b-604b-d84f-5e71-b843211fc267", "7dd8379d-1bf3-63c5-f924-7577d2af3280", "a950fc0d-8d2f-0c17-acf2-b132208f530d", "b35a9476-0a76-44ad-1b54-af2a72619528", "0b5e8bb8-08ae-302d-c899-f19c3d10c104", "4bc7030e-59da-34ff-8413-8529b2544c4c", "0cfddf74-6922-6f0b-2016-eb78d512b594", "40600f91-9bb6-3e01-ad56-0e5d024b7e73", "2d03c242-a963-7931-95ae-3ec04b8549d0", "9a6a7fcf-7b47-20f6-e35d-1a3bc7a51aa0", "5dbb5443-4162-c521-0d45-168a29de1437"],
+  },
+  quiz: {
+    id: "a3f6d595-fccc-4387-979f-c053eaca7827",
+    itemIds: ["77d71974-a45c-4805-a9c0-bed547e4da97", "01274249-8ab1-43c1-ba1e-2a00bc643787", "f46c709e-8843-4b61-8fd3-5b8514bf09db", "dd04320f-e44a-4ebd-b480-691b2eaf160d", "d58f7e65-a4a5-48cd-a5ff-22a9125af415", "dd49a803-7b0d-4ce1-82e0-933404086cb6", "89a0f761-efe7-4906-b374-8057937b19b6", "30b31267-0525-46f5-b638-db57d336cb9d", "3f05c7ae-f0d7-4def-891a-2b379eac8bea", "831fce6a-50be-4e50-b547-701999ccc419", "321a54d0-85b4-4d6b-9b59-6b9fcd53c35c", "d0d1fafe-091a-45f9-98ab-a711b5a22f76", "207b131b-1ff6-487c-a8c3-ebc982c759f1", "c282f41a-3b05-4d18-ab03-7f441c5ddfa2", "464f25a2-592f-42db-a6f7-2ebf99beec3b", "19b717ab-2618-40dc-a273-56c972e6363d", "76eb3239-8391-4e9e-a445-f3eb96ff7b8c", "1023d85e-a0be-4c9b-92f2-2cd368f09e45", "a6b4caa7-6875-4408-98af-01bf5a4c317d", "8a2857f9-24a8-44e1-a5aa-05bc326d761c", "4c4c7282-0dac-4a4e-bb1d-2c37d455a1a8", "b3230a83-4505-40b8-bcc9-06439b60f79d", "1d736596-ac7a-40a4-9012-1fc8c853848d", "bbcd78ca-7c93-4e53-8268-4096e632aa55", "43e53cb0-c203-4a97-9b9f-fbdae0c9cf8f"],
+  },
 } as const;
 
-export const STARTER_WORLD_ITEM_IDS: Record<keyof typeof STARTER_COLLECTION_IDS, readonly string[]> = {
+export const STARTER_WORLD_ITEM_IDS: Record<StarterWorld, readonly string[]> = {
   flags: [
     "c58f2bcc-c956-586b-99c8-f2ce40c48e14",
     "d039f82e-8338-53bd-b39f-92a9210034c2",
@@ -135,7 +148,7 @@ export const FIXED_GUIDE_QUESTION_IDS: Record<string, readonly string[]> = {
   "item-detail": [STARTER_WORLD_ITEM_IDS.places[0]],
   "item-rating-five-stars": [STARTER_WORLD_ITEM_IDS.places[1]],
   "item-comment-added": [STARTER_WORLD_ITEM_IDS.places[2]],
-  "collection-detail": STARTER_WORLD_ITEM_IDS.animals,
-  "collection-detail-flashcards": STARTER_WORLD_ITEM_IDS.time,
-  "collection-detail-quiz": STARTER_WORLD_ITEM_IDS.body,
+  "collection-detail": GUIDE_COLLECTIONS.detail.itemIds,
+  "collection-detail-flashcards": GUIDE_COLLECTIONS.flashcards.itemIds,
+  "collection-detail-quiz": GUIDE_COLLECTIONS.quiz.itemIds,
 };

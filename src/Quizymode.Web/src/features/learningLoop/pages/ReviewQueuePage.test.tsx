@@ -53,7 +53,7 @@ describe("ReviewQueuePage", () => {
 
     expect(await screen.findByText("Nothing to review right now.")).toBeInTheDocument();
     expect(screen.getByText(/3 questions are scheduled. The next one is due/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Play the daily quiz" })).toHaveAttribute("href", "/daily");
+    expect(screen.getByRole("link", { name: "Play a 5-question quiz" })).toHaveAttribute("href", "/start");
   });
 
   it("shows results without a Share result button", async () => {
@@ -203,7 +203,7 @@ describe("ReviewQueuePage", () => {
       expect(await screen.findByRole("heading", { name: "The boss escaped with 2 HP" })).toBeInTheDocument();
       expect(await screen.findByText("2 still due.")).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Boss fight" })).toBeNull();
-      expect(screen.getAllByRole("link", { name: "Play the daily quiz" })[0]).toHaveAttribute("href", "/daily");
+      expect(screen.getAllByRole("link", { name: "Play a 5-question quiz" })[0]).toHaveAttribute("href", "/start");
     });
 
     it("says no boss is scheduled when nothing is due and nothing is coming", async () => {

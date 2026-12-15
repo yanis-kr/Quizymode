@@ -47,17 +47,17 @@ describe("SEO", () => {
   it("appends the site suffix once, even when the title already carries it", async () => {
     const { unmount } = render(
       <HelmetProvider>
-        <SEO title="Daily quiz | Quizymode" />
+        <SEO title="Quick quiz | Quizymode" />
       </HelmetProvider>
     );
-    await waitFor(() => expect(document.title).toBe("Daily quiz | Quizymode"));
+    await waitFor(() => expect(document.title).toBe("Quick quiz | Quizymode"));
     unmount();
 
     render(
       <HelmetProvider>
-        <SEO title="Daily quiz" />
+        <SEO title="Quick quiz" />
       </HelmetProvider>
     );
-    await waitFor(() => expect(document.title).toBe("Daily quiz | Quizymode"));
+    await waitFor(() => expect(document.title).toBe("Quick quiz | Quizymode"));
   });
 });

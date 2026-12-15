@@ -30,7 +30,7 @@ interface AnswerFeedbackCardProps {
 }
 
 /**
- * The single answer-feedback card shared by /start, /daily, /review and /quiz choice answers (#648): the verdict, what the
+ * The single answer-feedback card shared by /start, /review and /quiz choice answers (#648): the verdict, what the
  * learner picked on a miss (with the reason it is wrong), the correct answer, one fact under "Did you know?" (or the given factLabel, such as "Why") and the
  * explanation picture. Rendered inside the quiz's one polite live region. The real Next button is focused one frame later
  * so Enter advances exactly once (the study hotkeys ignore events from a focused button).

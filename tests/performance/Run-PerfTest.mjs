@@ -123,6 +123,7 @@ export async function main(argv, env = process.env) {
 
   let runtime = {};
   if (config.auth.mode === "devtest") {
+    log("setup overwrites the five starter-quiz slot assignments and is not undone: use a throwaway database only");
     try {
       runtime = await provisionLocalFixtures(config, manifest, { userHeader: authHeader, adminHeader: devTestHeader(config.auth.setupAdminId, true) });
     } catch (e) { log(redact(e.message, secrets)); return 3; }

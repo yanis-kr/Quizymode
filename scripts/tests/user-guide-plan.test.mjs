@@ -224,3 +224,26 @@ test("#949 Markdown without a report and Pages with fixture captures use neutral
     }
   }
 });
+
+test("AC 7.1.9 guide plan and capture use none of the eight retired Starter collection ids (#1120)", () => {
+  const dir = path.join(projectRoot, "data", "seed-source", "collections", "public");
+  const ids = fs.readdirSync(dir)
+    .filter((name) => name.startsWith("starter-") && name.endsWith(".json"))
+    .map((name) => JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")).collectionId);
+  assert.equal(ids.length, 8);
+  const roots = [path.join(projectRoot, "playwright", "screenshots"), path.join(projectRoot, "scripts")];
+  const files = [];
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) { if (entry.name !== "node_modules") walk(full); }
+      else if (/user-guide|screenshots/.test(full) && /\.(ts|js|mjs)$/.test(entry.name) && entry.name !== "user-guide-plan.test.mjs") files.push(full);
+    }
+  };
+  roots.forEach(walk);
+  assert.ok(files.length > 0);
+  for (const file of files) {
+    const text = fs.readFileSync(file, "utf8");
+    for (const id of ids) assert.ok(!text.includes(id), `${path.basename(file)} still references ${id}`);
+  }
+});

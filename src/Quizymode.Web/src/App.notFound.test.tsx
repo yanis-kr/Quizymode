@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Link, MemoryRouter } from "react-router-dom";
+import { Link, MemoryRouter, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import type { ComponentType, ReactNode } from "react";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
@@ -60,8 +60,6 @@ vi.mock("./features/collections/pages/CollectionsPage", () => ({ default: () => 
 vi.mock("./features/collections/pages/CollectionDetailPage", () => ({ default: () => <Stub /> }));
 vi.mock("./features/items/pages/ItemCommentsPage", () => ({ default: () => <Stub /> }));
 vi.mock("./features/featured/pages/FeaturedPage", () => ({ default: () => <Stub /> }));
-vi.mock("./features/learningLoop/pages/DailyQuizPage", () => ({ default: () => <Stub /> }));
-vi.mock("./features/learningLoop/pages/DailyArchivePage", () => ({ default: () => <Stub /> }));
 vi.mock("./features/starter/StarterQuizPage", () => ({ default: () => <Stub /> }));
 
 /** Every route path in App.tsx except the catch-all, with parameters filled in and optional ones also left out. */
@@ -87,6 +85,10 @@ function renderApp(initialEntry: string, extra?: ReactNode) {
       </QueryClientProvider>
     </HelmetProvider>,
   );
+}
+
+function LocationProbe() {
+  return <output data-testid="pathname">{useLocation().pathname}</output>;
 }
 
 const robots = () =>
@@ -137,6 +139,19 @@ describe("not-found page (#894)", () => {
     await waitFor(() => expect(document.title).toBe("Page not found | Quizymode"));
     await userEvent.click(screen.getByRole("link", { name: "second unknown" }));
     await waitFor(() => expect(document.title).toBe("Page not found | Quizymode"));
+  });
+
+  it.each(["/daily", "/daily/archive", "/daily/archive/2026-12-01"])("AC 3.13.18 (#1113) %s opens /start", async (path) => {
+    renderApp(path, <LocationProbe />);
+    expect(await screen.findByTestId("stub")).toBeInTheDocument();
+    expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/start$/);
+  });
+
+  it("AC 3.13.20 (#1113) /admin/daily-quiz is retired and shows the not-found page", async () => {
+    state.signedIn = true;
+    renderApp("/admin/daily-quiz");
+    expect(await screen.findByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
+    expect(appSource).not.toContain("/admin/daily-quiz");
   });
 
   it("AC 3.37.3 covers a meaningful set of routes", () => {

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PERF_ADMIN_ID, PERF_USER_ID } from "./config.mjs";
+import { encodeHistory } from "../k6/catalog.js";
 import { request } from "./http.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -101,7 +102,60 @@ export async function provisionLocalFixtures(config, manifest, { userHeader, adm
   if (!user) throw new Error("fixture setup failed: perf user not found");
   const flagged = await call(adminHeader, "PUT", `/admin/users/${user.id}/internal`, { body: { isInternal: true } });
   if (flagged.status !== 200) fail("flag internal", flagged);
-  return { privateCollectionId: mine.id, perfUserInternal: true };
+  const dailyQuestions = await provisionDailyPool(config, call, adminHeader);
+  return { privateCollectionId: mine.id, perfUserInternal: true, dailyQuestions };
+}
+
+export const DAILY_SLOTS = 5;
+export const DAILY_PER_SLOT = 200;
+const SYLLABLES = ["ba", "ke", "lo", "mi", "nu", "pa", "re", "si", "to", "vu", "za", "dy", "fo", "gri", "hel", "jun", "kor", "wex"];
+
+/** Deterministic, distinct pseudo-words per run, so each question is unique and passes the fuzzy duplicate check. */
+export function dailyQuestionText(runId, index) {
+  let h = 2166136261;
+  for (const ch of `${runId}:${index}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const words = [];
+  for (let w = 0; w < 9; w++) {
+    let word = "";
+    for (let k = 0; k < 3; k++) { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; word += SYLLABLES[(h >>> 8) % SYLLABLES.length]; }
+    words.push(word);
+  }
+  return `Which of ${words.join(" ")} is number ${index}?`;
+}
+
+/**
+ * Local-only: about 1,000 public items in five collections, assigned to the five starter slots (admin), so GET /daily-questions
+ * has a real pool. Returns the two history lists (1,067 characters each: 200 suffixes of pool ids) and each slot's item ids.
+ */
+async function provisionDailyPool(config, call, adminHeader) {
+  const fail = (step, res) => { throw new Error(`fixture setup failed at ${step} (HTTP ${res.status})`); };
+  const slotItemIds = [];
+  for (let slot = 1; slot <= DAILY_SLOTS; slot++) {
+    // A correct answer never repeats within one quiz (AC 18.1.3), so every item has its own.
+    const items = Array.from({ length: DAILY_PER_SLOT }, (_, i) => ({
+      question: dailyQuestionText(config.runId, slot * 1000 + i), correctAnswer: `Answer ${slot * 1000 + i}`,
+      incorrectAnswers: [`Wrong ${slot * 1000 + i}a`, `Wrong ${slot * 1000 + i}b`, `Wrong ${slot * 1000 + i}c`], explanation: "k6 daily pool fixture",
+    }));
+    const made = await call(adminHeader, "POST", "/items/bulk", { body: { isPrivate: false, category: "geography", keyword1: "capitals", keyword2: "europe", keywords: [], items }, timeoutMs: 300000 });
+    if (made.status !== 200) fail(`create pool items ${slot}`, made);
+    const ids = JSON.parse(made.text).createdItemIds ?? [];
+    if (ids.length !== DAILY_PER_SLOT) throw new Error(`fixture setup failed: pool items ${slot} created ${ids.length} of ${DAILY_PER_SLOT}`);
+    const created = await call(adminHeader, "POST", "/collections", { body: { name: `perf-daily-${slot}-${config.runId}`.slice(0, 100), description: "k6 daily pool fixture", isPublic: false, isDiscoverable: false } });
+    if (created.status !== 201) fail(`create pool collection ${slot}`, created);
+    const collectionId = JSON.parse(created.text).id;
+    const added = await call(adminHeader, "POST", `/collections/${collectionId}/items/bulk`, { body: { itemIds: ids } });
+    if (added.status !== 200) fail(`add pool items ${slot}`, added);
+    const assigned = await call(adminHeader, "PUT", `/admin/starter-quiz/slots/${slot}`, { body: { collectionId } });
+    if (assigned.status !== 200) fail(`assign slot ${slot}`, assigned);
+    slotItemIds.push(ids);
+  }
+  // 40 seen and 40 answered from each slot, so both lists are full (200 ids) and reach every slot.
+  const pick = (from) => slotItemIds.flatMap((ids) => ids.slice(from, from + 40));
+  const seen = encodeHistory(pick(0));
+  const answered = encodeHistory(pick(40));
+  const probe = await call("", "GET", "/daily-questions", { query: { seen, answered }, headers: {} });
+  if (probe.status !== 200 || (JSON.parse(probe.text).items ?? []).length !== DAILY_SLOTS) fail("daily pool probe", probe);
+  return { seen, answered, slotItemIds };
 }
 
 export const devTestHeader = (userId, admin = false) => `DevTest ${userId}${admin ? " admin" : ""}`;

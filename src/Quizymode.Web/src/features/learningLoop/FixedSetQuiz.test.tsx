@@ -40,7 +40,7 @@ function renderQuiz(count = 2, overrides: Record<string, unknown> = {}) {
       <FixedSetQuiz
         items={Array.from({ length: count }, (_, i) => ({ ...makeItem(`i${i + 1}`), ...overrides }))}
         identityKey="anon"
-        analytics={{ contextType: "daily" }}
+        analytics={{ contextType: "review" }}
         browsePath="/"
         browseLabel="Back"
       />

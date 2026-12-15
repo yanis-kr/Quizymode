@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 interface StreakBadgeProps {
   streak: number;
-  /** Whether today's (UTC) daily quiz is already counted. When false the flame is dimmed and the explanation asks to play. */
+  /** Whether today's (UTC) 5-question quiz is already counted. When false the flame is dimmed and the explanation asks to play. */
   playedToday: boolean;
   /** "icon" shows the flame and the number (header); "full" adds the unit, "1 day" / "N days". */
   variant?: "icon" | "full";

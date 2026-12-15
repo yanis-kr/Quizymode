@@ -38,8 +38,8 @@ describe("describeDay", () => {
     expect(describeDay({ date: "2026-10-21", sessions: 0, hasDaily: false })).toBe("0 sessions on Oct 21");
   });
 
-  it("mentions a completed daily quiz", () => {
-    expect(describeDay({ date: "2026-10-21", sessions: 2, hasDaily: true })).toBe("2 sessions on Oct 21, daily quiz completed");
+  it("mentions a completed 5-question quiz", () => {
+    expect(describeDay({ date: "2026-10-21", sessions: 2, hasDaily: true })).toBe("2 sessions on Oct 21, 5-question quiz completed");
   });
 });
 

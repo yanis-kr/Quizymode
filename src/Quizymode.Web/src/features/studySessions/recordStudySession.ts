@@ -42,7 +42,7 @@ export async function recordAuthenticatedCompletion(
   return saveStudySession(request, delaysMs);
 }
 
-/** Saves any prepared run (for example a daily quiz with no browsable source). Same retries; never throws. */
+/** Saves any prepared run (for example a starter quiz with no browsable source). Same retries; never throws. */
 export async function saveStudySession(
   request: RecordStudySessionRequest,
   delaysMs: number[] = RETRY_DELAYS_MS,

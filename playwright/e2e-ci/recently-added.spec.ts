@@ -43,7 +43,7 @@ test("AC 3.0.66 on a phone, with a chosen topic, sees the labelled lane without 
   await expect(page).toHaveURL(/\/categories\/geography\/country-maps/);
 });
 
-test("AC 3.0.6a on the full Home, Recently Added comes after the plan cards and before Categories", async ({ page }) => {
+test("AC 3.0.6a on the full Home, Recently Added comes after Featured topics and before Categories, and the empty Today lane is omitted", async ({ page }) => {
   await page.route("**/*", async (route: Route) => {
     const pathname = new URL(route.request().url()).pathname;
     const json = (body: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
@@ -60,7 +60,8 @@ test("AC 3.0.6a on the full Home, Recently Added comes after the plan cards and 
   const categories = page.locator("section").filter({ has: page.getByText("Categories", { exact: true }) }).last();
   await expect(recent).toBeVisible();
   const top = async (locator: typeof recent) => (await locator.boundingBox())!.y;
-  expect(await top(featured)).toBeLessThan(await top(today));
-  expect(await top(today)).toBeLessThan(await top(recent));
+  // A guest with no streak, plan or mistakes has no Today lane (#1113), so no empty heading is rendered.
+  await expect(today).toHaveCount(0);
+  expect(await top(featured)).toBeLessThan(await top(recent));
   expect(await top(recent)).toBeLessThan(await top(categories));
 });

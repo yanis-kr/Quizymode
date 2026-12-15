@@ -16,7 +16,6 @@ vi.mock("@/api/users", () => ({
 }));
 vi.mock("@/api/learningLoop", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/learningLoop")>()),
-  dailyQuizApi: { get: vi.fn() },
 }));
 vi.mock("@/api/starter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/starter")>()),

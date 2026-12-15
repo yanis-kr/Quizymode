@@ -1,3 +1,4 @@
+import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -13,7 +14,6 @@ vi.mock("@/api/recentlyAdded", () => ({ recentlyAddedApi: { get: vi.fn() } }));
 vi.mock("@/api/featured", () => ({ featuredApi: { get: vi.fn() } }));
 vi.mock("@/api/learningLoop", () => ({
   interestsApi: { popularCategories: vi.fn().mockResolvedValue([]), get: vi.fn(), replace: vi.fn() },
-  dailyQuizApi: { get: vi.fn() },
   reviewQueueApi: { getSummary: vi.fn() },
 }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ isAuthenticated: false }) }));
@@ -161,6 +161,8 @@ describe("HomePage Featured topics grid (#1117)", () => {
         { type: "collection", createdAt: "2026-01-01T00:00:00Z", itemCount: 3, categorySlug: null, navKeyword1: null, navKeyword2: null, collectionId: "c1", name: "Alpha", description: null },
       ],
     });
+    // Today only shows when it has a card (#1113): one saved mistake gives it a Review mistakes card.
+    addLocalReviewItems(["00000000-0000-4000-8000-000000000001"]);
     renderPage();
 
     const hero = screen.getByRole("heading", { level: 1 });

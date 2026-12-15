@@ -745,8 +745,8 @@ internal sealed class SeedSyncAdminService(
 
         collection.Name = change.Collection.Name;
         collection.Description = change.Collection.Description;
-        collection.IsPublic = true;
-        collection.IsDiscoverable = true;
+        collection.IsPublic = change.Collection.IsPublic;
+        collection.IsDiscoverable = change.Collection.IsPublic;
         collection.IsRepoManaged = true;
         collection.UpdatedAt = change.ExistingCollection is null ? null : utcNow;
 
@@ -1014,7 +1014,8 @@ internal sealed class SeedSyncAdminService(
             (collection.CollectionIds ?? []).Distinct().ToList(),
             (collection.KeywordPaths ?? [])
                 .Select(path => new CollectionSeedLinks.KeywordPathName(path.Category.Trim(), path.Keyword1.Trim(), path.Keyword2?.Trim()))
-                .ToList());
+                .ToList(),
+            collection.IsPublic ?? true);
     }
 
     private static List<string> NormalizeKeywords(
@@ -1172,6 +1173,12 @@ internal sealed class SeedSyncAdminService(
             changed.Add("description");
         }
 
+        if (existingCollection.IsPublic != incoming.IsPublic
+            || existingCollection.IsDiscoverable != incoming.IsPublic)
+        {
+            changed.Add("isPublic");
+        }
+
         List<Guid> existingItemIds = db.CollectionItems
             .Where(link => link.CollectionId == existingCollection.Id)
             .OrderBy(link => link.ItemId)
@@ -1288,7 +1295,8 @@ internal sealed class SeedSyncAdminService(
         string? Description,
         List<Guid> ItemIds,
         List<Guid> CollectionIds,
-        List<CollectionSeedLinks.KeywordPathName> KeywordPaths);
+        List<CollectionSeedLinks.KeywordPathName> KeywordPaths,
+        bool IsPublic);
 
     private sealed record ResolvedNavigationPath(
         Category Category,
