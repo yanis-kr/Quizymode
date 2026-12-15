@@ -1,5 +1,5 @@
 /**
- * AC2 (#1113): the web app has no link or path to the retired Daily quiz. `/daily` only appears as a redirect route in
+ * AC 3.13.19 (#1113): the web app has no link or path to the retired Daily quiz. `/daily` only appears as a redirect route in
  * App.tsx; every other source file must not name it, nor call the retired daily-quiz or admin daily-quiz API routes.
  */
 import fs from "node:fs";
@@ -28,7 +28,7 @@ describe("the Daily quiz is retired (#1113)", () => {
     expect(files.length).toBeGreaterThan(100);
   });
 
-  it("AC2 no source file links to /daily (App.tsx keeps the redirect routes)", () => {
+  it("AC 3.13.19 no source file links to /daily (App.tsx keeps the redirect routes)", () => {
     const offenders = files
       .filter(({ rel }) => !ALLOWED.has(rel))
       .filter(({ file }) => DAILY_PATH.test(fs.readFileSync(file, "utf8")))
@@ -36,14 +36,14 @@ describe("the Daily quiz is retired (#1113)", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("AC2 App.tsx only mentions /daily as redirects to /start", () => {
+  it("AC 3.13.19 App.tsx only mentions /daily as redirects to /start", () => {
     const app = fs.readFileSync(path.join(SRC, "App.tsx"), "utf8");
     const routes = app.split("\n").filter((line) => DAILY_PATH.test(line));
     expect(routes.length).toBeGreaterThan(0);
     for (const line of routes) expect(line).toContain('<Navigate to="/start" replace />');
   });
 
-  it("AC7 the web app calls no daily-quiz or admin daily-quiz API route", () => {
+  it("AC 3.13.20 the web app calls no daily-quiz or admin daily-quiz API route", () => {
     const offenders = files.filter(({ file }) => RETIRED_API.test(fs.readFileSync(file, "utf8"))).map(({ rel }) => rel);
     expect(offenders).toEqual([]);
   });

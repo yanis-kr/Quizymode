@@ -141,13 +141,13 @@ describe("not-found page (#894)", () => {
     await waitFor(() => expect(document.title).toBe("Page not found | Quizymode"));
   });
 
-  it.each(["/daily", "/daily/archive", "/daily/archive/2026-12-01"])("AC1 (#1113) %s opens /start", async (path) => {
+  it.each(["/daily", "/daily/archive", "/daily/archive/2026-12-01"])("AC 3.13.18 (#1113) %s opens /start", async (path) => {
     renderApp(path, <LocationProbe />);
     expect(await screen.findByTestId("stub")).toBeInTheDocument();
     expect(screen.getByTestId("pathname")).toHaveTextContent(/^\/start$/);
   });
 
-  it("AC7 (#1113) /admin/daily-quiz is retired and shows the not-found page", async () => {
+  it("AC 3.13.20 (#1113) /admin/daily-quiz is retired and shows the not-found page", async () => {
     state.signedIn = true;
     renderApp("/admin/daily-quiz");
     expect(await screen.findByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();

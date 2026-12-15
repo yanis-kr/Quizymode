@@ -86,7 +86,7 @@ Exit codes: the k6 exit code when k6 fails (99 threshold, 108 script abort), 2 r
    warm-up, then record baselines (see BASELINES.md).
 
 The launcher creates `perf-user`'s private fixture collection and flags `perf-user` internal through the DevTest admin identity
-`perf-setup-admin`, outside the measured workload. The same setup builds the daily pool: about 1,000 public items in five admin-owned private collections assigned to the five starter slots (`PUT admin/starter-quiz/slots/{slot}`), so `daily_questions` has a real pool; the measured workload only reads (`GET /daily-questions`). Against production the entry uses 40 + 40 manifest item ids instead (read-only, inside the unchanged request ceiling). DevTest exists only in a Development host with
+`perf-setup-admin`, outside the measured workload. The same setup builds the daily pool (it overwrites the five starter-quiz slot assignments and does not restore them, so run it only against a throwaway database, and the launcher prints a warning): about 1,000 public items in five admin-owned private collections assigned to the five starter slots (`PUT admin/starter-quiz/slots/{slot}`), so `daily_questions` has a real pool; the measured workload only reads (`GET /daily-questions`). Against production the entry uses 40 + 40 manifest item ids instead (read-only, inside the unchanged request ceiling). DevTest exists only in a Development host with
 `Authentication:DevTest:Enabled=true`.
 
 ## GitHub Actions

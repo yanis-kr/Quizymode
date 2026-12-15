@@ -102,7 +102,7 @@ describe("useStreak (#1111)", () => {
     expect(result.current).toEqual({ streak: 2, playedToday: false, source: "server" });
   });
 
-  it("AC8 (#1113) past Daily completions in the guest ledger still count towards the streak after the Daily quiz was retired", () => {
+  it("AC 3.13.22 (#1113) past Daily completions in the guest ledger still count towards the streak after the Daily quiz was retired", () => {
     // Written by the retired /daily page under the unchanged `quizymode.daily.v1` key (no reset, no migration).
     window.localStorage.setItem(
       "quizymode.daily.v1",
@@ -119,7 +119,7 @@ describe("useStreak (#1111)", () => {
     expect(result.current).toEqual({ streak: 3, playedToday: false, source: "ledger" });
   });
 
-  it("AC8 (#1113) a /start completion today extends a streak built from past Daily completions", () => {
+  it("AC 3.13.22 (#1113) a /start completion today extends a streak built from past Daily completions", () => {
     window.localStorage.setItem(
       "quizymode.daily.v1",
       JSON.stringify({ version: 1, completions: [{ date: dayOffset(-1), correct: 4, total: 5 }, { date: dayOffset(-2), correct: 5, total: 5 }] }),
@@ -129,7 +129,7 @@ describe("useStreak (#1111)", () => {
     expect(result.current).toEqual({ streak: 3, playedToday: true, source: "ledger" });
   });
 
-  it("AC8 (#1113) server rows written by the retired Daily quiz still count: the account streak is used as returned", async () => {
+  it("AC 3.13.22 (#1113) server rows written by the retired Daily quiz still count: the account streak is used as returned", async () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "u1" };
     vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 6, completedToday: false });
     const { result } = renderHook(() => useStreak(), { wrapper });

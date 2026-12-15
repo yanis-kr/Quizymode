@@ -1,6 +1,8 @@
 // Starter-world collections and questions used by the user-guide capture (#563).
 // Generated from data/seed-source/collections/public/starter-<world>.json and the starter items in data/seed-source/items.
 // Each capture scenario picks its question by ID from here, never by button position.
+// GUIDE_COLLECTIONS (below) holds the three public collections the collection walkthroughs open; their items are
+// reserved by id only, so the duplicate-stem guard does not compare their stems with the starter questions.
 
 /** The eight starter-world names. Their public "Starter:" collections are retired (#1120); only their questions remain. */
 export type StarterWorld = "flags" | "genai" | "space" | "animals" | "food" | "time" | "body" | "places";

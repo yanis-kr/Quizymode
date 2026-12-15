@@ -18,7 +18,7 @@ const HABITS: { label: string; text: string }[] = [
   { label: "Share", text: "Post your quiz result without spoiling the answers for anyone." },
 ];
 
-/** Keep it going: the habit tools (#883), (#883). */
+/** Keep it going: the habit tools (#883). */
 export const AboutHabit = () => (
   <AboutSection id="about-habit" title="Small habits, no guilt trips.">
     <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-slate-600">
