@@ -14,7 +14,7 @@ import {
 } from "@/features/guestHistory/guestHistoryStorage";
 import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
 import StarterQuizPage from "./StarterQuizPage";
-import { readStarterSeen } from "./starterSeen";
+import { readStarterHistory, STARTER_HISTORY_STORAGE_KEY } from "./starterHistory";
 import { STARTER_RUN_STORAGE_KEY as STORAGE_KEY } from "./starterRunStorage";
 import { guid, starterItems } from "./starterTestUtils";
 
@@ -107,15 +107,59 @@ describe("StarterQuizPage", () => {
     await screen.findByRole("heading", { name: "Quiz complete" });
 
     expect(getQuestions).toHaveBeenCalledTimes(1);
-    expect([...readStarterSeen()].sort()).toEqual([1, 2, 3, 4, 5].map(guid));
+    expect(readStarterHistory().seen.map((entry) => entry.id).sort()).toEqual([1, 2, 3, 4, 5].map(guid));
   });
 
-  it("sends the seen ids with the request", async () => {
-    window.localStorage.setItem("quizymode.starter.v1", JSON.stringify({ version: 1, seen: [guid(7), guid(8)] }));
+  it("AC 18.3.1 sends the seen and answered ids with the request", async () => {
+    const at = Date.now();
+    window.localStorage.setItem(
+      STARTER_HISTORY_STORAGE_KEY,
+      JSON.stringify({ version: 2, seen: [{ id: guid(7), at }, { id: guid(8), at }], answered: [{ id: guid(8), at }] }),
+    );
     renderPage();
     await screen.findByText("Question 1 of 5");
 
-    expect(getQuestions).toHaveBeenCalledWith({ seen: [guid(7), guid(8)] });
+    expect(getQuestions).toHaveBeenCalledWith({ seen: [guid(7), guid(8)], answered: [guid(8)] });
+  });
+
+  it("AC 3.0.29 a first run migrates the v1 seen list into the request", async () => {
+    window.localStorage.setItem("quizymode.starter.v1", JSON.stringify({ version: 1, seen: [guid(7)] }));
+    renderPage();
+    await screen.findByText("Question 1 of 5");
+
+    expect(getQuestions).toHaveBeenCalledWith({ seen: [guid(7)], answered: [] });
+  });
+
+  it("AC 3.0.29 records answers as they are given, so an abandoned run still counts", async () => {
+    renderPage();
+    await answer(true);
+    fireEvent.click(await screen.findByRole("button", { name: "Next" }));
+    await answer(false);
+
+    const history = readStarterHistory();
+    expect(history.seen.map((entry) => entry.id)).toEqual([guid(1), guid(2)]);
+    expect(history.answered.map((entry) => entry.id)).toEqual([guid(1)]);
+  });
+
+  it("AC 18.3.1 shows the repeat notice only when all five were already in the history", async () => {
+    const at = Date.now();
+    const entries = [1, 2, 3, 4].map((n) => ({ id: guid(n), at }));
+    window.localStorage.setItem(
+      STARTER_HISTORY_STORAGE_KEY,
+      JSON.stringify({ version: 2, seen: entries, answered: [] }),
+    );
+    const partial = renderPage();
+    await screen.findByText("Question 1 of 5");
+    expect(screen.queryByTestId("starter-repeat-notice")).not.toBeInTheDocument();
+    partial.unmount();
+
+    window.sessionStorage.clear();
+    window.localStorage.setItem(
+      STARTER_HISTORY_STORAGE_KEY,
+      JSON.stringify({ version: 2, seen: entries.slice(0, 3), answered: [{ id: guid(4), at }, { id: guid(5), at }] }),
+    );
+    renderPage();
+    expect(await screen.findByTestId("starter-repeat-notice")).toBeInTheDocument();
   });
 
   it("offers Retry and Browse topics when the request fails, and Retry asks again", async () => {
@@ -246,11 +290,11 @@ describe("StarterQuizPage", () => {
     renderPage();
     await screen.findByText("Question 1 of 5");
 
-    expect(readStarterSeen()).toHaveLength(1);
+    expect(readStarterHistory().seen).toHaveLength(1);
     await answer(true);
     fireEvent.click(await screen.findByRole("button", { name: "Next" }));
     await screen.findByText("Question 2 of 5");
-    expect(readStarterSeen()).toHaveLength(2);
+    expect(readStarterHistory().seen).toHaveLength(2);
   });
 
   it("AC 18.3.3 finishes with a one-line score, three explore cards, and records a source-less guest run", async () => {
@@ -350,7 +394,12 @@ describe("StarterQuizPage", () => {
     await screen.findByRole("heading", { name: "Quiz complete" });
 
     expect(recordAuthenticatedCompletion).toHaveBeenCalledWith(
-      expect.objectContaining({ correct: 5, total: 5, scope: { kind: "collection", collectionId: "starter" } }),
+      expect.objectContaining({
+        correct: 5,
+        total: 5,
+        scope: { kind: "collection", collectionId: "starter" },
+        correctItemIds: [1, 2, 3, 4, 5].map(guid),
+      }),
     );
     expect(readGuestHistory()).toHaveLength(0);
   });

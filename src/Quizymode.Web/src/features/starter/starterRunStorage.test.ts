@@ -17,7 +17,7 @@ describe("starterRunStorage", () => {
 
   it("round-trips the nonce and the five questions in order", () => {
     writeStoredStarterRun({ nonce: "n-1", items: ITEMS });
-    expect(readStoredStarterRun()).toEqual({ nonce: "n-1", items: ITEMS });
+    expect(readStoredStarterRun()).toEqual({ nonce: "n-1", items: ITEMS, repeat: false });
   });
 
   it("clears the saved run", () => {

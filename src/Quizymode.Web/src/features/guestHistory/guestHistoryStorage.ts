@@ -1,4 +1,5 @@
 import type { QuizCompletionSnapshot, StudySessionMode } from "@/features/items/quiz/quizRun";
+import { clearStarterHistory } from "@/features/starter/starterHistory";
 import { categoryNameToSlug } from "@/utils/categorySlug";
 import { NAV_KEYWORD_MAX_LEN, NAV_KEYWORD_PATTERN } from "@/utils/navigationKeywordRules";
 
@@ -332,7 +333,7 @@ export function recordGuestCompletion(
   return merged;
 }
 
-/** Removes only the guest history document. Returns false when the stored copy could not be removed. */
+/** Removes the guest history document and the starter history (`quizymode.starter.v2`). Returns false when the stored copy could not be removed. */
 export function clearGuestHistory(): boolean {
   unsavedSummaries = [];
   let cleared = true;
@@ -344,6 +345,8 @@ export function clearGuestHistory(): boolean {
       cleared = false;
     }
   }
+  // The starter question history (#1110, AC 3.0.17) goes with it; it is the only other document removed.
+  if (!clearStarterHistory()) cleared = false;
   notifyChanged();
   return cleared;
 }
