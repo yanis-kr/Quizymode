@@ -47,6 +47,7 @@ public sealed class StarterQuizHttpTests : DatabaseTestFixture, IAsyncLifetime
                 services.AddSingleton<ILoggerProvider>(_logs);
                 services.AddSingleton(TimeProvider.System);
                 services.AddSingleton<ITextModerationService>(FakeTextModeration.Instance);
+                services.AddScoped<IValidator<GetDailyQuestions.Request>, GetDailyQuestions.Validator>();
                 services.AddScoped<IValidator<UpdateCollection.Request>, UpdateCollection.Validator>();
                 services.AddScoped<IValidator<AddFeaturedItem.Request>, AddFeaturedItem.Validator>();
                 services.AddScoped<IValidator<Plans.UpsertRequest>, Plans.UpsertValidator>();
@@ -56,6 +57,7 @@ public sealed class StarterQuizHttpTests : DatabaseTestFixture, IAsyncLifetime
             app =>
             {
                 new GetStarterQuestions.Endpoint().MapEndpoint(app);
+                new GetDailyQuestions.Endpoint().MapEndpoint(app);
                 new AdminStarterQuiz.Endpoint().MapEndpoint(app);
                 new UpdateCollection.Endpoint().MapEndpoint(app);
                 new DeleteCollection.Endpoint().MapEndpoint(app);
@@ -246,6 +248,138 @@ public sealed class StarterQuizHttpTests : DatabaseTestFixture, IAsyncLifetime
 
             Ids(Json(body).GetProperty("items"))[0].Should().Be(fresh.Id.ToString());
         }
+    }
+
+    private static string Encoded(params Guid[] ids) => DailyQuestionHistory.Encode(ids);
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("?seen=&answered=")]
+    [InlineData("?seen=AAAAAA")]
+    [InlineData("?answered=AAAAAA")]
+    [InlineData("?seen=AAAAAA&answered=_____w")]
+    public async Task DailyQuestions_ReturnFiveQuestionsInSlotOrder_ForAnyCombinationOfHistories(string query)
+    {
+        (List<Collection> collections, List<Item> items) = await SeedSlotsAsync();
+
+        (HttpStatusCode status, string body, string? cacheControl) =
+            await SendAsync(HttpMethod.Get, "/daily-questions" + query);
+
+        status.Should().Be(HttpStatusCode.OK, body);
+        cacheControl.Should().Be("no-store");
+        Ids(Json(body).GetProperty("items")).Should().Equal(items.Select(i => i.Id.ToString()));
+        foreach (Collection collection in collections)
+        {
+            body.Should().NotContain(collection.Id.ToString());
+        }
+
+        body.Should().NotContain("Secret slot");
+    }
+
+    [Fact]
+    public async Task DailyQuestions_OverlappingListsAndAnInvalidToken_StillReturnFiveAsAnonymous()
+    {
+        (_, List<Item> items) = await SeedSlotsAsync();
+        string both = Encoded(items[0].Id, items[1].Id);
+
+        (HttpStatusCode status, string body, _) = await SendAsync(
+            HttpMethod.Get, $"/daily-questions?seen={both}&answered={both}", "not-a-token");
+
+        status.Should().Be(HttpStatusCode.OK, body);
+        Ids(Json(body).GetProperty("items")).Should().HaveCount(5);
+    }
+
+    [Fact]
+    public async Task DailyQuestions_PreferFreshQuestions_ThenSeenThenAnswered()
+    {
+        (List<Collection> collections, List<Item> items) = await SeedSlotsAsync();
+        Item fresh = NewItem("Fresh");
+        Item seenOnly = NewItem("Seen only");
+        DbContext.Items.AddRange(fresh, seenOnly);
+        foreach (Item item in new[] { fresh, seenOnly })
+        {
+            DbContext.CollectionItems.Add(new CollectionItem { Id = Guid.NewGuid(), CollectionId = collections[0].Id, ItemId = item.Id });
+        }
+
+        await DbContext.SaveChangesAsync();
+
+        for (int run = 0; run < 6; run++)
+        {
+            // slot 1 holds items[0] (answered), seenOnly (seen) and fresh.
+            (_, string all, _) = await SendAsync(HttpMethod.Get,
+                $"/daily-questions?seen={Encoded(seenOnly.Id)}&answered={Encoded(items[0].Id)}");
+            Ids(Json(all).GetProperty("items"))[0].Should().Be(fresh.Id.ToString());
+
+            (_, string noFresh, _) = await SendAsync(HttpMethod.Get,
+                $"/daily-questions?seen={Encoded(seenOnly.Id, fresh.Id)}&answered={Encoded(items[0].Id)}");
+            Ids(Json(noFresh).GetProperty("items"))[0].Should().Be(seenOnly.Id.ToString());
+
+            (_, string onlyAnswered, _) = await SendAsync(HttpMethod.Get,
+                $"/daily-questions?answered={Encoded(seenOnly.Id, fresh.Id, items[0].Id)}");
+            Ids(Json(onlyAnswered).GetProperty("items"))[0].Should().Be(seenOnly.Id.ToString(), "answered oldest first");
+        }
+    }
+
+    [Fact]
+    public async Task DailyQuestions_AcceptTheLongestList_AndRejectALongerOne()
+    {
+        await SeedSlotsAsync();
+        string longest = new('A', DailyQuestionHistory.MaxChars);
+
+        (await SendAsync(HttpMethod.Get, $"/daily-questions?seen={longest}&answered={longest}")).Status
+            .Should().Be(HttpStatusCode.OK);
+        (await SendAsync(HttpMethod.Get, $"/daily-questions?seen={longest}A")).Status
+            .Should().Be(HttpStatusCode.BadRequest);
+        (await SendAsync(HttpMethod.Get, $"/daily-questions?answered={longest}A")).Status
+            .Should().Be(HttpStatusCode.BadRequest);
+    }
+
+    [Theory]
+    [InlineData("AAAAAA==")]
+    [InlineData("AAAA%20AA")]
+    [InlineData("AA%2BAAA")]
+    [InlineData("AA%2FAAA")]
+    [InlineData("AAAAAAAA")]
+    [InlineData("A")]
+    public async Task DailyQuestions_TreatAMalformedValueAsEmpty(string value)
+    {
+        await SeedSlotsAsync();
+
+        (await SendAsync(HttpMethod.Get, $"/daily-questions?seen={value}&answered={value}")).Status
+            .Should().Be(HttpStatusCode.OK);
+    }
+
+    [Fact]
+    public async Task DailyQuestions_UnavailableSlot_Returns503()
+    {
+        await SeedSlotsAsync(3);
+
+        (HttpStatusCode status, string body, string? cacheControl) = await SendAsync(HttpMethod.Get, "/daily-questions");
+
+        status.Should().Be(HttpStatusCode.ServiceUnavailable);
+        cacheControl.Should().Be("no-store");
+        Json(body).GetProperty("title").GetString().Should().Be("Starter.SlotUnavailable");
+    }
+
+    /// <summary>AC6 (#1109): the old route keeps its comma-separated GUID history and logs one event without values.</summary>
+    [Fact]
+    public async Task StarterQuestions_With100CommaSeparatedGuids_BehavesAsBefore_AndLogsOneEventWithoutValues()
+    {
+        (_, List<Item> items) = await SeedSlotsAsync();
+        List<Guid> seen = Enumerable.Range(0, 99).Select(_ => Guid.NewGuid()).Append(items[0].Id).ToList();
+        int before = _logs.Entries.Count(e => e.Level == LogLevel.Information && e.Category.Contains("GetStarterQuestions"));
+
+        (HttpStatusCode status, string body, _) =
+            await SendAsync(HttpMethod.Get, $"/starter/questions?seen={string.Join(',', seen)}");
+
+        status.Should().Be(HttpStatusCode.OK, body);
+        Ids(Json(body).GetProperty("items")).Should().HaveCount(5);
+        List<string> events = _logs.Entries
+            .Where(e => e.Level == LogLevel.Information && e.Category.Contains("GetStarterQuestions"))
+            .Select(e => e.Message)
+            .ToList();
+        events.Should().HaveCount(before + 1);
+        events.Should().OnlyContain(message => !message.Contains(items[0].Id.ToString()));
     }
 
     [Fact]

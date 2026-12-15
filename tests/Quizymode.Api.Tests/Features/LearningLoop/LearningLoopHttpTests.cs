@@ -5,6 +5,7 @@ using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Quizymode.Api.Data;
 using Quizymode.Api.Features.Personalization;
 using Quizymode.Api.Shared.Models;
@@ -20,6 +21,7 @@ namespace Quizymode.Api.Tests.Features.LearningLoop;
 public sealed class LearningLoopHttpTests : DatabaseTestFixture, IAsyncLifetime
 {
     private static readonly string[] AdminGroups = ["Admins"];
+    private readonly CapturingLoggerProvider _logs = new();
     private JwtHttpTestHost _host = null!;
 
     public async Task InitializeAsync()
@@ -29,6 +31,7 @@ public sealed class LearningLoopHttpTests : DatabaseTestFixture, IAsyncLifetime
             services =>
             {
                 services.AddMemoryCache();
+                services.AddSingleton<ILoggerProvider>(_logs);
                 services.AddScoped<IValidator<Daily.CompleteRequest>, Daily.CompleteValidator>();
                 services.AddScoped<IValidator<Personalization.UpdateInterestsRequest>, Personalization.UpdateValidator>();
             },
@@ -85,6 +88,29 @@ public sealed class LearningLoopHttpTests : DatabaseTestFixture, IAsyncLifetime
         (await SendAsync(HttpMethod.Get, "/admin/daily-quiz", admin)).Should().Be(HttpStatusCode.OK);
         (await SendAsync(HttpMethod.Get, "/admin/daily-quiz?date=1999-01-01", admin)).Should().Be(HttpStatusCode.BadRequest);
         (await SendAsync(HttpMethod.Post, $"/admin/daily-quiz/{today}/items/{Guid.NewGuid()}/exclude", admin)).Should().Be(HttpStatusCode.NotFound);
+    }
+
+    /// <summary>AC10 (#1109): each daily-quiz route writes one Information event that carries no request value.</summary>
+    [Fact]
+    public async Task EachDailyQuizRoute_WritesOneInformationEvent_WithoutRequestValues()
+    {
+        string admin = _host.CreateToken("admin", "admin@example.com", AdminGroups);
+        string today = DateTime.UtcNow.ToString("yyyy-MM-dd");
+        const string secret = "2020-01-01";
+        string[] routes = ["daily-quiz", "daily-quiz/archive", "daily-quiz/completions", "admin/daily-quiz", "admin/daily-quiz/exclude"];
+
+        await SendAsync(HttpMethod.Get, $"/daily-quiz?date={secret}", null);
+        await SendAsync(HttpMethod.Get, "/daily-quiz/archive", null);
+        await SendAsync(HttpMethod.Post, "/daily-quiz/completions", admin, new { date = today, correct = 1, total = 5 });
+        await SendAsync(HttpMethod.Get, $"/admin/daily-quiz?date={secret}", admin);
+        await SendAsync(HttpMethod.Post, $"/admin/daily-quiz/{today}/items/{Guid.NewGuid()}/exclude", admin);
+
+        List<string> events = _logs.Entries
+            .Where(e => e.Level == LogLevel.Information && e.Message.StartsWith("Daily quiz route used", StringComparison.Ordinal))
+            .Select(e => e.Message)
+            .ToList();
+        events.Should().Equal(routes.Select(route => $"Daily quiz route used: {route}"));
+        events.Should().OnlyContain(message => !message.Contains(secret) && !message.Contains(today));
     }
 
     private async Task<(HttpStatusCode Status, string Body)> SendWithBodyAsync(HttpMethod method, string url, string? token)

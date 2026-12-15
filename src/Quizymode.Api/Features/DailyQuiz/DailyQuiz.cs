@@ -154,8 +154,10 @@ public static class DailyQuiz
         private static async Task<IResult> ArchiveHandler(
             ApplicationDbContext db,
             IUserContext userContext,
+            ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "daily-quiz/archive");
             return Results.Ok(await ListArchiveAsync(db, userContext, DateTime.UtcNow, cancellationToken));
         }
 
@@ -166,6 +168,7 @@ public static class DailyQuiz
             CancellationToken cancellationToken,
             string? date = null)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "daily-quiz");
             if (date is not null)
             {
                 Result<DailyQuizResponse> archived = await GetArchiveDayAsync(date, db, userContext, DateTime.UtcNow, cancellationToken);
@@ -180,8 +183,10 @@ public static class DailyQuiz
             IValidator<CompleteRequest> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "daily-quiz/completions");
             if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
             {
                 return CustomResults.Unauthorized();
@@ -205,6 +210,7 @@ public static class DailyQuiz
             ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "admin/daily-quiz");
             Result<AdminDayResponse> result = await AdminGetAsync(date, db, DateTime.UtcNow, cancellationToken, loggerFactory.CreateLogger(LoggerCategory));
             return result.Match(Results.Ok, _ => CustomResults.Problem(result));
         }
@@ -217,6 +223,7 @@ public static class DailyQuiz
             ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "admin/daily-quiz/exclude");
             Result<AdminDayResponse> result = await ExcludeAsync(date, itemId, db, userContext.UserId ?? "admin", DateTime.UtcNow, cancellationToken, loggerFactory.CreateLogger(LoggerCategory));
             return result.Match(Results.Ok, _ => CustomResults.Problem(result));
         }
@@ -898,6 +905,13 @@ public static class DailyQuiz
 
     private static CompletionDto ToDto(DailyQuizCompletion c) =>
         new(c.Correct, c.Total, DateTime.SpecifyKind(c.CompletedAt, DateTimeKind.Utc), c.Skipped);
+
+    /// <summary>
+    /// #1109: one Information event per call to a daily-quiz route, the usage evidence the #1114 removal gate reads.
+    /// The route is a fixed name; no request value is logged.
+    /// </summary>
+    internal static void LogRouteUsed(ILogger logger, string route) =>
+        logger.LogInformation("Daily quiz route used: {Route}", route);
 
     public sealed class FeatureRegistration : IFeatureRegistration
     {
