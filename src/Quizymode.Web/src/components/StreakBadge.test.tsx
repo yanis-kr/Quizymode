@@ -50,4 +50,17 @@ describe("StreakBadge (#1108)", () => {
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
+
+  it("closes the explanation on a pointerdown outside, not inside (AC 1108.3)", () => {
+    render(<StreakBadge streak={4} playedToday />);
+    const button = screen.getByRole("button", { name: "4-day streak" });
+    fireEvent.click(button);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    fireEvent.pointerDown(button);
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
 });

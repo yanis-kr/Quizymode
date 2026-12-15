@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 interface StreakBadgeProps {
   streak: number;
@@ -54,6 +54,16 @@ export function StreakBadge({
 }: StreakBadgeProps) {
   const [open, setOpen] = useState(false);
   const tooltipId = useId();
+  const wrapperRef = useRef<HTMLSpanElement>(null);
+  // A tapped button may not take focus (iOS Safari), so a tap elsewhere closes the explanation.
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, [open]);
   if (streak < 1) return null;
 
   const dimmed = !playedToday;
@@ -84,6 +94,7 @@ export function StreakBadge({
 
   return (
     <span
+      ref={wrapperRef}
       className={`relative inline-flex ${className}`}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
