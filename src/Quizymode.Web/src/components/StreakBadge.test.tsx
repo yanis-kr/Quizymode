@@ -40,4 +40,14 @@ describe("StreakBadge (#1108)", () => {
     fireEvent.click(screen.getByRole("button"));
     expect(screen.getByRole("tooltip")).toHaveTextContent("Play today to keep your 3-day streak");
   });
+
+  it("keeps the explanation open after a real click and closes it on Escape (AC 1108.3)", async () => {
+    const user = userEvent.setup();
+    render(<StreakBadge streak={3} playedToday />);
+    await user.click(screen.getByRole("button"));
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "true");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
 });
