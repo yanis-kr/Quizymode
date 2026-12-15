@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { starterApi } from "@/api/starter";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocalVersion } from "@/features/interests/useInterests";
-import { computeStreak, readDailyCompletions, utcToday } from "./localLearningState";
+import { computeStreak, hasPendingDailyCompletion, readDailyCompletions, utcToday } from "./localLearningState";
 import { DAILY_STREAK_QUERY_KEY } from "./dailyQuizQueryKey";
 
 export interface StreakState {
@@ -16,7 +16,7 @@ export interface StreakState {
 /**
  * The one current quiz streak (#1111): the header, the /start results and /progress all read it.
  * Guests: the browser-local ledger. Signed in: the account streak, and today counts when either the account or the
- * ledger says so (a save that is still retrying or failed must not hide today on this browser). When
+ * account's own unsaved completion on this browser says so (a save that is still retrying or failed must not hide today on this browser). When
  * GET /daily-questions/streak answers 404 or fails, the ledger stands in without an error.
  */
 export function useStreak(): StreakState {
@@ -38,9 +38,11 @@ export function useStreak(): StreakState {
   if (query.isLoading) return { streak: 0, playedToday: false, source: "loading" };
   const server = query.data;
   if (!server) return ledger;
+  // The ledger is shared by every account on this browser, so only this account's unsaved completion counts.
+  const pendingToday = hasPendingDailyCompletion(userId, today);
   return {
-    streak: server.streak + (ledgerToday && !server.completedToday ? 1 : 0),
-    playedToday: server.completedToday || ledgerToday,
+    streak: server.streak + (pendingToday && !server.completedToday ? 1 : 0),
+    playedToday: server.completedToday || pendingToday,
     source: "server",
   };
 }

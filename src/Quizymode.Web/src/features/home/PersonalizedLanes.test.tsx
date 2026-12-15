@@ -14,7 +14,7 @@ import { addLocalDays } from "@/features/studyPlans/studyPlanSteps";
 import type { FeaturedSetDto } from "@/api/featured";
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { PersonalizedLanes } from "./PersonalizedLanes";
-import { readLocalInterests, recordLocalDailyCompletion, utcToday, writeLocalInterests } from "@/features/learningLoop/localLearningState";
+import { addPendingDailyCompletion, readLocalInterests, recordLocalDailyCompletion, utcToday, writeLocalInterests } from "@/features/learningLoop/localLearningState";
 import { renderWithProviders } from "@/features/learningLoop/learningLoopTestUtils";
 import { TopicEditorProvider } from "@/features/interests/TopicEditorProvider";
 
@@ -115,6 +115,22 @@ describe("PersonalizedLanes", () => {
     expect(card).toHaveTextContent(/Done for today\. Next quiz in (\d+ h( \d+ min)?|\d+ min|less than a minute)\./);
     expect(card).not.toHaveTextContent(/UTC|midnight/i);
     expect(card.querySelector("[aria-live]")).toBeNull();
+  });
+
+  it("signed in: another account's completion on this browser does not mark the Daily card Done", async () => {
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    addPendingDailyCompletion("accountA", utcToday());
+    auth.value = { isAuthenticated: true, isLoading: false, userId: "accountB" };
+    vi.mocked(interestsApi.get).mockResolvedValue([]);
+    vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
+    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 0, completedToday: false });
+    vi.mocked(studySessionsApi.list).mockResolvedValue([]);
+    renderLanes([]);
+
+    const card = await screen.findByRole("link", { name: /Daily quiz/ });
+    await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalled());
+    expect(card).not.toHaveTextContent("Done for today");
   });
 
   it("done state without a streak shows the Done chip", async () => {

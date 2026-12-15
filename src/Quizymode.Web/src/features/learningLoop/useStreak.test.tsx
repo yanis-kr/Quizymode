@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { starterApi } from "@/api/starter";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
-import { recordLocalDailyCompletion, utcToday } from "./localLearningState";
+import { addPendingDailyCompletion, recordLocalDailyCompletion, utcToday } from "./localLearningState";
 import { useStreak } from "./useStreak";
 
 const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: false, userId: null as string | null } }));
@@ -49,9 +49,10 @@ describe("useStreak (#1111)", () => {
     expect(result.current).toEqual({ streak: 4, playedToday: true, source: "server" });
   });
 
-  it("AC9 today counts when only the ledger says so, adding the day to the account streak", async () => {
+  it("AC9 today counts when this account's unsaved completion says so, adding the day to the account streak", async () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "u1" };
     recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    addPendingDailyCompletion("u1", utcToday());
     vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 2, completedToday: false });
     const { result } = renderHook(() => useStreak(), { wrapper });
     await waitFor(() => expect(result.current.source).toBe("server"));
@@ -65,5 +66,39 @@ describe("useStreak (#1111)", () => {
     const { result } = renderHook(() => useStreak(), { wrapper });
     await waitFor(() => expect(result.current.source).toBe("ledger"));
     expect(result.current).toEqual({ streak: 1, playedToday: true, source: "ledger" });
+  });
+
+  it("another account's pending completion on the same browser does not count for this account", async () => {
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    addPendingDailyCompletion("accountA", utcToday());
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 2, completedToday: false });
+
+    auth.value = { isAuthenticated: true, isLoading: false, userId: "accountB" };
+    const b = renderHook(() => useStreak(), { wrapper });
+    await waitFor(() => expect(b.result.current.source).toBe("server"));
+    expect(b.result.current).toEqual({ streak: 2, playedToday: false, source: "server" });
+
+    auth.value = { isAuthenticated: true, isLoading: false, userId: "accountA" };
+    const a = renderHook(() => useStreak(), { wrapper });
+    await waitFor(() => expect(a.result.current.source).toBe("server"));
+    expect(a.result.current).toEqual({ streak: 3, playedToday: true, source: "server" });
+  });
+
+  it("a shared ledger with today but no marker does not count for a signed-in account", async () => {
+    auth.value = { isAuthenticated: true, isLoading: false, userId: "u1" };
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 2, completedToday: false });
+    const { result } = renderHook(() => useStreak(), { wrapper });
+    await waitFor(() => expect(result.current.source).toBe("server"));
+    expect(result.current).toEqual({ streak: 2, playedToday: false, source: "server" });
+  });
+
+  it("a marker for an earlier date does not count", async () => {
+    auth.value = { isAuthenticated: true, isLoading: false, userId: "u1" };
+    addPendingDailyCompletion("u1", dayOffset(-1));
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 2, completedToday: false });
+    const { result } = renderHook(() => useStreak(), { wrapper });
+    await waitFor(() => expect(result.current.source).toBe("server"));
+    expect(result.current).toEqual({ streak: 2, playedToday: false, source: "server" });
   });
 });

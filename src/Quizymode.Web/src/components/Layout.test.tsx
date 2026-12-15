@@ -7,7 +7,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { USER_GUIDE_URL } from "@/utils/userGuideLink";
 import { starterApi } from "@/api/starter";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
-import { recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
+import { addPendingDailyCompletion, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import Layout from "./Layout";
 
 const authState = vi.hoisted(() => ({ isAuthenticated: false }));
@@ -15,6 +15,7 @@ const authState = vi.hoisted(() => ({ isAuthenticated: false }));
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: () => ({
     isAuthenticated: authState.isAuthenticated,
+    userId: authState.isAuthenticated ? "user-1" : null,
     logout: vi.fn(),
     username: null,
     email: null,
@@ -104,9 +105,10 @@ describe("Layout", () => {
     expect(screen.getByTestId("streak-chip")).toHaveAttribute("href", "/progress");
   });
 
-  it("counts today for a signed-in user when the ledger says so even if the account does not (AC9, #1111)", async () => {
+  it("counts today for a signed-in user when this account's unsaved completion says so even if the account does not (AC9, #1111)", async () => {
     authState.isAuthenticated = true;
     recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    addPendingDailyCompletion("user-1", utcToday());
     vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 2, completedToday: false });
     renderLayout(["/collections"]);
     expect(await screen.findByTestId("streak-chip")).toHaveAccessibleName("3-day streak");

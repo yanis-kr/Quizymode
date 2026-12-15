@@ -13,7 +13,7 @@ import { buildGlobalShare } from "@/features/items/quiz/resultShare";
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { FixedSetQuiz } from "@/features/learningLoop/FixedSetQuiz";
 import { DAILY_QUIZ_QUERY_KEY, DAILY_STREAK_QUERY_KEY } from "@/features/learningLoop/dailyQuizQueryKey";
-import { recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
+import { addPendingDailyCompletion, clearPendingDailyCompletion, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import { saveStarterCompletion } from "./saveStarterCompletion";
 import { StarterStreakStatus } from "./StarterStreakStatus";
 import { historyIdSet, markStarterSeen, readStarterHistory, recordStarterAnswer } from "./starterHistory";
@@ -104,7 +104,12 @@ const StarterQuizPage = () => {
       ...(summary.skipped > 0 ? { skipped: summary.skipped } : {}),
     });
     if (!isAuthenticated) return;
-    void saveStarterCompletion({ date, correct: summary.correct, total: summary.total, skipped: summary.skipped }).then(() => {
+    // The shared ledger cannot tell accounts apart, so this account's unsaved completion is marked too; the marker is
+    // cleared once the save succeeds, and a failed save keeps it so today still shows for this account.
+    const markerUserId = userId;
+    addPendingDailyCompletion(markerUserId, date);
+    void saveStarterCompletion({ date, correct: summary.correct, total: summary.total, skipped: summary.skipped }).then((saved) => {
+      if (saved) clearPendingDailyCompletion(markerUserId, date);
       void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
       void queryClient.invalidateQueries({ queryKey: DAILY_QUIZ_QUERY_KEY });
     });

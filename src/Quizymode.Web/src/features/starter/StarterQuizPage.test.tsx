@@ -14,7 +14,7 @@ import {
 } from "@/features/guestHistory/guestHistoryStorage";
 import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
 import { SHOWN_MILESTONES_STORAGE_KEY } from "@/features/learningLoop/streakMilestones";
-import { readDailyCompletions, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
+import { hasPendingDailyCompletion, readDailyCompletions, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import StarterQuizPage from "./StarterQuizPage";
 import { readStarterHistory, STARTER_HISTORY_STORAGE_KEY } from "./starterHistory";
 import { STARTER_RUN_STORAGE_KEY as STORAGE_KEY } from "./starterRunStorage";
@@ -542,6 +542,33 @@ describe("StarterQuizPage", () => {
         expect(starterApi.complete).toHaveBeenCalledWith({ date: utcToday(), correct: 5, total: 5, skipped: 0 }),
       );
       expect(readDailyCompletions().map((entry) => entry.date)).toEqual([utcToday()]);
+    });
+
+    it("a signed-in completion marks the day for this account, and a successful save clears the marker", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.complete).toHaveBeenCalled());
+      await waitFor(() => expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(false));
+      expect(readDailyCompletions().map((entry) => entry.date)).toEqual([utcToday()]);
+    });
+
+    it("a failed save keeps the account's marker so today still shows", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      vi.mocked(starterApi.complete).mockRejectedValue({ response: { status: 404 } });
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.complete).toHaveBeenCalledTimes(1));
+      expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(true);
+      expect(hasPendingDailyCompletion("user-2", utcToday())).toBe(false);
+    });
+
+    it("a guest completion writes no account marker", async () => {
+      renderPage();
+      await finishRun();
+      expect(window.localStorage.getItem("quizymode.daily.pending.v1")).toBeNull();
     });
 
     it("AC5 a failed save retries, and today still shows on this browser", async () => {

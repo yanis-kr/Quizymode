@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { studySessionsApi } from "@/api/studySessions";
 import { starterApi } from "@/api/starter";
-import { recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
+import { addPendingDailyCompletion, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import { renderWithProviders } from "@/features/learningLoop/learningLoopTestUtils";
 import { resetSignupPromptForTests } from "@/features/auth/utils/signupPrompt";
@@ -117,6 +117,7 @@ describe("ProgressPage signed in", () => {
     vi.mocked(studySessionsApi.getActivity).mockResolvedValue(activity({ currentStreak: 3, longestStreak: 3 }));
     vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 3, completedToday: false });
     recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    addPendingDailyCompletion("user-1", utcToday());
 
     renderWithProviders(<ProgressPage />);
 
