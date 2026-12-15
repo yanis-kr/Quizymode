@@ -651,6 +651,30 @@ describe("StarterQuizPage", () => {
       expect(screen.queryByRole("button", { name: "2-day streak" })).not.toBeInTheDocument();
     });
 
+    it("AC18.3.15 a failed post-save streak refetch keeps the marker, the 3-day badge and the milestone", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      vi.mocked(starterApi.getStreak)
+        .mockResolvedValueOnce({ streak: 2, completedToday: false })
+        .mockRejectedValueOnce(new Error("network"));
+      let saved: (value: { created: boolean; streak: number }) => void = () => undefined;
+      vi.mocked(starterApi.complete).mockImplementationOnce(() => new Promise((resolve) => { saved = resolve; }));
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(1));
+      await act(async () => {
+        saved({ created: true, streak: 3 });
+      });
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(2));
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(true);
+      expect(screen.getByText(/3-day streak milestone/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "3-day streak" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "2-day streak" })).not.toBeInTheDocument();
+    });
+
     it("AC12 a 404 from the account route leaves the guest-style ledger streak on screen without an error", async () => {
       auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
       vi.mocked(starterApi.complete).mockRejectedValue({ response: { status: 404 } });

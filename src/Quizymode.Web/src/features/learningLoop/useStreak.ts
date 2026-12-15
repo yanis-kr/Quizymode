@@ -1,8 +1,9 @@
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { starterApi } from "@/api/starter";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLocalVersion } from "@/features/interests/useInterests";
-import { computeStreak, hasPendingDailyCompletion, readDailyCompletions, utcToday } from "./localLearningState";
+import { computeStreak, clearPendingDailyCompletion, hasPendingDailyCompletion, readDailyCompletions, utcToday } from "./localLearningState";
 import { DAILY_STREAK_QUERY_KEY } from "./dailyQuizQueryKey";
 
 export interface StreakState {
@@ -31,6 +32,11 @@ export function useStreak(): StreakState {
     staleTime: 60 * 1000,
   });
   const today = utcToday();
+  const serverCountsToday = signedIn && query.data?.completedToday === true;
+  useEffect(() => {
+    // Once the account itself counts today the unsaved marker has nothing left to add.
+    if (serverCountsToday) clearPendingDailyCompletion(userId, today);
+  }, [serverCountsToday, userId, today]);
   const dates = readDailyCompletions().map((entry) => entry.date);
   const ledgerToday = dates.includes(today);
   const ledger: StreakState = { streak: computeStreak(dates, today), playedToday: ledgerToday, source: "ledger" };

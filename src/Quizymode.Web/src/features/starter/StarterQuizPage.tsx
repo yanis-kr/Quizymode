@@ -116,9 +116,12 @@ const StarterQuizPage = () => {
       }
       // Today stays counted by the marker until the refetched server answer includes it, so the badge and the
       // milestone celebration never fall back to the previous streak in between.
-      try {
-        await queryClient.refetchQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
-      } finally {
+      const streakKey = [...DAILY_STREAK_QUERY_KEY, markerUserId ?? "unknown"];
+      await queryClient.refetchQueries({ queryKey: streakKey, type: "active" });
+      // refetchQueries swallows errors, so confirm the cached answer is the refetched one and counts today. A failed
+      // refetch keeps the marker (it adds nothing once the server counts today). No cached query: the next mount fetches fresh.
+      const state = queryClient.getQueryState<{ completedToday?: boolean }>(streakKey);
+      if (!state || (state.status === "success" && state.data?.completedToday === true)) {
         clearPendingDailyCompletion(markerUserId, date);
       }
     });

@@ -32,6 +32,7 @@ import { GUEST_IDENTITY_KEY, purgeLearnRunsExcept } from "@/features/items/learn
 import { purgeSignedInResumeEntries } from "@/features/items/quiz/resumeStorage";
 import { authApi } from "@/api/auth";
 import { queryClient } from "@/api/queryClient";
+import { DAILY_STREAK_QUERY_KEY } from "@/features/learningLoop/dailyQuizQueryKey";
 import { SEARCH_QUERY_ROOT } from "@/features/search/searchParams";
 import { TAXONOMY_QUERY_ROOT, TOPIC_SUGGEST_QUERY_ROOT } from "@/features/topics/topicQueryKeys";
 import type { AuthIntent } from "@/features/auth/utils/authIntent";
@@ -496,6 +497,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       queryClient.removeQueries({ queryKey: [TOPIC_SUGGEST_QUERY_ROOT] });
       // Account set progress belongs to the signed-in user; drop it so the next user never sees it.
       queryClient.removeQueries({ queryKey: ["set-progress"] });
+      // The account streak answer belongs to the signed-in user.
+      queryClient.removeQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
       await signOut();
       clearAuthState();
     } catch (error) {
