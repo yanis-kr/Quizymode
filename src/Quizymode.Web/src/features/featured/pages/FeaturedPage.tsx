@@ -50,7 +50,7 @@ function SetCard({ item, onNavigate }: { item: FeaturedSetDto; onNavigate: () =>
       </p>
       <div className="flex items-center gap-1.5 text-xs text-slate-500">
         <ClockIcon className="h-3.5 w-3.5" />
-        <span>Updated {formatDate(item.lastModifiedAt)}</span>
+        <span>{`Updated ${formatDate(item.lastModifiedAt)}`}</span>
       </div>
     </button>
   );
@@ -79,7 +79,7 @@ function CollectionCard({ item, onNavigate }: { item: FeaturedCollectionDto; onN
       </p>
       <div className="flex items-center gap-1.5 text-xs text-slate-500">
         <ClockIcon className="h-3.5 w-3.5" />
-        <span>Updated {formatDate(item.lastModifiedAt)}</span>
+        <span>{`Updated ${formatDate(item.lastModifiedAt)}`}</span>
       </div>
     </button>
   );
@@ -193,7 +193,7 @@ const FeaturedPage = () => {
           {isEmpty ? (
             <div className="rounded-[28px] border border-dashed border-on-panel/20 bg-panel-raised/30 py-16 text-center">
               <p className="text-slate-400">
-                No featured {TAB_LABELS[activeTab].toLowerCase()} yet. Check back soon.
+                {`No featured ${TAB_LABELS[activeTab].toLowerCase()} yet. Check back soon.`}
               </p>
             </div>
           ) : (

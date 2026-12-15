@@ -43,7 +43,7 @@ const LandingPagesTable = ({ landingPages }: LandingPagesTableProps) => {
             <tr key={`${landing.area}|${landing.scopeType ?? ""}|${landing.scopeKey ?? ""}`}>
               <td className="max-w-xs break-all py-3 pr-4 text-sm text-slate-900">
                 <div className="font-medium">
-                  {formatArea(landing.area)}
+                  <span>{formatArea(landing.area)}</span>
                   {formatScope(landing.scopeType, landing.scopeKey) && (
                     <span className="ml-1.5 font-normal text-slate-600">
                       {formatScope(landing.scopeType, landing.scopeKey)}
@@ -51,7 +51,7 @@ const LandingPagesTable = ({ landingPages }: LandingPagesTableProps) => {
                   )}
                 </div>
                 <div className="mt-0.5 text-xs text-slate-500">
-                  e.g. {landing.path}
+                  {`e.g. ${landing.path}`}
                 </div>
               </td>
               <td className="py-3 text-right text-sm text-slate-700">
@@ -65,7 +65,7 @@ const LandingPagesTable = ({ landingPages }: LandingPagesTableProps) => {
                       : "text-slate-700"
                   }
                 >
-                  {landing.bounceRatePercent}%
+                  {`${landing.bounceRatePercent}%`}
                 </span>
               </td>
               <td className="py-3 text-right text-sm text-slate-700">

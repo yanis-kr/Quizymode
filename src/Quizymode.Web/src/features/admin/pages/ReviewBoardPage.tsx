@@ -184,7 +184,7 @@ function ReviewBoardItemCard({
             </h3>
             <PronunciationHint text={item.question} speech={item.questionSpeech} />
             <p className="mt-2 text-sm text-gray-500">
-              Answer: {item.correctAnswer}
+              {`Answer: ${item.correctAnswer}`}
             </p>
             <PronunciationHint
               text={item.correctAnswer}
@@ -216,20 +216,19 @@ function ReviewBoardItemCard({
             )}
             <p className="mt-2 text-sm text-gray-500">{item.category}</p>
             {item.groupLabel && (
-              <p className="mt-1 text-sm text-gray-500">Group: {item.groupLabel}</p>
+              <p className="mt-1 text-sm text-gray-500">{`Group: ${item.groupLabel}`}</p>
             )}
             <p className="mt-1 text-sm text-gray-500">
-              Created by: {item.createdBy}
+              {`Created by: ${item.createdBy}`}
             </p>
             {item.factualRisk != null && (
               <p className="mt-1 text-sm text-gray-500">
-                Factual risk: {(item.factualRisk * 100).toFixed(0)}%
+                {`Factual risk: ${(item.factualRisk * 100).toFixed(0)}%`}
               </p>
             )}
             {item.reviewComments && (
               <div className="mt-2 text-sm text-gray-700 whitespace-pre-line">
-                <span className="font-medium">Review comments:</span>{" "}
-                {item.reviewComments}
+                <span className="font-medium">Review comments:</span>{` ${item.reviewComments}`}
               </div>
             )}
           </div>

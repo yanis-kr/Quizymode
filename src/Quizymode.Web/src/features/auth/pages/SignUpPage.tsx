@@ -316,7 +316,7 @@ const SignUpPage = () => {
               Confirm your account
             </h2>
             <p className="mt-2 text-center text-sm text-gray-600 [overflow-wrap:anywhere]">
-              We sent a confirmation code to {email}.
+              {`We sent a confirmation code to ${email}.`}
             </p>
           </div>
           <form className="mt-8 space-y-6" onSubmit={handleConfirm}>

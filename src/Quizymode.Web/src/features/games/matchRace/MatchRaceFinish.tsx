@@ -37,7 +37,7 @@ export function MatchRaceFinish({ elapsedMs, bestMs, isNewBest, ghostLine, hubPa
           New best!
         </p>
       ) : (
-        <p className="mt-2 text-gray-700">Best {formatGameTime(bestMs)}</p>
+        <p className="mt-2 text-gray-700">{`Best ${formatGameTime(bestMs)}`}</p>
       )}
       <p className={`mt-1 text-sm ${ghostLine.tone === "ahead" ? "text-green-800" : "text-gray-700"}`}>{ghostLine.text}</p>
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">

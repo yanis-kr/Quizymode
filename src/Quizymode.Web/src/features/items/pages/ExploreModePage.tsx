@@ -825,7 +825,7 @@ const ExploreModePage = () => {
           }
         }}
       />
-      {collectionSearch && <p className="mt-4 text-sm text-gray-700">Search: {collectionSearch}</p>}
+      {collectionSearch && <p className="mt-4 text-sm text-gray-700">{`Search: ${collectionSearch}`}</p>}
       {collectionId && collectionInfo && (
         <div className="flex flex-wrap items-center justify-between gap-4 mt-4 mb-4">
           <div className="min-w-0">

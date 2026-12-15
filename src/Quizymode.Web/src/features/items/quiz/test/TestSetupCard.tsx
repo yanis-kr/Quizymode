@@ -28,16 +28,16 @@ export function TestSetupCard({ count, availableCount, requestedSize, initialLim
       </h2>
       <p className="mt-1 text-sm text-gray-700">Learn, Test and Review are free.</p>
       <p className="mt-1 text-gray-800">
-        {count} {count === 1 ? "question" : "questions"}
+        {`${count} ${count === 1 ? "question" : "questions"}`}
       </p>
       {availableCount > TEST_MAX_QUESTIONS && (
         <p className="mt-1 text-sm text-gray-600">
-          Your test will use {TEST_MAX_QUESTIONS} of {availableCount}.
+          {`Your test will use ${TEST_MAX_QUESTIONS} of ${availableCount}.`}
         </p>
       )}
       {requestedSize !== null && availableCount < requestedSize && (
         <p className="mt-1 text-sm text-gray-600">
-          Only {availableCount} {availableCount === 1 ? "question" : "questions"} available. Your test will use {count}.
+          {`Only ${availableCount} ${availableCount === 1 ? "question" : "questions"} available. Your test will use ${count}.`}
         </p>
       )}
 

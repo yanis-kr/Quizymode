@@ -112,7 +112,7 @@ function KeywordCombobox({
               onMouseDown={(e) => { e.preventDefault(); handleCreateNew(); }}
               className="px-3 py-1.5 hover:bg-green-50 cursor-pointer text-green-700 border-t border-gray-100"
             >
-              Create &ldquo;{trimmedInput}&rdquo;
+              {`Create “${trimmedInput}”`}
             </li>
           )}
         </ul>
@@ -350,7 +350,7 @@ const AdminKeywordsPage = () => {
           {/* L1 section */}
           <div className="mb-8">
             <h2 className="text-lg font-semibold text-gray-800 mb-3">
-              L1 Navigation Keywords — {selectedCategory}
+              {`L1 Navigation Keywords — ${selectedCategory}`}
             </h2>
 
             {l1Keywords.length === 0 ? (
@@ -480,7 +480,7 @@ const AdminKeywordsPage = () => {
 
               {l2Keywords.length === 0 ? (
                 <p className="text-gray-400 text-sm mb-4">
-                  No L2 keywords under {selectedL1.keywordName} yet.
+                  {`No L2 keywords under ${selectedL1.keywordName} yet.`}
                 </p>
               ) : (
                 <div className="bg-surface shadow rounded-lg overflow-hidden mb-4">
@@ -535,7 +535,7 @@ const AdminKeywordsPage = () => {
 
               <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
                 <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                  Add L2 keyword under {selectedL1.keywordName}
+                  {`Add L2 keyword under ${selectedL1.keywordName}`}
                 </h3>
                 <div className="flex flex-wrap items-end gap-3">
                   <KeywordCombobox

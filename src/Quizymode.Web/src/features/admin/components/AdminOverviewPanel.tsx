@@ -166,7 +166,7 @@ const AdminOverviewPanel = () => {
                 days === option ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
-              {option}d
+              {`${option}d`}
             </button>
           ))}
         </div>
@@ -204,9 +204,7 @@ const AdminOverviewPanel = () => {
 
           {data.excluded && (
             <p className="text-xs text-slate-600" data-testid="overview-excluded">
-              Excluded from these numbers (sessions, same window): maintainer {data.excluded.maintainer}, automated{" "}
-              {data.excluded.automated}, known bots {data.excluded.knownBot}
-              {data.excluded.internalUnsplit > 0 ? `, internal (unsplit) ${data.excluded.internalUnsplit}` : ""}.
+              {`Excluded from these numbers (sessions, same window): maintainer ${data.excluded.maintainer}, automated ${data.excluded.automated}, known bots ${data.excluded.knownBot}${data.excluded.internalUnsplit > 0 ? `, internal (unsplit) ${data.excluded.internalUnsplit}` : ""}.`}
             </p>
           )}
 

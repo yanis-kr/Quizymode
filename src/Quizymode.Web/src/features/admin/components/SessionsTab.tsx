@@ -207,19 +207,14 @@ const SessionsTab = ({
 
       {summary.botsExcluded && summary.botSessions > 0 && (
         <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-          <span className="font-medium">{summary.botSessions}</span> bot session
-          {summary.botSessions === 1 ? " was" : "s were"} excluded from these
-          numbers. Crawlers almost always view a single page, so leaving them in
-          inflates the bounce rate. Toggle{" "}
+          <span className="font-medium">{summary.botSessions}</span>{` bot session${summary.botSessions === 1 ? " was" : "s were"} excluded from these numbers. Crawlers almost always view a single page, so leaving them in inflates the bounce rate. Toggle `}
           <span className="font-medium">Include bots</span> above to compare.
         </div>
       )}
 
       {summary.internalExcluded && summary.internalSessions > 0 && (
         <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-          <span className="font-medium">{summary.internalSessions}</span> internal
-          session{summary.internalSessions === 1 ? " was" : "s were"} excluded:
-          admins, users flagged internal, and browsers marked as internal. Toggle{" "}
+          <span className="font-medium">{summary.internalSessions}</span>{` internal session${summary.internalSessions === 1 ? " was" : "s were"} excluded: admins, users flagged internal, and browsers marked as internal. Toggle `}
           <span className="font-medium">Include internal traffic</span> above to
           compare.
         </div>
@@ -270,7 +265,7 @@ const SessionsTab = ({
                       {stat.sessions}
                     </td>
                     <td className="py-3 text-right text-sm text-slate-700">
-                      {stat.bouncedSessions} ({stat.bounceRatePercent}%)
+                      {`${stat.bouncedSessions} (${stat.bounceRatePercent}%)`}
                     </td>
                     <td className="py-3 text-right text-sm text-slate-700">
                       {stat.engagedSessions}
@@ -475,8 +470,7 @@ const SessionsTab = ({
 
             <div className="flex flex-col gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-sm text-slate-600">
-                Page {data.page} of {Math.max(data.totalPages, 1)} with{" "}
-                {data.totalCount} matching sessions
+                {`Page ${data.page} of ${Math.max(data.totalPages, 1)} with ${data.totalCount} matching sessions`}
               </div>
               <div className="flex gap-2">
                 <button

@@ -34,10 +34,10 @@ export function ImageSlotEditor({ label, value, onChange, onBusy }: Props) {
     } finally { if (request.current === abort) { setBusy(false); onBusy(retryFile.current !== null); } }
   };
   return <fieldset className="min-w-0 max-w-full space-y-2 rounded border border-gray-200 p-3">
-    <legend>{label} (optional)</legend>
+    <legend>{`${label} (optional)`}</legend>
     <p className="text-xs text-gray-600">JPEG, PNG or still WebP, up to 2 MiB. We optimize pictures and remove metadata. Do not include student or personal information. <a href="https://github.com/yanis-kr/Quizymode/blob/main/docs/picture-policy.md" className="underline">Picture policy</a></p>
     <label className="block text-sm"><input type="checkbox" checked={rights} onChange={e => setRights(e.target.checked)} /> I own this picture or have permission to use it.</label>
-    <label htmlFor={`${id}-file`} className="block text-sm">{value?.assetId && !value.remove ? "Replace" : "Add picture"}<span className="sr-only"> ({label.toLowerCase()})</span></label>
+    <label htmlFor={`${id}-file`} className="block text-sm">{value?.assetId && !value.remove ? "Replace" : "Add picture"}<span className="sr-only">{` (${label.toLowerCase()})`}</span></label>
     <input ref={picker} id={`${id}-file`} type="file" accept="image/jpeg,image/png,image/webp" disabled={!rights || busy} onChange={e => {
       const file = e.target.files?.[0]; e.target.value = "";
       if (!file) return;

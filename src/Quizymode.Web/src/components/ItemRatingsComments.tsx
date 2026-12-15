@@ -146,7 +146,7 @@ const ItemRatingsComments = ({
         <div className="flex items-center space-x-1 text-sm text-gray-600">
           <StarIconSolid className="h-4 w-4 text-yellow-400" />
           <span className="font-medium">{averageStars.toFixed(1)}</span>
-          <span className="text-gray-500">({ratingCount})</span>
+          <span className="text-gray-500">{`(${ratingCount})`}</span>
         </div>
       )}
 
@@ -181,7 +181,7 @@ const ItemRatingsComments = ({
         }}
         className="whitespace-nowrap text-sm font-medium text-indigo-ink hover:text-indigo-ink"
       >
-        Comments ({commentsCount})
+        {`Comments (${commentsCount})`}
       </button>
 
       <SaveError

@@ -294,7 +294,7 @@ function TopicRow({
         <span className="min-w-0 break-words text-sm font-medium text-slate-900">{keyword1Name}</span>
         <div className="flex gap-2">
           <button type="button" onClick={() => onAdd(null)} disabled={disabled} className="rounded-md border border-slate-300 px-2 py-1 text-sm">
-            Add {keyword1Name}
+            {`Add ${keyword1Name}`}
           </button>
           <button type="button" onClick={onToggle} aria-expanded={expanded} className="rounded-md px-2 py-1 text-sm text-indigo-700">
             {expanded ? "Hide subtopics" : "Subtopics"}
@@ -307,7 +307,7 @@ function TopicRow({
             <li key={k.id!} className="flex min-w-0 flex-wrap items-center justify-between gap-2">
               <span className="min-w-0 break-words text-sm text-slate-700">{k.name}</span>
               <button type="button" onClick={() => onAdd(k.id!)} disabled={disabled} className="rounded-md border border-slate-300 px-2 py-1 text-sm">
-                Add {k.name}
+                {`Add ${k.name}`}
               </button>
             </li>
           ))}
@@ -354,7 +354,7 @@ function CollectionsPanel({ collectionId, ancestorIds }: { collectionId: string;
     <div>
       {add.isError && (
         <p role="alert" className="mb-2 rounded-md bg-red-50 p-2 text-sm text-red-800">
-          Could not add the collection. {getApiErrorMessage(add.error)}
+          {`Could not add the collection. ${getApiErrorMessage(add.error)}`}
         </p>
       )}
       <ul className="space-y-2">

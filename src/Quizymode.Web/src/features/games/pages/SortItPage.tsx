@@ -306,7 +306,7 @@ const SortItPage = () => {
                   answered ? "cursor-default" : ""
                 } ${RING}`}
               >
-                <span className="sr-only">{index + 1}. </span>
+                <span className="sr-only">{`${index + 1}. `}</span>
                 <span aria-hidden="true" className="mb-1 block text-xs font-normal text-gray-500">
                   {index + 1}
                 </span>

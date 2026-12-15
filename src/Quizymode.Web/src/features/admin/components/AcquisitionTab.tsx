@@ -40,10 +40,10 @@ const ChannelRow = ({ row }: { row: AcquisitionChannelRow }) => {
           </button>
         </td>
         <td className="px-5 py-3 text-sm font-semibold text-slate-900">{row.sessions}</td>
-        <td className="px-5 py-3 text-sm text-slate-700">{row.bounceRatePercent}%</td>
-        <td className="px-5 py-3 text-sm text-slate-700">{row.engagedRatePercent}%</td>
+        <td className="px-5 py-3 text-sm text-slate-700">{`${row.bounceRatePercent}%`}</td>
+        <td className="px-5 py-3 text-sm text-slate-700">{`${row.engagedRatePercent}%`}</td>
         <td className="px-5 py-3 text-sm text-slate-700">{row.convertedCount}</td>
-        <td className="px-5 py-3 text-sm text-slate-700">{row.conversionRatePercent}%</td>
+        <td className="px-5 py-3 text-sm text-slate-700">{`${row.conversionRatePercent}%`}</td>
       </tr>
       {expanded &&
         row.sourceBreakdown.map((source) => (
@@ -57,10 +57,10 @@ const ChannelRow = ({ row }: { row: AcquisitionChannelRow }) => {
               {source.utmCampaign ?? "(no campaign)"}
             </td>
             <td className="px-5 py-2 text-sm text-slate-700">{source.sessions}</td>
-            <td className="px-5 py-2 text-sm text-slate-700">{source.bounceRatePercent}%</td>
-            <td className="px-5 py-2 text-sm text-slate-700">{source.engagedRatePercent}%</td>
+            <td className="px-5 py-2 text-sm text-slate-700">{`${source.bounceRatePercent}%`}</td>
+            <td className="px-5 py-2 text-sm text-slate-700">{`${source.engagedRatePercent}%`}</td>
             <td className="px-5 py-2 text-sm text-slate-700">{source.convertedCount}</td>
-            <td className="px-5 py-2 text-sm text-slate-700">{source.conversionRatePercent}%</td>
+            <td className="px-5 py-2 text-sm text-slate-700">{`${source.conversionRatePercent}%`}</td>
           </tr>
         ))}
     </Fragment>
@@ -138,19 +138,16 @@ const AcquisitionTab = ({ days, includeBots, includeInternal = false }: Acquisit
             <div className="border-b border-slate-200 px-5 py-4">
               <h2 className="text-lg font-semibold text-gray-900">Acquisition by Channel</h2>
               <p className="mt-1 text-sm text-gray-600">
-                {data.totalSessions} sessions, classified by how the first page hit arrived. Expand a
-                channel to see its sources and campaigns.
+                {`${data.totalSessions} sessions, classified by how the first page hit arrived. Expand a channel to see its sources and campaigns.`}
               </p>
               {data.botsExcluded && data.botSessions > 0 && (
                 <p className="mt-2 text-xs text-slate-500">
-                  {data.botSessions} bot session{data.botSessions === 1 ? " was" : "s were"}{" "}
-                  excluded.
+                  {`${data.botSessions} bot session${data.botSessions === 1 ? " was" : "s were"} excluded.`}
                 </p>
               )}
               {data.internalExcluded && data.internalSessions > 0 && (
                 <p className="mt-2 text-xs text-slate-500">
-                  {data.internalSessions} internal session
-                  {data.internalSessions === 1 ? " was" : "s were"} excluded.
+                  {`${data.internalSessions} internal session${data.internalSessions === 1 ? " was" : "s were"} excluded.`}
                 </p>
               )}
             </div>

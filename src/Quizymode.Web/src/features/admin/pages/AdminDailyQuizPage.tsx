@@ -57,8 +57,7 @@ const AdminDailyQuizPage = () => {
       >
         {dates.map((value) => (
           <option key={value} value={value}>
-            {value}
-            {value === today ? " (today)" : ""}
+            {`${value}${value === today ? " (today)" : ""}`}
           </option>
         ))}
       </select>
@@ -87,7 +86,7 @@ const AdminDailyQuizPage = () => {
                     <QuestionImage itemId={item.itemId} image={item.questionImage} size="sm" />
                     <div className="min-w-0">
                       <p className="text-xs font-semibold uppercase text-gray-500">
-                        #{item.position + 1} · {item.category ?? "No category"}
+                        {`#${item.position + 1} · ${item.category ?? "No category"}`}
                       </p>
                       <p className="mt-1 text-sm text-gray-900">{item.question}</p>
                       <Link to={`/items/${item.itemId}`} className="mt-1 inline-block text-xs font-semibold text-indigo-ink hover:underline">

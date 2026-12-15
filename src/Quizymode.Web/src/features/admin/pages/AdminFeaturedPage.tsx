@@ -356,7 +356,7 @@ const AdminFeaturedPage = () => {
                           className="h-4 w-4 rounded border-gray-300 text-amber-500 focus:ring-amber-500"
                         />
                         <span className="flex-1 text-gray-800">{col.name}</span>
-                        <span className="text-xs text-gray-400">{col.itemCount} items</span>
+                        <span className="text-xs text-gray-400">{`${col.itemCount} items`}</span>
                       </label>
                     </li>
                   );
@@ -398,13 +398,13 @@ const AdminFeaturedPage = () => {
         {/* Right: current featured list */}
         <div className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
-            Featured {tab === "set" ? "Sets" : "Collections"}
-            <span className="ml-2 font-normal text-gray-400">({currentItems.length})</span>
+            {`Featured ${tab === "set" ? "Sets" : "Collections"}`}
+            <span className="ml-2 font-normal text-gray-400">{`(${currentItems.length})`}</span>
           </h2>
 
           {currentItems.length === 0 ? (
             <div className="rounded-md border border-dashed border-gray-300 py-10 text-center text-sm text-gray-400">
-              No featured {tab === "set" ? "sets" : "collections"} yet.
+              {`No featured ${tab === "set" ? "sets" : "collections"} yet.`}
             </div>
           ) : (
             <ul className="divide-y divide-gray-100 rounded-md border border-gray-200 bg-surface">

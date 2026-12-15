@@ -4,6 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
+import translationSafeText from './eslint-rules/translation-safe-text.js'
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -27,5 +28,19 @@ export default defineConfig([
     rules: {
       'no-restricted-imports': ['error', { paths: [{ name: 'zod', message: "Import { z } from '@/utils/zodConfig'." }] }],
     },
+  },
+  {
+    // #1091: text that browser translation can freeze or break. Needs types, so it reads the app's tsconfig.
+    files: ['src/**/*.tsx'],
+    ignores: ['src/**/*.test.tsx', 'src/test/**'],
+    languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
+    plugins: { quizymode: { rules: { 'translation-safe-text': translationSafeText } } },
+    rules: { 'quizymode/translation-safe-text': 'error' },
+  },
+  {
+    // Admin pages are read by us, in English: reported, not blocking.
+    files: ['src/features/admin/**/*.tsx'],
+    ignores: ['src/**/*.test.tsx'],
+    rules: { 'quizymode/translation-safe-text': 'warn' },
   },
 ])

@@ -25,7 +25,24 @@ const item = (n: number) => ({
 
 const items = [1, 2, 3, 4, 5].map(item);
 
-async function stubApi(page: Page): Promise<void> {
+// Sort It only plays when the roster has two groups of four distinct answers.
+const groupedItems = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ ...item(n), groupLabel: n <= 4 ? "Alpha" : "Beta" }));
+
+const searchResponse = (query: string) => ({
+  query,
+  groups: {
+    categories: { results: [{ slug: "exams", name: "Exams", description: "Exams", itemCount: 5 }], hasMore: false },
+    subcategories: null,
+    collections: null,
+    items: {
+      results: [{ id: items[0].id, snippet: { text: `Stem about ${query}`, highlights: [] }, categorySlug: "exams", l1: null, l2: null }],
+      hasMore: false,
+    },
+    mine: null,
+  },
+});
+
+async function stubApi(page: Page, roster: unknown[]): Promise<void> {
   await page.route("**/*", async (route: Route) => {
     const pathname = new URL(route.request().url()).pathname;
     // Only API calls are stubbed; source modules under /src/ must load normally.
@@ -39,7 +56,8 @@ async function stubApi(page: Page): Promise<void> {
     if (pathname.endsWith("/api/daily-quiz/archive")) return json({ days: [], signedIn: true });
     if (pathname.endsWith("/api/daily-quiz")) return json({ date: "2026-12-01", items, completion: null, streak: null });
     if (pathname.endsWith("/api/users/settings")) return json({ settings: {} });
-    if (pathname.endsWith("/api/games/roster")) return json({ items, scopes: [] });
+    if (pathname.endsWith("/api/games/roster")) return json({ items: roster, scopes: [] });
+    if (pathname.endsWith("/api/search")) return json(searchResponse(new URL(route.request().url()).searchParams.get("q") ?? ""));
     if (/^\/api\/ratings\/[^/]+\/me$/.test(pathname)) return json(null);
     if (/^\/api\/ratings\/[^/]+$/.test(pathname)) return json({ stats: { count: 0, averageStars: null, itemId: null } });
     return json({ settings: {}, keywords: [], names: [], sets: [], collections: [], items: [], categories: [], comments: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 0 });
@@ -79,10 +97,10 @@ async function installTranslator(page: Page): Promise<void> {
   });
 }
 
-async function open(page: Page, path: string, ready: string): Promise<string[]> {
+async function open(page: Page, path: string, ready: string, roster: unknown[] = items): Promise<string[]> {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await stubApi(page);
+  await stubApi(page, roster);
   await installTranslator(page);
   await page.goto(path);
   await expect(page.getByText(ready).first()).toBeVisible({ timeout: 15_000 });
@@ -209,6 +227,52 @@ for (const profile of ["Desktop Chrome", "Pixel 7"] as const) {
           await shows(page, `Stem number ${n + 1}?`);
         }
         await expectHealthy(page, errors);
+      });
+    }
+
+    // #1091: every main public route is translated as it loads, then used where it has something to update.
+    const routes: { path: string; ready: string; roster?: unknown[]; act?: (page: Page) => Promise<void> }[] = [
+      { path: "/", ready: "Quizymode" },
+      { path: "/categories", ready: "Exams" },
+      {
+        path: "/search?q=Stem",
+        ready: "Stem about Stem",
+        act: async (page) => {
+          await page.getByRole("main").getByPlaceholder(/Search topics/).fill("Other");
+          await page.getByRole("main").getByPlaceholder(/Search topics/).press("Enter");
+          await shows(page, "Stem about Other");
+          await hides(page, "Stem about Stem");
+        },
+      },
+      { path: "/collections", ready: "Your collections, bookmarks" },
+      { path: "/games/exams", ready: "Swipe Blitz" },
+      { path: "/games/swipe-blitz/exams", ready: "Answer?", act: (page) => page.keyboard.press("ArrowRight") },
+      {
+        path: "/games/match-race/exams",
+        ready: "Stem number",
+        act: async (page) => {
+          // A phone shows fewer pairs per board, so take whichever stem is on it.
+          const first = Number(/Stem number (\d)\?/.exec(await screenText(page))?.[1]);
+          await page.getByRole("button", { name: `Stem number ${first}?` }).click();
+          await page.getByRole("button", { name: `Right answer ${first}` }).click();
+        },
+      },
+      { path: "/games/survival/exams", ready: "Stem number", act: (page) => page.getByRole("button", { name: /(Right|Wrong) answer/ }).first().click() },
+      { path: "/games/bucket-drop/exams", ready: "Stem number", act: (page) => page.keyboard.press("1") },
+      { path: "/games/sort-it/exams", ready: "Alpha", roster: groupedItems, act: (page) => page.keyboard.press("1") },
+      { path: "/start", ready: "Stem number 1?", act: (page) => page.getByRole("button", { name: /Right answer 1/ }).click() },
+      { path: "/daily", ready: "Stem number 1?", act: (page) => page.getByRole("button", { name: /Right answer 1/ }).click() },
+    ];
+    for (const route of routes) {
+      test(`AC 19.1.7 @e2e translated ${route.path} stays current and does not crash`, async ({ page }) => {
+        const errors = await open(page, route.path, route.ready, route.roster);
+        await expectHealthy(page, errors);
+        if (route.act) {
+          await route.act(page);
+          // Let timed reveals and refetches finish before reading the result.
+          await page.waitForTimeout(1_500);
+          await expectHealthy(page, errors);
+        }
       });
     }
   });

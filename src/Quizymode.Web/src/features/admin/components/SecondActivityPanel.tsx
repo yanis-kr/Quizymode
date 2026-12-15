@@ -28,10 +28,10 @@ const share = (part: number, whole: number) => (whole === 0 ? "—" : `${Math.ro
 
 const BreakdownCells = ({ breakdown, total }: { breakdown: SecondActivityBreakdown; total: number }) => (
   <>
-    <td className="px-5 py-3 text-sm text-gray-700">{breakdown.sameScope} ({share(breakdown.sameScope, total)})</td>
-    <td className="px-5 py-3 text-sm text-gray-700">{breakdown.otherTopic} ({share(breakdown.otherTopic, total)})</td>
-    <td className="px-5 py-3 text-sm text-gray-700">{breakdown.sameTopicDifferentScope} ({share(breakdown.sameTopicDifferentScope, total)})</td>
-    <td className="px-5 py-3 text-sm text-gray-700">{breakdown.unknown} ({share(breakdown.unknown, total)})</td>
+    <td className="px-5 py-3 text-sm text-gray-700">{`${breakdown.sameScope} (${share(breakdown.sameScope, total)})`}</td>
+    <td className="px-5 py-3 text-sm text-gray-700">{`${breakdown.otherTopic} (${share(breakdown.otherTopic, total)})`}</td>
+    <td className="px-5 py-3 text-sm text-gray-700">{`${breakdown.sameTopicDifferentScope} (${share(breakdown.sameTopicDifferentScope, total)})`}</td>
+    <td className="px-5 py-3 text-sm text-gray-700">{`${breakdown.unknown} (${share(breakdown.unknown, total)})`}</td>
   </>
 );
 
@@ -59,10 +59,7 @@ const SecondActivityPanel = ({ days, includeBots, includeInternal = false }: Sec
       <div className="border-b border-slate-200 px-5 py-4">
         <h2 className="text-lg font-semibold text-gray-900">Second activity</h2>
         <p className="mt-1 text-sm text-gray-600">
-          Of {data.qualifyingSessions} session{data.qualifyingSessions === 1 ? "" : "s"} that finished a first
-          activity, {data.secondStartedSessions} started another{" "}
-          {data.ratesSuppressed ? "" : `(${formatPercent(data.secondStartedPercent)})`}. Median time to the first
-          answer: {formatSeconds(data.medianSecondsToFirstAnswer)}.
+          {`Of ${data.qualifyingSessions} session${data.qualifyingSessions === 1 ? "" : "s"} that finished a first activity, ${data.secondStartedSessions} started another ${data.ratesSuppressed ? "" : `(${formatPercent(data.secondStartedPercent)})`}. Median time to the first answer: ${formatSeconds(data.medianSecondsToFirstAnswer)}.`}
         </p>
         {data.ratesSuppressed && data.note && <p className="mt-2 text-xs text-slate-500">{data.note}</p>}
       </div>

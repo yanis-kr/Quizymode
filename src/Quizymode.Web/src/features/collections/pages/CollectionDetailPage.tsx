@@ -444,8 +444,7 @@ const CollectionDetailPage = () => {
               <span className="text-sm font-medium text-slate-700">Bookmarked by</span>
               {bookmarkedByData && (
                 <span className="text-xs text-slate-500">
-                  {bookmarkedByData.bookmarkedBy.length} user
-                  {bookmarkedByData.bookmarkedBy.length === 1 ? "" : "s"}
+                  {`${bookmarkedByData.bookmarkedBy.length} user${bookmarkedByData.bookmarkedBy.length === 1 ? "" : "s"}`}
                 </span>
               )}
             </div>
@@ -485,7 +484,7 @@ const CollectionDetailPage = () => {
             <ul className="space-y-1 text-sm text-slate-600">
               {bookmarkedByData.bookmarkedBy.map((b) => (
                 <li key={b.userId}>
-                  {b.name ?? b.userId} · {new Date(b.bookmarkedAt).toLocaleDateString()}
+                  {`${b.name ?? b.userId} · ${new Date(b.bookmarkedAt).toLocaleDateString()}`}
                 </li>
               ))}
             </ul>
@@ -613,7 +612,7 @@ const CollectionDetailPage = () => {
           </div>
           {searchActive && filteredItems.length === 0 ? (
             <div className="rounded-[28px] border border-dashed border-slate-300 bg-slate-50/90 py-8 text-center">
-              <p className="text-slate-700">No questions match &ldquo;{searchTerm.trim()}&rdquo;.</p>
+              <p className="text-slate-700">{`No questions match “${searchTerm.trim()}”.`}</p>
             </div>
           ) : (
           <ItemListSection

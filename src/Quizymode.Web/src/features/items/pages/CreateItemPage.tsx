@@ -296,7 +296,7 @@ function CreateItemEditor({
     <>
       {notAdded && (
         <div role="alert" className="mb-4 break-words rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800">
-          {notAdded.message}{" "}
+          {`${notAdded.message} `}
           {/* A new tab, so the next question being typed is kept. */}
           <Link to={`/items/${notAdded.itemId}/edit`} target="_blank" rel="noopener noreferrer" className="font-medium underline">
             Edit
@@ -412,8 +412,7 @@ const CreateItemPage = () => {
           Write a question
         </h1>
         <p className="text-gray-600 text-sm mb-4 sm:mb-6">
-          Add a question with its correct answer and wrong answers. An explanation is optional.
-          {isAdmin && " As an admin, you can make it public."}
+          {`Add a question with its correct answer and wrong answers. An explanation is optional.${isAdmin ? " As an admin, you can make it public." : ""}`}
         </p>
 
         <ContentComplianceNotice />

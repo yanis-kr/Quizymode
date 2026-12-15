@@ -255,8 +255,7 @@ const AdminUserSettingsPage = () => {
         </div>
         {usersSummary && (
           <div className="rounded-2xl border border-indigo-100 bg-indigo-50 px-4 py-3 text-sm text-indigo-ink">
-            Activity window: {formatDateTime(usersSummary.activityWindowStartUtc)} to{" "}
-            {formatDateTime(usersSummary.activityWindowEndUtc)}
+            {`Activity window: ${formatDateTime(usersSummary.activityWindowStartUtc)} to ${formatDateTime(usersSummary.activityWindowEndUtc)}`}
           </div>
         )}
       </div>
@@ -404,8 +403,7 @@ const AdminUserSettingsPage = () => {
             </p>
             {usersSummary?.internalExcluded && usersSummary.internalSessions > 0 && (
               <p className="mt-2 text-xs text-slate-500">
-                Activity excludes {usersSummary.internalSessions} internal session
-                {usersSummary.internalSessions === 1 ? "" : "s"}.
+                {`Activity excludes ${usersSummary.internalSessions} internal session${usersSummary.internalSessions === 1 ? "" : "s"}.`}
               </p>
             )}
           </div>
@@ -440,7 +438,7 @@ const AdminUserSettingsPage = () => {
                           onClick={() => toggleSort("lastActive")}
                           className="uppercase tracking-wide"
                         >
-                          Last active{sortIndicator("lastActive")}
+                          {`Last active${sortIndicator("lastActive")}`}
                         </button>
                       </th>
                       {SORT_COLUMNS.map((column) => (
@@ -460,8 +458,7 @@ const AdminUserSettingsPage = () => {
                             onClick={() => toggleSort(column.value)}
                             className="uppercase tracking-wide"
                           >
-                            {column.label}
-                            {sortIndicator(column.value)}
+                            {`${column.label}${sortIndicator(column.value)}`}
                           </button>
                         </th>
                       ))}
@@ -480,7 +477,7 @@ const AdminUserSettingsPage = () => {
                         >
                           <td className="px-5 py-4 text-sm text-slate-900">
                             <div className="font-medium">
-                              {user.name || "Unnamed user"}
+                              <span>{user.name || "Unnamed user"}</span>
                               {user.isInternal && (
                                 <span className="ml-2 inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
                                   Internal
@@ -497,7 +494,7 @@ const AdminUserSettingsPage = () => {
                           <td className="px-5 py-4 text-sm text-slate-700">
                             <div>{formatDateTime(user.createdAt)}</div>
                             <div className="mt-1 text-xs text-slate-500">
-                              Last login {formatDateTime(user.lastLogin)}
+                              {`Last login ${formatDateTime(user.lastLogin)}`}
                             </div>
                             {user.lastKnownCountry && (
                               <div className="mt-1 text-xs font-medium text-indigo-ink">
@@ -510,7 +507,7 @@ const AdminUserSettingsPage = () => {
                               {user.uniqueUrlsInWindow}
                             </div>
                             <div className="mt-1 text-xs text-slate-500">
-                              {user.totalPageViewsInWindow} page views in window
+                              {`${user.totalPageViewsInWindow} page views in window`}
                             </div>
                           </td>
                           <td className="px-5 py-4 text-sm text-slate-700">
@@ -532,8 +529,7 @@ const AdminUserSettingsPage = () => {
 
               <div className="flex flex-col gap-3 border-t border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="text-sm text-slate-600">
-                  Page {usersData?.page ?? 1} of {Math.max(usersData?.totalPages ?? 0, 1)} with{" "}
-                  {usersData?.totalCount ?? 0} matching users
+                  {`Page ${usersData?.page ?? 1} of ${Math.max(usersData?.totalPages ?? 0, 1)} with ${usersData?.totalCount ?? 0} matching users`}
                 </div>
                 <div className="flex gap-2">
                   <button
@@ -612,12 +608,12 @@ const AdminUserSettingsPage = () => {
                     </p>
                   </div>
                   <div className="rounded-xl bg-surface px-4 py-3 text-sm text-slate-700 shadow-sm">
-                    <div>Registered {formatDateTime(selectedUser?.createdAt)}</div>
+                    <div>{`Registered ${formatDateTime(selectedUser?.createdAt)}`}</div>
                     <div className="mt-1">
-                      Last login {formatDateTime(selectedUser?.lastLogin)}
+                      {`Last login ${formatDateTime(selectedUser?.lastLogin)}`}
                     </div>
                     <div className="mt-1">
-                      Last opened {formatDateTime(selectedUserFromList?.lastOpenedUtc)}
+                      {`Last opened ${formatDateTime(selectedUserFromList?.lastOpenedUtc)}`}
                     </div>
                   </div>
                 </div>
@@ -780,7 +776,7 @@ const AdminUserSettingsPage = () => {
                                   {entry.url}
                                 </div>
                                 <div className="mt-1 text-xs text-slate-500">
-                                  Path: {entry.path}
+                                  {`Path: ${entry.path}`}
                                 </div>
                               </td>
                               <td className="px-4 py-4 text-sm text-slate-700">
@@ -800,8 +796,7 @@ const AdminUserSettingsPage = () => {
 
                     <div className="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
                       <div className="text-sm text-slate-600">
-                        Page {activityData.page} of {Math.max(activityData.totalPages, 1)} with{" "}
-                        {activityData.totalCount} URLs
+                        {`Page ${activityData.page} of ${Math.max(activityData.totalPages, 1)} with ${activityData.totalCount} URLs`}
                       </div>
                       <div className="flex gap-2">
                         <button

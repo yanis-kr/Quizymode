@@ -68,7 +68,7 @@ const ItemListCard = ({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <p className="text-sm text-gray-500">
-              {item.category}{item.isPrivate ? " (p)" : ""}
+              {`${item.category}${item.isPrivate ? " (p)" : ""}`}
             </p>
             <ImageReviewStatus itemId={item.id} imageReview={item.imageReview} />
             <ItemAverageStars itemId={item.id} />
@@ -163,7 +163,7 @@ const ItemAverageStars = ({ itemId }: { itemId: string }) => {
     <div className="mt-1 flex items-center space-x-1 text-sm text-gray-600">
       <StarIconSolid className="h-4 w-4 text-yellow-400" />
       <span className="font-medium">{averageStars.toFixed(1)}</span>
-      <span className="text-gray-500">({ratingCount})</span>
+      <span className="text-gray-500">{`(${ratingCount})`}</span>
     </div>
   );
 };
@@ -262,7 +262,7 @@ const KeywordChip = ({
             : "Public keyword (click to filter)"
         }
       >
-        {keyword.name}
+        <span>{keyword.name}</span>
         {keyword.isPrivate && <span className="ml-1 text-[10px]">🔒</span>}
       </button>
     );
@@ -277,7 +277,7 @@ const KeywordChip = ({
       }`}
       title={keyword.isPrivate ? "Private keyword" : "Public keyword"}
     >
-      {keyword.name}
+      <span>{keyword.name}</span>
       {keyword.isPrivate && <span className="ml-1 text-[10px]">🔒</span>}
     </span>
   );

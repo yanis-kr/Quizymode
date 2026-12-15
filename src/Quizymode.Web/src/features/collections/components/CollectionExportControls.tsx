@@ -65,9 +65,7 @@ function PictureExportDialog({ items, format, onCancel, onDownload }: PictureExp
     >
       <div className="mt-3 max-h-[60vh] overflow-y-auto break-words text-sm">
         <p>
-          {plan.pictureCount} of {plan.total} questions include a picture. CSV, TSV and Quizlet files can only hold text, so
-          pictures can&apos;t be included.
-          {plan.hasExplanationPictures && " Explanation pictures are not included either."}
+          {`${plan.pictureCount} of ${plan.total} questions include a picture. CSV, TSV and Quizlet files can only hold text, so pictures can't be included.${plan.hasExplanationPictures ? " Explanation pictures are not included either." : ""}`}
         </p>
         <div role="radiogroup" aria-label="Export options" className="mt-4 space-y-3">
           <label className="flex min-h-[44px] cursor-pointer items-start gap-3">
@@ -81,10 +79,10 @@ function PictureExportDialog({ items, format, onCancel, onDownload }: PictureExp
             />
             <span>
               <span className="font-medium text-slate-900">
-                Skip {plan.pictureCount} picture {plural(plan.pictureCount, "question", "questions")}
+                {`Skip ${plan.pictureCount} picture ${plural(plan.pictureCount, "question", "questions")}`}
               </span>
               <span className="block text-xs text-gray-600">
-                Export the other {remaining} {plural(remaining, "question", "questions")}.
+                {`Export the other ${remaining} ${plural(remaining, "question", "questions")}.`}
               </span>
             </span>
           </label>

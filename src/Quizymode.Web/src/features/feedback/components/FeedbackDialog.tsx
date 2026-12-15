@@ -134,6 +134,8 @@ const FeedbackDialog = ({
         {createFeedbackMutation.isSuccess ? (
           <div className="flex flex-1 flex-col overflow-hidden">
             <div className="flex-1 overflow-y-auto px-6 py-6">
+              {/* The label is fixed while this message is shown, so nothing can go stale (#1091). */}
+              {/* eslint-disable-next-line quizymode/translation-safe-text */}
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-4 text-sm text-emerald-900">
                 Your submission was saved for{" "}
                 <strong>{feedbackTypeMap[createFeedbackMutation.data.type].label}</strong>.

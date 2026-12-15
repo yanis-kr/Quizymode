@@ -95,8 +95,7 @@ const FeedbackPage = () => {
                   }}
                   className="mt-6 inline-flex items-center justify-center rounded-full bg-panel px-4 py-2.5 text-sm font-medium text-on-panel transition hover:bg-panel-raised"
                 >
-                  Open{" "}
-                  {feedbackTypeOptions.find((option) => option.value === card.type)?.label}
+                  {`Open ${feedbackTypeOptions.find((option) => option.value === card.type)?.label ?? ""}`}
                 </button>
               </section>
             );

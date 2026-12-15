@@ -457,7 +457,7 @@ const HomePage = () => {
                       to={buildGamePath({ kind: "category", category: topicParts(firstTopic).category, navigationKeywords: topicParts(firstTopic).navigationKeywords, filterKeywords: [], search: topicNavigationSearch(firstTopic) })}
                       className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-on-panel/15 bg-on-panel/5 px-3 py-1.5 text-xs font-semibold text-on-panel hover:bg-on-panel/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200"
                     >
-                      Play a game in {topicLabel(firstTopic, categoryNames)}
+                      {`Play a game in ${topicLabel(firstTopic, categoryNames)}`}
                       <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
                     </Link>
                   </div>

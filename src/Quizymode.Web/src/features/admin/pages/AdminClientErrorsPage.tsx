@@ -176,11 +176,8 @@ const AdminClientErrorsPage = () => {
           </div>
 
           <p className="mb-4 text-xs text-gray-500">
-            {data.botsExcluded && data.botReports > 0 && `${data.botReports} bot report(s) excluded. `}
-            {data.internalExcluded &&
-              data.internalSessions > 0 &&
-              `${data.internalSessions} internal session(s) excluded. `}
-            {data.truncated && "Only the most recent 10,000 reports in this window were grouped."}
+            {`${data.botsExcluded && data.botReports > 0 ? `${data.botReports} bot report(s) excluded. ` : ""}${data.internalExcluded &&
+              data.internalSessions > 0 ? `${data.internalSessions} internal session(s) excluded. ` : ""}${data.truncated ? "Only the most recent 10,000 reports in this window were grouped." : ""}`}
           </p>
 
           {data.groups.length === 0 ? (
@@ -238,7 +235,7 @@ const ClientErrorGroupCard = ({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 className="break-words text-base font-semibold text-gray-900">
-            {group.errorName}: {group.message}
+            {`${group.errorName}: ${group.message}`}
           </h2>
           <p className="mt-1 font-mono text-xs text-gray-500">{group.fingerprint}</p>
         </div>
@@ -295,7 +292,7 @@ const ClientErrorGroupCard = ({
           aria-expanded={showJourney}
           onClick={() => setShowJourney((current) => !current)}
         >
-          {showJourney ? "Hide" : "Show"} sample session journey
+          {`${showJourney ? "Hide" : "Show"} sample session journey`}
         </button>
         <span className="ml-2 font-mono text-xs text-gray-500">{group.sampleSessionId}</span>
         {showJourney && (

@@ -27,7 +27,7 @@ export const AboutHabit = () => (
       <ul className="min-w-0 flex-1 space-y-1.5 text-sm leading-relaxed text-slate-600">
         {HABITS.map((habit) => (
           <li key={habit.label}>
-            <span className="font-semibold text-slate-700">{habit.label}:</span> {habit.text}
+            <span className="font-semibold text-slate-700">{`${habit.label}:`}</span>{` ${habit.text}`}
           </li>
         ))}
       </ul>

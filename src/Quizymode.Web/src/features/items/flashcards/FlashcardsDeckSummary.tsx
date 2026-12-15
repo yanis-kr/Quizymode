@@ -32,13 +32,13 @@ export function FlashcardsDeckSummary({ isLoopRound, counts, onStudyPile, onRest
           {isLoopRound ? "Round complete" : "Deck complete"}
         </h2>
         <p className="mt-3 text-gray-700">
-          {gotIt} got it · {stillLearning} still learning · {notGraded} not graded
+          {`${gotIt} got it · ${stillLearning} still learning · ${notGraded} not graded`}
         </p>
         {stillLearning === 0 && notGraded === 0 && <p className="mt-2 font-medium text-emerald-700">All caught up. Nice work.</p>}
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
           {stillLearning > 0 && (
             <button type="button" onClick={onStudyPile} className={PRIMARY_BUTTON}>
-              Study {stillLearning} still-learning {stillLearning === 1 ? "card" : "cards"}
+              {`Study ${stillLearning} still-learning ${stillLearning === 1 ? "card" : "cards"}`}
             </button>
           )}
           <button type="button" onClick={onRestart} className={stillLearning > 0 ? SECONDARY_BUTTON : PRIMARY_BUTTON}>

@@ -24,12 +24,11 @@ const AboutPage = () => (
       <AboutStory />
 
       <p data-testid="about-version" className="mt-6 text-xs text-slate-400">
-        Version {__APP_VERSION__} &middot; Build {__BUILD_LABEL__} &middot; Deployed{" "}
-        {new Date(`${__BUILD_TIME__}T00:00:00`).toLocaleDateString(undefined, {
+        {`Version ${__APP_VERSION__} · Build ${__BUILD_LABEL__} · Deployed ${new Date(`${__BUILD_TIME__}T00:00:00`).toLocaleDateString(undefined, {
           year: "numeric",
           month: "short",
           day: "numeric",
-        })}
+        })}`}
       </p>
     </div>
   </>

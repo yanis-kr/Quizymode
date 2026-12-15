@@ -409,16 +409,14 @@ const StudyGuideUploadPage = () => {
                     />
                   </label>
                   <p id="study-guide-file-hint" className="mt-2 text-xs text-gray-500">
-                    {limits.acceptedExtensions.join(", ")} · up to {formatBytes(limits.maxFileBytes)}
-                    {config?.maxPages ? ` · up to ${config.maxPages} pages` : ""}. Scanned PDFs without selectable
-                    text are read on Photos or scan.
+                    {`${limits.acceptedExtensions.join(", ")} · up to ${formatBytes(limits.maxFileBytes)}${config?.maxPages ? ` · up to ${config.maxPages} pages` : ""}. Scanned PDFs without selectable text are read on Photos or scan.`}
                   </p>
                   {file && (
                     <p
                       className={`mt-3 text-sm ${fileOverLimit ? "font-medium text-red-600" : "text-gray-800"}`}
                       data-testid="study-guide-selected-file"
                     >
-                      Selected: {file.name} ({formatBytes(file.size)}){fileOverLimit ? " — too large" : ""}
+                      {`Selected: ${file.name} (${formatBytes(file.size)})${fileOverLimit ? " — too large" : ""}`}
                     </p>
                   )}
                 </div>
@@ -479,8 +477,7 @@ const StudyGuideUploadPage = () => {
                   id="study-guide-upload-counter"
                   className={`mt-1 text-xs ${textOverLimit ? "text-red-600 font-medium" : "text-gray-500"}`}
                 >
-                  {byteCount.toLocaleString()} / {limits.maxTextBytes.toLocaleString()} bytes
-                  {textOverLimit ? (mode === "photos" ? ` — Text is ${byteCount.toLocaleString()} bytes; the limit is ${limits.maxTextBytes.toLocaleString()}.` : " — too long") : ""}
+                  {`${byteCount.toLocaleString()} / ${limits.maxTextBytes.toLocaleString()} bytes${textOverLimit ? (mode === "photos" ? ` — Text is ${byteCount.toLocaleString()} bytes; the limit is ${limits.maxTextBytes.toLocaleString()}.` : " — too long") : ""}`}
                 </p>
               </div>
             )}

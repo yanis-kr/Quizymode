@@ -115,7 +115,7 @@ export function LearnQuestion({
                   {showsWrong && (
                     <XCircleIcon className="absolute right-0 top-0 h-5 w-5 text-red-600" aria-hidden="true" />
                   )}
-                  <span className="font-medium">{letter}.</span> <ForeignPhraseText text={option} />
+                  <span className="font-medium">{`${letter}.`}</span> <ForeignPhraseText text={option} />
                   <PronunciationHint
                     text={option}
                     speech={optionSpeech}

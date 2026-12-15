@@ -167,7 +167,7 @@ const ItemsPage = () => {
                   Previous
                 </button>
                 <span className="text-sm text-gray-700">
-                  Page {page} of {Math.ceil(data.items.length / pageSize)} ({questionCountLabel(data.items.length)})
+                  {`Page ${page} of ${Math.ceil(data.items.length / pageSize)} (${questionCountLabel(data.items.length)})`}
                 </span>
                 <button
                   onClick={(e) => {
@@ -189,7 +189,7 @@ const ItemsPage = () => {
                 onClick={handleStart}
                 className="px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 font-medium"
               >
-                Start {mode === "explore" ? "Exploring" : "Quiz"}
+                {`Start ${mode === "explore" ? "Exploring" : "Quiz"}`}
               </button>
             </div>
           </div>

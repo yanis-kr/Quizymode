@@ -75,7 +75,7 @@ export function FilterControlBar({
         }`}
       >
         <FunnelIcon className="h-4 w-4" />
-        Filters
+        <span>Filters</span>
         {hasActiveFilters && activeFilterCount != null && activeFilterCount > 0 && (
           <span className="inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold leading-none text-white">
             {activeFilterCount}

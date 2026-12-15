@@ -139,7 +139,7 @@ const DailyQuizPage = () => {
           </p>
           {data && streak > 0 && !started && (
             <p className="mt-2 inline-flex rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-900">
-              🔥 {streakLabel(streak)}
+              {`🔥 ${streakLabel(streak)}`}
             </p>
           )}
           {!isAuthenticated && !isAuthLoading && (
@@ -153,7 +153,7 @@ const DailyQuizPage = () => {
         <div aria-live="polite" className={`text-sm ${countState.status === "idle" ? "" : "mb-3"}`}>
           {countState.status === "saving" && <p className="text-gray-600">Saving your result…</p>}
           {countState.status === "counted" && (
-            <p className="font-semibold text-emerald-800">Counted for today · {streakLabel(countState.streak)}</p>
+            <p className="font-semibold text-emerald-800">{`Counted for today · ${streakLabel(countState.streak)}`}</p>
           )}
           {countState.status === "practice" && <p className="text-gray-700">Practice run: today's result was already counted.</p>}
           {countState.status === "failed" && (
@@ -227,7 +227,7 @@ const DailyQuizPage = () => {
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
                   {resultsStreak > 0 && (
                     <p className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-900">
-                      🔥 {streakLabel(resultsStreak)}
+                      {`🔥 ${streakLabel(resultsStreak)}`}
                     </p>
                   )}
                   {countState.status === "counted" && <StreakMilestoneCelebration streak={countState.streak} />}

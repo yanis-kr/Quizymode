@@ -73,8 +73,7 @@ const AdminFeedbackPage = () => {
         </Link>
       </div>
       <p className="mb-4 text-sm text-gray-600">
-        Reports and requests from the feedback form, newest first.
-        {data ? ` ${data.newCount} new.` : ""}
+        {`Reports and requests from the feedback form, newest first.${data ? ` ${data.newCount} new.` : ""}`}
       </p>
 
       <form
@@ -195,7 +194,7 @@ const AdminFeedbackPage = () => {
               Previous
             </button>
             <span>
-              Page {page} of {totalPages} ({data.totalCount} total)
+              {`Page ${page} of ${totalPages} (${data.totalCount} total)`}
             </span>
             <button
               type="button"
@@ -254,7 +253,7 @@ const FeedbackCard = ({ item, busy, onStatus }: FeedbackCardProps) => {
         {item.details}
       </p>
       {item.additionalKeywords && (
-        <p className="mt-1 text-xs text-gray-600">Keywords: {item.additionalKeywords}</p>
+        <p className="mt-1 text-xs text-gray-600">{`Keywords: ${item.additionalKeywords}`}</p>
       )}
 
       <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-xs text-gray-600 sm:grid-cols-2">
@@ -263,7 +262,7 @@ const FeedbackCard = ({ item, busy, onStatus }: FeedbackCardProps) => {
             <div className="min-w-0">
               <dt className="inline font-medium">Collection id: </dt>
               <dd className="inline break-all">
-                {item.collectionId ?? "unknown"}
+                <span>{item.collectionId ?? "unknown"}</span>
                 {item.collectionId && (
                   <>
                     {" "}
@@ -306,7 +305,7 @@ const FeedbackCard = ({ item, busy, onStatus }: FeedbackCardProps) => {
             onClick={() => onStatus(status)}
             className="rounded-md border border-gray-300 px-3 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
           >
-            Mark {status.toLowerCase()}
+            {`Mark ${status.toLowerCase()}`}
           </button>
         ))}
         {item.sessionId && (
@@ -316,7 +315,7 @@ const FeedbackCard = ({ item, busy, onStatus }: FeedbackCardProps) => {
             onClick={() => setShowJourney((current) => !current)}
             className="text-xs font-medium text-indigo-ink hover:text-indigo-ink"
           >
-            {showJourney ? "Hide" : "Show"} session journey
+            {`${showJourney ? "Hide" : "Show"} session journey`}
           </button>
         )}
       </div>

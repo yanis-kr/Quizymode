@@ -120,7 +120,7 @@ export function QuizCompletionView({
               <article key={itemId} className="rounded-lg border border-gray-200 p-4">
                 {isTest && (
                   <div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-medium">
-                    <span className="text-gray-600">Question {position}</span>
+                    <span className="text-gray-600">{`Question ${position}`}</span>
                     <span className="rounded bg-gray-100 px-2 py-0.5 text-gray-700">
                       {outcome
                         ? outcome.isCorrect
@@ -139,7 +139,7 @@ export function QuizCompletionView({
                 </div>
                 {outcome && (
                   <p className={`mt-2 text-sm ${outcome.isCorrect ? "text-green-700" : "text-red-700"}`}>
-                    <strong>Your answer:</strong> {outcome.selectedAnswer}
+                    <strong>Your answer:</strong>{` ${outcome.selectedAnswer}`}
                   </p>
                 )}
                 {outcome && !outcome.isCorrect && getOptionRationale(item.incorrectAnswers, item.incorrectAnswerRationale, outcome.selectedAnswer) && (
@@ -147,13 +147,13 @@ export function QuizCompletionView({
                     {getOptionRationale(item.incorrectAnswers, item.incorrectAnswerRationale, outcome.selectedAnswer)}
                   </p>
                 )}
-                <p className="mt-1 text-sm text-green-700"><strong>Correct answer:</strong> {item.correctAnswer}</p>
+                <p className="mt-1 text-sm text-green-700"><strong>Correct answer:</strong>{` ${item.correctAnswer}`}</p>
                 {item.incorrectAnswers.some((_answer, index) => item.incorrectAnswerRationale?.[index]) && (
                   <ul className="mt-2 space-y-1 text-sm text-gray-700" aria-label="Why the other options are wrong">
                     {item.incorrectAnswers.map((answer, index) =>
                       item.incorrectAnswerRationale?.[index] ? (
                         <li key={index}>
-                          <strong>{answer}:</strong> {item.incorrectAnswerRationale[index]}
+                          <strong>{`${answer}:`}</strong>{` ${item.incorrectAnswerRationale[index]}`}
                         </li>
                       ) : null
                     )}
@@ -171,7 +171,7 @@ export function QuizCompletionView({
         </div>
         {unavailableCount > 0 && (
           <p className="mt-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-            {unavailableCount} {isReviewAll ? "" : "missed "}{unavailableCount === 1 ? "question is" : "questions are"} no longer available to review. Your completed score has not changed.
+            {`${unavailableCount} ${isReviewAll ? "" : "missed "}${unavailableCount === 1 ? "question is" : "questions are"} no longer available to review. Your completed score has not changed.`}
           </p>
         )}
         <div className="mt-5">{backButton}</div>
@@ -192,9 +192,9 @@ export function QuizCompletionView({
           <p className="mt-3 text-xl font-semibold text-gray-800">No questions were scored</p>
         ) : (
           <>
-            <p className="mt-3 text-3xl font-bold text-indigo-ink">{summary.correct} / {summary.scoredTotal}</p>
+            <p className="mt-3 text-3xl font-bold text-indigo-ink">{`${summary.correct} / ${summary.scoredTotal}`}</p>
             <p className="mt-1 text-gray-700">
-              {summary.percentage}% correct · {missed} missed
+              {`${summary.percentage}% correct · ${missed} missed`}
             </p>
           </>
         )}
@@ -286,14 +286,13 @@ export function QuizCompletionView({
         <p className="mt-3 text-xl font-semibold text-gray-800">No questions were scored</p>
       ) : isStarter ? (
         <p className="mt-3 text-2xl font-bold text-indigo-ink">
-          You got {summary.correct} of {summary.scoredTotal}.
+          {`You got ${summary.correct} of ${summary.scoredTotal}.`}
         </p>
       ) : (
         <>
-          <p className="mt-3 text-3xl font-bold text-indigo-ink">{summary.correct} / {summary.scoredTotal}</p>
+          <p className="mt-3 text-3xl font-bold text-indigo-ink">{`${summary.correct} / ${summary.scoredTotal}`}</p>
           <p className="mt-1 text-gray-700">
-            {summary.percentage}% correct · {summary.missedItemIds.length} missed
-            {isTest && ` · ${summary.notAnswered} not answered`}
+            {`${summary.percentage}% correct · ${summary.missedItemIds.length} missed${isTest ? ` · ${summary.notAnswered} not answered` : ""}`}
           </p>
         </>
       )}
@@ -306,8 +305,7 @@ export function QuizCompletionView({
       )}
       {isTest && elapsedSec !== null && (
         <p className="mt-1 text-sm text-gray-700">
-          Time taken {formatDuration(elapsedSec)}
-          {run.timeLimitSec !== null && ` of ${formatDuration(run.timeLimitSec)}`}
+          {`Time taken ${formatDuration(elapsedSec)}${run.timeLimitSec !== null ? ` of ${formatDuration(run.timeLimitSec)}` : ""}`}
         </p>
       )}
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
@@ -331,12 +329,12 @@ export function QuizCompletionView({
           <>
             {nextRound?.exhausted && (
               <p className="w-full text-sm text-gray-700" role="status">
-                You have seen all {nextRound.total}.
+                {`You have seen all ${nextRound.total}.`}
               </p>
             )}
             {nextOffer && (
               <button type="button" onClick={nextOffer.onNext} className={PRIMARY_ACTION_CLASS}>
-                Next {nextOffer.size} questions
+                {`Next ${nextOffer.size} questions`}
               </button>
             )}
             {primaryAction === "share" && shareButton({ emphasized: true })}

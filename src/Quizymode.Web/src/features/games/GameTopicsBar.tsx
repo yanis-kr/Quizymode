@@ -61,7 +61,7 @@ export function GameTopicsBar({ scope, resolution, unavailable, collectionNames 
       {!byDefault && !startup && (
         <p className="mt-1 text-xs text-gray-600">{resolution.mode === "explicit" ? "This link uses its own scope. Open My topics to play your saved choices." : "Topic edits apply when you open another game. This game's topics stay fixed."}</p>
       )}
-      {unavailable.length > 0 && <p role="status" className="mt-2 text-sm text-amber-800">No playable questions in: {unavailable.map(entry => favoriteIds.includes(entry.toLowerCase()) ? (collectionNames[entry.toLowerCase()] || "a collection you cannot open") : topicLabel(entry, names)).join(", ")}.{(scope.kind === "topics" && unavailable.length < scope.topics.length) || (scope.kind === "favorites" && unavailable.length < scope.topics.length + favoriteIds.length) ? " Other selected topics are still available." : " Choose different topics or explicitly play all topics."}</p>}
+      {unavailable.length > 0 && <p role="status" className="mt-2 text-sm text-amber-800">{`No playable questions in: ${unavailable.map(entry => favoriteIds.includes(entry.toLowerCase()) ? (collectionNames[entry.toLowerCase()] || "a collection you cannot open") : topicLabel(entry, names)).join(", ")}.${(scope.kind === "topics" && unavailable.length < scope.topics.length) || (scope.kind === "favorites" && unavailable.length < scope.topics.length + favoriteIds.length) ? " Other selected topics are still available." : " Choose different topics or explicitly play all topics."}`}</p>}
     </section>
   );
 }
