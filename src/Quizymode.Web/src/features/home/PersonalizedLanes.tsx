@@ -7,7 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { StreakBadge } from "@/components/StreakBadge";
 import { collectionsApi } from "@/api/collections";
 import type { FeaturedSetDto } from "@/api/featured";
-import { dailyQuizApi, interestsApi, reviewQueueApi } from "@/api/learningLoop";
+import { dailyQuizApi, reviewQueueApi } from "@/api/learningLoop";
 import { studySessionsApi } from "@/api/studySessions";
 import { topicActivityApi } from "@/api/topicActivity";
 import { buildCategoryPath } from "@/utils/categorySlug";
@@ -135,13 +135,6 @@ export function PersonalizedLanes({
   });
   const studyPlans = useStudyPlans();
   const planActions = useStudyPlanActions();
-  const popularQuery = useQuery({
-    queryKey: ["home", "popular-categories"],
-    queryFn: () => interestsApi.popularCategories(),
-    enabled: !isAuthLoading,
-    retry: false,
-    staleTime: 30 * 60 * 1000,
-  });
 
   const runs = useMemo<ActivityRun[]>(() => {
     if (signedIn) {
@@ -160,12 +153,12 @@ export function PersonalizedLanes({
         explicitInterests,
         runs,
         featuredSets,
-        popularCategories: popularQuery.data ?? [],
+        popularCategories: [],
         knownCategories: [...knownCategories, ...explicitInterests.map(path => topicParts(path).category)],
         categoryNames,
         focused,
       }),
-    [explicitInterests, runs, featuredSets, popularQuery.data, focused],
+    [explicitInterests, runs, featuredSets, focused],
   );
 
   // Signed in: the server aggregate (#385). Guest: this browser's runs. At most one new card per UTC day (AC 3.15.6).
@@ -203,7 +196,9 @@ export function PersonalizedLanes({
   const shownPlans = upcomingPlans.slice(0, MAX_LANE_PLANS);
   const morePlans = upcomingPlans.length - shownPlans.length;
   // Without its own prompt, For you is only rendered when it has something else to show (#903).
-  const showForYou = !hideTopicPrompt || ranked.forYou.length > 0 || Boolean(suggestion) || ranked.recommended.length > 0;
+  // A visitor with no signals gets no catalog list here (#1117: Featured topics sit under the hero); only the topic prompt.
+  const recommended = ranked.isColdStart ? [] : ranked.recommended;
+  const showForYou = !hideTopicPrompt || ranked.forYou.length > 0 || Boolean(suggestion) || recommended.length > 0;
 
   return (
     <>
@@ -350,13 +345,11 @@ export function PersonalizedLanes({
               </button>
             </div>
           )}
-          {ranked.recommended.length > 0 && (
+          {recommended.length > 0 && (
             <>
-              <h3 className="mt-3 mb-1.5 text-xs font-semibold text-on-panel-muted">
-                {ranked.isColdStart ? "Popular right now" : "Recommended next"}
-              </h3>
+              <h3 className="mt-3 mb-1.5 text-xs font-semibold text-on-panel-muted">Recommended next</h3>
               <div className="flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {ranked.recommended.map((set) => (
+                {recommended.map((set) => (
                   <FeaturedCard key={set.id} set={set} />
                 ))}
               </div>

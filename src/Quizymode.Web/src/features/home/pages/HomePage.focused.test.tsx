@@ -143,7 +143,7 @@ describe("HomePage personalized layout (#382)", () => {
   it("signed in cold start (no topics): full Home with the onboarding card above Today", async () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue([]);
-    // For you needs something to show while the card holds the only topic prompt (#903).
+    // A cold-start visitor gets no Popular right now list, so For you is absent while the card holds the only prompt (#903, #1117).
     vi.mocked(featuredApi.get).mockResolvedValue({
       sets: [{ id: "f1", displayName: "Guess the Flag", categorySlug: "geography", navKeyword1: "flags", navKeyword2: null, itemCount: 10, lastModifiedAt: null, sortOrder: 1 }],
       collections: [],
@@ -151,8 +151,8 @@ describe("HomePage personalized layout (#382)", () => {
     renderWithProviders(<HomePage />);
 
     expect(await screen.findByRole("region", { name: "Make Home yours" })).toBeInTheDocument();
-    await screen.findByRole("heading", { name: "For you" });
-    expect(headingOrder()).toEqual(["Make Home yours", "Today", "For you"]);
+    await screen.findByRole("heading", { name: "Today" });
+    expect(headingOrder()).toEqual(["Make Home yours", "Today"]);
     expect(screen.getByText(/five quick questions, from flags to brain teasers/i)).toBeInTheDocument();
     expect(screen.queryByText("Explore all topics")).not.toBeInTheDocument();
   });
@@ -321,7 +321,8 @@ describe("HomePage signed-in topic prompts (#903)", () => {
     renderWithProviders(<HomePage />);
 
     expect(await screen.findByRole("region", { name: "Make Home yours" })).toBeInTheDocument();
-    expect(await screen.findByRole("heading", { name: "For you" })).toBeInTheDocument();
+    await settle();
+    expect(forYou()).not.toBeInTheDocument();
     expect(sentence()).not.toBeInTheDocument();
     expect(changeTopics()).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Choose topics" })).toBeInTheDocument();
@@ -372,14 +373,16 @@ describe("HomePage signed-in topic prompts (#903)", () => {
     expect(changeTopics()).not.toBeInTheDocument();
   });
 
-  it("AC3: a set list keeps the For you section under its heading", async () => {
+  it("AC4 (#1117): no Popular right now list for a visitor with no signals; the set sits under Featured topics", async () => {
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [flagSet], collections: [] });
     renderWithProviders(<HomePage />);
 
-    const section = await screen.findByRole("region", { name: "For you" });
-    expect(within(section).getByRole("heading", { name: "Popular right now" })).toBeInTheDocument();
-    expect(within(section).getByRole("link", { name: /Guess the Flag/ })).toBeInTheDocument();
+    const featuredLane = await screen.findByRole("region", { name: "Featured topics" });
+    expect(await within(featuredLane).findByRole("link", { name: /Guess the Flag/ })).toBeInTheDocument();
     expect(await screen.findByRole("region", { name: "Make Home yours" })).toBeInTheDocument();
+    await settle();
+    expect(screen.queryByText("Popular right now")).not.toBeInTheDocument();
+    expect(forYou()).not.toBeInTheDocument();
     expect(sentence()).not.toBeInTheDocument();
     expect(changeTopics()).not.toBeInTheDocument();
   });
