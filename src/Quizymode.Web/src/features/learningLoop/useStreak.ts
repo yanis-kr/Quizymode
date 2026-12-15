@@ -32,7 +32,12 @@ export function useStreak(): StreakState {
     staleTime: 60 * 1000,
   });
   const today = utcToday();
-  const serverCountsToday = signedIn && query.data?.completedToday === true;
+  // Only an answer fetched today can confirm today: a cached answer from before the UTC day change must not clear the marker.
+  const serverCountsToday =
+    signedIn &&
+    query.status === "success" &&
+    query.data?.completedToday === true &&
+    utcToday(new Date(query.dataUpdatedAt)) === today;
   useEffect(() => {
     // Once the account itself counts today the unsaved marker has nothing left to add.
     if (serverCountsToday) clearPendingDailyCompletion(userId, today);
