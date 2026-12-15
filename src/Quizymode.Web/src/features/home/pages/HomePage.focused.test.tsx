@@ -442,6 +442,8 @@ describe("HomePage signed-in topic prompts (#903)", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Not now" }));
 
     await expectForYouPrompt();
-    expect(screen.getByRole("link", { name: /Play a 5-question quiz/ })).toHaveFocus();
+    // Focus moves on to the next control after the card (AC 3.0.25), never back to the hero above it or to the body.
+    expect(document.activeElement).not.toBe(document.body);
+    expect(screen.getByRole("link", { name: /Play a 5-question quiz/ })).not.toHaveFocus();
   });
 });
