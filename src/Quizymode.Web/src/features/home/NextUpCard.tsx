@@ -36,6 +36,14 @@ export function NextUpCard({ choice }: { choice: NextUpChoice }) {
           {view.action}
           <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
         </Link>
+        {choice.kind !== "start" && (
+          <Link
+            to="/start"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-on-panel/25 bg-on-panel/10 px-6 py-2.5 text-sm font-semibold text-on-panel transition hover:bg-on-panel/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:w-auto"
+          >
+            {playedToday ? "Play another 5" : "Play a 5-question quiz"}
+          </Link>
+        )}
         <Link
           to="/games"
           className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-on-panel/25 bg-on-panel/10 px-6 py-2.5 text-sm font-semibold text-on-panel transition hover:bg-on-panel/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:w-auto"

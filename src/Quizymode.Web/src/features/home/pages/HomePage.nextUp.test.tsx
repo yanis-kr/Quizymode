@@ -94,6 +94,18 @@ describe("HomePage Next up (#670, AC 3.31)", () => {
     );
   });
 
+  it("AC 3.31.2 a returning visitor with a last topic and today counted sees the topic action, the state line and one /start link (#1113)", () => {
+    completeQuiz();
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    renderPage();
+    const card = screen.getByTestId("next-up-card");
+    expect(within(card).getByRole("link", { name: /play the next topic/i })).toBeInTheDocument();
+    expect(screen.getByTestId("next-up-today")).toBeInTheDocument();
+    const start = within(card).getAllByRole("link").filter((link) => link.getAttribute("href") === "/start");
+    expect(start).toHaveLength(1);
+    expect(start[0]).toHaveTextContent("Play another 5");
+  });
+
   it("AC 3.31.2 names the start action Play another 5 once today is counted (#1113)", () => {
     expect(describeNextUp({ kind: "start", playedToday: false })).toMatchObject({ action: "Play a 5-question quiz", to: "/start" });
     expect(describeNextUp({ kind: "start", playedToday: true })).toMatchObject({ action: "Play another 5", to: "/start" });

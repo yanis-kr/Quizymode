@@ -62,5 +62,8 @@ test("AC 3.31.2 the returning card shows the done-today state line once today is
   await stubSessionsAndStreak(page, { streak: 3, completedToday: true });
   await page.goto("/");
   await expect(page.getByTestId("next-up-today")).toHaveText("Done today · 3-day streak. Come back tomorrow to keep it going.");
+  // Whatever the primary action is, the card carries exactly one /start link, named Play another 5 (or the primary itself).
+  await expect(page.getByTestId("next-up-card").locator('a[href="/start"]')).toHaveCount(1);
+  await expect(page.getByTestId("next-up-card").locator('a[href="/start"]')).toHaveText(/Play another 5/);
   await expect(page.locator("body")).not.toContainText(/daily quiz|today's set/i);
 });
