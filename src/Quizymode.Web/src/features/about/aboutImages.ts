@@ -2,7 +2,6 @@ import quizUrl from "@/assets/about/quiz.webp";
 import flashcardsUrl from "@/assets/about/flashcards.webp";
 import learnUrl from "@/assets/about/learn.webp";
 import matchRaceUrl from "@/assets/about/match-race.webp";
-import dailyUrl from "@/assets/about/daily.webp";
 import notesAddUrl from "@/assets/about/notes-add.webp";
 import notesSectionsUrl from "@/assets/about/notes-sections.webp";
 import notesReviewUrl from "@/assets/about/notes-review.webp";
@@ -44,12 +43,6 @@ export const ABOUT_IMAGES = {
     width: 750,
     height: 784,
     alt: "The Match Race game on a phone: questions on the left, answers on the right, one pair already matched and the timer running.",
-  },
-  daily: {
-    src: dailyUrl,
-    width: 750,
-    height: 1444,
-    alt: "The Daily quiz page on a phone: the first of today's five questions asks which country's flag is shown, with four answer choices.",
   },
   notesAdd: {
     src: notesAddUrl,

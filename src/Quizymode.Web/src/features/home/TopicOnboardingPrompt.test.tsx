@@ -31,7 +31,7 @@ function Onboarding() {
 const render = () =>
   renderWithProviders(
     <TopicEditorProvider>
-      <a href="/daily">Daily quiz</a>
+      <a href="/start">Play a 5-question quiz</a>
       <Onboarding />
     </TopicEditorProvider>,
   );
@@ -162,7 +162,7 @@ describe("TopicOnboardingPrompt", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Not now" }));
 
     expect(card()).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Daily quiz" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Play a 5-question quiz" })).toHaveFocus();
     expect(usersApi.updateSetting).toHaveBeenCalledWith({ key: "TopicOnboarding", value: "dismissed" });
   });
 

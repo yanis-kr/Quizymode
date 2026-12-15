@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { describeNextUp } from "./useNextUp";
-import type { NextUpChoice } from "./nextUp";
+import { todayStateLine, type NextUpChoice } from "./nextUp";
+import { useStreak } from "@/features/learningLoop/useStreak";
 
 /** Replaces the first-visit hero for a visitor who has completed a quiz (AC 3.31.1). */
 export function NextUpCard({ choice }: { choice: NextUpChoice }) {
   const view = describeNextUp(choice);
+  const { streak, playedToday } = useStreak();
+  const stateLine = todayStateLine(playedToday, streak);
   return (
     <section
       aria-labelledby="next-up-heading"
@@ -18,6 +21,11 @@ export function NextUpCard({ choice }: { choice: NextUpChoice }) {
           {view.title}
         </h1>
         <p className="mt-1 text-xs leading-5 text-on-panel-muted lg:text-sm">{view.detail}</p>
+        {stateLine && (
+          <p data-testid="next-up-today" className="mt-1 text-xs font-semibold text-on-panel lg:text-sm">
+            {stateLine}
+          </p>
+        )}
       </div>
       <div className="mt-3 flex shrink-0 flex-col items-stretch gap-2 sm:mt-0 sm:flex-row sm:items-center">
         <Link

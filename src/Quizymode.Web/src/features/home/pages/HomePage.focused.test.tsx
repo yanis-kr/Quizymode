@@ -35,7 +35,6 @@ vi.mock("@/api/topicActivity", () => ({
 }));
 vi.mock("@/api/learningLoop", () => ({
   interestsApi: { popularCategories: vi.fn(), get: vi.fn(), replace: vi.fn() },
-  dailyQuizApi: { get: vi.fn() },
   reviewQueueApi: { getSummary: vi.fn() },
 }));
 
@@ -68,8 +67,7 @@ describe("HomePage personalized layout (#382)", () => {
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
     vi.mocked(studyPlansApi.list).mockResolvedValue([]);
     vi.mocked(usersApi.getSettings).mockResolvedValue({ settings: {} });
-    const { dailyQuizApi, reviewQueueApi } = await import("@/api/learningLoop");
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: "2026-10-27", items: [], completion: null, streak: 0 });
+    const { reviewQueueApi } = await import("@/api/learningLoop");
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
   });
 
@@ -81,7 +79,7 @@ describe("HomePage personalized layout (#382)", () => {
     expect(screen.getByRole("link", { name: /play a 5-question quiz/i })).toBeInTheDocument();
     expect(screen.getByText(/no account needed/i)).toBeInTheDocument();
     expect(screen.queryByText(/five quick questions, from flags to brain teasers/i)).not.toBeInTheDocument();
-    expect(headingOrder()).toEqual(["Today", "For you"]);
+    expect(headingOrder()).toEqual(["For you"]);
 
     const game = screen.getByRole("link", { name: /Play a game in Science/ });
     expect(game).toHaveAttribute("href", "/games/science");
@@ -140,7 +138,7 @@ describe("HomePage personalized layout (#382)", () => {
     expect(screen.getByRole("link", { name: /Play a game in History/ })).toHaveAttribute("href", "/games/history");
   });
 
-  it("signed in cold start (no topics): full Home with the onboarding card above Today", async () => {
+  it("signed in cold start (no topics): full Home with the onboarding card first", async () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     // A cold-start visitor gets no Popular right now list, so For you is absent while the card holds the only prompt (#903, #1117).
@@ -151,8 +149,8 @@ describe("HomePage personalized layout (#382)", () => {
     renderWithProviders(<HomePage />);
 
     expect(await screen.findByRole("region", { name: "Make Home yours" })).toBeInTheDocument();
-    await screen.findByRole("heading", { name: "Today" });
-    expect(headingOrder()).toEqual(["Make Home yours", "Today"]);
+    await screen.findByRole("heading", { name: "Make Home yours" });
+    expect(headingOrder()).toEqual(["Make Home yours"]);
     expect(screen.getByText(/five quick questions, from flags to brain teasers/i)).toBeInTheDocument();
     expect(screen.queryByText("Explore all topics")).not.toBeInTheDocument();
   });
@@ -200,7 +198,7 @@ describe("HomePage personalized layout (#382)", () => {
     expect(screen.getByRole("link", { name: /Play a game in History/ })).toBeInTheDocument();
   });
 
-  it("signed in focused Home keeps Continue between Today and For you", async () => {
+  it("signed in focused Home keeps Continue before For you; Today only shows when it has something", async () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue(["history"]);
     vi.mocked(studySessionsApi.list).mockResolvedValue([
@@ -218,10 +216,10 @@ describe("HomePage personalized layout (#382)", () => {
     renderWithProviders(<HomePage />);
 
     await screen.findByRole("heading", { name: "Continue" });
-    expect(headingOrder()).toEqual(["Today", "Continue", "For you"]);
+    expect(headingOrder()).toEqual(["Continue", "For you"]);
   });
 
-  it("signed in focused Home shows test-date plan cards inside Today, before the daily quiz", async () => {
+  it("signed in focused Home shows test-date plan cards inside Today", async () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue(["history"]);
     const testDate = new Date();
@@ -242,7 +240,7 @@ describe("HomePage personalized layout (#382)", () => {
 
     const card = await screen.findByRole("link", { name: /Learn the basics/ });
     expect(card).toHaveTextContent("Spanish basics · Test in 4 days");
-    expect(card.compareDocumentPosition(screen.getByRole("link", { name: /Daily quiz/ })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /Daily quiz/ })).not.toBeInTheDocument();
     expect(headingOrder()).toEqual(["Today", "For you"]);
   });
 
@@ -287,8 +285,7 @@ describe("HomePage signed-in topic prompts (#903)", () => {
     vi.mocked(topicActivityApi.get).mockResolvedValue({ windowDays: 30, topics: [] });
     vi.mocked(usersApi.getSettings).mockResolvedValue({ settings: {} });
     vi.mocked(usersApi.updateSetting).mockResolvedValue({ key: "TopicOnboarding", value: "dismissed", updatedAt: "" });
-    const { dailyQuizApi, reviewQueueApi } = await import("@/api/learningLoop");
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: "2026-10-27", items: [], completion: null, streak: 0 });
+    const { reviewQueueApi } = await import("@/api/learningLoop");
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
   });
 
@@ -393,7 +390,7 @@ describe("HomePage signed-in topic prompts (#903)", () => {
 
     await waitFor(() => expect(usersApi.getSettings).toHaveBeenCalled());
     await settle();
-    expect(screen.getByRole("heading", { name: "Today" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Today" })).not.toBeInTheDocument();
     expect(card()).not.toBeInTheDocument();
     expect(sentence()).not.toBeInTheDocument();
     expect(changeTopics()).not.toBeInTheDocument();
@@ -445,6 +442,6 @@ describe("HomePage signed-in topic prompts (#903)", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Not now" }));
 
     await expectForYouPrompt();
-    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveFocus();
+    expect(screen.getByRole("link", { name: /Play a 5-question quiz/ })).toHaveFocus();
   });
 });

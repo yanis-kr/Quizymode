@@ -1,6 +1,6 @@
 # About page screenshots
 
-The `/about` page (#885, AC 3.0.60 to 3.0.62) shows eight screenshots from `src/Quizymode.Web/src/assets/about/`. `src/Quizymode.Web/src/features/about/aboutImages.ts` imports each file and holds its alt text, `width` and `height`. Because they are imported, the build emits them like the curated pictures: content-hashed as `assets/m/<hash>.webp`, never inlined, and checked by `npm run check:curated-images` (AC 3.21.7). The deploy's immutable one-year cache for `*.webp` is then safe, since a changed image gets a new name. Do not put them under `public/`, where they would keep fixed names. Keep the set small: every image here must be recaptured when its screen changes.
+The `/about` page (#885, AC 3.0.60 to 3.0.62) shows seven screenshots from `src/Quizymode.Web/src/assets/about/`. `src/Quizymode.Web/src/features/about/aboutImages.ts` imports each file and holds its alt text, `width` and `height`. Because they are imported, the build emits them like the curated pictures: content-hashed as `assets/m/<hash>.webp`, never inlined, and checked by `npm run check:curated-images` (AC 3.21.7). The deploy's immutable one-year cache for `*.webp` is then safe, since a changed image gets a new name. Do not put them under `public/`, where they would keep fixed names. Keep the set small: every image here must be recaptured when its screen changes.
 
 ## Current capture
 
@@ -18,12 +18,11 @@ The `/about` page (#885, AC 3.0.60 to 3.0.62) shows eight screenshots from `src/
 | `flashcards.webp` | 750x640 | 17,134 | `/explore/collections/{Fun Trivia Facts}` | 375x320 from the mode hint line | Learn your way, Flashcards card |
 | `learn.webp` | 750x820 | 19,628 | `/learn/collections/{Fun Trivia Facts}` | 375x410 from "Round 1" | Learn your way, Learn card |
 | `match-race.webp` | 750x784 | 25,250 | `/games/match-race/collections/{Fun Trivia Facts}` after matching one pair | 375x392 from the Match Race heading | Learn your way, Games card |
-| `daily.webp` | 750x1444 | 39,092 | `/daily` (first question, no streak chip) | 375x722 from the Daily quiz heading | Small habits |
 | `notes-add.webp` | 590x580 | 21,498 | `/create/notes`, **Photos or scan** tab | 295x290 from the tab row | Notes step 1 |
 | `notes-sections.webp` | 590x570 | 26,596 | `/study-guides/documents/{sample}` (sections New) | 295x285, the section list below the allowance box (quality 0.86) | Notes step 2 |
 | `notes-review.webp` | 590x644 | 24,886 | `/study-guides/documents/{sample}` (first section Generated) | 295x322, the first drafted question | Notes step 3 |
 
-Total: 202,808 bytes (about 198 KB), all loaded lazily below the fold.
+Total: 163,716 bytes (about 160 KB), all loaded lazily below the fold.
 
 ## Regenerate
 

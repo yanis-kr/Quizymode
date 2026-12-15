@@ -161,8 +161,8 @@ describe("QuizCompletionView action hierarchy (#898)", () => {
     expect(line.compareDocumentPosition(control("Start over")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it.each(["starter", "daily"] as const)("leaves the %s results and their filled sign-up action as they were", (variant) => {
-    renderView(finishedRun(3), { variant, share });
+  it("leaves the starter results and their filled sign-up action as they were", () => {
+    renderView(finishedRun(3), { variant: "starter", share });
     expect(screen.getByRole("link", { name: "Create a free account" })).toHaveClass("bg-indigo-600");
     expect(control("Share result")).not.toHaveClass("underline");
   });

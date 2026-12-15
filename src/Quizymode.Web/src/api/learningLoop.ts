@@ -1,6 +1,6 @@
 import { z } from "@/utils/zodConfig";
 import { apiClient } from "./client";
-import type { ItemImageReference, ItemResponse } from "@/types/api";
+import type { ItemResponse } from "@/types/api";
 
 /** Review queue (REVIEW-001, #117). */
 export interface ReviewQueueResponse {
@@ -30,59 +30,6 @@ export interface ReviewEnqueueResponse {
   dueAt: string;
 }
 
-/** Daily quiz (DAILY-001, #119). */
-export interface DailyQuizCompletion {
-  correct: number;
-  /** Roster size, including skipped questions. */
-  total: number;
-  completedAt: string;
-  /** Questions skipped because their picture was unavailable (#403); not scored. */
-  skipped?: number;
-}
-
-export interface DailyQuizResponse {
-  /** UTC calendar date, yyyy-MM-dd. */
-  date: string;
-  items: ItemResponse[];
-  /** Signed-in callers only. */
-  completion: DailyQuizCompletion | null;
-  /** Signed-in callers only; anonymous visitors keep their streak in the browser. */
-  streak: number | null;
-}
-
-/** #677: one stored set of the last 7 days. */
-export interface DailyArchiveEntry {
-  date: string;
-  total: number;
-  /** Signed-in callers only. */
-  completion: DailyQuizCompletion | null;
-}
-
-export interface DailyArchiveResponse {
-  days: DailyArchiveEntry[];
-}
-
-export interface CompleteDailyQuizResponse {
-  created: boolean;
-  streak: number;
-  completion: DailyQuizCompletion;
-}
-
-export interface AdminDailyQuizItem {
-  itemId: string;
-  position: number;
-  question: string;
-  category: string | null;
-  excluded: boolean;
-  excludedAt: string | null;
-  questionImage?: ItemImageReference | null;
-}
-
-export interface AdminDailyQuizDay {
-  date: string;
-  items: AdminDailyQuizItem[];
-}
-
 export const reviewQueueApi = {
   get: async (): Promise<ReviewQueueResponse> => (await apiClient.get<ReviewQueueResponse>("/review-queue")).data,
   getSummary: async (): Promise<ReviewQueueSummary> =>
@@ -92,21 +39,6 @@ export const reviewQueueApi = {
     (await apiClient.post<ReviewEnqueueResponse>(`/review-queue/${encodeURIComponent(itemId)}`)).data,
   answer: async (itemId: string, isCorrect: boolean): Promise<ReviewAnswerResponse> =>
     (await apiClient.post<ReviewAnswerResponse>(`/review-queue/${encodeURIComponent(itemId)}/answers`, { isCorrect })).data,
-};
-
-export const dailyQuizApi = {
-  get: async (): Promise<DailyQuizResponse> => (await apiClient.get<DailyQuizResponse>("/daily-quiz")).data,
-  archive: async (): Promise<DailyArchiveResponse> => (await apiClient.get<DailyArchiveResponse>("/daily-quiz/archive")).data,
-  getArchiveDay: async (date: string): Promise<DailyQuizResponse> =>
-    (await apiClient.get<DailyQuizResponse>("/daily-quiz", { params: { date } })).data,
-  complete: async (date: string, correct: number, total: number, skipped = 0): Promise<CompleteDailyQuizResponse> =>
-    (await apiClient.post<CompleteDailyQuizResponse>("/daily-quiz/completions", { date, correct, total, skipped })).data,
-  adminGet: async (date?: string): Promise<AdminDailyQuizDay> =>
-    (await apiClient.get<AdminDailyQuizDay>("/admin/daily-quiz", { params: date ? { date } : undefined })).data,
-  adminExclude: async (date: string, itemId: string): Promise<AdminDailyQuizDay> =>
-    (await apiClient.post<AdminDailyQuizDay>(
-      `/admin/daily-quiz/${encodeURIComponent(date)}/items/${encodeURIComponent(itemId)}/exclude`,
-    )).data,
 };
 
 /** Topic interests and cold-start popularity (PERSONAL-001, #116). */

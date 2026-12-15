@@ -25,7 +25,7 @@ import {
 } from "@/features/analytics/analyticsEvents";
 
 export interface FixedSetQuizAnalytics {
-  contextType: Extract<AnalyticsContextType, "daily" | "review" | "home">;
+  contextType: Extract<AnalyticsContextType, "review" | "home">;
   contextId?: string;
 }
 
@@ -45,20 +45,14 @@ export interface FixedSetQuizProps {
   /**
    * Starter quiz (#462): the feedback card's fact is the short line from `wowLines` (by item id) instead of the
    * explanation, the card advances on tap anywhere, Previous is hidden, and the results screen uses the starter layout.
-   * Every other run (daily, review) shows the same card with the item's explanation as the fact (#648).
+   * Every other run (review) shows the same card with the item's explanation as the fact (#648).
    */
   feedback?: "wow";
   wowLines?: Record<string, string>;
   /** Called once per item the first time its question is shown. */
   onQuestionShown?: (item: ItemResponse) => void;
-  /** "daily" renders the Daily result layout (#649); the starter layout comes from `feedback="wow"`. */
-  resultsVariant?: "daily";
-  /** Starter and Daily results: the "explore next" content shown under the score. */
+  /** Starter results: the "explore next" content shown under the score. */
   endExtras?: (run: QuizRunState) => ReactNode;
-  /** Daily results: the streak and save-status row under the score. */
-  resultsStatus?: ReactNode;
-  /** Daily results: the countdown to the next daily quiz. */
-  resultsCountdown?: ReactNode;
   /** Starter results: replaces the local reset behind the primary "Another random five" button. */
   onRestart?: (run: QuizRunState) => void;
 }
@@ -72,7 +66,7 @@ function newRun(items: ItemResponse[], identityKey: string): QuizRunState {
 }
 
 /**
- * A quiz over a fixed list of items (daily quiz, review queue). Same answer-locking, scoring, results and mistake
+ * A quiz over a fixed list of items (starter quiz, review queue). Same answer-locking, scoring, results and mistake
  * review as the main quiz (AC 3.6.8–3.6.11), without per-item URLs. Analytics use the run's own context type so these
  * runs are reported separately from category, collection and unscoped quizzes.
  */
@@ -88,10 +82,7 @@ export function FixedSetQuiz({
   feedback,
   wowLines,
   onQuestionShown,
-  resultsVariant,
   endExtras,
-  resultsStatus,
-  resultsCountdown,
   onRestart,
 }: FixedSetQuizProps) {
   const [run, setRun] = useState<QuizRunState>(() => newRun(items, identityKey));
@@ -214,9 +205,8 @@ export function FixedSetQuiz({
           setRun(newRun(items, identityKey));
           setIndex(0);
         }}
-        {...(isWow ? { variant: "starter" as const } : resultsVariant ? { variant: resultsVariant } : {})}
-        {...((isWow || resultsVariant) && endExtras ? { endExtras: endExtras(run) } : {})}
-        {...(resultsVariant ? { statusExtras: resultsStatus, countdown: resultsCountdown } : {})}
+        {...(isWow ? { variant: "starter" as const } : {})}
+        {...(isWow && endExtras ? { endExtras: endExtras(run) } : {})}
         share={run.view === "summary" ? share?.(run) : null}
         analyticsContext={context}
       />

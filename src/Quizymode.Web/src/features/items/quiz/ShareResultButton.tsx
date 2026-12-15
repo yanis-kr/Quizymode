@@ -144,7 +144,7 @@ export function ShareResultButton({ descriptor, runId, score, total, context, em
               id={textId}
               ref={textareaRef}
               readOnly
-              rows={descriptor.kind === "daily" ? 4 : 3}
+              rows={3}
               value={copyText}
               onFocus={(event) => event.target.select()}
               className="w-full rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-sm text-gray-900"

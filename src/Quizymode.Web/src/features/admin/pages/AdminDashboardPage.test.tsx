@@ -80,6 +80,9 @@ describe("AdminDashboardPage", () => {
     expect(screen.getByRole("link", { name: /usage analytics/i })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /ideas moderation/i })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /ai providers/i })).toHaveAttribute("href", "/admin/ai-providers");
+    // #1113: the admin Daily quiz page is retired.
+    expect(screen.queryByRole("link", { name: /daily quiz/i })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href="/admin/daily-quiz"]')).toBeNull();
     expect(screen.getByRole("link", { name: /^import/i })).toHaveAttribute("href", "/admin/import");
   });
 

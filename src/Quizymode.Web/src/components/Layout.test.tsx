@@ -74,7 +74,7 @@ describe("Layout", () => {
     installMemoryLocalStorage();
   });
 
-  it("shows no streak chip before the first daily quiz (AC 3.32.1)", () => {
+  it("shows no streak chip before the first 5-question quiz (AC 3.32.1)", () => {
     renderLayout();
     expect(screen.queryByTestId("streak-chip")).not.toBeInTheDocument();
   });

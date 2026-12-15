@@ -48,7 +48,7 @@ export interface StudyActivityDay {
   sessions: number;
   questions: number;
   correct: number;
-  /** True when the daily quiz was completed that day. */
+  /** True when a 5-question quiz was completed that day. */
   hasDaily: boolean;
 }
 

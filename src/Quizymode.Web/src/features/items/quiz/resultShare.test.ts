@@ -2,11 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   buildCategoryShare,
   buildCollectionShare,
-  buildDailyShare,
   buildGlobalShare,
   buildRunShare,
   scoreTier,
-  shareCopyText,
 } from "./resultShare";
 
 const ORIGIN = "https://www.quizymode.com";
@@ -67,20 +65,6 @@ describe("result share builders", () => {
     expect(global.url).toBe(`${ORIGIN}/quiz?utm_source=share&utm_medium=share&utm_campaign=quiz_result&utm_content=global`);
     const starter = buildGlobalShare({ correct: 4, total: 5, origin: ORIGIN, path: "/start" });
     expect(starter.url).toBe(`${ORIGIN}/start?utm_source=share&utm_medium=share&utm_campaign=quiz_result&utm_content=global`);
-  });
-
-  it("AC 3.34.1 builds the spoiler-free daily text: date, score, green and grey squares, streak and /daily link", () => {
-    const share = buildDailyShare({ date: "2026-10-20", results: [true, false, true, null], streak: 4, origin: ORIGIN });
-    expect(share.text).toBe("Quizymode Daily 2026-10-20 2/3\n\u{1F7E9}⬜\u{1F7E9}⬜\n\u{1F525} 4-day streak");
-    expect(shareCopyText(share)).toBe(
-      `${share.text}\n${ORIGIN}/daily?utm_source=share&utm_medium=share&utm_campaign=quiz_result&utm_content=daily`
-    );
-    expect(share.text).not.toContain("\u{1F7E5}");
-  });
-
-  it("AC 3.34.1 omits the streak line when there is no streak", () => {
-    const share = buildDailyShare({ date: "2026-10-20", results: [true], origin: ORIGIN });
-    expect(share.text).toBe("Quizymode Daily 2026-10-20 1/1\n\u{1F7E9}");
   });
 
   it("picks the builder from the run scope", () => {

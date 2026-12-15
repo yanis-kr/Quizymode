@@ -122,7 +122,7 @@ export function ActivityHeatmap({ activity, today, showDailyMarker = false }: Ac
         {showDailyMarker && (
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-amber-500" aria-hidden="true" />
-            Daily quiz completed
+            5-question quiz completed
           </span>
         )}
       </div>

@@ -2,7 +2,7 @@ import { categoryNameToSlug } from "@/utils/categorySlug";
 import { buildCollectionStudyPath } from "@/utils/collectionPath";
 import type { QuizRunScope } from "./quizRun";
 
-export type ResultShareKind = "collection" | "category" | "global" | "daily";
+export type ResultShareKind = "collection" | "category" | "global";
 
 /** What a quiz result share carries: the text, an optional link and whether a private collection was withheld. */
 export interface ResultShareDescriptor {
@@ -65,29 +65,6 @@ export function buildGlobalShare(args: { correct: number; total: number; origin:
     kind: "global",
     text: `I scored ${correct}/${total} on a Quizymode quiz. Try this quiz!`,
     url: withUtm(`${origin}${path}`, "global"),
-  };
-}
-
-/**
- * Spoiler-free daily result (#674): date, score, one square per question in roster order (green correct, grey missed or
- * skipped), the streak when there is one, and the /daily link added by `shareCopyText`. Never any question or answer text.
- */
-export function buildDailyShare(args: {
-  date: string;
-  results: Array<boolean | null>;
-  streak?: number;
-  origin: string;
-}): ResultShareDescriptor {
-  const { date, results, streak = 0, origin } = args;
-  const correct = results.filter((result) => result === true).length;
-  // null marks a question skipped for an unavailable picture (#403): a grey square, outside the score.
-  const grid = results.map((result) => (result === true ? "\u{1F7E9}" : "⬜")).join("");
-  const lines = [`Quizymode Daily ${date} ${correct}/${results.filter((result) => result !== null).length}`, grid];
-  if (streak > 0) lines.push(`\u{1F525} ${streak}-day streak`);
-  return {
-    kind: "daily",
-    text: lines.join("\n"),
-    url: withUtm(`${origin}/daily`, "daily"),
   };
 }
 
