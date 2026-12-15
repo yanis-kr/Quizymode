@@ -289,6 +289,100 @@ public sealed class SeedSyncAdminTests : ItemTestFixture
         DbContext.CollectionItems.Count(l => l.CollectionId == collectionId).Should().Be(1);
     }
 
+    private static readonly Guid VisibilityItemId = Guid.Parse("12345678-1234-1234-1234-1234567890a1");
+    private static readonly Guid VisibilityCollectionId = Guid.Parse("e0833a55-36dc-4a57-9ead-6c96a1d19794");
+
+    private SeedSyncAdmin.Request VisibilityRequest(bool? isPublic) =>
+        BuildRequest(
+            [BuildItem(VisibilityItemId, "What is the capital of Austria?", "Vienna", ["Salzburg", "Graz", "Linz"])],
+            [new SeedSyncAdmin.SeedCollectionRequest(VisibilityCollectionId, "Starter: Flags", "Flags.", [VisibilityItemId], IsPublic: isPublic)]);
+
+    [Fact]
+    public async Task ApplyAsync_IsPublicFalse_HidesExistingPublicCollection_KeepingIdAndMembers()
+    {
+        await EnsureGeographyPublicWithNavAsync("seeder");
+        (await _service.ApplyAsync(VisibilityRequest(null), CancellationToken.None)).IsSuccess.Should().BeTrue();
+        (await DbContext.Collections.AsNoTracking().SingleAsync(c => c.Id == VisibilityCollectionId))
+            .Should().Match<Collection>(c => c.IsPublic && c.IsDiscoverable);
+
+        Result<SeedSyncAdmin.PreviewResponse> preview = await _service.PreviewAsync(VisibilityRequest(false), CancellationToken.None);
+        preview.IsSuccess.Should().BeTrue();
+        preview.Value!.CollectionUpdatedCount.Should().Be(1);
+        preview.Value.CollectionUnchangedCount.Should().Be(0);
+
+        (await _service.ApplyAsync(VisibilityRequest(false), CancellationToken.None)).IsSuccess.Should().BeTrue();
+
+        Collection hidden = await DbContext.Collections.AsNoTracking().SingleAsync(c => c.Id == VisibilityCollectionId);
+        hidden.IsPublic.Should().BeFalse();
+        hidden.IsDiscoverable.Should().BeFalse();
+        hidden.IsRepoManaged.Should().BeTrue();
+        (await DbContext.CollectionItems.AsNoTracking().Where(l => l.CollectionId == VisibilityCollectionId).Select(l => l.ItemId).ToListAsync())
+            .Should().Equal(VisibilityItemId);
+    }
+
+    [Fact]
+    public async Task ApplyAsync_IsPublicFalse_SecondApplyReportsNoChange()
+    {
+        await EnsureGeographyPublicWithNavAsync("seeder");
+        (await _service.ApplyAsync(VisibilityRequest(false), CancellationToken.None)).IsSuccess.Should().BeTrue();
+
+        Result<SeedSyncAdmin.PreviewResponse> preview = await _service.PreviewAsync(VisibilityRequest(false), CancellationToken.None);
+        preview.Value!.CollectionUpdatedCount.Should().Be(0);
+        preview.Value.CollectionUnchangedCount.Should().Be(1);
+
+        Result<SeedSyncAdmin.ApplyResponse> second = await _service.ApplyAsync(VisibilityRequest(false), CancellationToken.None);
+        second.Value!.CollectionUpdatedCount.Should().Be(0);
+        second.Value.CollectionCreatedCount.Should().Be(0);
+    }
+
+    [Fact]
+    public async Task ApplyAsync_IsPublicBackToTrue_PublishesAgain()
+    {
+        await EnsureGeographyPublicWithNavAsync("seeder");
+        (await _service.ApplyAsync(VisibilityRequest(false), CancellationToken.None)).IsSuccess.Should().BeTrue();
+
+        Result<SeedSyncAdmin.PreviewResponse> preview = await _service.PreviewAsync(VisibilityRequest(true), CancellationToken.None);
+        preview.Value!.CollectionUpdatedCount.Should().Be(1);
+
+        (await _service.ApplyAsync(VisibilityRequest(true), CancellationToken.None)).IsSuccess.Should().BeTrue();
+        (await DbContext.Collections.AsNoTracking().SingleAsync(c => c.Id == VisibilityCollectionId))
+            .Should().Match<Collection>(c => c.IsPublic && c.IsDiscoverable);
+    }
+
+    [Fact]
+    public async Task ApplyAsync_IsPublicOmittedOrTrue_KeepsPublicDiscoverable()
+    {
+        await EnsureGeographyPublicWithNavAsync("seeder");
+        (await _service.ApplyAsync(VisibilityRequest(null), CancellationToken.None)).IsSuccess.Should().BeTrue();
+
+        Result<SeedSyncAdmin.PreviewResponse> preview = await _service.PreviewAsync(VisibilityRequest(true), CancellationToken.None);
+        preview.Value!.CollectionUpdatedCount.Should().Be(0);
+        preview.Value.CollectionUnchangedCount.Should().Be(1);
+        (await DbContext.Collections.AsNoTracking().SingleAsync(c => c.Id == VisibilityCollectionId))
+            .Should().Match<Collection>(c => c.IsPublic && c.IsDiscoverable);
+    }
+
+    [Fact]
+    public async Task StarterSeedSourceFiles_AllCarryIsPublicFalse()
+    {
+        string? dir = AppContext.BaseDirectory;
+        while (dir is not null && !Directory.Exists(Path.Combine(dir, "data", "seed-source", "collections", "public")))
+        {
+            dir = Path.GetDirectoryName(dir);
+        }
+
+        dir.Should().NotBeNull();
+        string[] files = Directory.GetFiles(Path.Combine(dir!, "data", "seed-source", "collections", "public"), "starter-*.json");
+        files.Should().HaveCount(8);
+        foreach (string file in files)
+        {
+            SeedSyncAdmin.SeedCollectionRequest? collection = System.Text.Json.JsonSerializer.Deserialize<SeedSyncAdmin.SeedCollectionRequest>(
+                await File.ReadAllTextAsync(file),
+                new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            collection!.IsPublic.Should().BeFalse($"{Path.GetFileName(file)} must be private");
+        }
+    }
+
     [Fact]
     public async Task PreviewAsync_AfterInitialSeed_ReturnsOnlyDelta()
     {

@@ -39,7 +39,8 @@ public static class SeedSyncAdmin
         string? Description,
         List<Guid>? ItemIds = null,
         List<Guid>? CollectionIds = null,
-        List<SeedKeywordPathRequest>? KeywordPaths = null);
+        List<SeedKeywordPathRequest>? KeywordPaths = null,
+        bool? IsPublic = null);
 
     /// <summary>A topic path by name, for seed files: category, keyword 1 and an optional keyword 2.</summary>
     public sealed record SeedKeywordPathRequest(string Category, string Keyword1, string? Keyword2 = null);
