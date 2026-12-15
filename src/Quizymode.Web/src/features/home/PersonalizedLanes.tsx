@@ -4,10 +4,9 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useAuth } from "@/contexts/AuthContext";
-import { StreakBadge } from "@/components/StreakBadge";
 import { collectionsApi } from "@/api/collections";
 import type { FeaturedSetDto } from "@/api/featured";
-import { dailyQuizApi, reviewQueueApi } from "@/api/learningLoop";
+import { reviewQueueApi } from "@/api/learningLoop";
 import { studySessionsApi } from "@/api/studySessions";
 import { topicActivityApi } from "@/api/topicActivity";
 import { buildCategoryPath } from "@/utils/categorySlug";
@@ -18,12 +17,10 @@ import { utcToday } from "@/features/learningLoop/localLearningState";
 import { useStreak } from "@/features/learningLoop/useStreak";
 import { useInterests, useLocalVersion } from "@/features/interests/useInterests";
 import { useTopicEditor } from "@/features/interests/topicEditorContext";
-import { DAILY_QUIZ_QUERY_KEY } from "@/features/learningLoop/pages/DailyQuizPage";
 import { StudyPlanTodayCard } from "@/features/studyPlans/StudyPlanTodayCard";
 import { useStudyPlanActions, useStudyPlans } from "@/features/studyPlans/useStudyPlans";
 import { MAX_LANE_PLANS, daysUntil } from "@/features/studyPlans/studyPlanSteps";
 import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
-import { useDailyCountdown } from "@/hooks/useDailyCountdown";
 import { homeCategoryCards } from "./homePageData";
 import { MAX_INTERESTS } from "@/features/learningLoop/localLearningState";
 import {
@@ -86,7 +83,7 @@ function FeaturedCard({ set }: { set: FeaturedSetDto }) {
 }
 
 /**
- * Personalized home lanes (epic #197): today's daily quiz and review, Continue (signed in), For you and Recommended
+ * Personalized home lanes (epic #197): the streak line and review, Continue (signed in), For you and Recommended
  * next (#116). Every query fails soft: a lane whose data is missing is simply not shown (AC 3.0.4).
  */
 export function PersonalizedLanes({
@@ -103,7 +100,6 @@ export function PersonalizedLanes({
   const topicEditor = useTopicEditor();
   const localVersion = useLocalVersion();
   const signedIn = isAuthenticated && !isAuthLoading;
-  const identityKey = signedIn ? `user:${userId ?? "unknown"}` : "guest";
 
   const { interests: explicitInterests, status: interestsStatus, save: saveInterests } = useInterests();
   const [suppressed, setSuppressed] = useState<string[]>(readSuppressions);
@@ -126,13 +122,6 @@ export function PersonalizedLanes({
     queryFn: () => reviewQueueApi.getSummary(),
     enabled: signedIn,
     retry: false,
-  });
-  const dailyQuery = useQuery({
-    queryKey: [...DAILY_QUIZ_QUERY_KEY, identityKey],
-    queryFn: () => dailyQuizApi.get(),
-    enabled: signedIn,
-    retry: false,
-    staleTime: 60 * 1000,
   });
   const studyPlans = useStudyPlans();
   const planActions = useStudyPlanActions();
@@ -181,12 +170,9 @@ export function PersonalizedLanes({
 
   // #1111: one streak number everywhere; today also counts when this browser's ledger says so.
   const { streak, playedToday } = useStreak();
-  const dailyDone = (signedIn && Boolean(dailyQuery.data?.completion)) || playedToday;
   const review = signedIn ? reviewQuery.data : undefined;
   // Guest review list (AC 3.14.14): read on each render; localVersion re-renders when the list changes.
   const guestReviewCount = signedIn ? 0 : readLocalReviewList().length;
-  const countdown = useDailyCountdown(signedIn ? dailyQuery.data?.date : undefined);
-  const dailyReady = dailyDone && countdown.isReady;
 
   if (isAuthLoading) return null;
 
@@ -198,88 +184,66 @@ export function PersonalizedLanes({
   // Without its own prompt, For you is only rendered when it has something else to show (#903).
   // A visitor with no signals gets no catalog list here (#1117: Featured topics sit under the hero); only the topic prompt.
   const recommended = ranked.isColdStart ? [] : ranked.recommended;
+  const showStreakLine = !playedToday && streak >= 1;
+  const hasToday = showStreakLine || shownPlans.length > 0 || Boolean(review && review.totalCount > 0) || guestReviewCount > 0;
   const showForYou = !hideTopicPrompt || ranked.forYou.length > 0 || Boolean(suggestion) || recommended.length > 0;
 
   return (
     <>
-      <section className={laneClass} aria-labelledby="home-today-heading">
-        <h2 id="home-today-heading" className={`${eyebrowClass} mb-1.5`}>Today</h2>
-        {!dailyDone && streak >= 1 && (
-          <p className="mb-1.5 text-sm font-semibold text-amber-700">{`Play today to keep your ${streak}-day streak`}</p>
-        )}
-        <div className="grid gap-2 sm:grid-cols-2">
-          {shownPlans.map((plan) => (
-            <StudyPlanTodayCard
-              key={plan.collectionId}
-              plan={plan}
-              isGuest={!signedIn}
-              now={planNow}
-              onRemove={(collectionId) => void planActions.remove(collectionId).catch(() => undefined)}
-            />
-          ))}
-          {morePlans > 0 && (
-            <p className="col-span-full text-xs text-on-panel-muted">
-              {`+${morePlans} more test ${morePlans === 1 ? "plan" : "plans"}`}
-            </p>
+      {hasToday && (
+        <section className={laneClass} aria-labelledby="home-today-heading">
+          <h2 id="home-today-heading" className={`${eyebrowClass} mb-1.5`}>Today</h2>
+          {showStreakLine && (
+            <p className="mb-1.5 text-sm font-semibold text-amber-700">{`Play today to keep your ${streak}-day streak`}</p>
           )}
-          <Link
-            to="/daily"
-            className="flex items-center justify-between gap-3 rounded-[18px] border border-white/10 bg-gradient-to-br from-amber-500/20 to-rose-500/10 p-3 hover:border-amber-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
-          >
-            <span>
-              <span className="block text-sm font-semibold text-on-panel">Daily quiz</span>
-              <span className="block text-xs text-on-panel">
-                {dailyReady
-                  ? "A new quiz is ready."
-                  : dailyDone
-                    ? `Done for today. Next quiz in ${countdown.text}.`
-                    : "Five new questions, same for everyone today."}
-              </span>
-            </span>
-            <span className="shrink-0 text-xs font-semibold text-amber-ink">
-              {dailyReady ? (
-                "Play"
-              ) : streak > 0 ? (
-                <StreakBadge streak={streak} playedToday={dailyDone} variant="full" interactive={false} className="text-on-panel" />
-              ) : dailyDone ? (
-                "✓ Done"
-              ) : (
-                "Play"
-              )}
-            </span>
-          </Link>
-          {review && review.totalCount > 0 && (
-            <Link
-              to="/review"
-              className="flex items-center justify-between gap-3 rounded-[18px] border border-white/10 bg-gradient-to-br from-indigo-500/20 to-sky-500/10 p-3 hover:border-sky-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200"
-            >
-              <span>
-                <span className="block text-sm font-semibold text-on-panel">Review mistakes</span>
-                <span className="block text-xs text-on-panel">
-                  {review.dueCount > 0
-                    ? `${review.dueCount} ${review.dueCount === 1 ? "question" : "questions"} due`
-                    : "Nothing due right now"}
+          <div className="grid gap-2 sm:grid-cols-2">
+            {shownPlans.map((plan) => (
+              <StudyPlanTodayCard
+                key={plan.collectionId}
+                plan={plan}
+                isGuest={!signedIn}
+                now={planNow}
+                onRemove={(collectionId) => void planActions.remove(collectionId).catch(() => undefined)}
+              />
+            ))}
+            {morePlans > 0 && (
+              <p className="col-span-full text-xs text-on-panel-muted">
+                {`+${morePlans} more test ${morePlans === 1 ? "plan" : "plans"}`}
+              </p>
+            )}
+            {review && review.totalCount > 0 && (
+              <Link
+                to="/review"
+                className="flex items-center justify-between gap-3 rounded-[18px] border border-white/10 bg-gradient-to-br from-indigo-500/20 to-sky-500/10 p-3 hover:border-sky-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200"
+              >
+                <span>
+                  <span className="block text-sm font-semibold text-on-panel">Review mistakes</span>
+                  <span className="block text-xs text-on-panel">
+                    {review.dueCount > 0
+                      ? `${review.dueCount} ${review.dueCount === 1 ? "question" : "questions"} due`
+                      : "Nothing due right now"}
+                  </span>
                 </span>
-              </span>
-              <span className="shrink-0 text-xs font-semibold text-sky-ink">{review.dueCount > 0 ? "Review" : "Later"}</span>
-            </Link>
-          )}
-          {!signedIn && guestReviewCount > 0 && (
-            <Link
-              to="/review"
-              className="flex items-center justify-between gap-3 rounded-[18px] border border-white/10 bg-gradient-to-br from-indigo-500/20 to-sky-500/10 p-3 hover:border-sky-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200"
-            >
-              <span>
-                <span className="block text-sm font-semibold text-on-panel">Review mistakes</span>
-                <span className="block text-xs text-on-panel">
-                  {`${guestReviewCount} ${guestReviewCount === 1 ? "question" : "questions"} saved in this browser`}
+                <span className="shrink-0 text-xs font-semibold text-sky-ink">{review.dueCount > 0 ? "Review" : "Later"}</span>
+              </Link>
+            )}
+            {!signedIn && guestReviewCount > 0 && (
+              <Link
+                to="/review"
+                className="flex items-center justify-between gap-3 rounded-[18px] border border-white/10 bg-gradient-to-br from-indigo-500/20 to-sky-500/10 p-3 hover:border-sky-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-200"
+              >
+                <span>
+                  <span className="block text-sm font-semibold text-on-panel">Review mistakes</span>
+                  <span className="block text-xs text-on-panel">
+                    {`${guestReviewCount} ${guestReviewCount === 1 ? "question" : "questions"} saved in this browser`}
+                  </span>
                 </span>
-              </span>
-              <span className="shrink-0 text-xs font-semibold text-sky-ink">Review</span>
-            </Link>
-          )}
-        </div>
-      </section>
+                <span className="shrink-0 text-xs font-semibold text-sky-ink">Review</span>
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
 
       {signedIn && ranked.continueRuns.length > 0 && (
         <section className={laneClass} aria-labelledby="home-continue-heading">

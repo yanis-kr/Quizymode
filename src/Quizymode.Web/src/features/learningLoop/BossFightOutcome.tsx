@@ -54,10 +54,10 @@ export function BossFightOutcome({ defeated, hp, followUp, rematching, onRematch
           Browse categories
         </Link>
         <Link
-          to="/daily"
+          to="/start"
           className={`inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-gray-300 px-4 py-2 font-semibold text-gray-700 hover:bg-gray-50 sm:w-auto ${RING}`}
         >
-          Play the daily quiz
+          Play a 5-question quiz
         </Link>
         {canRematch && (
           <button

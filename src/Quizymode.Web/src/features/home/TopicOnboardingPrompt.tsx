@@ -15,7 +15,7 @@ export function TopicOnboardingPrompt({ onboarding }: { onboarding: ReturnType<t
   const dismiss = () => {
     // Move focus to the next control before the card disappears, so it never falls back to the page body.
     const next =
-      document.querySelector<HTMLElement>('a[href="/daily"]') ??
+      document.querySelector<HTMLElement>('a[href="/start"]') ??
       document.querySelector<HTMLElement>("main") ??
       document.querySelector<HTMLElement>("h1");
     if (next) {

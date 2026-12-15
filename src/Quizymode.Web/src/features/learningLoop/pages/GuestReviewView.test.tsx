@@ -54,7 +54,7 @@ describe("GuestReviewView (AC 3.14.15)", () => {
   it("shows the empty state with links when nothing is stored", () => {
     renderView();
     expect(screen.getByText("Nothing to review right now.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /play the daily quiz/i })).toHaveAttribute("href", "/daily");
+    expect(screen.getByRole("link", { name: /play a 5-question quiz/i })).toHaveAttribute("href", "/start");
     expect(itemsApi.getById).not.toHaveBeenCalled();
   });
 

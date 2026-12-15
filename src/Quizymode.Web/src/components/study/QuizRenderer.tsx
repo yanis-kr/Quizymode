@@ -21,7 +21,7 @@ export interface TypedAnswerOutcome {
   locked: boolean;
 }
 
-/** Practice-only Type answer option (AC 3.6.19). Omit it (Test, Daily, fixed sets) for multiple choice only. */
+/** Practice-only Type answer option (AC 3.6.19). Omit it (Test, fixed sets) for multiple choice only. */
 export interface TypedAnswerControls {
   isTypeable: boolean;
   enabled: boolean;

@@ -1,6 +1,6 @@
 /**
  * Test-date plan step rules (#364, AC 3.23.6). One pure derivation shared by signed-in and guest plans. "Today" is the
- * browser's local calendar day (unlike the UTC daily quiz), and day counts use calendar dates so DST never shifts them.
+ * browser's local calendar day (unlike the UTC quiz streak), and day counts use calendar dates so DST never shifts them.
  */
 export const MAX_PLAN_DAYS_AHEAD = 30;
 export const MAX_PLANS = 5;

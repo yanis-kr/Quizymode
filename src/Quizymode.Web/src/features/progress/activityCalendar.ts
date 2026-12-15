@@ -51,7 +51,7 @@ export function intensityFor(sessions: number): IntensityLevel {
 /** Accessible name for one calendar day, for example "3 sessions on Oct 21". */
 export function describeDay(day: StudyActivityDay | { date: string; sessions: number; hasDaily: boolean }): string {
   const count = `${day.sessions} ${day.sessions === 1 ? "session" : "sessions"} on ${formatDay(day.date)}`;
-  return day.hasDaily ? `${count}, daily quiz completed` : count;
+  return day.hasDaily ? `${count}, 5-question quiz completed` : count;
 }
 
 export interface CalendarCell {

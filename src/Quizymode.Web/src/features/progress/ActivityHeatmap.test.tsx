@@ -20,7 +20,7 @@ describe("ActivityHeatmap", () => {
     );
 
     expect(screen.getAllByRole("img")).toHaveLength(182);
-    const oct21 = screen.getByRole("img", { name: "3 sessions on Oct 21, daily quiz completed" });
+    const oct21 = screen.getByRole("img", { name: "3 sessions on Oct 21, 5-question quiz completed" });
     expect(oct21).toHaveAttribute("data-level", "3");
     expect(oct21).toHaveTextContent("3");
     expect(within(oct21).getByTestId("daily-marker")).toBeInTheDocument();
@@ -28,7 +28,7 @@ describe("ActivityHeatmap", () => {
     expect(oct20).toHaveAttribute("data-level", "4");
     expect(screen.getByRole("img", { name: "1 session on Oct 19" })).toHaveAttribute("data-level", "1");
     expect(screen.getByRole("img", { name: "0 sessions on Oct 18" })).toHaveAttribute("data-level", "0");
-    expect(screen.getByText("Daily quiz completed")).toBeInTheDocument();
+    expect(screen.getByText("5-question quiz completed")).toBeInTheDocument();
   });
 
   it("describes the totals in text and exposes a keyboard-focusable scroll region", async () => {
@@ -67,7 +67,7 @@ describe("ActivityHeatmap", () => {
     render(<ActivityHeatmap today={TODAY} activity={[]} />);
     expect(screen.getByText("No study sessions in the last 26 weeks.")).toBeInTheDocument();
     expect(screen.queryByText("Show activity as a list")).not.toBeInTheDocument();
-    expect(screen.queryByText("Daily quiz completed")).not.toBeInTheDocument();
+    expect(screen.queryByText("5-question quiz completed")).not.toBeInTheDocument();
   });
 
   it("scrolls inside its own container so a narrow screen does not overflow the page", () => {

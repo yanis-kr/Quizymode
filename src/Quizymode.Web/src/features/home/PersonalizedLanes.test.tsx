@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import { starterApi } from "@/api/starter";
-import { dailyQuizApi, interestsApi, reviewQueueApi } from "@/api/learningLoop";
+import { interestsApi, reviewQueueApi } from "@/api/learningLoop";
 import { studySessionsApi } from "@/api/studySessions";
 import { topicActivityApi } from "@/api/topicActivity";
 import { studyPlansApi, type StudyPlanDto } from "@/api/studyPlans";
@@ -29,7 +29,6 @@ const auth = vi.hoisted(() => ({ value: { isAuthenticated: false, isLoading: fal
 
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/api/learningLoop", () => ({
-  dailyQuizApi: { get: vi.fn() },
   reviewQueueApi: { getSummary: vi.fn() },
   interestsApi: { get: vi.fn(), replace: vi.fn(), popularCategories: vi.fn() },
 }));
@@ -53,10 +52,11 @@ describe("PersonalizedLanes", () => {
     vi.mocked(studyPlansApi.list).mockResolvedValue([]);
   });
 
-  it("anonymous cold start: daily card, no popular list, the topic prompt, and topics saved in this browser (#1117)", async () => {
+  it("anonymous cold start: no Daily card, no popular list, the topic prompt, and topics saved in this browser (#1117)", async () => {
     renderLanes(featured);
 
-    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveAttribute("href", "/daily");
+    expect(screen.queryByText(/Daily quiz|today's set/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Today" })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /Review mistakes/ })).not.toBeInTheDocument();
     expect(screen.getByText("Choose a few topics and we'll put them first.")).toBeInTheDocument();
     expect(screen.queryByText("Popular right now")).not.toBeInTheDocument();
@@ -75,14 +75,14 @@ describe("PersonalizedLanes", () => {
     expect(screen.getByText("Recommended next")).toBeInTheDocument();
   });
 
-  it("anonymous: shows the local streak once today's daily quiz is done", () => {
+  it("anonymous: once today is counted there is no Daily card and no Today lane (#1113)", () => {
     recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
 
     renderLanes([]);
 
-    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("Done for today");
-    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("1 day");
-    expect(screen.getByRole("img", { name: "1-day streak" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Daily quiz/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Today" })).not.toBeInTheDocument();
+    expect(document.querySelector('a[href="/daily"]')).toBeNull();
   });
 
   it("shows 'Play today to keep your N-day streak' when today is not played and the streak is 1 or more (AC 3.32.3)", () => {
@@ -106,66 +106,17 @@ describe("PersonalizedLanes", () => {
     expect(screen.queryByText(/Play today to keep your/)).not.toBeInTheDocument();
   });
 
-  it("done state shows the time to the next quiz as a duration, never UTC or midnight (#649)", () => {
-    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
-
-    renderLanes([]);
-
-    const card = screen.getByRole("link", { name: /Daily quiz/ });
-    expect(card).toHaveTextContent(/Done for today\. Next quiz in (\d+ h( \d+ min)?|\d+ min|less than a minute)\./);
-    expect(card).not.toHaveTextContent(/UTC|midnight/i);
-    expect(card.querySelector("[aria-live]")).toBeNull();
-  });
-
-  it("signed in: another account's completion on this browser does not mark the Daily card Done", async () => {
+  it("signed in: another account's unsaved completion on this browser does not count for this account", async () => {
     recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
     addPendingDailyCompletion("accountA", utcToday());
     auth.value = { isAuthenticated: true, isLoading: false, userId: "accountB" };
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
-    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 0, completedToday: false });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 4, completedToday: false });
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
     renderLanes([]);
 
-    const card = await screen.findByRole("link", { name: /Daily quiz/ });
-    await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalled());
-    expect(card).not.toHaveTextContent("Done for today");
-  });
-
-  it("done state without a streak shows the Done chip", async () => {
-    auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
-    vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({
-      date: utcToday(),
-      items: [],
-      completion: { correct: 3, total: 5, completedAt: new Date().toISOString() },
-      streak: 0,
-    });
-
-    renderLanes([]);
-
-    const card = await screen.findByRole("link", { name: /Daily quiz.*Done for today/ });
-    expect(card).toHaveTextContent("Next quiz in");
-    expect(card).toHaveTextContent("✓ Done");
-  });
-
-  it("at zero the card says a new quiz is ready and offers Play (#649)", async () => {
-    auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
-    vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    // The stored quiz date is long past, so its reset moment has already gone by.
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({
-      date: "2026-10-18",
-      items: [],
-      completion: { correct: 3, total: 5, completedAt: "2026-10-18T10:00:00Z" },
-      streak: 4,
-    });
-
-    renderLanes([]);
-
-    const card = await screen.findByRole("link", { name: /A new quiz is ready\./ });
-    expect(card).toHaveTextContent("Play");
-    expect(card).not.toHaveTextContent("streak");
+    expect(await screen.findByText("Play today to keep your 4-day streak")).toBeInTheDocument();
   });
 
   it("guest: shows a Review mistakes card with the saved count, singular for one, and no due wording (#650)", () => {
@@ -193,10 +144,9 @@ describe("PersonalizedLanes", () => {
     addLocalReviewItems(["00000000-0000-4000-8000-000000000001"]);
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
     renderLanes([]);
-    await screen.findByRole("link", { name: /Daily quiz/ });
+    await waitFor(() => expect(reviewQueueApi.getSummary).toHaveBeenCalled());
     expect(screen.queryByText(/saved in this browser/)).not.toBeInTheDocument();
   });
 
@@ -205,7 +155,6 @@ describe("PersonalizedLanes", () => {
     vi.mocked(interestsApi.get).mockResolvedValue(["history"]);
     vi.mocked(interestsApi.replace).mockResolvedValue(["history", "trivia"]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 4, totalCount: 9, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 5 });
     vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 5, completedToday: false });
     vi.mocked(studySessionsApi.list).mockResolvedValue([
       {
@@ -239,7 +188,6 @@ describe("PersonalizedLanes", () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
     const base = { origin: "quiz", correct: 3, total: 5, missedItemIds: [] };
     vi.mocked(studySessionsApi.list).mockResolvedValue([
       {
@@ -271,7 +219,6 @@ describe("PersonalizedLanes", () => {
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(interestsApi.replace).mockRejectedValue(new Error("down"));
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
 
     renderLanes(featured);
@@ -294,7 +241,7 @@ describe("PersonalizedLanes", () => {
   it("#903: with the topic prompt hidden and nothing else to show, For you is not rendered", async () => {
     renderWithProviders(<PersonalizedLanes featuredSets={[]} hideTopicPrompt />);
 
-    expect(screen.getByRole("heading", { name: "Today" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Today" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "For you" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Change topics" })).not.toBeInTheDocument();
     expect(screen.queryByText(/Choose a few topics/)).not.toBeInTheDocument();
@@ -340,7 +287,6 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
   }
 
@@ -354,7 +300,7 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
     vi.mocked(collectionsApi.getById).mockResolvedValue({ name: "Tennis Trivia", itemCount: 10 } as never);
   });
 
-  it("signed in: plan cards come before the Daily quiz card and name their collection", async () => {
+  it("signed in: plan cards sit in the Today lane and name their collection", async () => {
     signIn();
     vi.mocked(studyPlansApi.list).mockResolvedValue([plan(1, day(5))]);
 
@@ -362,8 +308,8 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
 
     const card = await screen.findByRole("link", { name: /Learn the basics/ });
     expect(card).toHaveTextContent("Set 1 · Test in 5 days");
-    const daily = screen.getByRole("link", { name: /Daily quiz/ });
-    expect(card.compareDocumentPosition(daily) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Today" })).toContainElement(card);
+    expect(screen.queryByRole("link", { name: /Daily quiz/ })).not.toBeInTheDocument();
   });
 
   it("shows at most three plans in test-date order and summarizes the rest", async () => {
@@ -406,7 +352,7 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
     renderLanes([]);
 
     await waitFor(() => expect(studyPlansApi.list).toHaveBeenCalled());
-    expect(await screen.findByRole("link", { name: /Daily quiz/ })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "For you" })).toBeInTheDocument();
     expect(screen.queryByText(/Learn the basics/)).not.toBeInTheDocument();
   });
 
@@ -417,7 +363,7 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
 
     await waitFor(() => expect(studyPlansApi.list).toHaveBeenCalled());
     expect(screen.queryByText(/test plan/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Daily quiz/ })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Daily quiz/ })).not.toBeInTheDocument();
   });
 
   it("waits for auth before showing or fetching anything", () => {
@@ -490,7 +436,6 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
     vi.mocked(interestsApi.get).mockResolvedValue(["history"]);
     vi.mocked(interestsApi.replace).mockResolvedValue(["history", "trivia/sports"]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
     vi.mocked(topicActivityApi.get).mockResolvedValue({
       windowDays: 30,
@@ -510,7 +455,6 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
     vi.mocked(topicActivityApi.get).mockResolvedValue({
       windowDays: 30,
@@ -528,7 +472,6 @@ describe("PersonalizedLanes test-date plans (#364)", () => {
     auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
     vi.mocked(interestsApi.get).mockResolvedValue([]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
     vi.mocked(studySessionsApi.list).mockResolvedValue([]);
     vi.mocked(topicActivityApi.get).mockResolvedValue({
       windowDays: 30,

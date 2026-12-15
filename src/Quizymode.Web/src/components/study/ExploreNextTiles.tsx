@@ -25,7 +25,7 @@ interface ExploreNextTilesProps {
 }
 
 /**
- * "Explore next" tiles shared by the starter and Daily results (#462, #649). Presentational: with no tiles and nothing
+ * "Explore next" tiles for the starter results (#462, #649). Presentational: with no tiles and nothing
  * loading it renders nothing, so a failed recommendation lookup never shows an error or blocks the result screen.
  */
 export function ExploreNextTiles({ heading, tiles, loading = false, onSelect, footer }: ExploreNextTilesProps) {

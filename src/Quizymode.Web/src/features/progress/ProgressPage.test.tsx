@@ -73,7 +73,7 @@ describe("ProgressPage signed in", () => {
     expect(screen.getByText("80")).toBeInTheDocument();
     expect(screen.getByText("75%")).toBeInTheDocument();
     expect(screen.getByText("5 sessions")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "3 sessions on Oct 21, daily quiz completed" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "3 sessions on Oct 21, 5-question quiz completed" })).toBeInTheDocument();
     expect(studySessionsApi.getActivity).toHaveBeenCalledWith(182);
     expect(screen.queryByTestId("guest-scope-note")).not.toBeInTheDocument();
     expect(screen.queryByTestId("signup-prompt")).not.toBeInTheDocument();
@@ -97,7 +97,7 @@ describe("ProgressPage signed in", () => {
     expect(screen.getByText("0 days")).toBeInTheDocument();
     expect(await screen.findByText("None yet")).toBeInTheDocument();
     expect(screen.getByText(/Finish a 5-question quiz to start a streak/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Play the daily quiz" })).toHaveAttribute("href", "/daily");
+    expect(screen.getByRole("link", { name: "Play a 5-question quiz" })).toHaveAttribute("href", "/start");
   });
 
   it("notes that imported runs are unverified but counted, and that review activity is not", async () => {

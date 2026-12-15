@@ -1,14 +1,13 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/AuthContext";
-import { dailyQuizApi, reviewQueueApi } from "@/api/learningLoop";
+import { reviewQueueApi } from "@/api/learningLoop";
 import { studySessionsApi } from "@/api/studySessions";
 import { readGuestHistory, readGuestRunSummary } from "@/features/guestHistory/guestHistoryStorage";
 import { buildGuestPracticePath, describeGuestTopic } from "@/features/guestHistory/guestHistoryLinks";
 import { readResumeEntry } from "@/features/items/quiz/resumeStorage";
 import { useStreak } from "@/features/learningLoop/useStreak";
 import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
-import { DAILY_QUIZ_QUERY_KEY } from "@/features/learningLoop/pages/DailyQuizPage";
 import { useLocalVersion } from "@/features/interests/useInterests";
 import { chooseNextUp, type NextUpChoice, type NextUpInputs } from "./nextUp";
 
@@ -21,7 +20,7 @@ export function useNextUp(): NextUpChoice | null {
   const localVersion = useLocalVersion();
   const signedIn = isAuthenticated && !isAuthLoading;
   // #1111: today counts when the account or this browser's ledger says so.
-  const { playedToday } = useStreak();
+  const { playedToday, source: streakSource } = useStreak();
   const identityKey = signedIn ? `user:${userId ?? "unknown"}` : "guest";
 
   // Same query keys as PersonalizedLanes, so each request is shared rather than repeated.
@@ -37,15 +36,8 @@ export function useNextUp(): NextUpChoice | null {
     enabled: signedIn,
     retry: false,
   });
-  const dailyQuery = useQuery({
-    queryKey: [...DAILY_QUIZ_QUERY_KEY, identityKey],
-    queryFn: () => dailyQuizApi.get(),
-    enabled: signedIn,
-    retry: false,
-    staleTime: 60 * 1000,
-  });
 
-  const pending = signedIn && (sessionsQuery.isLoading || reviewQuery.isLoading || dailyQuery.isLoading);
+  const pending = signedIn && (sessionsQuery.isLoading || reviewQuery.isLoading || streakSource === "loading");
 
   return useMemo(() => {
     if (isAuthLoading || pending) return null;
@@ -59,11 +51,7 @@ export function useNextUp(): NextUpChoice | null {
     const inputs: NextUpInputs = {
       completedQuiz: runs.length > 0,
       signedIn,
-      dailyDone: signedIn
-        ? dailyQuery.data
-          ? dailyQuery.data.completion !== null || playedToday
-          : null
-        : playedToday,
+      playedToday,
       // Guests have no due schedule, so their browser-local saved list stands in for "due".
       reviewCount: signedIn ? (reviewQuery.data ? reviewQuery.data.dueCount : null) : readLocalReviewList().length,
       resume: resumeEntry ? { path: resumeEntry.resumePath, label: resumeEntry.label } : null,
@@ -72,7 +60,7 @@ export function useNextUp(): NextUpChoice | null {
     return chooseNextUp(inputs);
     // localVersion re-reads browser-local sources after storage changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthLoading, pending, signedIn, identityKey, sessionsQuery.data, reviewQuery.data, dailyQuery.data, playedToday, localVersion]);
+  }, [isAuthLoading, pending, signedIn, identityKey, sessionsQuery.data, reviewQuery.data, playedToday, localVersion]);
 }
 
 interface NextUpView {
@@ -85,8 +73,6 @@ interface NextUpView {
 
 export function describeNextUp(choice: NextUpChoice): NextUpView {
   switch (choice.kind) {
-    case "daily":
-      return { title: "Today's daily quiz", detail: "A new quiz is ready. Keep your streak going.", action: "Play the daily quiz", to: "/daily" };
     case "review":
       return {
         title: "Review your mistakes",
@@ -114,6 +100,11 @@ export function describeNextUp(choice: NextUpChoice): NextUpView {
       };
     }
     case "start":
-      return { title: "Keep going", detail: "Five quick questions on something new.", action: "Play a 5-question quiz", to: "/start" };
+      return {
+        title: "Keep going",
+        detail: "Five quick questions on something new.",
+        action: choice.playedToday ? "Play another 5" : "Play a 5-question quiz",
+        to: "/start",
+      };
   }
 }

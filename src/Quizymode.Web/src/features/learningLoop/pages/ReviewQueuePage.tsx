@@ -168,8 +168,8 @@ const SignedInReviewQueue = () => {
               <p className="mt-1">Questions you miss in a quiz while signed in show up here the next day.</p>
             )}
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link to="/daily" className="rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">
-                Play the daily quiz
+              <Link to="/start" className="rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white hover:bg-indigo-700">
+                Play a 5-question quiz
               </Link>
               <Link to="/categories" className="rounded-md border border-gray-300 px-4 py-2 font-semibold text-gray-700 hover:bg-gray-50">
                 Browse categories
