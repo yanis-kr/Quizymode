@@ -48,6 +48,18 @@ public sealed class HttpLlmModelCatalogClientTests
     }
 
     [Fact]
+    public async Task Gemini_ListsNativeModelsEndpointWithLargestPage_AndParsesNames()
+    {
+        (HttpLlmModelCatalogClient client, StubHandler handler) = Create(_ => Json("""{"models":[{"name":"models/gemini-3.5-flash-lite"}]}"""));
+
+        LlmCatalogResult result = await client.ListModelsAsync(new LlmVendorEndpoint("Gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "secret-key"), default);
+
+        result.Outcome.Should().Be(LlmCatalogOutcome.Ok);
+        result.Models.Should().Contain("gemini-3.5-flash-lite");
+        handler.Last!.RequestUri!.AbsoluteUri.Should().Be("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000");
+    }
+
+    [Fact]
     public async Task OpenAiCompatible_UsesBearerHeader()
     {
         (HttpLlmModelCatalogClient client, StubHandler handler) = Create(_ => Json("""{"data":[{"id":"gpt-5-nano"}]}"""));

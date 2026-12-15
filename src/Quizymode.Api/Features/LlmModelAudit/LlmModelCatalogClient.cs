@@ -38,12 +38,30 @@ internal sealed class HttpLlmModelCatalogClient(HttpClient httpClient, ILogger<H
     public const int MaxBodyBytes = 1_048_576;
     public const int MaxModels = 5000;
 
+    // Gemini's OpenAI-compatible base has no model list (GET .../openai/models returns 404), so the
+    // native list is used. Its default page holds 50 models, so the largest page is requested.
+    internal static string ModelsUrl(string vendor, string baseUrl)
+    {
+        string trimmed = baseUrl.TrimEnd('/');
+        if (!string.Equals(vendor, LlmVendors.Gemini, StringComparison.OrdinalIgnoreCase))
+        {
+            return trimmed + "/models";
+        }
+
+        const string openAiSuffix = "/openai";
+        string root = trimmed.EndsWith(openAiSuffix, StringComparison.OrdinalIgnoreCase)
+            ? trimmed[..^openAiSuffix.Length]
+            : trimmed;
+        return root + "/models?pageSize=1000";
+    }
+
     public async Task<LlmCatalogResult> ListModelsAsync(LlmVendorEndpoint endpoint, CancellationToken cancellationToken)
     {
         try
         {
-            using HttpRequestMessage request = new(HttpMethod.Get, endpoint.BaseUrl.TrimEnd('/') + "/models");
-            if (string.Equals(endpoint.Vendor, LlmVendors.Gemini, StringComparison.OrdinalIgnoreCase))
+            bool isGemini = string.Equals(endpoint.Vendor, LlmVendors.Gemini, StringComparison.OrdinalIgnoreCase);
+            using HttpRequestMessage request = new(HttpMethod.Get, ModelsUrl(endpoint.Vendor, endpoint.BaseUrl));
+            if (isGemini)
             {
                 request.Headers.TryAddWithoutValidation("x-goog-api-key", endpoint.ApiKey);
             }
