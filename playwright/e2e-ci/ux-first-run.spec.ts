@@ -113,6 +113,24 @@ function gradientStartAndSurface(element: Element): { start: number[]; surface: 
   return { start: rgba(first), surface };
 }
 
+test.describe("Home without the Fun expressions shortcut (#1116)", () => {
+  for (const [name, size] of [["375 px phone", { width: 375, height: 812 }], ["desktop", { width: 1280, height: 900 }]] as const) {
+    test(`AC 3.0.36 on a ${name} the first-visit hero has no Fun expressions link, the Featured topics tile keeps it, and nothing overflows`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await signOut(page);
+      await stubCatalog(page);
+      await page.goto("/");
+      const hero = page.getByRole("heading", { level: 1 }).locator("xpath=ancestor::section[1]");
+      await expect(hero.getByRole("link", { name: "Play a 5-question quiz" })).toBeVisible();
+      await expect(hero.getByText("Fun expressions")).toHaveCount(0);
+      const tile = page.getByRole("link", { name: /Fun expressions/ });
+      await expect(tile).toHaveCount(1);
+      await expect(tile).toHaveAttribute("href", "/categories/languages?keywords=idioms,funny&view=items");
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+});
+
 test.describe("Unknown addresses (#894)", () => {
   test("AC 3.37.4 on a 375 px phone the not-found page fits, shows the primary link first and opens /start", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
