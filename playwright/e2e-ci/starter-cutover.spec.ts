@@ -19,7 +19,8 @@ function recordStarterRequests(page: Page): string[] {
   const seen: string[] = [];
   page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
-    if (/^\/api\/(daily-questions|starter\/questions|starter-pool|games\/startup)/.test(path)) seen.push(path);
+    // The streak and completion routes (#1111) sit under /api/daily-questions/ and are not part of composing a run.
+    if (/^\/api\/(daily-questions|starter\/questions|starter-pool|games\/startup)$/.test(path)) seen.push(path);
   });
   return seen;
 }
@@ -127,7 +128,9 @@ for (const viewport of VIEWPORTS) {
     expect(queries[1]!.get("seen")).toBeTruthy();
     const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem("quizymode.starter.v2") ?? "{}"));
     expect(stored.version).toBe(2);
-    expect(stored.seen).toHaveLength(5);
+    // The five of the first run plus question 1 of the second, which joins `seen` when it is shown (AC 3.0.29); it may repeat one of the five.
+    expect(stored.seen.length).toBeGreaterThanOrEqual(5);
+    expect(stored.seen.length).toBeLessThanOrEqual(6);
     // A correct first answer joins `answered`; seed one so the second request is checked for both lists.
     await page.evaluate(() => {
       const doc = JSON.parse(window.localStorage.getItem("quizymode.starter.v2") ?? "{}");
@@ -153,11 +156,18 @@ test("AC 18.3.2 and AC 18.3.10 a reload restores the current run without a reque
   await page.goto("/start");
   await expect(page.getByText("Question 1 of 5")).toBeVisible({ timeout: 10_000 });
   const quiz = page.getByRole("region", { name: "Quiz" });
-  const first = await quiz.innerText();
+  // Answer options are shuffled on every mount, so the same run is the same five ids in the same order and the same question text.
+  const stem = (text: string): string => text.split("Select an answer:")[0]!.replace(/\s+/g, " ").trim();
+  const runIds = (): Promise<string[]> =>
+    page.evaluate(() => (JSON.parse(window.sessionStorage.getItem("quizymode.starter.run.v1") ?? "{}").items ?? []).map((item: { id: string }) => item.id));
+  const firstStem = stem(await quiz.innerText());
+  const firstIds = await runIds();
+  expect(firstIds).toHaveLength(5);
   await page.reload();
   await expect(page.getByText("Question 1 of 5")).toBeVisible({ timeout: 10_000 });
   expect(calls).toBe(1);
-  await expect(quiz).toHaveText(first);
+  expect(stem(await quiz.innerText())).toBe(firstStem);
+  expect(await runIds()).toEqual(firstIds);
 
   // The history is dated per entry, not per day: an entry a day old is still sent after a UTC date change.
   await page.evaluate(() => {

@@ -52,7 +52,7 @@ async function stubApi(page: Page, roster: unknown[]): Promise<void> {
     if (pathname.endsWith("/api/categories")) {
       return json({ categories: [{ category: "exams", count: items.length, description: "Exams", averageRating: null }] });
     }
-    if (pathname.endsWith("/api/starter/questions")) return json({ items });
+    if (pathname.endsWith("/api/daily-questions")) return json({ items });
     if (pathname.endsWith("/api/daily-quiz/archive")) return json({ days: [], signedIn: true });
     if (pathname.endsWith("/api/daily-quiz")) return json({ date: "2026-12-01", items, completion: null, streak: null });
     if (pathname.endsWith("/api/users/settings")) return json({ settings: {} });

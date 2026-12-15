@@ -24,7 +24,7 @@ const pictureItem = {
   question: "Whose flag is this?",
   questionImage: { key: "curated:flags/fr", altText: "Flag" },
 };
-// GET /starter/questions always returns five.
+// GET /daily-questions always returns five.
 const starterItems = [
   pictureItem,
   textItem,
@@ -43,7 +43,7 @@ async function stubApi(
     // Only API calls are stubbed; source modules under /src/ must load normally.
     if (!pathname.startsWith("/api/")) return route.fallback();
     const json = (body: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
-    if (pathname.endsWith("/api/starter/questions")) {
+    if (pathname.endsWith("/api/daily-questions")) {
       if (starterMode.kind === "fail") return route.fulfill({ status: 503, contentType: "application/json", body: "{}" });
       return json({ items: starterMode.items });
     }

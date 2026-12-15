@@ -34,6 +34,10 @@ test("AC 3.32.1 the header falls back to the browser ledger when the streak rout
 });
 
 test("AC 3.32.1 the header shows no streak chip before the first quiz", async ({ page }) => {
+  // The shared e2e-ci database may already hold DevTest completions from other specs, so a fresh account is stubbed.
+  await page.route("**/api/daily-questions/streak", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ streak: 0, completedToday: false }) }),
+  );
   await page.goto("/");
   await expect(page.getByTestId("streak-chip")).toHaveCount(0);
 });

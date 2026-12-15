@@ -177,7 +177,7 @@ async function stubApi(page: Page): Promise<void> {
         isPublic: true,
       });
     }
-    if (pathname === "/api/starter/questions") {
+    if (pathname === "/api/daily-questions") {
       const hook = { ...questions[0], source: "https://example.org/capitals" };
       return json({ items: [hook, ...[2, 3, 4, 5].map((n) => ({ ...hook, id: `00000000-0000-4000-8000-00000000001${n}` }))] });
     }
