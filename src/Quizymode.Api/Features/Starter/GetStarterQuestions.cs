@@ -45,6 +45,9 @@ public static class GetStarterQuestions
             // Every call picks anew, so no browser or proxy may reuse a response.
             httpContext.Response.Headers.CacheControl = "no-store";
 
+            // #1109: usage evidence for the removal of this route (#1114); never a parameter value.
+            logger.LogInformation("Starter questions route used");
+
             List<List<StarterSelector.Candidate>> slots =
                 await StarterQuizSource.LoadCandidatesAsync(db, cache, cancellationToken);
             StarterSelector.Selection selection = StarterSelector.Select(slots, ParseSeen(seen), Random.Shared);
