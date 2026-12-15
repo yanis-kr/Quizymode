@@ -79,13 +79,13 @@ const LoginPage = () => {
               <div className="text-sm text-red-800">
                 {feedbackLink && error.includes(FEEDBACK_LINK_LABEL) ? (
                   <>
-                    {error.slice(0, error.indexOf(FEEDBACK_LINK_LABEL))}
+                    <span>{error.slice(0, error.indexOf(FEEDBACK_LINK_LABEL))}</span>
                     <Link to="/feedback" className="font-medium underline">
                       {FEEDBACK_LINK_LABEL}
                     </Link>
-                    {error.slice(
+                    <span>{error.slice(
                       error.indexOf(FEEDBACK_LINK_LABEL) + FEEDBACK_LINK_LABEL.length
-                    )}
+                    )}</span>
                   </>
                 ) : (
                   error

@@ -558,7 +558,18 @@ internal static partial class DailySummaryBuilder
             .CountAsync(report => report.CreatedAt >= startUtc && report.CreatedAt < endExclusiveUtc
                 && (report.TrafficClass == null || report.TrafficClass == TrafficClassifier.Audience), cancellationToken);
 
-        return new ProblemsSection(errors.Reports, errors.Sessions, errors.SignedInUsers, errors.NewGroups, problemReports, otherFeedback, pictureReports, excerpts);
+        return new ProblemsSection(
+            errors.Reports,
+            errors.Sessions,
+            errors.SignedInUsers,
+            errors.NewGroups,
+            problemReports,
+            otherFeedback,
+            pictureReports,
+            excerpts,
+            errors.CrashReports,
+            errors.CrashSessions,
+            errors.BackgroundSessions);
     }
 
     private static string FeedbackTypeLabel(string type) => type switch

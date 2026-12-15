@@ -154,6 +154,85 @@ public sealed class GetClientErrorsTests : DatabaseTestFixture
         (await GetClientErrors.HandleAsync(new GetClientErrors.QueryRequest(AppVersion: "1.0; drop"), DbContext, CancellationToken.None)).IsFailure.Should().BeTrue();
     }
 
+    private static ClientError Classified(
+        string fingerprint,
+        string sessionId,
+        string origin = "unknown",
+        string source = "window",
+        bool? translated = null,
+        bool isBot = false,
+        bool isInternal = false)
+    {
+        ClientError error = Error(fingerprint, sessionId, DateTime.UtcNow.AddHours(-1), isBot: isBot, isInternal: isInternal);
+        error.Origin = origin;
+        error.Source = source;
+        error.Translated = translated;
+        return error;
+    }
+
+    [Fact]
+    public async Task HandleAsync_ReportsOriginMixCrashesAndTranslatedCounts_AndShowsUnknownByDefault()
+    {
+        DbContext.ClientErrors.AddRange(
+            Classified("a", "s1", "app", "boundary", translated: true),
+            Classified("a", "s2", "app", translated: false),
+            Classified("a", "s3"),
+            Classified("b", "s4"));
+        await DbContext.SaveChangesAsync();
+
+        GetClientErrors.Response response = await Query(new GetClientErrors.QueryRequest(Days: 1));
+
+        response.TotalReports.Should().Be(4);
+        response.CrashReports.Should().Be(1);
+        GetClientErrors.GroupResponse group = response.Groups.Single(item => item.Fingerprint == "a");
+        group.Origins.Should().Equal(new GetClientErrors.ValueCount("app", 2), new GetClientErrors.ValueCount("unknown", 1));
+        group.CrashReports.Should().Be(1);
+        group.TranslatedReports.Should().Be(1);
+    }
+
+    [Fact]
+    public async Task HandleAsync_FiltersByOriginImpactAndTranslation()
+    {
+        DbContext.ClientErrors.AddRange(
+            Classified("app-crash", "s1", "app", "boundary", translated: true),
+            Classified("third", "s2", "third-party", translated: false),
+            Classified("legacy", "s3", source: "promise"),
+            Classified("bot", "s4", "app", "boundary", isBot: true));
+        await DbContext.SaveChangesAsync();
+
+        async Task<IEnumerable<string>> Fingerprints(GetClientErrors.QueryRequest request) =>
+            (await Query(request)).Groups.Select(group => group.Fingerprint);
+
+        (await Fingerprints(new GetClientErrors.QueryRequest(Origin: "third-party"))).Should().Equal("third");
+        (await Fingerprints(new GetClientErrors.QueryRequest(Origin: "unknown"))).Should().Equal("legacy");
+        (await Fingerprints(new GetClientErrors.QueryRequest(Impact: "crash"))).Should().Equal("app-crash");
+        (await Fingerprints(new GetClientErrors.QueryRequest(Impact: "background"))).Should().BeEquivalentTo(["third", "legacy"]);
+        (await Fingerprints(new GetClientErrors.QueryRequest(Translated: true))).Should().Equal("app-crash");
+        (await Fingerprints(new GetClientErrors.QueryRequest(Translated: false))).Should().Equal("third");
+        GetClientErrors.Response third = await Query(new GetClientErrors.QueryRequest(Origin: "third-party"));
+        third.BotReports.Should().Be(0);
+        third.AppVersions.Should().Equal("3.58.0");
+
+        (await GetClientErrors.HandleAsync(new GetClientErrors.QueryRequest(Origin: "nope"), DbContext, CancellationToken.None)).IsFailure.Should().BeTrue();
+        (await GetClientErrors.HandleAsync(new GetClientErrors.QueryRequest(Impact: "nope"), DbContext, CancellationToken.None)).IsFailure.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task HandleAsync_FilteringDoesNotLeakInternalSessions()
+    {
+        // The session is internal through a report the origin filter removes.
+        DbContext.ClientErrors.AddRange(
+            Classified("marker", "s-internal", "extension", isInternal: true),
+            Classified("own", "s-internal", "app"),
+            Classified("visitor", "s-visitor", "app"));
+        await DbContext.SaveChangesAsync();
+
+        GetClientErrors.Response response = await Query(new GetClientErrors.QueryRequest(Days: 1, Origin: "app"));
+
+        response.Groups.Select(group => group.Fingerprint).Should().Equal("visitor");
+        response.InternalSessions.Should().Be(1);
+    }
+
     [Fact]
     public void Aggregate_OrdersByCountThenRecencyAndPicksLatestSample()
     {
@@ -208,6 +287,12 @@ public sealed class GetClientErrorsHttpTests : DatabaseTestFixture, IAsyncLifeti
         member.StatusCode.Should().Be(HttpStatusCode.Forbidden);
         admin.StatusCode.Should().Be(HttpStatusCode.OK);
         badDays.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        using HttpResponseMessage filtered = await GetAsync(_host.CreateToken("admin", "admin@example.com", ["Admins"]), "/admin/client-errors?origin=app&impact=crash&translated=true");
+        using HttpResponseMessage badOrigin = await GetAsync(_host.CreateToken("admin", "admin@example.com", ["Admins"]), "/admin/client-errors?origin=nope");
+        using HttpResponseMessage badImpact = await GetAsync(_host.CreateToken("admin", "admin@example.com", ["Admins"]), "/admin/client-errors?impact=nope");
+        filtered.StatusCode.Should().Be(HttpStatusCode.OK);
+        badOrigin.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+        badImpact.StatusCode.Should().Be(HttpStatusCode.BadRequest);
         JsonElement body = JsonDocument.Parse(await admin.Content.ReadAsStringAsync()).RootElement;
         body.GetProperty("groups").GetArrayLength().Should().Be(0);
     }

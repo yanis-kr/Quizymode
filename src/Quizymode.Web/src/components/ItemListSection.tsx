@@ -85,7 +85,7 @@ const ItemListSection = ({
               Previous
             </button>
             <span className="text-sm text-gray-500">
-              Page {page} of {totalPages}
+              {`Page ${page} of ${totalPages}`}
             </span>
             <button
               type="button"

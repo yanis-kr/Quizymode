@@ -34,7 +34,7 @@ export default function LlmFindingsBanner({ isAdmin }: LlmFindingsBannerProps) {
         <ul className="list-disc pl-5">
           {data.findings.map((finding) => (
             <li key={finding.id}>
-              {finding.vendor}: <code>{finding.model}</code>
+              {`${finding.vendor}: `}<code>{finding.model}</code>
             </li>
           ))}
         </ul>

@@ -318,7 +318,7 @@ const ItemDetailPage = () => {
                           : "bg-blue-100 text-blue-800"
                       }`}
                     >
-                      {k.name}
+                      <span>{k.name}</span>
                       {k.isPrivate && <span className="ml-1">🔒</span>}
                     </span>
                   ))}

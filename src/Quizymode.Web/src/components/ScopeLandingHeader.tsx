@@ -79,11 +79,11 @@ export function SetProgress({ known, total, className = "mt-1 text-xs" }: { know
   const complete = total > 0 && shown >= total;
   return complete ? (
     <p className={`${className} font-semibold text-emerald-700`} data-testid="set-progress" data-complete="true">
-      Completed: all {total.toLocaleString()} known
+      {`Completed: all ${total.toLocaleString()} known`}
     </p>
   ) : (
     <p className={`${className} text-gray-600`} data-testid="set-progress" data-complete="false">
-      {shown.toLocaleString()} of {total.toLocaleString()} known
+      {`${shown.toLocaleString()} of ${total.toLocaleString()} known`}
     </p>
   );
 }
@@ -111,7 +111,7 @@ export function ScopeLandingHeader(props: ScopeLandingHeaderProps) {
       {unofficial ? <p className="mt-1 text-xs text-gray-500">{UNOFFICIAL_PRACTICE_LINE}</p> : null}
       {countState === "ready" && count !== undefined && (
         <p className="mt-1 text-xs text-gray-500">
-          {count.toLocaleString()} {count === 1 ? "question" : "questions"}
+          {`${count.toLocaleString()} ${count === 1 ? "question" : "questions"}`}
         </p>
       )}
       {countState === "ready" && count !== undefined && count > 0 && showKnown && (

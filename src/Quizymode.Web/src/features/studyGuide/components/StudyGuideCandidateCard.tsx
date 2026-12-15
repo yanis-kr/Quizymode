@@ -110,7 +110,7 @@ export function StudyGuideCandidateCard({
           <div className="min-w-0 flex-1 space-y-3">
             <div>
               <label htmlFor={`${idPrefix}-question`} className="block text-xs font-medium text-gray-700 mb-1">
-                Question {number}
+                {`Question ${number}`}
               </label>
               <textarea
                 id={`${idPrefix}-question`}
@@ -139,7 +139,7 @@ export function StudyGuideCandidateCard({
                     htmlFor={`${idPrefix}-wrong-${index}`}
                     className="block text-xs font-medium text-gray-700 mb-1"
                   >
-                    Wrong answer {index + 1}
+                    {`Wrong answer ${index + 1}`}
                   </label>
                   <input
                     id={`${idPrefix}-wrong-${index}`}
@@ -215,23 +215,23 @@ export function StudyGuideCandidateCard({
         ) : (
           <div className="min-w-0 flex-1 space-y-2">
             <p className="text-sm font-medium text-gray-900">
-              {number}. {shown.question}
+              <span>{`${number}. ${shown.question}`}</span>
               {edit && <span className="ml-2 text-xs font-normal text-indigo-ink">(edited)</span>}
             </p>
             <ul className="space-y-1 text-sm">
               <li className="text-green-700">
-                <span className="sr-only">Correct answer: </span>✓ {shown.correctAnswer}
+                <span className="sr-only">Correct answer: </span>{`✓ ${shown.correctAnswer}`}
               </li>
               {shown.incorrectAnswers.map((answer, answerIndex) => (
                 <li key={answerIndex} className="text-gray-600">
-                  <span className="sr-only">Wrong answer: </span>✗ {answer}
+                  <span className="sr-only">Wrong answer: </span>{`✗ ${answer}`}
                 </li>
               ))}
             </ul>
             {shown.explanation && <p className="text-xs text-gray-500">{shown.explanation}</p>}
             {candidate.sourceQuote && (
               <blockquote className="border-l-2 border-indigo-200 pl-3 text-xs italic text-gray-600">
-                From your guide, {formatSourceLocation(candidate, sectionLabel)}: “{candidate.sourceQuote}”
+                {`From your guide, ${formatSourceLocation(candidate, sectionLabel)}: “${candidate.sourceQuote}”`}
               </blockquote>
             )}
             {flag && !candidate.accepted && !alreadyHandled && (
@@ -239,25 +239,21 @@ export function StudyGuideCandidateCard({
                 className="rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900"
                 data-testid={`similar-${candidate.id}`}
               >
-                <p className="font-semibold">Similar to: {flag.similarTo.question}</p>
+                <p className="font-semibold">{`Similar to: ${flag.similarTo.question}`}</p>
                 {flag.conflict && (
                   <div className="mt-1" data-testid={`conflict-${candidate.id}`}>
                     <p className="font-medium">The answers disagree. Nothing is chosen for you:</p>
                     <ul className="list-disc pl-5">
                       {flag.conflict.answers.map((entry, entryIndex) => (
                         <li key={entryIndex}>
-                          {entry.answer}
-                          {" ("}
-                          {entry.source || "another saved question"}
-                          {entry.page != null ? `, page ${entry.page}` : ""}
-                          {")"}
+                          {`${entry.answer} (${entry.source || "another saved question"}${entry.page != null ? `, page ${entry.page}` : ""})`}
                         </li>
                       ))}
                     </ul>
                   </div>
                 )}
                 <fieldset className="mt-2 flex flex-wrap gap-4">
-                  <legend className="sr-only">What to do with question {number}</legend>
+                  <legend className="sr-only">{`What to do with question ${number}`}</legend>
                   <label className="flex min-h-11 items-center gap-2">
                     <input
                       type="radio"

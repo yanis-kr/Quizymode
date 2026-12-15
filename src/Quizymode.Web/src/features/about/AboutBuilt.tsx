@@ -57,7 +57,7 @@ export const AboutBuilt = () => (
     <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-slate-600" data-testid="about-guard-rails">
       {GUARD_RAILS.map((rail) => (
         <li key={rail.label}>
-          <span className="font-semibold text-slate-700">{rail.label}</span> {rail.text}
+          <span className="font-semibold text-slate-700">{rail.label}</span>{` ${rail.text}`}
         </li>
       ))}
     </ul>

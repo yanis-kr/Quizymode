@@ -2051,8 +2051,10 @@ function Pagination({
         </button>
       </div>
       <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
-        <p className="text-sm text-slate-400">
-          Page <span className="font-medium text-on-panel">{currentPage}</span> of{" "}
+        <p className="flex gap-1 text-sm text-slate-400">
+          <span>Page</span>
+          <span className="font-medium text-on-panel">{currentPage}</span>
+          <span>of</span>
           <span className="font-medium text-on-panel">{totalPages}</span>
         </p>
         <nav className="isolate inline-flex -space-x-px rounded-md">

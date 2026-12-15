@@ -274,12 +274,15 @@ const SwipeBlitzPage = () => {
           <h1 tabIndex={-1} className="text-lg font-semibold text-gray-900 focus:outline-none">
             Swipe Blitz
           </h1>
-          <p className="text-sm text-gray-700 tabular-nums sm:text-base">
-            <span aria-label={`Score ${run.score}`}>{`Score ${run.score}`}</span> ·{" "}
-            <span aria-hidden="true" className={low ? "font-semibold text-red-700" : undefined}>
+          {/* Separate blocks, not one sentence: translation copies inline elements it finds beside text, and the
+              copy keeps the old time on screen (#1090). */}
+          <div className="flex gap-1 text-sm text-gray-700 tabular-nums sm:text-base">
+            <div aria-label={`Score ${run.score}`}>{`Score ${run.score}`}</div>
+            <div aria-hidden="true">·</div>
+            <div aria-hidden="true" className={low ? "font-semibold text-red-700" : undefined}>
               {formatCountdown(remainingMs)}
-            </span>
-          </p>
+            </div>
+          </div>
         </div>
         <div aria-hidden="true" className="mt-2 h-1.5 rounded-full bg-gray-200">
           <div

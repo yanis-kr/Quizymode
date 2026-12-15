@@ -44,8 +44,8 @@ function PaletteGrid({ palette, onSelect }: PaletteGridProps) {
         ))}
       </div>
       <p className="mt-3 text-xs text-gray-600">
-        <span className="font-medium">Answered</span> (check) · <span className="font-medium">Unanswered</span> (number only) ·{" "}
-        <span className="font-medium">Flagged</span> (flag)
+        <span className="font-medium">Answered</span><span> (check) · </span><span className="font-medium">Unanswered</span><span> (number only) · </span>
+        <span className="font-medium">Flagged</span><span> (flag)</span>
         {palette.notScored > 0 && (
           <>
             {" "}

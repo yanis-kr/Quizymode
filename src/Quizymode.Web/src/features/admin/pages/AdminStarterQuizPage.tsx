@@ -47,7 +47,7 @@ function ChangeCollection({ slot, usedIds, busy, onAssign, onDone }: Omit<SlotRo
   return (
     <div className="mt-3 space-y-2">
       <label htmlFor={selectId} className="block text-sm font-medium text-gray-700">
-        Collection for {starterSlotName(slot.slot)}
+        {`Collection for ${starterSlotName(slot.slot)}`}
       </label>
       {options.length === 0 ? (
         <p className="text-sm text-gray-600">You have no other private collection to assign.</p>
@@ -61,7 +61,7 @@ function ChangeCollection({ slot, usedIds, busy, onAssign, onDone }: Omit<SlotRo
           <option value="">Choose a collection</option>
           {options.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.name} ({c.itemCount})
+              {`${c.name} (${c.itemCount})`}
             </option>
           ))}
         </select>
@@ -105,7 +105,7 @@ function SlotRow({ slot, usedIds, busy, error, onAssign }: SlotRowProps) {
           <>
             <p className="mt-1 break-words text-sm font-medium text-gray-800">{slot.collectionName}</p>
             <p className="text-sm text-gray-600">
-              {slot.itemCount} total, {slot.eligibleCount} eligible
+              {`${slot.itemCount} total, ${slot.eligibleCount} eligible`}
             </p>
           </>
         )}
@@ -236,17 +236,16 @@ const AdminStarterQuizPage = () => {
                 {data.preview.map((item, index) => (
                   <li key={item.id} className="rounded-lg bg-surface p-4 shadow">
                     <p className="break-words text-sm font-medium text-gray-900">
-                      {index + 1}. {item.question}
+                      {`${index + 1}. ${item.question}`}
                     </p>
                     {item.questionImage && <QuestionImage itemId={item.id} image={item.questionImage} size="sm" />}
-                    <p className="mt-1 break-words text-sm text-gray-600">Answer: {item.correctAnswer}</p>
+                    <p className="mt-1 break-words text-sm text-gray-600">{`Answer: ${item.correctAnswer}`}</p>
                   </li>
                 ))}
               </ol>
             ) : (
               <p className="mt-3 rounded-md bg-amber-50 p-3 text-sm text-amber-900">
-                No preview: {data.failingSlot === null ? "a starter question" : starterSlotName(data.failingSlot)} has no
-                question available.
+                {`No preview: ${data.failingSlot === null ? "a starter question" : starterSlotName(data.failingSlot)} has no question available.`}
               </p>
             )}
           </section>

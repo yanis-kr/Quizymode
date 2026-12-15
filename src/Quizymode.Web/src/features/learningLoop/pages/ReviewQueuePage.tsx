@@ -162,8 +162,7 @@ const SignedInReviewQueue = () => {
             <p className="font-semibold text-gray-900">Nothing to review right now.</p>
             {data.nextDueAt ? (
               <p className="mt-1">
-                {data.totalCount} {data.totalCount === 1 ? "question is" : "questions are"} scheduled. The next one is due{" "}
-                {dateFormatter.format(new Date(data.nextDueAt))}.
+                {`${data.totalCount} ${data.totalCount === 1 ? "question is" : "questions are"} scheduled. The next one is due ${dateFormatter.format(new Date(data.nextDueAt))}.`}
               </p>
             ) : (
               <p className="mt-1">Questions you miss in a quiz while signed in show up here the next day.</p>
@@ -203,7 +202,7 @@ const SignedInReviewQueue = () => {
               <>
                 {data.dueCount >= BOSS_FIGHT_MIN_DUE && !answeredAny && (
                   <div className="mb-3 flex flex-col gap-2 rounded-lg border border-gray-200 bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-sm text-gray-700">{data.dueCount} due. Ready for a boss fight?</p>
+                    <p className="text-sm text-gray-700">{`${data.dueCount} due. Ready for a boss fight?`}</p>
                     <button
                       type="button"
                       onClick={startBoss}
@@ -215,7 +214,7 @@ const SignedInReviewQueue = () => {
                 )}
                 {data.dueCount > data.items.length && (
                   <p className="mb-3 text-sm text-gray-600">
-                    Showing {data.items.length} of {data.dueCount} due questions. The rest stay due for your next review.
+                    {`Showing ${data.items.length} of ${data.dueCount} due questions. The rest stay due for your next review.`}
                   </p>
                 )}
               </>
@@ -226,13 +225,12 @@ const SignedInReviewQueue = () => {
             <div aria-live="polite" className="mb-3 text-sm text-gray-700">
               {tally.forward + tally.reset + tally.graduated > 0 && (
                 <p>
-                  {tally.forward} moved to a longer interval · {tally.reset} back tomorrow
-                  {tally.graduated > 0 && ` · ${tally.graduated} done`}
+                  {`${tally.forward} moved to a longer interval · ${tally.reset} back tomorrow${tally.graduated > 0 ? ` · ${tally.graduated} done` : ""}`}
                 </p>
               )}
               {tally.failed > 0 && (
                 <p role="alert" className="text-red-700">
-                  {tally.failed} {tally.failed === 1 ? "answer was" : "answers were"} not saved; {tally.failed === 1 ? "it stays" : "they stay"} due.
+                  {`${tally.failed} ${tally.failed === 1 ? "answer was" : "answers were"} not saved; ${tally.failed === 1 ? "it stays" : "they stay"} due.`}
                 </p>
               )}
             </div>

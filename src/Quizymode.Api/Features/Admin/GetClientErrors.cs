@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
+using Quizymode.Api.Features.ClientErrors;
 using Quizymode.Api.Services;
 using Quizymode.Api.Shared.Http;
 using Quizymode.Api.Shared.Kernel;
@@ -25,7 +26,10 @@ public static partial class GetClientErrors
         int Days = 7,
         string? AppVersion = null,
         bool IncludeBots = false,
-        bool IncludeInternal = false);
+        bool IncludeInternal = false,
+        string? Origin = null,
+        string? Impact = null,
+        bool? Translated = null);
 
     /// <param name="NewGroups">Groups whose first report ever (within retention) falls inside the window.</param>
     /// <param name="Truncated">True when the window held more than <see cref="MaxRows"/> reports and only the latest were aggregated.</param>
@@ -41,7 +45,8 @@ public static partial class GetClientErrors
         bool InternalExcluded,
         bool Truncated,
         List<string> AppVersions,
-        List<GroupResponse> Groups);
+        List<GroupResponse> Groups,
+        int CrashReports = 0);
 
     public sealed record ValueCount(string Value, int Count);
 
@@ -61,7 +66,10 @@ public static partial class GetClientErrors
         List<ValueCount> Devices,
         string? SampleStack,
         string? SampleComponentStack,
-        string SampleSessionId);
+        string SampleSessionId,
+        List<ValueCount>? Origins = null,
+        int CrashReports = 0,
+        int TranslatedReports = 0);
 
     /// <summary>The fields of one report that the aggregation needs.</summary>
     public sealed record Row(
@@ -76,7 +84,9 @@ public static partial class GetClientErrors
         string SessionId,
         string? UserAgent,
         string DeviceClass,
-        DateTime OccurredUtc);
+        DateTime OccurredUtc,
+        string Origin = ClientError.UnknownOrigin,
+        bool? Translated = null);
 
     [GeneratedRegex("^[0-9A-Za-z.+-]+$")]
     private static partial Regex VersionPattern();
@@ -88,7 +98,7 @@ public static partial class GetClientErrors
             app.MapGet("admin/client-errors", Handler)
                 .WithTags("Admin")
                 .WithSummary("Get front-end errors grouped by fingerprint (Admin only)")
-                .WithDescription("Groups SPA error reports in the selected window by fingerprint with count, affected sessions, first and last seen, latest app version, top paths, browser and device mix, and a sample stack. Optional appVersion filter. Bot reports are excluded unless includeBots=true, and internal sessions unless includeInternal=true.")
+                .WithDescription("Groups SPA error reports in the selected window by fingerprint with count, affected sessions, first and last seen, latest app version, top paths, browser and device mix, and a sample stack. Each group also reports its origin mix, crash (error boundary) count and translated-page count. Optional appVersion, origin (app, third-party, extension, injected, unknown), impact (crash, background) and translated filters. Bot reports are excluded unless includeBots=true, and internal sessions unless includeInternal=true.")
                 .RequireAuthorization("Admin")
                 .Produces<Response>(StatusCodes.Status200OK)
                 .ProducesProblem(StatusCodes.Status400BadRequest);
@@ -99,11 +109,14 @@ public static partial class GetClientErrors
             string? appVersion = null,
             bool includeBots = false,
             bool includeInternal = false,
+            string? origin = null,
+            string? impact = null,
+            bool? translated = null,
             ApplicationDbContext db = null!,
             CancellationToken cancellationToken = default)
         {
             Result<Response> result = await HandleAsync(
-                new QueryRequest(days, appVersion, includeBots, includeInternal), db, cancellationToken);
+                new QueryRequest(days, appVersion, includeBots, includeInternal, origin, impact, translated), db, cancellationToken);
 
             return result.Match(
                 value => Results.Ok(value),
@@ -129,6 +142,20 @@ public static partial class GetClientErrors
                 Error.Validation("Admin.ClientErrors.InvalidAppVersion", "AppVersion may contain only letters, digits, and . + - (32 characters or fewer)."));
         }
 
+        string? origin = string.IsNullOrWhiteSpace(request.Origin) ? null : request.Origin.Trim();
+        if (origin is not null && !ReportClientError.Origins.Contains(origin))
+        {
+            return Result.Failure<Response>(
+                Error.Validation("Admin.ClientErrors.InvalidOrigin", "Origin must be one of: app, third-party, extension, injected, unknown."));
+        }
+
+        string? impact = string.IsNullOrWhiteSpace(request.Impact) ? null : request.Impact.Trim();
+        if (impact is not null && !ReportClientError.Impacts.Contains(impact))
+        {
+            return Result.Failure<Response>(
+                Error.Validation("Admin.ClientErrors.InvalidImpact", "Impact must be one of: crash, background."));
+        }
+
         DateTime windowEndUtc = DateTime.UtcNow;
         DateTime windowStartUtc = windowEndUtc.AddDays(-request.Days);
 
@@ -148,10 +175,30 @@ public static partial class GetClientErrors
             windowQuery = windowQuery.Where(clientError => clientError.AppVersion == appVersion);
         }
 
-        int botReports = await windowQuery.CountAsync(clientError => clientError.IsBot, cancellationToken);
-
+        // Built before the classification filters: a session stays internal even when its internal report is filtered out.
         IQueryable<string> internalSessionIds = InternalTrafficFilter.InternalClientErrorSessionIds(db, windowQuery);
         int internalSessions = await internalSessionIds.CountAsync(cancellationToken);
+
+        if (origin is not null)
+        {
+            windowQuery = windowQuery.Where(clientError => clientError.Origin == origin);
+        }
+
+        if (impact == ReportClientError.ImpactCrash)
+        {
+            windowQuery = windowQuery.Where(clientError => clientError.Source == ReportClientError.SourceBoundary);
+        }
+        else if (impact == ReportClientError.ImpactBackground)
+        {
+            windowQuery = windowQuery.Where(clientError => clientError.Source != ReportClientError.SourceBoundary);
+        }
+
+        if (request.Translated is { } translated)
+        {
+            windowQuery = windowQuery.Where(clientError => clientError.Translated == translated);
+        }
+
+        int botReports = await windowQuery.CountAsync(clientError => clientError.IsBot, cancellationToken);
 
         IQueryable<ClientError> query = request.IncludeBots
             ? windowQuery
@@ -177,7 +224,9 @@ public static partial class GetClientErrors
                 clientError.SessionId,
                 clientError.UserAgent,
                 clientError.DeviceClass,
-                clientError.OccurredUtc))
+                clientError.OccurredUtc,
+                clientError.Origin,
+                clientError.Translated))
             .ToListAsync(cancellationToken);
 
         bool truncated = rows.Count > MaxRows;
@@ -211,11 +260,21 @@ public static partial class GetClientErrors
             InternalExcluded: !request.IncludeInternal,
             truncated,
             appVersions,
-            groups.Take(MaxGroups).ToList()));
+            groups.Take(MaxGroups).ToList(),
+            CrashReports: rows.Count(row => row.Source == ReportClientError.SourceBoundary)));
     }
 
     /// <summary>Human, non-internal front-end error totals for one window.</summary>
-    internal sealed record WindowCounts(int Reports, int Sessions, int SignedInUsers, int NewGroups);
+    /// <param name="CrashSessions">Sessions with at least one error-boundary report.</param>
+    /// <param name="BackgroundSessions">Sessions with at least one other report; a session can be in both.</param>
+    internal sealed record WindowCounts(
+        int Reports,
+        int Sessions,
+        int SignedInUsers,
+        int NewGroups,
+        int CrashReports,
+        int CrashSessions,
+        int BackgroundSessions);
 
     /// <summary>
     /// Counts for the half-open window <c>[startUtc, endExclusiveUtc)</c> with bots and internal sessions excluded,
@@ -236,7 +295,7 @@ public static partial class GetClientErrors
             .Where(clientError => !clientError.IsBot && !internalSessionIds.Contains(clientError.SessionId))
             .OrderByDescending(clientError => clientError.OccurredUtc)
             .Take(MaxRows)
-            .Select(clientError => new { clientError.Fingerprint, clientError.SessionId, clientError.UserId })
+            .Select(clientError => new { clientError.Fingerprint, clientError.SessionId, clientError.UserId, clientError.Source })
             .ToListAsync(cancellationToken);
 
         List<string> fingerprints = rows.Select(row => row.Fingerprint).Distinct(StringComparer.Ordinal).ToList();
@@ -249,11 +308,19 @@ public static partial class GetClientErrors
                 .Distinct()
                 .CountAsync(cancellationToken);
 
+        var crashes = rows.Where(row => row.Source == ReportClientError.SourceBoundary).ToList();
+
         return new WindowCounts(
             rows.Count,
             rows.Select(row => row.SessionId).Distinct(StringComparer.Ordinal).Count(),
             rows.Where(row => row.UserId.HasValue).Select(row => row.UserId!.Value).Distinct().Count(),
-            fingerprints.Count - knownBefore);
+            fingerprints.Count - knownBefore,
+            crashes.Count,
+            crashes.Select(row => row.SessionId).Distinct(StringComparer.Ordinal).Count(),
+            rows.Where(row => row.Source != ReportClientError.SourceBoundary)
+                .Select(row => row.SessionId)
+                .Distinct(StringComparer.Ordinal)
+                .Count());
     }
 
     /// <summary>
@@ -293,7 +360,10 @@ public static partial class GetClientErrors
                     Devices: Top(ordered.Select(row => row.DeviceClass)),
                     SampleStack: latest.Stack,
                     SampleComponentStack: latest.ComponentStack,
-                    SampleSessionId: latest.SessionId);
+                    SampleSessionId: latest.SessionId,
+                    Origins: Top(ordered.Select(row => row.Origin)),
+                    CrashReports: ordered.Count(row => row.Source == ReportClientError.SourceBoundary),
+                    TranslatedReports: ordered.Count(row => row.Translated == true));
             })
             .OrderByDescending(group => group.Count)
             .ThenByDescending(group => group.LastSeenUtc)

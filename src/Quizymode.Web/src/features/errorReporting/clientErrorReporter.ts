@@ -2,6 +2,7 @@ import { API_URL } from "@/api/client";
 import { getPageViewSessionId, isInternalBrowser } from "@/utils/pageViewTracking";
 import { getToken } from "@/utils/tokenStorage";
 import { getVisitorId } from "@/utils/visitorId";
+import { classifyOrigin, type ClassificationInput, type ClientErrorOrigin } from "./classifyError";
 
 /**
  * Front-end error reporting (OBS-001). Captures React render errors (via ErrorBoundary), window
@@ -24,6 +25,16 @@ export interface ClientErrorPayload {
   /** Returning-visitor id (ANALYTICS-003); omitted when Global Privacy Control is on or storage is unavailable. */
   visitorId?: string;
   internalBrowser?: boolean;
+  /** Whether the page looked machine-translated; omitted when that could not be read. */
+  translated?: boolean;
+  /** Best-effort guess at where the error came from (#1092). */
+  origin?: ClientErrorOrigin;
+}
+
+/** Context from the browser event, used only to classify the error. */
+interface ReportContext {
+  filename?: string;
+  resourceUrl?: string;
 }
 
 interface ErrorDetails {
@@ -41,6 +52,8 @@ export const LIMITS = {
   componentStack: 2000,
   path: 512,
 } as const;
+
+const MAX_RESOURCE_URL_LENGTH = 200;
 
 const STORAGE_KEY = "quizymode.client-errors.sent";
 const EXTENSION_URL = /\b(?:chrome|moz|safari(?:-web)?|ms-browser|edge)-extension:\/\//i;
@@ -60,7 +73,8 @@ let installedCleanup: (() => void) | null = null;
 export function reportClientError(
   source: ClientErrorSource,
   error: unknown,
-  componentStack?: string | null
+  componentStack?: string | null,
+  context: ReportContext = {}
 ): void {
   try {
     const details = describeError(error, source);
@@ -81,6 +95,7 @@ export function reportClientError(
     saveSent([...sent, key]);
 
     const visitorId = getVisitorId();
+    const translated = detectTranslated();
     const payload: ClientErrorPayload = {
       source,
       name,
@@ -94,6 +109,16 @@ export function reportClientError(
       sessionId: getPageViewSessionId(),
       ...(visitorId ? { visitorId } : {}),
       ...(isInternalBrowser() ? { internalBrowser: true } : {}),
+      ...(translated === undefined ? {} : { translated }),
+      origin: safeClassify({
+        source,
+        name: details.name,
+        // The raw message, not describeError's fallback text, is what a V8 stack header repeats.
+        message: error instanceof Error ? error.message : details.message,
+        stack: details.stack,
+        filename: context.filename ?? details.filename,
+        resourceUrl: context.resourceUrl,
+      }),
     };
 
     send(payload);
@@ -121,14 +146,16 @@ export function installClientErrorReporting(): () => void {
               name: "Error",
               message: event.message || "Unknown error",
               filename: event.filename,
-            }
+            },
+        undefined,
+        { filename: event.filename }
       );
       return;
     }
 
     const failedLoad = describeFailedResource(event.target);
     if (failedLoad) {
-      reportClientError("window", failedLoad);
+      reportClientError("window", failedLoad.details, undefined, { resourceUrl: failedLoad.resourceUrl });
     }
   };
 
@@ -195,9 +222,11 @@ function describeError(error: unknown, source: ClientErrorSource): ErrorDetails 
   return null;
 }
 
-function describeFailedResource(target: EventTarget | null): ErrorDetails | null {
+function describeFailedResource(
+  target: EventTarget | null
+): { details: ErrorDetails; resourceUrl?: string } | null {
   if (typeof HTMLScriptElement !== "undefined" && target instanceof HTMLScriptElement && target.src) {
-    return { name: "ChunkLoadError", message: `Failed to load script ${target.src}` };
+    return describeFailedLoad("script", target.src);
   }
 
   if (
@@ -206,10 +235,53 @@ function describeFailedResource(target: EventTarget | null): ErrorDetails | null
     target.href &&
     /\b(?:modulepreload|stylesheet)\b/i.test(target.rel)
   ) {
-    return { name: "ChunkLoadError", message: `Failed to load ${target.rel} ${target.href}` };
+    return describeFailedLoad(target.rel, target.href);
   }
 
   return null;
+}
+
+/**
+ * Only a failed load from our own origin is a `ChunkLoadError`. Anything else is a `ResourceLoadError`
+ * with a reduced URL: origin and bounded path for http(s), the scheme alone otherwise.
+ */
+function describeFailedLoad(kind: string, resourceUrl: string): { details: ErrorDetails; resourceUrl?: string } {
+  try {
+    const url = new URL(resourceUrl, window.location.href);
+    const isWeb = url.protocol === "http:" || url.protocol === "https:";
+    if (isWeb && url.origin === window.location.origin) {
+      return { details: { name: "ChunkLoadError", message: `Failed to load ${kind} ${resourceUrl}` }, resourceUrl };
+    }
+
+    const reduced = isWeb ? `${url.origin}${url.pathname}`.slice(0, MAX_RESOURCE_URL_LENGTH) : url.protocol;
+    return { details: { name: "ResourceLoadError", message: `Failed to load ${kind} ${reduced}` }, resourceUrl };
+  } catch {
+    return { details: { name: "ResourceLoadError", message: `Failed to load ${kind}` } };
+  }
+}
+
+/** Translators mark the page with a `translated-*` class or change `lang`; not every translator does. */
+function detectTranslated(): boolean | undefined {
+  try {
+    const root = document.documentElement;
+    const lang = (root.getAttribute("lang") ?? "").trim().toLowerCase();
+    return (
+      root.classList.contains("translated-ltr") ||
+      root.classList.contains("translated-rtl") ||
+      (lang !== "" && !lang.startsWith("en"))
+    );
+  } catch {
+    return undefined;
+  }
+}
+
+/** Classification is extra information: failing to compute it must never lose a report. */
+function safeClassify(input: ClassificationInput): ClientErrorOrigin {
+  try {
+    return classifyOrigin(input);
+  } catch {
+    return "unknown";
+  }
 }
 
 /** Cross-origin "Script error." carries nothing useful; extension-only stacks are not our bugs. */

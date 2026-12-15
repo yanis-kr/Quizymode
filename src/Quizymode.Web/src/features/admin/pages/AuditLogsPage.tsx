@@ -232,7 +232,7 @@ const AuditLogsPage = () => {
               </div>
               <div className="mt-2 flex items-center space-x-2">
                 <span className="text-sm text-gray-600">
-                  {selectedActions.length} of {AUDIT_ACTIONS.length} type{selectedActions.length !== 1 ? 's' : ''} selected
+                  {`${selectedActions.length} of ${AUDIT_ACTIONS.length} type${selectedActions.length !== 1 ? 's' : ''} selected`}
                 </span>
               </div>
             </div>
@@ -254,10 +254,10 @@ const AuditLogsPage = () => {
         <div className="px-6 py-4 border-b border-gray-200">
           <div className="flex justify-between items-center">
             <h2 className="text-lg font-medium text-gray-900">
-              Audit Logs
+              <span>Audit Logs</span>
               {data && (
                 <span className="ml-2 text-sm font-normal text-gray-500">
-                  ({data.totalCount} total)
+                  {`(${data.totalCount} total)`}
                 </span>
               )}
             </h2>
@@ -320,7 +320,7 @@ const AuditLogsPage = () => {
             {data.totalPages > 1 && (
               <div className="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
                 <div className="text-sm text-gray-700">
-                  Showing page {data.page} of {data.totalPages} ({data.totalCount} total entries)
+                  {`Showing page ${data.page} of ${data.totalPages} (${data.totalCount} total entries)`}
                 </div>
                 <div className="flex space-x-2">
                   <button

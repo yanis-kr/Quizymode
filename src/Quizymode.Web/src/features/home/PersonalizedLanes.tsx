@@ -209,7 +209,7 @@ export function PersonalizedLanes({
       <section className={laneClass} aria-labelledby="home-today-heading">
         <h2 id="home-today-heading" className={`${eyebrowClass} mb-1.5`}>Today</h2>
         {!dailyDone && streak >= 1 && (
-          <p className="mb-1.5 text-sm font-semibold text-amber-700">Play today to keep your {streak}-day streak</p>
+          <p className="mb-1.5 text-sm font-semibold text-amber-700">{`Play today to keep your ${streak}-day streak`}</p>
         )}
         <div className="grid gap-2 sm:grid-cols-2">
           {shownPlans.map((plan) => (
@@ -223,7 +223,7 @@ export function PersonalizedLanes({
           ))}
           {morePlans > 0 && (
             <p className="col-span-full text-xs text-on-panel-muted">
-              +{morePlans} more test {morePlans === 1 ? "plan" : "plans"}
+              {`+${morePlans} more test ${morePlans === 1 ? "plan" : "plans"}`}
             </p>
           )}
           <Link
@@ -268,7 +268,7 @@ export function PersonalizedLanes({
               <span>
                 <span className="block text-sm font-semibold text-on-panel">Review mistakes</span>
                 <span className="block text-xs text-on-panel">
-                  {guestReviewCount} {guestReviewCount === 1 ? "question" : "questions"} saved in this browser
+                  {`${guestReviewCount} ${guestReviewCount === 1 ? "question" : "questions"} saved in this browser`}
                 </span>
               </span>
               <span className="shrink-0 text-xs font-semibold text-sky-ink">Review</span>
@@ -316,7 +316,7 @@ export function PersonalizedLanes({
           {suggestion && (
             <div className="mt-2 flex flex-wrap items-center gap-2 rounded-[18px] border border-sky-300/30 bg-sky-500/10 p-3" role="group" aria-label="Topic suggestion">
               <p className="min-w-0 flex-1 text-xs text-on-panel">
-                Because you played {topicLabel(suggestion.path, categoryNames)}, add it to My topics?
+                <span>{`Because you played ${topicLabel(suggestion.path, categoryNames)}, add it to My topics?`}</span>
                 {suggestionError && <span className="block text-rose-ink">Could not save. Try again.</span>}
               </p>
               <button

@@ -58,14 +58,14 @@ const DatabaseSizePage = () => {
         <div className="bg-surface shadow rounded-lg p-5">
           <p className="text-sm font-medium text-gray-500">Database Size</p>
           <p className="mt-2 text-2xl font-semibold text-gray-900">{formatBytes(data.sizeBytes)}</p>
-          <p className="mt-1 text-sm text-gray-500">{data.sizeMegabytes.toFixed(2)} MB total</p>
+          <p className="mt-1 text-sm text-gray-500">{`${data.sizeMegabytes.toFixed(2)} MB total`}</p>
         </div>
         <div className="bg-surface shadow rounded-lg p-5">
           <p className="text-sm font-medium text-gray-500">Usage</p>
           <p className={`mt-2 text-2xl font-semibold ${getUsageColor(data.usagePercentage)}`}>
-            {data.usagePercentage.toFixed(2)}%
+            {`${data.usagePercentage.toFixed(2)}%`}
           </p>
-          <p className="mt-1 text-sm text-gray-500">{remainingMegabytes.toFixed(2)} MB remaining</p>
+          <p className="mt-1 text-sm text-gray-500">{`${remainingMegabytes.toFixed(2)} MB remaining`}</p>
         </div>
         <div className="bg-surface shadow rounded-lg p-5">
           <p className="text-sm font-medium text-gray-500">Items</p>
@@ -91,12 +91,12 @@ const DatabaseSizePage = () => {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Free Tier Limit:</span>
-                  <span className="font-medium">{data.freeTierLimitMegabytes} MB</span>
+                  <span className="font-medium">{`${data.freeTierLimitMegabytes} MB`}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-600">Usage:</span>
                   <span className={`font-medium ${getUsageColor(data.usagePercentage)}`}>
-                    {data.usagePercentage.toFixed(2)}%
+                    {`${data.usagePercentage.toFixed(2)}%`}
                   </span>
                 </div>
               </div>
@@ -106,7 +106,7 @@ const DatabaseSizePage = () => {
               <div className="flex justify-between text-sm mb-2">
                 <span className="text-gray-600">Progress</span>
                 <span className={`font-medium ${getUsageColor(data.usagePercentage)}`}>
-                  {data.sizeMegabytes.toFixed(2)} MB / {data.freeTierLimitMegabytes} MB
+                  {`${data.sizeMegabytes.toFixed(2)} MB / ${data.freeTierLimitMegabytes} MB`}
                 </span>
               </div>
               <div className="w-full bg-gray-200 rounded-full h-4">
@@ -135,7 +135,7 @@ const DatabaseSizePage = () => {
                 <div>
                   <span className="text-gray-600">Remaining:</span>
                   <span className={`ml-2 font-mono ${getUsageColor(data.usagePercentage)}`}>
-                    {remainingMegabytes.toFixed(2)} MB
+                    {`${remainingMegabytes.toFixed(2)} MB`}
                   </span>
                 </div>
               </div>
@@ -158,8 +158,7 @@ const DatabaseSizePage = () => {
                     Warning: Database size is approaching the free tier limit
                   </h3>
                   <p className="mt-2 text-sm text-red-700">
-                    You are using {data.usagePercentage.toFixed(2)}% of your 500MB free tier limit.
-                    Consider cleaning up old data or upgrading your plan.
+                    {`You are using ${data.usagePercentage.toFixed(2)}% of your 500MB free tier limit. Consider cleaning up old data or upgrading your plan.`}
                   </p>
                 </div>
               </div>
@@ -197,7 +196,7 @@ const DatabaseSizePage = () => {
                       <tr key={table.tableName}>
                         <td className="px-4 py-3 text-sm font-medium text-gray-900">{table.tableName}</td>
                         <td className="px-4 py-3 text-right text-sm text-gray-700">{formatBytes(table.sizeBytes)}</td>
-                        <td className="px-4 py-3 text-right text-sm text-gray-700">{sharePercentage.toFixed(2)}%</td>
+                        <td className="px-4 py-3 text-right text-sm text-gray-700">{`${sharePercentage.toFixed(2)}%`}</td>
                       </tr>
                     );
                   })}

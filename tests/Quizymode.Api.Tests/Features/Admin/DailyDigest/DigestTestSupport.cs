@@ -154,11 +154,11 @@ internal static class DigestSeed
         OccurredUtc = occurredUtc
     };
 
-    public static ClientError Error(string fingerprint, string sessionId, DateTime occurredUtc, bool isBot = false, bool isInternal = false) => new()
+    public static ClientError Error(string fingerprint, string sessionId, DateTime occurredUtc, bool isBot = false, bool isInternal = false, string source = "window") => new()
     {
         Id = Guid.NewGuid(),
         Fingerprint = fingerprint,
-        Source = "window",
+        Source = source,
         ErrorName = "TypeError",
         Message = "message",
         Path = "/",

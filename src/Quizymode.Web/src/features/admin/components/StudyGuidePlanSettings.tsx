@@ -64,9 +64,7 @@ export function StudyGuidePlanSettings({ userId, settings }: StudyGuidePlanSetti
         Study guide plan
       </h3>
       <p className="mt-1 text-sm text-slate-600">
-        Premium users start generation immediately and get {TIER_DEFAULTS.premium.daily} sections a day and{" "}
-        {TIER_DEFAULTS.premium.monthly.toLocaleString()} a month (free: {TIER_DEFAULTS.free.daily} a day,{" "}
-        {TIER_DEFAULTS.free.monthly} a month). Leave an override blank to use the plan default.
+        {`Premium users start generation immediately and get ${TIER_DEFAULTS.premium.daily} sections a day and ${TIER_DEFAULTS.premium.monthly.toLocaleString()} a month (free: ${TIER_DEFAULTS.free.daily} a day, ${TIER_DEFAULTS.free.monthly} a month). Leave an override blank to use the plan default.`}
       </p>
 
       <div className="mt-4 space-y-4">
@@ -121,7 +119,7 @@ export function StudyGuidePlanSettings({ userId, settings }: StudyGuidePlanSetti
         <p className="text-sm text-slate-600">
           Effective limits:{" "}
           <span className="font-mono text-slate-900">
-            {form.dailySections.trim() || defaults.daily} / day, {form.monthlySections.trim() || defaults.monthly} / month
+            {`${form.dailySections.trim() || defaults.daily} / day, ${form.monthlySections.trim() || defaults.monthly} / month`}
           </span>
         </p>
 

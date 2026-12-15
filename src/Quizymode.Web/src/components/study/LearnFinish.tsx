@@ -44,14 +44,14 @@ export function LearnFinish({
   return (
     <section className="mx-auto max-w-2xl rounded-lg bg-surface p-4 text-center shadow sm:p-6">
       <h2 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-gray-900 focus:outline-none">
-        {total === 0 ? "No questions were scored" : <>You&apos;ve mastered all {questionCountLabel(total)}</>}
+        {total === 0 ? "No questions were scored" : <>{`You've mastered all ${questionCountLabel(total)}`}</>}
       </h2>
       {total > 0 && (
         <>
           <p className="mt-3 text-3xl font-bold text-indigo-ink">
-            First try: {firstTryCorrect} / {total}
+            {`First try: ${firstTryCorrect} / ${total}`}
           </p>
-          <p className="mt-1 text-gray-700">{firstTryPercentage}% right first time</p>
+          <p className="mt-1 text-gray-700">{`${firstTryPercentage}% right first time`}</p>
         </>
       )}
       {skippedCount > 0 && (

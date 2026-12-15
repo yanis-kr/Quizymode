@@ -105,10 +105,10 @@ const LlmUsagePanel = () => {
                       {successRate(row.successes, row.attempts)}
                     </td>
                     <td className="py-1.5 pr-4 text-right tabular-nums whitespace-nowrap">
-                      {row.inputTokens.toLocaleString()} / {row.outputTokens.toLocaleString()}
+                      {`${row.inputTokens.toLocaleString()} / ${row.outputTokens.toLocaleString()}`}
                     </td>
                     <td className="py-1.5 pr-4 text-right tabular-nums whitespace-nowrap">
-                      {row.avgDurationMs.toLocaleString()} ms
+                      {`${row.avgDurationMs.toLocaleString()} ms`}
                     </td>
                     {row.estimatedCostUsd === null || row.estimatedCostUsd === undefined ? (
                       <td
@@ -119,7 +119,7 @@ const LlmUsagePanel = () => {
                       </td>
                     ) : (
                       <td className="py-1.5 pr-4 text-right tabular-nums whitespace-nowrap">
-                        ${row.estimatedCostUsd.toFixed(4)}
+                        {`$${row.estimatedCostUsd.toFixed(4)}`}
                       </td>
                     )}
                   </tr>
@@ -157,7 +157,7 @@ const LlmUsagePanel = () => {
                         {user.chargedSections.toLocaleString()}
                       </td>
                       <td className="py-1.5 pr-4 text-right tabular-nums whitespace-nowrap">
-                        {user.inputTokens.toLocaleString()} / {user.outputTokens.toLocaleString()}
+                        {`${user.inputTokens.toLocaleString()} / ${user.outputTokens.toLocaleString()}`}
                       </td>
                     </tr>
                   ))}

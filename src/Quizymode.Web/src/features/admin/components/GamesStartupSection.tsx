@@ -82,11 +82,11 @@ export function GamesStartupSection() {
     card = (
       <div className="space-y-2">
         <p className="break-words font-semibold text-gray-900">{name}</p>
-        <p className="text-sm text-gray-600">{current.itemCount} items</p>
+        <p className="text-sm text-gray-600">{`${current.itemCount} items`}</p>
         {!current.isPublic ? (
           <p className="rounded-md bg-amber-50 p-2 text-sm text-amber-800">This collection is now private. Visitors get all topics until you pick another.</p>
         ) : current.itemCount < GAME_MIN_ITEMS && (
-          <p className="rounded-md bg-amber-50 p-2 text-sm text-amber-800">Only {current.itemCount} items. Games need at least {GAME_MIN_ITEMS}. Visitors get all topics.</p>
+          <p className="rounded-md bg-amber-50 p-2 text-sm text-amber-800">{`Only ${current.itemCount} items. Games need at least ${GAME_MIN_ITEMS}. Visitors get all topics.`}</p>
         )}
         <div className="flex flex-col gap-2 sm:flex-row">
           <a

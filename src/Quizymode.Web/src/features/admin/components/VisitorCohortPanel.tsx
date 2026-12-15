@@ -35,7 +35,7 @@ const VisitorCohortPanel = ({ visitors, showReturnTable = true }: VisitorCohortP
             New visitors
           </dt>
           <dd className="mt-1 text-2xl font-semibold text-slate-900">{visitors.newVisitors}</dd>
-          <dd className="text-xs text-slate-500">{visitors.newVisitorSessions} first sessions</dd>
+          <dd className="text-xs text-slate-500">{`${visitors.newVisitorSessions} first sessions`}</dd>
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -45,7 +45,7 @@ const VisitorCohortPanel = ({ visitors, showReturnTable = true }: VisitorCohortP
             {visitors.returningVisitors}
           </dd>
           <dd className="text-xs text-slate-500">
-            {visitors.returningVisitorSessions} returning sessions
+            {`${visitors.returningVisitorSessions} returning sessions`}
           </dd>
         </div>
         <div>
@@ -56,8 +56,7 @@ const VisitorCohortPanel = ({ visitors, showReturnTable = true }: VisitorCohortP
             {visitors.signupsWithVisitorHistory}
           </dd>
           <dd className="text-xs text-slate-500">
-            Median {formatNumber(visitors.medianPreSignupSessions)} sessions before signup (avg{" "}
-            {formatNumber(visitors.avgPreSignupSessions)})
+            {`Median ${formatNumber(visitors.medianPreSignupSessions)} sessions before signup (avg ${formatNumber(visitors.avgPreSignupSessions)})`}
           </dd>
         </div>
         <div>
@@ -68,8 +67,7 @@ const VisitorCohortPanel = ({ visitors, showReturnTable = true }: VisitorCohortP
             {formatNumber(visitors.medianDaysToSignup)}
           </dd>
           <dd className="text-xs text-slate-500">
-            Median (avg {formatNumber(visitors.avgDaysToSignup)}); {visitors.unidentifiedSessions}{" "}
-            sessions without a visitor id
+            {`Median (avg ${formatNumber(visitors.avgDaysToSignup)}); ${visitors.unidentifiedSessions} sessions without a visitor id`}
           </dd>
         </div>
       </dl>
@@ -109,7 +107,7 @@ const VisitorCohortPanel = ({ visitors, showReturnTable = true }: VisitorCohortP
                         {row.returnedWithin7Days}
                       </td>
                       <td className="px-5 py-3 text-sm font-semibold text-slate-900">
-                        {row.returnRatePercent}%
+                        {`${row.returnRatePercent}%`}
                       </td>
                     </tr>
                   ))}

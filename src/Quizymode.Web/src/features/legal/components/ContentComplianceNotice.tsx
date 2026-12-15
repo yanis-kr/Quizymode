@@ -26,7 +26,7 @@ const ContentComplianceNotice = () => {
             className="mt-1 inline-flex min-h-8 items-center gap-2 text-sm font-medium underline hover:text-amber-800"
           >
             <span aria-hidden>{rulesOpen ? "▾" : "▸"}</span>
-            Read the content rules
+            <span>Read the content rules</span>
           </button>
           <div id={rulesId} hidden={!rulesOpen}>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">

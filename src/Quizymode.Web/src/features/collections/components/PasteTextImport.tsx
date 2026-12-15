@@ -138,8 +138,7 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
             Copy AI helper prompt
           </button>
           <span role="status" aria-live="polite" className="ml-2">
-            {copied ? "Helper prompt copied to clipboard." : ""}
-            {copyError ? "Could not copy automatically." : ""}
+            {`${copied ? "Helper prompt copied to clipboard." : ""}${copyError ? "Could not copy automatically." : ""}`}
           </span>
         </div>
       )}
@@ -246,17 +245,11 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
         {clozePreview && (
           <div className="space-y-2">
             <p aria-live="polite">
-              {clozePreview.items.length} card{clozePreview.items.length === 1 ? "" : "s"} ready
-              {clozePreview.result.skipped.length > 0 &&
-                `, ${clozePreview.result.skipped.length} skipped`}
-              {clozePreview.result.duplicates > 0 &&
-                `, ${clozePreview.result.duplicates} duplicate${clozePreview.result.duplicates === 1 ? "" : "s"} removed`}
-              .
+              {`${clozePreview.items.length} card${clozePreview.items.length === 1 ? "" : "s"} ready${clozePreview.result.skipped.length > 0 ? `, ${clozePreview.result.skipped.length} skipped` : ""}${clozePreview.result.duplicates > 0 ? `, ${clozePreview.result.duplicates} duplicate${clozePreview.result.duplicates === 1 ? "" : "s"} removed` : ""}.`}
             </p>
             {clozePreview.result.truncated && (
               <p role="alert" className="text-amber-700">
-                Your limit is {maxItems} questions per upload, so only the first {maxItems} will be imported. Split the
-                rest into another upload.
+                {`Your limit is ${maxItems} questions per upload, so only the first ${maxItems} will be imported. Split the rest into another upload.`}
               </p>
             )}
             {clozePreview.hasSiblings && (
@@ -271,7 +264,7 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
                   <li key={i} className="break-words rounded border border-gray-200 bg-surface p-2">
                     <div className="font-medium text-gray-900">{item.question}</div>
                     <div className="text-green-700">{item.correctAnswer}</div>
-                    <div className="text-xs text-gray-500">Wrong: {item.incorrectAnswers.join(" | ")}</div>
+                    <div className="text-xs text-gray-500">{`Wrong: ${item.incorrectAnswers.join(" | ")}`}</div>
                   </li>
                 ))}
               </ul>
@@ -282,12 +275,11 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
                 <ul className="mt-1 list-disc pl-5 text-xs text-gray-600">
                   {clozePreview.result.skipped.slice(0, 20).map((s, i) => (
                     <li key={i}>
-                      Line {s.line}
-                      {s.card !== undefined && ` (card c${s.card})`}: {s.reason}
+                      {`Line ${s.line}${s.card !== undefined ? ` (card c${s.card})` : ""}: ${s.reason}`}
                     </li>
                   ))}
                   {clozePreview.result.skipped.length > 20 && (
-                    <li>&hellip;and {clozePreview.result.skipped.length - 20} more</li>
+                    <li>{`…and ${clozePreview.result.skipped.length - 20} more`}</li>
                   )}
                 </ul>
               </details>
@@ -297,11 +289,7 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
         {preview && (
           <div className="space-y-2">
             <p aria-live="polite">
-              {preview.built.items.length} question{preview.built.items.length === 1 ? "" : "s"} ready
-              {preview.skipped.length > 0 && `, ${preview.skipped.length} row${preview.skipped.length === 1 ? "" : "s"} skipped`}
-              {preview.built.duplicates > 0 &&
-                `, ${preview.built.duplicates} duplicate${preview.built.duplicates === 1 ? "" : "s"} removed`}
-              .
+              {`${preview.built.items.length} question${preview.built.items.length === 1 ? "" : "s"} ready${preview.skipped.length > 0 ? `, ${preview.skipped.length} row${preview.skipped.length === 1 ? "" : "s"} skipped` : ""}${preview.built.duplicates > 0 ? `, ${preview.built.duplicates} duplicate${preview.built.duplicates === 1 ? "" : "s"} removed` : ""}.`}
             </p>
             {preview.built.error && (
               <p role="alert" className="text-red-700">
@@ -310,8 +298,7 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
             )}
             {preview.built.truncated > 0 && (
               <p role="alert" className="text-amber-700">
-                Your limit is {maxItems} questions per upload, so only the first {maxItems} will be imported. Split the
-                rest into another upload.
+                {`Your limit is ${maxItems} questions per upload, so only the first ${maxItems} will be imported. Split the rest into another upload.`}
               </p>
             )}
             {preview.built.items.length > 0 && (
@@ -320,7 +307,7 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
                   <li key={i} className="break-words rounded border border-gray-200 bg-surface p-2">
                     <div className="font-medium text-gray-900">{item.question}</div>
                     <div className="text-green-700">{item.correctAnswer}</div>
-                    <div className="text-xs text-gray-500">Wrong: {item.incorrectAnswers.join(" | ")}</div>
+                    <div className="text-xs text-gray-500">{`Wrong: ${item.incorrectAnswers.join(" | ")}`}</div>
                   </li>
                 ))}
               </ul>
@@ -331,7 +318,7 @@ const PasteTextImport = ({ maxItems, isPending, onImport, onPreviewChange }: Pas
                 <ul className="mt-1 list-disc pl-5 text-xs text-gray-600">
                   {preview.skipped.slice(0, 20).map((s, i) => (
                     <li key={i}>
-                      Row {s.row}: {s.reason}
+                      {`Row ${s.row}: ${s.reason}`}
                     </li>
                   ))}
                 </ul>

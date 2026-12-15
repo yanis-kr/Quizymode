@@ -139,7 +139,7 @@ function GoogleSignInSectionContent({
           ) : (
             <GoogleLogo />
           )}
-          {isStarting ? "Redirecting to Google…" : "Continue with Google"}
+          <span>{isStarting ? "Redirecting to Google…" : "Continue with Google"}</span>
         </button>
       )}
       {googleFirst && DIVIDER}

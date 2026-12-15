@@ -114,13 +114,12 @@ const ContentTab = ({ days, includeBots, includeInternal = false }: ContentTabPr
       >
         {data.botsExcluded && data.botSessions > 0 && (
           <p className="px-5 pt-3 text-xs text-slate-500">
-            {data.botSessions} bot session{data.botSessions === 1 ? " was" : "s were"} excluded.
+            {`${data.botSessions} bot session${data.botSessions === 1 ? " was" : "s were"} excluded.`}
           </p>
         )}
         {data.internalExcluded && data.internalSessions > 0 && (
           <p className="px-5 pt-3 text-xs text-slate-500">
-            {data.internalSessions} internal session{data.internalSessions === 1 ? " was" : "s were"}{" "}
-            excluded.
+            {`${data.internalSessions} internal session${data.internalSessions === 1 ? " was" : "s were"} excluded.`}
           </p>
         )}
         <ContentTable rows={data.categories} label="Category" showCollectionSignals={false} />
@@ -180,7 +179,7 @@ const ContentTab = ({ days, includeBots, includeInternal = false }: ContentTabPr
         <div className="grid gap-6 px-5 py-4 md:grid-cols-2">
           <div>
             <h3 className="text-sm font-semibold text-slate-900">
-              Categories ({data.untouchedCategories.length})
+              {`Categories (${data.untouchedCategories.length})`}
             </h3>
             {data.untouchedCategories.length === 0 ? (
               <p className="mt-2 text-sm text-slate-500">Every public category was studied.</p>
@@ -194,7 +193,7 @@ const ContentTab = ({ days, includeBots, includeInternal = false }: ContentTabPr
           </div>
           <div>
             <h3 className="text-sm font-semibold text-slate-900">
-              Collections ({data.untouchedCollections.length})
+              {`Collections (${data.untouchedCollections.length})`}
             </h3>
             {data.untouchedCollections.length === 0 ? (
               <p className="mt-2 text-sm text-slate-500">Every public collection was studied.</p>

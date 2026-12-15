@@ -256,8 +256,7 @@ export function ItemForm({
         are private until reviewed)
       </label>
       <p className="text-xs text-gray-500 mb-2">
-        Type to see up to {EXTRA_KEYWORD_AUTOCOMPLETE_LIMIT} matching tags (prefix search), or enter a
-        new label (letters, numbers, hyphens; max {NAV_KEYWORD_MAX_LEN} chars).
+        {`Type to see up to ${EXTRA_KEYWORD_AUTOCOMPLETE_LIMIT} matching tags (prefix search), or enter a new label (letters, numbers, hyphens; max ${NAV_KEYWORD_MAX_LEN} chars).`}
       </p>
       {extraKeywordAutocompleteLoading && values.category.trim() !== "" && (
         <p className="text-xs text-gray-500 mb-2" aria-live="polite">
@@ -372,7 +371,7 @@ export function ItemForm({
               key={index}
               className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800"
             >
-              {keyword.name}
+              <span>{keyword.name}</span>
               {keyword.isPrivate && <span className="ml-1 text-xs">🔒</span>}
               <button
                 type="button"
@@ -488,7 +487,7 @@ export function ItemForm({
           className="inline-flex items-center gap-2 text-sm font-medium text-indigo-ink hover:text-indigo-ink"
         >
           <span aria-hidden>{moreOpen ? "▾" : "▸"}</span>
-          More options
+          <span>More options</span>
         </button>
         <p className="mt-1 text-xs text-gray-500">
           Group label, explanation, source, extra keywords and pronunciation (all optional).
@@ -656,7 +655,7 @@ export function ItemForm({
               <div key={index} className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-medium text-gray-500 mb-1">
-                    Incorrect answer {index + 1} pronunciation
+                    {`Incorrect answer ${index + 1} pronunciation`}
                   </label>
                   <input
                     type="text"
@@ -670,7 +669,7 @@ export function ItemForm({
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-gray-500 mb-1">
-                    Incorrect answer {index + 1} language code
+                    {`Incorrect answer ${index + 1} language code`}
                   </label>
                   <input
                     type="text"

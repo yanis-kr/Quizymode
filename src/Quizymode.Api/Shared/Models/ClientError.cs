@@ -11,6 +11,7 @@ public sealed class ClientError
     public const int MaxStackLength = 4000;
     public const int MaxComponentStackLength = 2000;
     public const int MaxPathLength = 512;
+    public const string UnknownOrigin = "unknown";
 
     public Guid Id { get; set; }
 
@@ -55,4 +56,16 @@ public sealed class ClientError
 
     /// <summary>Assigned by the server; client clocks are not trusted.</summary>
     public DateTime OccurredUtc { get; set; } = DateTime.UtcNow;
+
+    /// <summary>Whether the page looked machine-translated; null when the client did not say (#1092).</summary>
+    public bool? Translated { get; set; }
+
+    /// <summary><c>app</c>, <c>third-party</c>, <c>extension</c>, <c>injected</c>, or <c>unknown</c> (#1092).</summary>
+    public string Origin { get; set; } = UnknownOrigin;
+
+    /// <summary>
+    /// <c>crash</c> or <c>background</c>, computed by the database from <see cref="Source"/> for ad hoc queries.
+    /// Never written by code, and not computed by the in-memory provider: code derives impact from <see cref="Source"/>.
+    /// </summary>
+    public string Impact { get; private set; } = string.Empty;
 }

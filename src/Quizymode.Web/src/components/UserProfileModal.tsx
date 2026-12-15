@@ -388,7 +388,7 @@ const UserProfileModal = ({ isOpen, onClose }: UserProfileModalProps) => {
                 className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 bg-surface disabled:opacity-50"
               >
                 {PAGE_SIZE_OPTIONS.map((n) => (
-                  <option key={n} value={n}>{n} questions per page</option>
+                  <option key={n} value={n}>{`${n} questions per page`}</option>
                 ))}
               </select>
             </div>

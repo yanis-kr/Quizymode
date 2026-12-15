@@ -54,7 +54,7 @@ const LifecycleTab = () => {
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
-                {option}w
+                {`${option}w`}
               </button>
             ))}
           </div>

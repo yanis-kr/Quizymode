@@ -79,15 +79,15 @@ function RouteEditor({ routeName, label, route, savedRoute, keyConfigured, onCha
       <p className="mb-2 text-xs text-gray-500">Tried in order; vendors without a key are skipped.</p>
       {savedRoute.length > 0 && !routeHasKeyedVendor(savedRoute, keyConfigured) && (
         <p role="alert" className="mb-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
-          No vendor in this route has a key; generation for {routeName} users is off.
+          {`No vendor in this route has a key; generation for ${routeName} users is off.`}
         </p>
       )}
       <ol className="space-y-2">
         {route.map((vendor, index) => (
           <li key={vendor} className="flex flex-wrap items-center gap-2 rounded-md bg-gray-50 px-3 py-2 text-sm">
-            <span className="w-5 text-gray-500">{index + 1}.</span>
+            <span className="w-5 text-gray-500">{`${index + 1}.`}</span>
             <span className="min-w-32 flex-1 font-medium text-gray-900">
-              {vendor}
+              <span>{vendor}</span>
               {!keyConfigured[vendor] && <span className="ml-2 text-xs font-normal text-amber-700">(no key, skipped)</span>}
             </span>
             <div className="flex shrink-0 gap-2">
@@ -126,7 +126,7 @@ function RouteEditor({ routeName, label, route, savedRoute, keyConfigured, onCha
         <div className="mt-3 flex flex-wrap items-end gap-2">
           <div>
             <label htmlFor={addId} className="block text-xs font-medium text-gray-700 mb-1">
-              Add vendor to {label}
+              {`Add vendor to ${label}`}
             </label>
             <select
               id={addId}
@@ -226,8 +226,7 @@ function ProvidersForm({ data }: ProvidersFormProps) {
       <section className="rounded-lg bg-surface p-5 shadow">
         <h2 className="text-base font-semibold text-gray-900">Monthly section budget</h2>
         <p className="mt-1 text-sm text-gray-600">
-          {data.monthlySectionsUsed.toLocaleString()} of {data.monthlySectionBudget.toLocaleString()} sections generated
-          this month (site-wide). Generation pauses when the budget is reached.
+          {`${data.monthlySectionsUsed.toLocaleString()} of ${data.monthlySectionBudget.toLocaleString()} sections generated this month (site-wide). Generation pauses when the budget is reached.`}
         </p>
         <div
           className="mt-3 h-2 w-full rounded-full bg-gray-200"
@@ -274,13 +273,13 @@ function ProvidersForm({ data }: ProvidersFormProps) {
                       )}
                       {coolingDownUntil[entry.vendor] && Date.parse(coolingDownUntil[entry.vendor]!) > now && (
                         <span className="mt-1 block text-xs font-medium text-amber-700">
-                          Cooling down until {new Date(coolingDownUntil[entry.vendor]!).toLocaleTimeString()}
+                          {`Cooling down until ${new Date(coolingDownUntil[entry.vendor]!).toLocaleTimeString()}`}
                         </span>
                       )}
                     </td>
                     <td className="py-2">
                       <label htmlFor={inputId} className="sr-only">
-                        Model for {entry.vendor}
+                        {`Model for ${entry.vendor}`}
                       </label>
                       <input
                         id={inputId}
@@ -404,8 +403,7 @@ function ModelAuditPanel() {
       {runResult && (
         <div role="status" data-testid="model-audit-result" className="mt-3 space-y-1 text-sm text-gray-700">
           <p>
-            {runResult.newFindings} new finding(s), {runResult.resolved} resolved.
-            {runResult.complete ? "" : " Some vendor checks failed, so this run is not marked as a successful audit."}
+            {`${runResult.newFindings} new finding(s), ${runResult.resolved} resolved.${runResult.complete ? "" : " Some vendor checks failed, so this run is not marked as a successful audit."}`}
           </p>
           {runResult.vendors.map((check) => (
             <p key={`${check.vendor}-${check.model}`}>{describeModelCheck(check)}</p>
@@ -480,9 +478,9 @@ function AttemptsTable() {
                   </td>
                   <td className="py-1.5 pr-4 text-right tabular-nums">{attempt.httpStatus ?? "—"}</td>
                   <td className="py-1.5 pr-4 text-right tabular-nums">
-                    {attempt.inputTokens ?? "—"} / {attempt.outputTokens ?? "—"}
+                    {`${attempt.inputTokens ?? "—"} / ${attempt.outputTokens ?? "—"}`}
                   </td>
-                  <td className="py-1.5 text-right tabular-nums">{attempt.durationMs.toLocaleString()} ms</td>
+                  <td className="py-1.5 text-right tabular-nums">{`${attempt.durationMs.toLocaleString()} ms`}</td>
                 </tr>
               ))}
             </tbody>

@@ -42,9 +42,7 @@ export const AboutStory = () => {
 
         {donationUrl && (
           <p className="mt-4 text-sm text-slate-600">
-            Quizymode is free to use. If it helps you study, you can support its development with a donation on{" "}
-            {getDonationHost(donationUrl)}. Donations are voluntary, non-refundable by Quizymode, and do not grant
-            extra features. Donations are not tax-deductible.
+            {`Quizymode is free to use. If it helps you study, you can support its development with a donation on ${getDonationHost(donationUrl)}. Donations are voluntary, non-refundable by Quizymode, and do not grant extra features. Donations are not tax-deductible.`}
           </p>
         )}
 

@@ -32,10 +32,7 @@ const TrendsTab = () => {
           <div>
             <h2 className="text-lg font-semibold text-gray-900">Long-range trends</h2>
             <p className="mt-1 max-w-2xl text-sm text-gray-600">
-              Daily rollups of page hits, kept after raw hits are deleted
-              {data ? ` (raw hits are kept ${data.retentionDays} days)` : ""}. Bots
-              and internal traffic are always excluded, and the page-level time range
-              and toggles do not apply. Complete UTC days only.
+              {`Daily rollups of page hits, kept after raw hits are deleted${data ? ` (raw hits are kept ${data.retentionDays} days)` : ""}. Bots and internal traffic are always excluded, and the page-level time range and toggles do not apply. Complete UTC days only.`}
             </p>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Trend range">

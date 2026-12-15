@@ -43,10 +43,10 @@ export function LearnRecap({ roundNumber, rows, mastered, total, caption, onCont
   return (
     <div className="space-y-4">
       <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold text-gray-900 focus:outline-none">
-        Round {roundNumber} complete
+        {`Round ${roundNumber} complete`}
       </h2>
       <p className="text-gray-700">
-        {correct} of {rows.length} correct. Mastered {mastered} of {total} so far.
+        {`${correct} of ${rows.length} correct. Mastered ${mastered} of ${total} so far.`}
       </p>
       <MasteryProgress mastered={mastered} total={total} caption={caption} />
       <ul className="divide-y divide-gray-100 rounded-lg border border-gray-200">

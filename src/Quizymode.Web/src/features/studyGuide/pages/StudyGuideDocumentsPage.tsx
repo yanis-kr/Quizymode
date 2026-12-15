@@ -41,14 +41,10 @@ const StudyGuideDocumentsPage = () => {
       {showSummary && (
         <p className="text-sm text-gray-700" aria-live="polite" data-testid="study-guide-summary">
           <span className="block">
-            This month: {config.quota.monthlyUsed.toLocaleString()}
-            {config.quota.monthlyLimit > 0 ? ` of ${config.quota.monthlyLimit.toLocaleString()}` : ""} section
-            {config.quota.monthlyLimit === 0 && config.quota.monthlyUsed === 1 ? "" : "s"} used (
-            {config.quota.tier.toLowerCase()} plan).
+            {`This month: ${config.quota.monthlyUsed.toLocaleString()}${config.quota.monthlyLimit > 0 ? ` of ${config.quota.monthlyLimit.toLocaleString()}` : ""} section${config.quota.monthlyLimit === 0 && config.quota.monthlyUsed === 1 ? "" : "s"} used (${config.quota.tier.toLowerCase()} plan).`}
           </span>
           <span className="block">
-            Across all your guides: {questionsSaved.toLocaleString()} question{questionsSaved === 1 ? "" : "s"} saved in{" "}
-            {documents.length.toLocaleString()} study guide{documents.length === 1 ? "" : "s"}.
+            {`Across all your guides: ${questionsSaved.toLocaleString()} question${questionsSaved === 1 ? "" : "s"} saved in ${documents.length.toLocaleString()} study guide${documents.length === 1 ? "" : "s"}.`}
           </span>
         </p>
       )}
@@ -74,7 +70,7 @@ const StudyGuideDocumentsPage = () => {
             >
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-gray-900">
-                  {document.title}
+                  <span>{document.title}</span>
                   {document.isPrimarySource && (
                     <span className="ml-2 rounded bg-indigo-50 px-1.5 py-0.5 text-xs font-medium text-indigo-ink">
                       Primary source
@@ -82,12 +78,10 @@ const StudyGuideDocumentsPage = () => {
                   )}
                 </p>
                 <p className="text-xs text-gray-600">
-                  {document.generatedSectionCount} of {document.sectionCount} section
-                  {document.sectionCount === 1 ? "" : "s"} generated · {document.acceptedCount} question
-                  {document.acceptedCount === 1 ? "" : "s"} saved
+                  {`${document.generatedSectionCount} of ${document.sectionCount} section${document.sectionCount === 1 ? "" : "s"} generated · ${document.acceptedCount} question${document.acceptedCount === 1 ? "" : "s"} saved`}
                 </p>
                 <p className="text-xs text-gray-500">
-                  Last activity {formatDate(document.lastActivityUtc)} · Text kept until {formatDate(document.expiresUtc)}
+                  {`Last activity ${formatDate(document.lastActivityUtc)} · Text kept until ${formatDate(document.expiresUtc)}`}
                 </p>
               </div>
               <div className="flex items-center gap-3">

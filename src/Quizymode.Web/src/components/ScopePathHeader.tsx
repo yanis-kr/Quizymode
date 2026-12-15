@@ -24,7 +24,7 @@ export function ScopePathHeader({
           {breadcrumb}
           {showCount && (
             <span className="text-xs text-gray-500 whitespace-nowrap flex-shrink-0" aria-label="Question count">
-              ({count})
+              {`(${count})`}
             </span>
           )}
         </div>

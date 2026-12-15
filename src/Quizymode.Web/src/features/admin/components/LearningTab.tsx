@@ -128,13 +128,12 @@ const LearningTab = ({ days, includeBots, includeInternal = false }: LearningTab
           </p>
           {data.botsExcluded && data.botSessions > 0 && (
             <p className="mt-2 text-xs text-slate-500">
-              {data.botSessions} bot session{data.botSessions === 1 ? " was" : "s were"} excluded.
+              {`${data.botSessions} bot session${data.botSessions === 1 ? " was" : "s were"} excluded.`}
             </p>
           )}
           {data.internalExcluded && data.internalSessions > 0 && (
             <p className="mt-2 text-xs text-slate-500">
-              {data.internalSessions} internal session{data.internalSessions === 1 ? " was" : "s were"}{" "}
-              excluded: admins, users flagged internal, and browsers marked as internal.
+              {`${data.internalSessions} internal session${data.internalSessions === 1 ? " was" : "s were"} excluded: admins, users flagged internal, and browsers marked as internal.`}
             </p>
           )}
         </div>
@@ -207,10 +206,7 @@ const LearningTab = ({ days, includeBots, includeInternal = false }: LearningTab
         <div className="border-b border-slate-200 px-5 py-4">
           <h2 className="text-lg font-semibold text-gray-900">Quiz Drop-off</h2>
           <p className="mt-1 text-sm text-gray-600">
-            Share of started quiz runs that reached each question position, and how many stopped
-            there without finishing. {data.quizRunsAbandonedBeforeFirstAnswer} run
-            {data.quizRunsAbandonedBeforeFirstAnswer === 1 ? "" : "s"} started and never answered a
-            question.
+            {`Share of started quiz runs that reached each question position, and how many stopped there without finishing. ${data.quizRunsAbandonedBeforeFirstAnswer} run${data.quizRunsAbandonedBeforeFirstAnswer === 1 ? "" : "s"} started and never answered a question.`}
           </p>
         </div>
 
@@ -223,12 +219,12 @@ const LearningTab = ({ days, includeBots, includeInternal = false }: LearningTab
             {data.quizDropOff.map((point) => (
               <li key={point.position} className="px-5 py-4">
                 <div className="flex items-center justify-between text-sm text-slate-700">
-                  <span className="font-medium">Question {point.position}</span>
+                  <span className="font-medium">{`Question ${point.position}`}</span>
                   <span>
-                    {point.runsReached} reached ({point.sharePercent}%)
+                    <span>{`${point.runsReached} reached (${point.sharePercent}%)`}</span>
                     {point.runsAbandonedHere > 0 && (
                       <span className="ml-2 text-amber-700">
-                        {point.runsAbandonedHere} stopped here
+                        {`${point.runsAbandonedHere} stopped here`}
                       </span>
                     )}
                   </span>

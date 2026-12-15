@@ -157,6 +157,16 @@ describe("MatchRacePage", () => {
       expect(screen.getByLabelText("0 of 6 matched")).toBeInTheDocument();
     });
 
+    it("keeps the counter and clock as separate blocks for translation", async () => {
+      stubMatchMedia(true);
+      renderPage();
+      await screen.findByLabelText("0 of 6 matched");
+      // Translation copies an inline element that sits beside text, leaving a frozen copy of it behind (#1090).
+      const line = screen.getByLabelText("0 of 6 matched").parentElement as HTMLElement;
+      expect(Array.from(line.children, (child) => child.tagName)).toEqual(["DIV", "DIV", "DIV"]);
+      expect(Array.from(line.childNodes).every((node) => node instanceof HTMLElement)).toBe(true);
+    });
+
     it("uses min(target, pool) pairs", async () => {
       stubMatchMedia(true);
       vi.mocked(gamesApi.getRoster).mockResolvedValue({ items: makeItems(4) } as never);

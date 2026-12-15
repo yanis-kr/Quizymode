@@ -63,8 +63,12 @@ const response = {
       sampleStack: "TypeError: boom\n    at CategoryList",
       sampleComponentStack: "\n    at CategoryList",
       sampleSessionId: "session-9",
+      origins: [{ value: "app", count: 3 }, { value: "unknown", count: 1 }],
+      crashReports: 4,
+      translatedReports: 1,
     },
   ],
+  crashReports: 4,
 };
 
 describe("AdminClientErrorsPage", () => {
@@ -89,7 +93,11 @@ describe("AdminClientErrorsPage", () => {
     renderPage();
 
     expect(await screen.findByText("TypeError: Cannot read properties of undefined (reading 'map')")).toBeInTheDocument();
-    expect(mockAdminApi.getClientErrors).toHaveBeenCalledWith(7, "", false, false);
+    expect(mockAdminApi.getClientErrors).toHaveBeenCalledWith(7, "", false, false, {});
+    expect(screen.getByText("Crash")).toBeInTheDocument();
+    expect(screen.getByText("Crash reports")).toBeInTheDocument();
+    expect(screen.getByText("App (3), Unknown (1)")).toBeInTheDocument();
+    expect(screen.getByText("1 of 4 reports")).toBeInTheDocument();
     expect(screen.getByText("New")).toBeInTheDocument();
     expect(screen.getByText("Render")).toBeInTheDocument();
     expect(screen.getByText("/categories (3)")).toBeInTheDocument();
@@ -107,7 +115,33 @@ describe("AdminClientErrorsPage", () => {
     fireEvent.click(screen.getByLabelText("Include bots"));
     fireEvent.click(screen.getByLabelText("Include internal traffic"));
 
-    await waitFor(() => expect(mockAdminApi.getClientErrors).toHaveBeenLastCalledWith(30, "3.58.0", true, true));
+    await waitFor(() => expect(mockAdminApi.getClientErrors).toHaveBeenLastCalledWith(30, "3.58.0", true, true, {}));
+  });
+
+  it("filters by origin, impact and translation, and clears them from the empty state", async () => {
+    mockAdminApi.getClientErrors.mockImplementation((...args: unknown[]) =>
+      Promise.resolve(Object.keys(args[4] as object).length === 0 ? response : { ...response, groups: [] })
+    );
+    renderPage();
+    await screen.findByText("3.58.0", { selector: "option" });
+
+    fireEvent.change(screen.getByLabelText("Origin"), { target: { value: "third-party" } });
+    fireEvent.change(screen.getByLabelText("Impact"), { target: { value: "background" } });
+    fireEvent.change(screen.getByLabelText("Translation"), { target: { value: "not-translated" } });
+
+    await waitFor(() =>
+      expect(mockAdminApi.getClientErrors).toHaveBeenLastCalledWith(7, "", false, false, {
+        origin: "third-party",
+        impact: "background",
+        translated: false,
+      })
+    );
+    expect(await screen.findByText("No client errors match these filters.")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+
+    expect(await screen.findByTestId("client-error-group")).toBeInTheDocument();
+    expect(screen.getByLabelText("Origin")).toHaveValue("");
   });
 
   it("loads the sample session journey on demand", async () => {

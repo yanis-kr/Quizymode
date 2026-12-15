@@ -287,7 +287,7 @@ const ItemCommentsPage = () => {
                             {comment.createdByName || comment.createdBy}
                           </span>
                           <span className="text-xs text-gray-500 ml-2">
-                            {new Date(comment.createdAt).toLocaleDateString()}
+                            <span>{new Date(comment.createdAt).toLocaleDateString()}</span>
                             {comment.updatedAt &&
                               comment.updatedAt !== comment.createdAt && (
                                 <span className="ml-1">(edited)</span>
