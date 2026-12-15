@@ -44,7 +44,8 @@ test("AC #998 AC2: a passing run exits 0 and writes allowlisted JSON and Markdow
     assert.equal(s.status, "passed");
     assert.equal(s.runId, "perf-test-1");
     assert.equal(s.k6.version, "2.4.0");
-    assert.equal(s.scenarios.length, 15);
+    assert.equal(s.scenarios.length, 16);
+    assert.ok(JSON.stringify(s.scenarios).includes("daily_questions"));
     for (const sc of s.scenarios) assert.ok(sc.p50Ms > 0 && sc.p95Ms > 0 && sc.p99Ms > 0 && sc.requests > 0 && "requestsPerSecond" in sc && "httpErrorRate" in sc);
     assert.match(fs.readFileSync(path.join(dir, "summary.md"), "utf8"), /\| search \|/);
   });
@@ -145,7 +146,10 @@ test("AC #998 AC3/AC4: setup marks perf-user internal, every request is classifi
     }
     for (const r of api.log.filter((x) => x.path !== "/health")) assert.equal(r.runId, "perf-test-1");
     const writes = api.log.filter((r) => r.method !== "GET").map((r) => `${r.method} ${r.path.replace(/[0-9a-f-]{36}/g, ":id")}`);
-    assert.deepEqual(writes, ["POST /collections", "POST /collections/:id/items", "PUT /admin/users/:id/internal"]);
+    // Setup only (admin): the daily pool is five rounds of items, collection, members and slot (AC #1109 AC9), all before any workload read.
+    const pool = [1, 2, 3, 4, 5].flatMap((slot) => ["POST /items/bulk", "POST /collections", "POST /collections/:id/items/bulk", `PUT /admin/starter-quiz/slots/${slot}`]);
+    assert.deepEqual(writes, ["POST /collections", "POST /collections/:id/items", "PUT /admin/users/:id/internal", ...pool]);
+    assert.equal(api.state.pool.slots.length, 5);
   });
 });
 

@@ -107,6 +107,22 @@ export const checks = {
     }
     return [...new Set(out)];
   },
+  // Five questions in slot order. With a provisioned pool (fx.runtime.dailyQuestions.slotItemIds) each must come from its slot's collection.
+  dailyQuestions(json, _req, fx) {
+    if (!isObject(json) || !Array.isArray(json.items)) return ["daily-shape"];
+    if (json.items.length !== 5) return ["daily-count"];
+    const out = [];
+    const seen = new Set();
+    const slots = fx.runtime?.dailyQuestions?.slotItemIds;
+    json.items.forEach((item, i) => {
+      if (!isObject(item) || typeof item.id !== "string" || typeof item.question !== "string" || typeof item.correctAnswer !== "string"
+        || !Array.isArray(item.incorrectAnswers)) { out.push("item-shape"); return; }
+      if (seen.has(item.id)) out.push("duplicate-item");
+      seen.add(item.id);
+      if (Array.isArray(slots) && !(slots[i] ?? []).some((id) => lower(id) === lower(item.id))) out.push("slot-order");
+    });
+    return [...new Set(out)];
+  },
   myCollections(json, _req, fx) {
     if (!isObject(json) || !Array.isArray(json.collections)) return ["collections-shape"];
     const row = json.collections.find((c) => c?.name === fx.privateCollection.name

@@ -19,9 +19,9 @@ fixtures, then runs k6 (`k6/main.js`) and writes `summary.json` and `summary.md`
 | `k6/catalog.js`, `k6/checks.js` | versioned workload and pure content checks (also unit tested in Node) |
 | `k6/scenarios.js`, `k6/main.js` | the k6 script |
 
-Workload (v1): `GET /categories`, `/taxonomy`, `/featured`, `/items` (page sizes 10, 25, 50; category, navigation and
+Workload (v2): `GET /categories`, `/taxonomy`, `/featured`, `/items` (page sizes 10, 25, 50; category, navigation and
 keyword filters; `isRandom=true`), `/items/{id}`, `/search`, `/collections/discover`, `/collections/{id}`, the public
-collection's items, and the authenticated `GET /collections` as `perf-user`. Smoke adds one `pageSize=150` probe (the large-page
+collection's items, `GET /daily-questions` with two full 1,067-character `seen` and `answered` lists (200 id suffixes each) and the authenticated `GET /collections` as `perf-user`. Smoke adds one `pageSize=150` probe (the large-page
 limiter only counts pages above 100: 60 per 10 minutes). No analytics or mutation routes are called by the measured workload.
 Bump `WORKLOAD_VERSION` in `k6/catalog.js` whenever the workload changes, and only compare runs of the same version.
 
@@ -86,7 +86,7 @@ Exit codes: the k6 exit code when k6 fails (99 threshold, 108 script abort), 2 r
    warm-up, then record baselines (see BASELINES.md).
 
 The launcher creates `perf-user`'s private fixture collection and flags `perf-user` internal through the DevTest admin identity
-`perf-setup-admin`, outside the measured workload. DevTest exists only in a Development host with
+`perf-setup-admin`, outside the measured workload. The same setup builds the daily pool: about 1,000 public items in five admin-owned private collections assigned to the five starter slots (`PUT admin/starter-quiz/slots/{slot}`), so `daily_questions` has a real pool; the measured workload only reads (`GET /daily-questions`). Against production the entry uses 40 + 40 manifest item ids instead (read-only, inside the unchanged request ceiling). DevTest exists only in a Development host with
 `Authentication:DevTest:Enabled=true`.
 
 ## GitHub Actions

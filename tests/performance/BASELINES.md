@@ -69,3 +69,17 @@ Highest step meeting thresholds: **20/s**. The run **reached its configured ceil
 ## Earlier aborted attempts
 
 Four earlier baseline attempts (`baseline1` to `baseline4`, plus `aborted-localhost-baseline1`) ended in `threshold-abort` (k6 exit 99) within the first seconds, each on a different scenario's p95 (`items_keyword`; `items_nav` and `items_p50`; `featured` and `taxonomy`; `item_by_id`). Cause: they targeted `localhost`, and on Windows the first connection attempt to an IPv6 `::1` that nothing listens on stalls for about 2 s before falling back to IPv4. Those stalls pushed isolated requests over the abort-on-fail p95 threshold. The accepted runs target `127.0.0.1`, which avoids it (README step 2). The attempts carry no baseline meaning and their summaries are not used above.
+
+## `daily_questions` (workload v2, #1109 AC9)
+
+Workload v2 adds `GET /daily-questions` with two full 1,067-character lists (`seen` and `answered`, 200 four-byte id suffixes each, 40 per slot, real pool ids). The launcher setup (Development stack only) creates 1,000 public items in five admin-owned collections and assigns them to the five starter slots; the measured workload only reads. Numbers from v1 runs above are not comparable with v2 runs.
+
+| Field | Value |
+|---|---|
+| Run | `d1109base3`, baseline 10/s for 2 minutes, UTC 2026-12-15 21:10:03 to 21:12:04 |
+| Stack | disposable fresh Postgres 16 in Docker plus the Release API at 3.251.0 (worktree of #1109), same laptop-class machine as above, `https://127.0.0.1:8083`, DevTest scheme |
+| Dataset | 1,083 items (83 seed items plus the 1,000-question pool, 200 per slot) |
+| Result | status passed, 1,199 requests, 0 transport, HTTP and content failures, 1 dropped iteration |
+| `daily_questions` | 52 requests, p50 17.56 ms, **p95 57.45 ms**, p99 96.57 ms (AC target: p95 under 500 ms) |
+
+Run on a database that had already received several earlier pool setups (about 4,600 items, each setup adds 1,000), `featured` went to a 3 to 6 s p95 and aborted the baseline on its own 800 ms threshold. That is not a `daily_questions` result; each run should start from a fresh database (each setup adds another 1,000 items) and the `featured` growth with item count is worth its own finding.
