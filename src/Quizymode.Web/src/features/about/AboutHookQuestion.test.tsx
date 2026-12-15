@@ -9,6 +9,8 @@ import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { starterApi } from "@/api/starter";
 import type { ItemResponse } from "@/types/api";
+import { installMemoryLocalStorage } from "@/test/memoryStorage";
+import { readStarterHistory } from "@/features/starter/starterHistory";
 import AboutPage from "./pages/AboutPage";
 import { AboutHookQuestion } from "./AboutHookQuestion";
 import { FALLBACK_HOOK_QUESTION, hookQuestionFrom, isUsableHookItem, shuffleOptions } from "./aboutHook";
@@ -66,6 +68,23 @@ describe("AboutHookQuestion (#884)", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  it("AC 18.3.5 sends the browser history without writing to it", async () => {
+    installMemoryLocalStorage();
+    const id = "00000000-0000-4000-8000-000000000007";
+    window.localStorage.setItem(
+      "quizymode.starter.v2",
+      JSON.stringify({ version: 2, seen: [{ id, at: Date.now() }], answered: [] }),
+    );
+    getQuestions.mockResolvedValue([entry("one")]);
+    renderHook();
+    await questionText();
+    await userEvent.click(screen.getByRole("button", { name: "Right one" }));
+
+    expect(getQuestions).toHaveBeenCalledWith({ seen: [id], answered: [] });
+    expect(readStarterHistory().seen.map((e) => e.id)).toEqual([id]);
+    expect(readStarterHistory().answered).toEqual([]);
   });
 
   it("AC 3.0.52 a right answer is marked, explained, sourced and announced, and focus moves to the result", async () => {

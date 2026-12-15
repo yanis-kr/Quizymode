@@ -1,5 +1,5 @@
 /**
- * /start and the About hook on the starter slots (#1083). The first and last tests use the real API: a fresh Development
+ * /start and the About hook on the starter slots (#1083), now on GET /daily-questions with a browser history (#1110). The first and last tests use the real API: a fresh Development
  * database fills the five slots at startup.
  */
 import { test, expect } from "../fixtures";
@@ -11,7 +11,7 @@ interface StarterItem {
   questionImage?: unknown;
 }
 
-const QUESTIONS_PATH = "/api/starter/questions";
+const QUESTIONS_PATH = "/api/daily-questions";
 const isQuestions = (url: string): boolean => new URL(url).pathname.endsWith(QUESTIONS_PATH);
 
 /** Every API request that could compose a starter run. */
@@ -19,7 +19,7 @@ function recordStarterRequests(page: Page): string[] {
   const seen: string[] = [];
   page.on("request", (request) => {
     const path = new URL(request.url()).pathname;
-    if (/^\/api\/(starter\/questions|starter-pool|games\/startup)/.test(path)) seen.push(path);
+    if (/^\/api\/(daily-questions|starter\/questions|starter-pool|games\/startup)/.test(path)) seen.push(path);
   });
   return seen;
 }
@@ -86,4 +86,88 @@ test("AC 18.3.5 About shows the first text question of the starter endpoint", as
   expect(firstText, "a text question with a source in the response").toBeTruthy();
 
   await expect(page.getByTestId("about-hook-question")).toHaveText(firstText!.question);
+});
+
+const VIEWPORTS = [
+  { name: "mobile", width: 375, height: 700 },
+  { name: "desktop", width: 1280, height: 800 },
+] as const;
+
+/** Plays /start to the results screen, answering the first option each time. */
+async function playRun(page: Page): Promise<void> {
+  for (let index = 0; index < 5; index += 1) {
+    await expect(page.getByText(`Question ${index + 1} of 5`)).toBeVisible({ timeout: 10_000 });
+    await page.getByRole("group", { name: "Answer options" }).getByRole("button").first().click({ timeout: 10_000 });
+    await page.getByRole("button", { name: index === 4 ? "See my score" : "Next", exact: true }).click();
+  }
+  await expect(page.getByRole("heading", { name: "Quiz complete", exact: true })).toBeVisible();
+}
+
+for (const viewport of VIEWPORTS) {
+  test(`AC 18.3.1 a second ${viewport.name} run sends seen and answered, with no horizontal overflow`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    const queries: URLSearchParams[] = [];
+    page.on("request", (request) => {
+      const url = new URL(request.url());
+      if (url.pathname.endsWith(QUESTIONS_PATH)) queries.push(url.searchParams);
+    });
+
+    await page.goto("/start");
+    await playRun(page);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    expect(queries).toHaveLength(1);
+    expect(queries[0]!.has("seen")).toBe(false);
+
+    // The history is browser-local, so another run in the same tab sends it; the first-option answers may be right or wrong.
+    await page.getByRole("button", { name: "Another random five" }).click();
+    await expect(page.getByText("Question 1 of 5")).toBeVisible({ timeout: 10_000 });
+    expect(queries).toHaveLength(2);
+    expect(queries[1]!.get("seen")).toBeTruthy();
+    const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem("quizymode.starter.v2") ?? "{}"));
+    expect(stored.version).toBe(2);
+    expect(stored.seen).toHaveLength(5);
+    // A correct first answer joins `answered`; seed one so the second request is checked for both lists.
+    await page.evaluate(() => {
+      const doc = JSON.parse(window.localStorage.getItem("quizymode.starter.v2") ?? "{}");
+      doc.answered = doc.seen.slice(0, 1);
+      window.localStorage.setItem("quizymode.starter.v2", JSON.stringify(doc));
+    });
+    await page.evaluate(() => window.sessionStorage.clear());
+    await page.goto("/start");
+    await expect(page.getByText("Question 1 of 5")).toBeVisible({ timeout: 10_000 });
+    const last = queries[queries.length - 1]!;
+    expect(last.get("seen")).toBeTruthy();
+    expect(last.get("answered")).toBeTruthy();
+    await page.screenshot({ path: test.info().outputPath(`start-history-${viewport.name}.png`), fullPage: true });
+  });
+}
+
+test("AC 18.3.2 a reload restores the current run without a request, and a UTC day later the history still applies", async ({ page }) => {
+  test.setTimeout(60_000);
+  let calls = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.endsWith(QUESTIONS_PATH)) calls += 1;
+  });
+  await page.goto("/start");
+  await expect(page.getByText("Question 1 of 5")).toBeVisible({ timeout: 10_000 });
+  const quiz = page.getByRole("region", { name: "Quiz" });
+  const first = await quiz.innerText();
+  await page.reload();
+  await expect(page.getByText("Question 1 of 5")).toBeVisible({ timeout: 10_000 });
+  expect(calls).toBe(1);
+  await expect(quiz).toHaveText(first);
+
+  // The history is dated per entry, not per day: an entry a day old is still sent after a UTC date change.
+  await page.evaluate(() => {
+    const day = 24 * 60 * 60 * 1000;
+    const doc = JSON.parse(window.localStorage.getItem("quizymode.starter.v2") ?? "{}");
+    doc.seen = doc.seen.map((entry: { id: string; at: number }) => ({ ...entry, at: entry.at - day }));
+    window.localStorage.setItem("quizymode.starter.v2", JSON.stringify(doc));
+    window.sessionStorage.clear();
+  });
+  const secondRequest = page.waitForRequest((request) => new URL(request.url()).pathname.endsWith(QUESTIONS_PATH));
+  await page.goto("/start");
+  expect(new URL((await secondRequest).url()).searchParams.get("seen")).toBeTruthy();
 });

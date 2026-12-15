@@ -15,6 +15,8 @@ const MAX_DOCUMENT_LENGTH = 64 * 1024;
 export interface StoredStarterRun {
   nonce: string;
   items: ItemResponse[];
+  /** All five were already in the player's history when the run was composed (#1110); optional in older documents. */
+  repeat?: boolean;
 }
 
 /** Checks only what a quiz run needs to render. */
@@ -37,7 +39,7 @@ export function readStoredStarterRun(): StoredStarterRun | null {
     if (!doc || doc.version !== DOCUMENT_VERSION || typeof doc.nonce !== "string" || !Array.isArray(doc.items)) return null;
     const items = doc.items.filter(isItem);
     if (items.length !== STARTER_RUN_SIZE || new Set(items.map((item) => item.id)).size !== STARTER_RUN_SIZE) return null;
-    return { nonce: doc.nonce, items };
+    return { nonce: doc.nonce, items, repeat: (doc as { repeat?: unknown }).repeat === true };
   } catch {
     return null;
   }

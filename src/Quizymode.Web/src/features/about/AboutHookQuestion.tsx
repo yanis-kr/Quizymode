@@ -5,6 +5,7 @@ import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
 import { starterApi } from "@/api/starter";
 import { AboutExternalLink, AboutSection } from "./AboutSection";
 import { aboutBodyClass, aboutLinkClass, aboutPrimaryCtaClass } from "./aboutStyles";
+import { readStarterHistory } from "@/features/starter/starterHistory";
 import { hookQuestionFrom, shuffleOptions, sourceHost } from "./aboutHook";
 
 /**
@@ -24,7 +25,14 @@ export const AboutHookQuestion = () => {
 
   const query = useQuery({
     queryKey: ["starter-questions", "about"],
-    queryFn: () => starterApi.getQuestions(),
+    // Reads the browser history so the hook prefers a fresh question, and never writes it (#1110).
+    queryFn: () => {
+      const history = readStarterHistory();
+      return starterApi.getQuestions({
+        seen: history.seen.map((entry) => entry.id),
+        answered: history.answered.map((entry) => entry.id),
+      });
+    },
     retry: 0,
     staleTime: 5 * 60 * 1000,
     // The server picks anew on every call; a refetch would swap the question being read.
