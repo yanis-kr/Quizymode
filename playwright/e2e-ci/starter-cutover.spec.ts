@@ -104,7 +104,7 @@ async function playRun(page: Page): Promise<void> {
 }
 
 for (const viewport of VIEWPORTS) {
-  test(`AC 18.3.1 a second ${viewport.name} run sends seen and answered, with no horizontal overflow`, async ({ page }) => {
+  test(`AC 18.3.10 a second ${viewport.name} run sends seen and answered, with no horizontal overflow`, async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     const queries: URLSearchParams[] = [];
@@ -144,7 +144,7 @@ for (const viewport of VIEWPORTS) {
   });
 }
 
-test("AC 18.3.2 a reload restores the current run without a request, and a UTC day later the history still applies", async ({ page }) => {
+test("AC 18.3.2 and AC 18.3.10 a reload restores the current run without a request, and a UTC day later the history still applies", async ({ page }) => {
   test.setTimeout(60_000);
   let calls = 0;
   page.on("request", (request) => {
