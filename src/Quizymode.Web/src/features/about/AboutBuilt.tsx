@@ -1,11 +1,11 @@
-import { GITHUB_REPO_URL, MEDIUM_STORY_URL } from "@/utils/projectLinks";
+import { GITHUB_REPO_URL, MEDIUM_ARTICLES } from "@/utils/projectLinks";
 import { AboutExternalLink, AboutSection } from "./AboutSection";
 import { aboutBodyClass, aboutLinkClass } from "./aboutStyles";
 
 const BLOCKS: { title: string; text: string }[] = [
   {
     title: "The spec is the boss.",
-    text: "Nothing gets built because it seemed like a good idea at the time. Every new behaviour is first written as an acceptance criterion, in plain “given this, then that” form, together with how it will be proved: a unit test, a browser test, an API call, a query. They are all in the repository, in public. A CI gate rejects a change that adds a criterion with no way to check it, so “trust me, it works” does not compile.",
+    text: "Nothing gets built because it seemed like a good idea at the time. Every new behavior is first written as an acceptance criterion, in plain “given this, then that” form, together with how it will be proved: a unit test, a browser test, an API call, a query. They are all in the repository, in public. A CI gate rejects a change that adds a criterion with no way to check it, so “trust me, it works” does not compile.",
   },
   {
     title: "Refinement: all the questions, asked once.",
@@ -66,15 +66,21 @@ export const AboutBuilt = () => (
       number, shown at the bottom of this page.
     </p>
     <p className={aboutBodyClass}>
-      The code is public under the MIT licence, including the agent instructions and the workflow rules. Read it, judge
+      The code is public under the MIT License, including the agent instructions and the workflow rules. Read it, judge
       it, borrow the good parts.{" "}
       <AboutExternalLink href={GITHUB_REPO_URL} className={aboutLinkClass}>
         Source on GitHub
-      </AboutExternalLink>{" "}
-      &middot;{" "}
-      <AboutExternalLink href={MEDIUM_STORY_URL} className={aboutLinkClass}>
-        The longer story on Medium
       </AboutExternalLink>
     </p>
+    <p className="mt-3 text-sm font-semibold text-slate-700">On Medium</p>
+    <ul className="mt-1 space-y-1.5 text-sm leading-relaxed" data-testid="about-medium-articles">
+      {MEDIUM_ARTICLES.map((article) => (
+        <li key={article.url}>
+          <AboutExternalLink href={article.url} className={aboutLinkClass}>
+            {article.title}
+          </AboutExternalLink>
+        </li>
+      ))}
+    </ul>
   </AboutSection>
 );

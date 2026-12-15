@@ -11,7 +11,7 @@ import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import AboutPage from "./AboutPage";
 import { ABOUT_CANONICAL, ABOUT_SEO_DESCRIPTION, ABOUT_SEO_TITLE } from "../aboutSeo";
-import { GITHUB_REPO_URL, LINKEDIN_URL, MEDIUM_STORY_URL } from "@/utils/projectLinks";
+import { GITHUB_REPO_URL, LINKEDIN_URL, MEDIUM_ARTICLES } from "@/utils/projectLinks";
 import { USER_GUIDE_URL } from "@/utils/userGuideLink";
 import { collectionsApi } from "@/api/collections";
 import type { CollectionResponse } from "@/types/api";
@@ -59,7 +59,7 @@ const SECTION_HEADINGS = [
 const BANNED_WORDS = ["seamless", "unlock", "empower", "supercharge", "journey", "revolutionize", "ai-powered"];
 const PAID_WORK = ["hire", "available for", "consulting", "freelance", "contact me to build"];
 // Every number in the issue copy; anything else in static text is an invented number.
-const ALLOWED_NUMBERS = new Set(["1", "3", "4", "5", "7", "10", "14", "16", "19", "20", "30", "195"]);
+const ALLOWED_NUMBERS = new Set(["1", "2", "3", "4", "5", "7", "10", "14", "16", "19", "20", "30", "195"]);
 
 function renderAbout(): HTMLElement {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -207,9 +207,22 @@ describe("AboutPage (#883)", () => {
   it("AC 3.0.45 User Guide, Feedback, Medium and GitHub links are present; external ones open safely", () => {
     renderAbout();
     expectExternal(linkByName("Open the User Guide"), USER_GUIDE_URL);
-    expectExternal(linkByName("The longer story on Medium"), MEDIUM_STORY_URL);
+    expect(screen.queryByRole("link", { name: "The longer story on Medium" })).not.toBeInTheDocument();
     expectExternal(linkByName("Source on GitHub"), GITHUB_REPO_URL);
     expect(linkByName("Send feedback")).toHaveAttribute("href", "/feedback");
+  });
+
+  it("AC 3.0.69 On Medium lists the three articles, newest part first, with safe external links", () => {
+    renderAbout();
+    const list = screen.getByTestId("about-medium-articles");
+    const links = within(list).getAllByRole("link");
+    expect(links.map((link) => link.textContent?.slice(0, 7))).toEqual(["Part 3.", "Part 2.", "Part 1."]);
+    MEDIUM_ARTICLES.forEach((article, index) => {
+      expect(links[index]).toHaveAccessibleName(article.title);
+      expectExternal(links[index], article.url);
+    });
+    expect(screen.getByRole("region", { name: SECTION_HEADINGS[5] })).toHaveTextContent("under the MIT License");
+    expect(screen.getByText(/Every new behavior is first written/)).toBeInTheDocument();
   });
 
   it("AC 3.0.46 the copy has no owner markers, banned words or invented numbers", async () => {
