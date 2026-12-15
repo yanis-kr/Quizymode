@@ -108,10 +108,19 @@ const StarterQuizPage = () => {
     // cleared once the save succeeds, and a failed save keeps it so today still shows for this account.
     const markerUserId = userId;
     addPendingDailyCompletion(markerUserId, date);
-    void saveStarterCompletion({ date, correct: summary.correct, total: summary.total, skipped: summary.skipped }).then((saved) => {
-      if (saved) clearPendingDailyCompletion(markerUserId, date);
-      void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
+    void saveStarterCompletion({ date, correct: summary.correct, total: summary.total, skipped: summary.skipped }).then(async (saved) => {
       void queryClient.invalidateQueries({ queryKey: DAILY_QUIZ_QUERY_KEY });
+      if (!saved) {
+        void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
+        return;
+      }
+      // Today stays counted by the marker until the refetched server answer includes it, so the badge and the
+      // milestone celebration never fall back to the previous streak in between.
+      try {
+        await queryClient.refetchQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
+      } finally {
+        clearPendingDailyCompletion(markerUserId, date);
+      }
     });
   };
 

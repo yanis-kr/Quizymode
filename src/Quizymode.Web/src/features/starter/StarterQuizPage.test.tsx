@@ -621,6 +621,36 @@ describe("StarterQuizPage", () => {
       expect(screen.queryByText(/3-day streak milestone/)).not.toBeInTheDocument();
     });
 
+    it("AC18.3.15 today stays counted until the server confirms it: no drop to the previous streak, the milestone stays", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      let confirm: (value: { streak: number; completedToday: boolean }) => void = () => undefined;
+      vi.mocked(starterApi.getStreak)
+        .mockResolvedValueOnce({ streak: 2, completedToday: false })
+        .mockImplementationOnce(() => new Promise((resolve) => { confirm = resolve; }));
+      let saved: (value: { created: boolean; streak: number }) => void = () => undefined;
+      vi.mocked(starterApi.complete).mockImplementationOnce(() => new Promise((resolve) => { saved = resolve; }));
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(1));
+      await act(async () => {
+        saved({ created: true, streak: 3 });
+      });
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(2));
+      await waitFor(() => expect(window.localStorage.getItem("quizymode.daily.pending.v1")).not.toBeNull());
+      expect(screen.getByText(/3-day streak milestone/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "3-day streak" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "2-day streak" })).not.toBeInTheDocument();
+
+      await act(async () => {
+        confirm({ streak: 3, completedToday: true });
+      });
+      expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(false);
+      expect(screen.getByText(/3-day streak milestone/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "3-day streak" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "2-day streak" })).not.toBeInTheDocument();
+    });
+
     it("AC12 a 404 from the account route leaves the guest-style ledger streak on screen without an error", async () => {
       auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
       vi.mocked(starterApi.complete).mockRejectedValue({ response: { status: 404 } });
