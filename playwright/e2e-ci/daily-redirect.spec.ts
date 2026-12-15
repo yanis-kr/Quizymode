@@ -1,4 +1,4 @@
-/** The Daily quiz is retired (#1113, AC1): its old addresses open the one quiz at /start. */
+/** The Daily quiz is retired (#1113, AC 3.13.18 and AC 3.13.20): its old addresses open the one quiz at /start. */
 import { test, expect } from "../fixtures";
 
 for (const path of ["/daily", "/daily/archive", "/daily/archive/2026-12-01"]) {
