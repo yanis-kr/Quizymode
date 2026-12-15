@@ -4606,6 +4606,87 @@
         ]
       }
     },
+    "/daily-questions/completions": {
+      "post": {
+        "tags": [
+          "Starter"
+        ],
+        "summary": "Record the current user's five-question completion for a UTC day",
+        "description": "Date must be today or yesterday (UTC) so a run that crosses midnight still counts. Total is 1 to 5, skipped 0 to total, correct at most total minus skipped. The first write of a day wins; later calls return created=false and keep the stored score. Shares the one row per day with POST /daily-quiz/completions. Requires authentication.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Quizymode.Api.Features.DailyQuestions.DailyQuestionCompletions.CompleteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.DailyQuestions.DailyQuestionCompletions.CompleteResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.DailyQuestions.DailyQuestionCompletions.CompleteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
+    "/daily-questions/streak": {
+      "get": {
+        "tags": [
+          "Starter"
+        ],
+        "summary": "Get the current user's quiz streak",
+        "description": "The consecutive UTC days with a completion, ending today or yesterday, and whether today (UTC) is already counted. Private to the current user. Requires authentication.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.DailyQuestions.DailyQuestionCompletions.StreakResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/daily-quiz": {
       "get": {
         "tags": [
@@ -7333,6 +7414,62 @@
         ]
       }
     },
+    "/daily-questions": {
+      "get": {
+        "tags": [
+          "Starter"
+        ],
+        "summary": "Get five daily questions, preferring fresh ones",
+        "description": "Five questions, one per startup slot, in slot order; no item id or correct answer repeats. `seen` and `answered` are optional histories, each the unpadded Base64URL of 4-byte big-endian id suffixes (the last 8 hex digits of the id), oldest first, at most 200 ids (1067 characters). Per slot: a question in neither list, else the oldest in `seen`, else the oldest in `answered`; an id in both ranks as answered. A malformed value counts as empty; a longer one returns 400. Anonymous; public items only. Returns 503 `Starter.SlotUnavailable` when a slot has nothing to offer.",
+        "parameters": [
+          {
+            "name": "seen",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
+            }
+          },
+          {
+            "name": "answered",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/System.String"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quizymode.Api.Features.Starter.GetStarterQuestions.Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Microsoft.AspNetCore.Mvc.ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          { },
+          {
+            "Bearer": [ ]
+          }
+        ]
+      }
+    },
     "/starter/questions": {
       "get": {
         "tags": [
@@ -8069,7 +8206,7 @@
           "StudySessions"
         ],
         "summary": "Per-day study activity and streaks for the current user",
-        "description": "One entry per UTC day with activity in the last `days` days (default 182, 1 to 365), plus the current and longest study streak over the retained history. Private to the current user. Requires authentication.",
+        "description": "One entry per UTC day with activity in the last `days` days (default 182, 1 to 365), plus the current and longest quiz streak, counted from the days with a completed five-question or Daily quiz (never from Learn sessions). Private to the current user. Requires authentication.",
         "parameters": [
           {
             "name": "days",
@@ -16317,6 +16454,58 @@
           }
         }
       },
+      "Quizymode.Api.Features.DailyQuestions.DailyQuestionCompletions.CompleteRequest": {
+        "required": [
+          "date",
+          "correct",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "$ref": "#/components/schemas/System.String"
+          },
+          "correct": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "total": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "skipped": {
+            "$ref": "#/components/schemas/System.Int32"
+          }
+        }
+      },
+      "Quizymode.Api.Features.DailyQuestions.DailyQuestionCompletions.CompleteResponse": {
+        "required": [
+          "created",
+          "streak"
+        ],
+        "type": "object",
+        "properties": {
+          "created": {
+            "$ref": "#/components/schemas/System.Boolean"
+          },
+          "streak": {
+            "$ref": "#/components/schemas/System.Int32"
+          }
+        }
+      },
+      "Quizymode.Api.Features.DailyQuestions.DailyQuestionCompletions.StreakResponse": {
+        "required": [
+          "streak",
+          "completedToday"
+        ],
+        "type": "object",
+        "properties": {
+          "streak": {
+            "$ref": "#/components/schemas/System.Int32"
+          },
+          "completedToday": {
+            "$ref": "#/components/schemas/System.Boolean"
+          }
+        }
+      },
       "Quizymode.Api.Features.DailyQuiz.DailyQuiz.AdminDayResponse": {
         "required": [
           "date",
@@ -23393,6 +23582,9 @@
       "name": "Comments"
     },
     {
+      "name": "Starter"
+    },
+    {
       "name": "DailyQuiz"
     },
     {
@@ -23427,9 +23619,6 @@
     },
     {
       "name": "Search"
-    },
-    {
-      "name": "Starter"
     },
     {
       "name": "StudyGuideDocuments"
