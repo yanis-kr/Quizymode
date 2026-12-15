@@ -121,6 +121,8 @@ function nameMatching(...parts: string[]): RegExp {
 describe("MatchRacePage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // jsdom 31.2 ships a real matchMedia (desktop width), so pin the narrow board as the default.
+    stubMatchMedia(false);
     runCounter.value = 0;
     clock = 1_000_000;
     vi.spyOn(Date, "now").mockImplementation(() => clock);
@@ -143,6 +145,7 @@ describe("MatchRacePage", () => {
 
   describe("board size", () => {
     it("uses 3 pairs when matchMedia is unavailable", async () => {
+      vi.stubGlobal("matchMedia", undefined);
       renderPage();
       await screen.findByRole("heading", { name: "Match Race" });
       expect(boardItems()).toHaveLength(3);
