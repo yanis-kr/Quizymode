@@ -16,6 +16,24 @@ const starterQuestionsSchema = z.object({
   items: z.array(starterItemSchema).length(STARTER_QUESTION_COUNT),
 });
 
+/** POST /daily-questions/completions (#1111): `created` is false when the day was already counted. */
+const completeSchema = z.object({ created: z.boolean(), streak: z.number().int().min(0) });
+/** GET /daily-questions/streak (#1111). */
+const streakSchema = z.object({ streak: z.number().int().min(0), completedToday: z.boolean() });
+
+export type DailyQuestionsCompleteResponse = z.infer<typeof completeSchema>;
+export type DailyQuestionsStreak = z.infer<typeof streakSchema>;
+
+export interface DailyQuestionsCompleteRequest {
+  /** UTC completion day, yyyy-MM-dd. */
+  date: string;
+  correct: number;
+  /** All five questions, including skipped ones. */
+  total: number;
+  /** Questions skipped because their picture was unavailable (#403). */
+  skipped: number;
+}
+
 /** The most ids one compact list carries (the server cap, #1109). */
 export const DAILY_HISTORY_MAX_IDS = 200;
 
@@ -70,5 +88,21 @@ export const starterApi = {
     if (legacy.length) params.set("seen", legacy.join(","));
     const response = await apiClient.get<unknown>("/starter/questions", { params });
     return starterQuestionsSchema.parse(response.data).items as unknown as ItemResponse[];
+  },
+
+  /** Records today's (or yesterday's) five-question completion; the first write of a day wins (#1111). */
+  complete: async (request: DailyQuestionsCompleteRequest): Promise<DailyQuestionsCompleteResponse> =>
+    completeSchema.parse((await apiClient.post<unknown>("/daily-questions/completions", request)).data),
+  /**
+   * The signed-in user's quiz streak (#1111). Resolves to null when the API answers 404 (it was rolled back to before
+   * that route), so callers fall back to the browser-local ledger without an error.
+   */
+  getStreak: async (): Promise<DailyQuestionsStreak | null> => {
+    try {
+      return streakSchema.parse((await apiClient.get<unknown>("/daily-questions/streak")).data);
+    } catch (error) {
+      if (isNotFound(error)) return null;
+      throw error;
+    }
   },
 };

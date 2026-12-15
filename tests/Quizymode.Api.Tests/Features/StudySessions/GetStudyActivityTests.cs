@@ -29,6 +29,9 @@ public sealed class GetStudyActivityTests : DatabaseTestFixture
         });
     }
 
+    private void AddCompletion(string userId, DateOnly date) =>
+        DbContext.DailyQuizCompletions.Add(new DailyQuizCompletion { UserId = userId, Date = date, Correct = 3, Total = 5 });
+
     [Fact]
     public async Task Get_GroupsSessionsByUtcDay()
     {
@@ -60,7 +63,7 @@ public sealed class GetStudyActivityTests : DatabaseTestFixture
         GetStudyActivity.Response result = await GetStudyActivity.GetAsync(182, Now, DbContext, "user-a", CancellationToken.None);
 
         result.Activity.Should().ContainSingle().Which.Sessions.Should().Be(1);
-        result.CurrentStreak.Should().Be(1);
+        result.CurrentStreak.Should().Be(0, "sessions alone no longer count toward the quiz streak (#1111)");
     }
 
     [Fact]
@@ -69,6 +72,7 @@ public sealed class GetStudyActivityTests : DatabaseTestFixture
         for (int offset = 0; offset < 10; offset++)
         {
             AddSession("user-a", Now.AddDays(-offset));
+            AddCompletion("user-a", Today.AddDays(-offset));
         }
         await DbContext.SaveChangesAsync();
 
@@ -92,6 +96,54 @@ public sealed class GetStudyActivityTests : DatabaseTestFixture
         result.Activity.Should().ContainSingle().Which.HasDaily.Should().BeTrue();
     }
 
+    [Fact]
+    public async Task Get_LearnOnlyUser_ShowsZeroStreak_ButCalendarKeepsTheDays()
+    {
+        for (int offset = 0; offset < 5; offset++)
+        {
+            AddSession("user-a", Now.AddDays(-offset), mode: "learn");
+        }
+        await DbContext.SaveChangesAsync();
+
+        GetStudyActivity.Response result = await GetStudyActivity.GetAsync(182, Now, DbContext, "user-a", CancellationToken.None);
+
+        result.CurrentStreak.Should().Be(0);
+        result.LongestStreak.Should().Be(0);
+        result.Activity.Should().HaveCount(5);
+    }
+
+    [Fact]
+    public async Task Get_LegacyDailyRows_CountTowardTheStreak_AndOtherUsersDoNot()
+    {
+        AddCompletion("user-a", Today);
+        AddCompletion("user-a", Today.AddDays(-1));
+        AddCompletion("user-b", Today.AddDays(-2));
+        // A Learn day inside the run adds nothing; only completion days count.
+        AddSession("user-a", Now.AddDays(-3), mode: "learn");
+        await DbContext.SaveChangesAsync();
+
+        GetStudyActivity.Response result = await GetStudyActivity.GetAsync(182, Now, DbContext, "user-a", CancellationToken.None);
+
+        result.CurrentStreak.Should().Be(2);
+        result.LongestStreak.Should().Be(2);
+    }
+
+    [Fact]
+    public async Task Get_LongestStreak_UsesCompletionRowsOlderThanTheSessionRetention()
+    {
+        for (int offset = 400; offset < 410; offset++)
+        {
+            AddCompletion("user-a", Today.AddDays(-offset));
+        }
+        AddCompletion("user-a", Today);
+        await DbContext.SaveChangesAsync();
+
+        GetStudyActivity.Response result = await GetStudyActivity.GetAsync(182, Now, DbContext, "user-a", CancellationToken.None);
+
+        result.LongestStreak.Should().Be(10);
+        result.CurrentStreak.Should().Be(1);
+    }
+
     [Theory]
     [InlineData(new int[] { }, 0, 0)]
     [InlineData(new[] { 0 }, 1, 1)]
@@ -103,7 +155,7 @@ public sealed class GetStudyActivityTests : DatabaseTestFixture
     {
         foreach (int offset in daysAgo)
         {
-            AddSession("user-a", Now.AddDays(-offset));
+            AddCompletion("user-a", Today.AddDays(-offset));
         }
         await DbContext.SaveChangesAsync();
 

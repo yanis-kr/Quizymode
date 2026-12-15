@@ -22,7 +22,7 @@ function streakAccessibleName(streak: number): string {
 
 function streakExplanation(streak: number, playedToday: boolean): string {
   return playedToday
-    ? `${streak}-day streak. Play the daily quiz every day to keep it going.`
+    ? `${streak}-day streak. Finish a 5-question quiz every day to keep it going.`
     : `Play today to keep your ${streak}-day streak`;
 }
 

@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { studySessionsApi } from "@/api/studySessions";
+import { starterApi } from "@/api/starter";
+import { recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
 import { renderWithProviders } from "@/features/learningLoop/learningLoopTestUtils";
 import { resetSignupPromptForTests } from "@/features/auth/utils/signupPrompt";
@@ -20,6 +22,7 @@ vi.mock("@/features/analytics/analyticsEvents", () => ({
   trackEventDeferredOnce: vi.fn(),
   flushDeferredAnalyticsEvents: vi.fn(),
 }));
+vi.mock("@/api/starter", () => ({ starterApi: { getStreak: vi.fn() } }));
 vi.mock("@/api/studySessions", () => ({
   studySessionsApi: { getSummary: vi.fn(), getActivity: vi.fn() },
 }));
@@ -51,6 +54,8 @@ describe("ProgressPage signed in", () => {
     auth.isAuthenticated = true;
     auth.isLoading = false;
     auth.userId = "user-1";
+    installMemoryLocalStorage();
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 3, completedToday: true });
   });
 
   it("shows totals from the summary endpoint, streak cards and the heatmap", async () => {
@@ -61,8 +66,8 @@ describe("ProgressPage signed in", () => {
 
     expect(await screen.findByRole("heading", { name: "My progress" })).toBeInTheDocument();
     expect(await screen.findByText("3 days")).toBeInTheDocument();
-    expect(screen.getByText("Current streak")).toBeInTheDocument();
-    expect(screen.getByText("Longest streak")).toBeInTheDocument();
+    expect(screen.getByText("Quiz streak")).toBeInTheDocument();
+    expect(screen.getByText("Longest quiz streak")).toBeInTheDocument();
     expect(screen.getByText("9 days")).toBeInTheDocument();
     expect(await screen.findByText("12")).toBeInTheDocument();
     expect(screen.getByText("80")).toBeInTheDocument();
@@ -83,6 +88,7 @@ describe("ProgressPage signed in", () => {
       last30DaysSessions: 0,
       last30DaysAccuracyPercent: null,
     });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 0, completedToday: false });
     vi.mocked(studySessionsApi.getActivity).mockResolvedValue(activity({ currentStreak: 0, longestStreak: 1, activity: [] }));
 
     renderWithProviders(<ProgressPage />);
@@ -90,7 +96,7 @@ describe("ProgressPage signed in", () => {
     expect(await screen.findByText("1 day")).toBeInTheDocument();
     expect(screen.getByText("0 days")).toBeInTheDocument();
     expect(await screen.findByText("None yet")).toBeInTheDocument();
-    expect(screen.getByText(/Complete a quiz or Learn session to start a streak/)).toBeInTheDocument();
+    expect(screen.getByText(/Finish a 5-question quiz to start a streak/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Play the daily quiz" })).toHaveAttribute("href", "/daily");
   });
 
@@ -103,7 +109,31 @@ describe("ProgressPage signed in", () => {
     const note = await screen.findByText(/2 sessions were imported from this browser/);
     expect(note).toHaveTextContent(/unverified/);
     expect(note).toHaveTextContent(/do count/);
-    expect(screen.getByText(/Review-queue answers and flashcard study are not counted yet/)).toBeInTheDocument();
+    expect(screen.getByText(/Review-queue answers and flashcard study are not counted in the calendar yet/)).toBeInTheDocument();
+  });
+
+  it("shows the same current streak as the header when today is only in the browser ledger (AC6, AC9)", async () => {
+    vi.mocked(studySessionsApi.getSummary).mockResolvedValue(summary);
+    vi.mocked(studySessionsApi.getActivity).mockResolvedValue(activity({ currentStreak: 3, longestStreak: 3 }));
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 3, completedToday: false });
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+
+    renderWithProviders(<ProgressPage />);
+
+    expect(await screen.findAllByText("4 days")).toHaveLength(2);
+  });
+
+  it("falls back to the browser ledger without an error when the streak route is 404 (AC12)", async () => {
+    vi.mocked(studySessionsApi.getSummary).mockResolvedValue(summary);
+    vi.mocked(studySessionsApi.getActivity).mockResolvedValue(activity({ currentStreak: 8, longestStreak: 9 }));
+    vi.mocked(starterApi.getStreak).mockResolvedValue(null);
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+
+    renderWithProviders(<ProgressPage />);
+
+    expect(await screen.findAllByText("1 day")).toHaveLength(2);
+    expect(screen.queryByText("9 days")).not.toBeInTheDocument();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("offers a retry when loading fails", async () => {
@@ -158,6 +188,25 @@ describe("ProgressPage anonymous (route is public and shows a guest view)", () =
     expect(screen.getByText(/4 sessions on 4 days in the last 26 weeks/)).toBeInTheDocument();
     expect(studySessionsApi.getSummary).not.toHaveBeenCalled();
     expect(studySessionsApi.getActivity).not.toHaveBeenCalled();
+  });
+
+  it("shows the quiz streak from the browser ledger, not from Learn-only days (AC11)", async () => {
+    seedGuestHistory();
+
+    renderWithProviders(<ProgressPage />);
+
+    expect(await screen.findByText("Quiz streak")).toBeInTheDocument();
+    expect(screen.getByText("Quiz streak").parentElement).toHaveTextContent("0 days");
+    expect(screen.getByText(/4 sessions on 4 days in the last 26 weeks/)).toBeInTheDocument();
+  });
+
+  it("counts a ledger day as the guest quiz streak (AC6)", async () => {
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+
+    renderWithProviders(<ProgressPage />);
+
+    expect(await screen.findByText("Quiz streak")).toBeInTheDocument();
+    expect(screen.getByText("Quiz streak").parentElement).toHaveTextContent("1 day");
   });
 
   it("shows the contextual signup prompt with a sign-up link that returns to /progress", async () => {

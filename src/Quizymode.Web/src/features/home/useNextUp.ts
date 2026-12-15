@@ -6,7 +6,7 @@ import { studySessionsApi } from "@/api/studySessions";
 import { readGuestHistory, readGuestRunSummary } from "@/features/guestHistory/guestHistoryStorage";
 import { buildGuestPracticePath, describeGuestTopic } from "@/features/guestHistory/guestHistoryLinks";
 import { readResumeEntry } from "@/features/items/quiz/resumeStorage";
-import { readDailyCompletions, utcToday } from "@/features/learningLoop/localLearningState";
+import { useStreak } from "@/features/learningLoop/useStreak";
 import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
 import { DAILY_QUIZ_QUERY_KEY } from "@/features/learningLoop/pages/DailyQuizPage";
 import { useLocalVersion } from "@/features/interests/useInterests";
@@ -20,6 +20,8 @@ export function useNextUp(): NextUpChoice | null {
   const { isAuthenticated, isLoading: isAuthLoading, userId } = useAuth();
   const localVersion = useLocalVersion();
   const signedIn = isAuthenticated && !isAuthLoading;
+  // #1111: today counts when the account or this browser's ledger says so.
+  const { playedToday } = useStreak();
   const identityKey = signedIn ? `user:${userId ?? "unknown"}` : "guest";
 
   // Same query keys as PersonalizedLanes, so each request is shared rather than repeated.
@@ -59,9 +61,9 @@ export function useNextUp(): NextUpChoice | null {
       signedIn,
       dailyDone: signedIn
         ? dailyQuery.data
-          ? dailyQuery.data.completion !== null
+          ? dailyQuery.data.completion !== null || playedToday
           : null
-        : readDailyCompletions().some((entry) => entry.date === utcToday()),
+        : playedToday,
       // Guests have no due schedule, so their browser-local saved list stands in for "due".
       reviewCount: signedIn ? (reviewQuery.data ? reviewQuery.data.dueCount : null) : readLocalReviewList().length,
       resume: resumeEntry ? { path: resumeEntry.resumePath, label: resumeEntry.label } : null,
@@ -70,7 +72,7 @@ export function useNextUp(): NextUpChoice | null {
     return chooseNextUp(inputs);
     // localVersion re-reads browser-local sources after storage changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthLoading, pending, signedIn, identityKey, sessionsQuery.data, reviewQuery.data, dailyQuery.data, localVersion]);
+  }, [isAuthLoading, pending, signedIn, identityKey, sessionsQuery.data, reviewQuery.data, dailyQuery.data, playedToday, localVersion]);
 }
 
 interface NextUpView {

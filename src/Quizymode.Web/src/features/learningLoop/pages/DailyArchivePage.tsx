@@ -8,6 +8,7 @@ import { dailyQuizApi } from "@/api/learningLoop";
 import { summarizeQuizRun, type QuizRunState } from "@/features/items/quiz/quizRun";
 import { FixedSetQuiz } from "../FixedSetQuiz";
 import { readArchiveResults, recordArchiveResult } from "../archiveLocalState";
+import { readDailyCompletions } from "../localLearningState";
 
 function scoreLabel(correct: number, total: number, skipped: number): string {
   const scored = total - skipped;
@@ -70,7 +71,10 @@ const DailyArchivePage = () => {
         {selected === null && list.data && list.data.days.length > 0 && (
           <ul className="space-y-2">
             {list.data.days.map((entry) => {
-              const result = isAuthenticated ? entry.completion : localResults.find((r) => r.date === entry.date) ?? null;
+              // #1111: a guest's /start completion is the day's one completion row (interim, until #1113), so that date shows as played.
+              const result = isAuthenticated
+                ? entry.completion
+                : localResults.find((r) => r.date === entry.date) ?? readDailyCompletions().find((c) => c.date === entry.date) ?? null;
               const skipped = result && "skipped" in result ? result.skipped ?? 0 : 0;
               return (
                 <li key={entry.date} className="flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-surface p-3">

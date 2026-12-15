@@ -3,13 +3,14 @@ using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using Quizymode.Api.Data;
 using Quizymode.Api.Services;
+using Quizymode.Api.Shared.Helpers;
 using Quizymode.Api.Shared.Http;
 
 namespace Quizymode.Api.Features.StudySessions;
 
 /// <summary>
 /// PROGRESS-002 (#259): per-UTC-day activity for the current user's study sessions (the "My progress" heatmap)
-/// plus a study streak. Strictly private: one row per day, never per session, and only the caller's data.
+/// plus the quiz streak (#1111). Strictly private: one row per day, never per session, and only the caller's data.
 /// </summary>
 public static class GetStudyActivity
 {
@@ -40,7 +41,8 @@ public static class GetStudyActivity
                 .WithSummary("Per-day study activity and streaks for the current user")
                 .WithDescription(
                     "One entry per UTC day with activity in the last `days` days (default 182, 1 to 365), plus the current and longest " +
-                    "study streak over the retained history. Private to the current user. Requires authentication.")
+                    "quiz streak, counted from the days with a completed five-question or Daily quiz (never from Learn sessions). " +
+                    "Private to the current user. Requires authentication.")
                 .RequireAuthorization()
                 .Produces<Response>(StatusCodes.Status200OK)
                 .Produces(StatusCodes.Status400BadRequest)
@@ -86,11 +88,13 @@ public static class GetStudyActivity
             .GroupBy(r => DateOnly.FromDateTime(r.CompletedAt))
             .ToDictionary(g => g.Key, g => (g.Count(), g.Sum(r => r.Total), g.Sum(r => r.Correct)));
 
-        HashSet<DateOnly> dailyDays = (await db.DailyQuizCompletions.AsNoTracking()
-                .Where(c => c.UserId == userId && c.Date >= windowStart)
-                .Select(c => c.Date)
-                .ToListAsync(ct))
-            .ToHashSet();
+        // #1111: the quiz streak counts completion days only (the five-question quiz and the legacy Daily), over every
+        // stored completion (rows are never pruned); Learn-only days still show on the calendar but no longer count.
+        List<DateOnly> completionDays = await db.DailyQuizCompletions.AsNoTracking()
+            .Where(c => c.UserId == userId)
+            .Select(c => c.Date)
+            .ToListAsync(ct);
+        HashSet<DateOnly> dailyDays = completionDays.Where(d => d >= windowStart).ToHashSet();
 
         List<DateOnly> visibleDays = byDay.Keys.Where(d => d >= windowStart && d <= today)
             .Concat(dailyDays.Where(d => d <= today))
@@ -110,23 +114,7 @@ public static class GetStudyActivity
             today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             days,
             activity,
-            DailyQuiz.DailyQuiz.ComputeStreak(byDay.Keys, today),
-            ComputeLongestStreak(byDay.Keys));
-    }
-
-    /// <summary>Longest run of consecutive days in the set.</summary>
-    internal static int ComputeLongestStreak(IEnumerable<DateOnly> activeDays)
-    {
-        List<DateOnly> sorted = activeDays.Distinct().OrderBy(d => d).ToList();
-        int longest = 0;
-        int run = 0;
-        DateOnly? previous = null;
-        foreach (DateOnly day in sorted)
-        {
-            run = previous is not null && previous.Value.AddDays(1) == day ? run + 1 : 1;
-            longest = Math.Max(longest, run);
-            previous = day;
-        }
-        return longest;
+            DailyStreak.ComputeStreak(completionDays, today),
+            DailyStreak.ComputeLongestStreak(completionDays));
     }
 }

@@ -12,6 +12,10 @@ import { summarizeQuizRun, type QuizCompletionSnapshot, type QuizRunState } from
 import { buildGlobalShare } from "@/features/items/quiz/resultShare";
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { FixedSetQuiz } from "@/features/learningLoop/FixedSetQuiz";
+import { DAILY_QUIZ_QUERY_KEY, DAILY_STREAK_QUERY_KEY } from "@/features/learningLoop/dailyQuizQueryKey";
+import { recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
+import { saveStarterCompletion } from "./saveStarterCompletion";
+import { StarterStreakStatus } from "./StarterStreakStatus";
 import { historyIdSet, markStarterSeen, readStarterHistory, recordStarterAnswer } from "./starterHistory";
 import { clearStoredStarterRun, readStoredStarterRun, writeStoredStarterRun, STARTER_RUN_SIZE, type StoredStarterRun } from "./starterRunStorage";
 import { StarterEndCards } from "./StarterEndCards";
@@ -87,10 +91,30 @@ const StarterQuizPage = () => {
     [run],
   );
 
+  // #1111: the first /start completion of a UTC day is the day's one streak completion. The day is the one the run
+  // finished on, so a run that ends after 00:00 UTC counts for the new day. The browser-local ledger is written first
+  // (guests and signed-in users alike, first write of a day wins), so today shows on this browser even if the save fails.
+  const countTowardStreak = (finished: QuizRunState, summary: ReturnType<typeof summarizeQuizRun>) => {
+    if (isAuthLoading || finished.identityKey !== identityKey) return;
+    const date = utcToday(finished.completedAt ? new Date(finished.completedAt) : new Date());
+    recordLocalDailyCompletion({
+      date,
+      correct: summary.correct,
+      total: summary.total,
+      ...(summary.skipped > 0 ? { skipped: summary.skipped } : {}),
+    });
+    if (!isAuthenticated) return;
+    void saveStarterCompletion({ date, correct: summary.correct, total: summary.total, skipped: summary.skipped }).then(() => {
+      void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: DAILY_QUIZ_QUERY_KEY });
+    });
+  };
+
   const handleComplete = (finished: QuizRunState) => {
     // A finished run is not restored on reload; the next visit composes a fresh five.
     clearStoredStarterRun();
     const summary = summarizeQuizRun(finished);
+    countTowardStreak(finished, summary);
     if (summary.scoredTotal === 0) return;
     const snapshot: QuizCompletionSnapshot = {
       runId: finished.runId,
@@ -152,7 +176,12 @@ const StarterQuizPage = () => {
           onAnswer={(item, isCorrect) => recordStarterAnswer(item.id, isCorrect)}
           onComplete={handleComplete}
           onRestart={handleRestart}
-          endExtras={(finished) => <StarterEndCards run={run} runId={finished.runId} />}
+          endExtras={(finished) => (
+            <>
+              <StarterStreakStatus signedIn={isAuthenticated} />
+              <StarterEndCards run={run} runId={finished.runId} />
+            </>
+          )}
           share={(finished) => {
             const summary = summarizeQuizRun(finished);
             return buildGlobalShare({ correct: summary.correct, total: summary.scoredTotal, origin: window.location.origin, path: "/start" });

@@ -18,7 +18,7 @@ import { StreakBadge } from "@/components/StreakBadge";
 import { StreakMilestoneCelebration } from "../StreakMilestoneCelebration";
 import { computeStreak, readDailyCompletions, recordLocalDailyCompletion } from "../localLearningState";
 
-import { DAILY_QUIZ_QUERY_KEY } from "../dailyQuizQueryKey";
+import { DAILY_QUIZ_QUERY_KEY, DAILY_STREAK_QUERY_KEY } from "../dailyQuizQueryKey";
 export { DAILY_QUIZ_QUERY_KEY };
 
 type CountState =
@@ -123,6 +123,7 @@ const DailyQuizPage = () => {
       setCountState({ status: "failed" });
     }
     void queryClient.invalidateQueries({ queryKey: DAILY_QUIZ_QUERY_KEY });
+    void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
   };
 
   return (

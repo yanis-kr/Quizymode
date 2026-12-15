@@ -55,11 +55,11 @@ public static class StudyPlans
         public UpsertValidator(TimeProvider timeProvider)
         {
             RuleFor(x => x.TestDate)
-                .Must(value => DailyQuiz.DailyQuiz.TryParseDate(value, out _))
+                .Must(value => DailyStreak.TryParseDate(value, out _))
                 .WithMessage("Test date must be a valid yyyy-MM-dd date.")
                 .Must(value =>
                 {
-                    DailyQuiz.DailyQuiz.TryParseDate(value, out DateOnly day);
+                    DailyStreak.TryParseDate(value, out DateOnly day);
                     DateOnly today = UtcToday(timeProvider.GetUtcNow().UtcDateTime);
                     return day >= today.AddDays(-1) && day <= today.AddDays(MaxDaysAhead + 1);
                 })
@@ -181,7 +181,7 @@ public static class StudyPlans
             return Result.Failure<StudyPlanDto>(Error.Validation(
                 InvalidDateCode, string.Join("; ", validation.Errors.Select(e => e.ErrorMessage))));
         }
-        DailyQuiz.DailyQuiz.TryParseDate(request.TestDate, out DateOnly testDate);
+        DailyStreak.TryParseDate(request.TestDate, out DateOnly testDate);
 
         // Identical empty 404 for "missing" and "not visible" so a private collection's existence is not revealed.
         Collection? collection = await db.Collections.AsNoTracking().FirstOrDefaultAsync(c => c.Id == collectionId, cancellationToken);
@@ -298,7 +298,7 @@ public static class StudyPlans
                 available,
                 available ? collections[plan.CollectionId].Name : null,
                 available ? counts.GetValueOrDefault(plan.CollectionId) : 0,
-                DailyQuiz.DailyQuiz.FormatDate(plan.TestDate),
+                DailyStreak.FormatDate(plan.TestDate),
                 Utc(plan.CreatedAt),
                 firstLearn is null ? null : Utc(firstLearn.Value),
                 last is null ? null : Utc(last.Value));
