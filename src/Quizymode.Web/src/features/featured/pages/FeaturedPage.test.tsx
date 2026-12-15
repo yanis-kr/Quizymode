@@ -57,7 +57,8 @@ describe("FeaturedPage questions and topics wording (#922)", () => {
     expect(screen.getByRole("button", { name: /One Capital/ })).not.toHaveTextContent("1 questions");
     expect(screen.getByRole("button", { name: "Topics" })).toBeInTheDocument();
     expect(screen.getAllByText("Topic")).toHaveLength(2);
-    expect(screen.getAllByText("Updated No questions yet")).toHaveLength(2);
+    // Admin order is the default, so update dates are not shown until Last Modified is chosen (#1117).
+    expect(screen.queryByText(/^Updated /)).not.toBeInTheDocument();
     expect(screen.getByText(/Hand-picked topics and collections\./)).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\b(item|items|sets)\b/i);
   });
@@ -124,10 +125,18 @@ describe("FeaturedPage starter collection (#1027)", () => {
     await user.click(await screen.findByRole("button", { name: "Collections" }));
     const names = () =>
       screen.getAllByRole("button", { name: /Aardvark Starter|Zebra Facts|Mango Trivia/ }).map((b) => b.textContent ?? "");
+    // Default: admin order as sent, manual cards first and the starter last.
     let order = names();
+    expect(order[0]).toContain("Zebra Facts");
+    expect(order[1]).toContain("Mango Trivia");
+    expect(order[2]).toContain("Aardvark Starter");
+
+    await user.click(screen.getByRole("button", { name: "Last Modified" }));
+    order = names();
     expect(order[0]).toContain("Mango Trivia");
     expect(order[1]).toContain("Zebra Facts");
     expect(order[2]).toContain("Aardvark Starter");
+    expect(screen.getAllByText(/^Updated /)).toHaveLength(3);
 
     await user.click(screen.getByRole("button", { name: "Name" }));
     order = names();
@@ -139,5 +148,41 @@ describe("FeaturedPage starter collection (#1027)", () => {
     expect(mockNavigate).toHaveBeenCalledWith(
       expect.stringMatching(/^\/collections\/8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511\/.*\?from=featured$/)
     );
+  });
+});
+
+describe("FeaturedPage admin order (#1117)", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("AC5 lists topics and collections in the order the server sends them by default", async () => {
+    const user = userEvent.setup({ delay: null });
+    vi.mocked(featuredApi.get).mockResolvedValue({
+      sets: [
+        { ...topic("f1", "Zulu Topic", 3), lastModifiedAt: "2026-01-01T00:00:00Z" },
+        { ...topic("f2", "Alpha Topic", 3), lastModifiedAt: "2026-06-01T00:00:00Z" },
+      ],
+      collections: [
+        { id: "c1", collectionId: "11111111-1111-4111-8111-111111111111", displayName: "Zulu Collection", description: null, itemCount: 2, lastModifiedAt: "2026-01-01T00:00:00Z", sortOrder: 1 },
+        { id: "c2", collectionId: "22222222-2222-4222-8222-222222222222", displayName: "Alpha Collection", description: null, itemCount: 2, lastModifiedAt: "2026-06-01T00:00:00Z", sortOrder: 2 },
+      ],
+    } as never);
+    renderPage();
+
+    expect(await screen.findByRole("button", { name: "Featured order" })).toBeInTheDocument();
+    const names = (pattern: RegExp) => screen.getAllByRole("button", { name: pattern }).map((button) => button.textContent ?? "");
+    let order = names(/Topic$|Topic\d|Zulu Topic|Alpha Topic/).filter((text) => /Zulu Topic|Alpha Topic/.test(text));
+    expect(order[0]).toContain("Zulu Topic");
+    expect(order[1]).toContain("Alpha Topic");
+
+    await user.click(screen.getByRole("button", { name: "Collections" }));
+    order = names(/Zulu Collection|Alpha Collection/);
+    expect(order[0]).toContain("Zulu Collection");
+    expect(order[1]).toContain("Alpha Collection");
+
+    await user.click(screen.getByRole("button", { name: "Last Modified" }));
+    order = names(/Zulu Collection|Alpha Collection/);
+    expect(order[0]).toContain("Alpha Collection");
   });
 });

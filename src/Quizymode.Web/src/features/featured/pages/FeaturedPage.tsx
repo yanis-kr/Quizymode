@@ -17,8 +17,9 @@ import {
 } from "@heroicons/react/24/outline";
 
 type Tab = "sets" | "collections";
-type SortBy = "name" | "modified";
+type SortBy = "admin" | "name" | "modified";
 
+const SORT_LABELS: Record<SortBy, string> = { admin: "Featured order", modified: "Last Modified", name: "Name" };
 const TAB_LABELS: Record<Tab, string> = { sets: "Topics", collections: "Collections" };
 
 function formatDate(iso: string | null): string {
@@ -27,7 +28,7 @@ function formatDate(iso: string | null): string {
   return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
-function SetCard({ item, onNavigate }: { item: FeaturedSetDto; onNavigate: () => void }) {
+function SetCard({ item, showDate, onNavigate }: { item: FeaturedSetDto; showDate: boolean; onNavigate: () => void }) {
   const keywords = [item.navKeyword1, item.navKeyword2].filter(Boolean) as string[];
   const subtitle = [item.categorySlug, ...keywords].join(" › ");
 
@@ -48,15 +49,17 @@ function SetCard({ item, onNavigate }: { item: FeaturedSetDto; onNavigate: () =>
       <p className="text-sm text-slate-500 mb-4">
         {questionCountLabel(item.itemCount)}
       </p>
-      <div className="flex items-center gap-1.5 text-xs text-slate-500">
-        <ClockIcon className="h-3.5 w-3.5" />
-        <span>{`Updated ${formatDate(item.lastModifiedAt)}`}</span>
-      </div>
+      {showDate && (
+        <div className="flex items-center gap-1.5 text-xs text-slate-500">
+          <ClockIcon className="h-3.5 w-3.5" />
+          <span>{`Updated ${formatDate(item.lastModifiedAt)}`}</span>
+        </div>
+      )}
     </button>
   );
 }
 
-function CollectionCard({ item, onNavigate }: { item: FeaturedCollectionDto; onNavigate: () => void }) {
+function CollectionCard({ item, showDate, onNavigate }: { item: FeaturedCollectionDto; showDate: boolean; onNavigate: () => void }) {
   return (
     <button
       type="button"
@@ -77,10 +80,12 @@ function CollectionCard({ item, onNavigate }: { item: FeaturedCollectionDto; onN
       <p className="text-sm text-slate-500 mb-4">
         {questionCountLabel(item.itemCount)}
       </p>
-      <div className="flex items-center gap-1.5 text-xs text-slate-500">
-        <ClockIcon className="h-3.5 w-3.5" />
-        <span>{`Updated ${formatDate(item.lastModifiedAt)}`}</span>
-      </div>
+      {showDate && (
+        <div className="flex items-center gap-1.5 text-xs text-slate-500">
+          <ClockIcon className="h-3.5 w-3.5" />
+          <span>{`Updated ${formatDate(item.lastModifiedAt)}`}</span>
+        </div>
+      )}
     </button>
   );
 }
@@ -88,7 +93,7 @@ function CollectionCard({ item, onNavigate }: { item: FeaturedCollectionDto; onN
 const FeaturedPage = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<Tab>("sets");
-  const [sortBy, setSortBy] = useState<SortBy>("modified");
+  const [sortBy, setSortBy] = useState<SortBy>("admin");
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["featured"],
@@ -98,6 +103,8 @@ const FeaturedPage = () => {
 
   const sortedSets = useMemo(() => {
     const sets = data?.sets ?? [];
+    // Admin order is the order the server sends (#1117).
+    if (sortBy === "admin") return [...sets];
     return [...sets].sort((a, b) => {
       if (sortBy === "name") return a.displayName.localeCompare(b.displayName);
       const ta = a.lastModifiedAt ? new Date(a.lastModifiedAt).getTime() : 0;
@@ -112,6 +119,7 @@ const FeaturedPage = () => {
       // #1027: manually featured cards first, the starter collection last, under either sort.
       const starterOrder = Number(a.isStarter ?? false) - Number(b.isStarter ?? false);
       if (starterOrder !== 0) return starterOrder;
+      if (sortBy === "admin") return 0;
       if (sortBy === "name") return a.displayName.localeCompare(b.displayName);
       const ta = a.lastModifiedAt ? new Date(a.lastModifiedAt).getTime() : 0;
       const tb = b.lastModifiedAt ? new Date(b.lastModifiedAt).getTime() : 0;
@@ -172,7 +180,7 @@ const FeaturedPage = () => {
               <BarsArrowDownIcon className="h-4 w-4 text-slate-400" />
               <span className="text-sm text-slate-400">Sort:</span>
               <div className="flex overflow-hidden rounded-lg border border-on-panel/15 bg-panel-raised/50">
-                {(["modified", "name"] as const).map((s) => (
+                {(["admin", "modified", "name"] as const).map((s) => (
                   <button
                     key={s}
                     type="button"
@@ -183,7 +191,7 @@ const FeaturedPage = () => {
                         : "text-on-panel-muted hover:bg-on-panel/10"
                     }`}
                   >
-                    {s === "modified" ? "Last Modified" : "Name"}
+                    {SORT_LABELS[s]}
                   </button>
                 ))}
               </div>
@@ -203,6 +211,7 @@ const FeaturedPage = () => {
                     <SetCard
                       key={item.id}
                       item={item}
+                      showDate={sortBy === "modified"}
                       onNavigate={() => handleSetClick(item)}
                     />
                   ))
@@ -210,6 +219,7 @@ const FeaturedPage = () => {
                     <CollectionCard
                       key={item.id}
                       item={item}
+                      showDate={sortBy === "modified"}
                       onNavigate={() => handleCollectionClick(item)}
                     />
                   ))}

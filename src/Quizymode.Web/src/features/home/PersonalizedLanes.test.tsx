@@ -51,16 +51,15 @@ describe("PersonalizedLanes", () => {
     vi.mocked(studyPlansApi.list).mockResolvedValue([]);
   });
 
-  it("anonymous cold start: daily card, popular sets, and topics saved in this browser", async () => {
+  it("anonymous cold start: daily card, no popular list, the topic prompt, and topics saved in this browser (#1117)", async () => {
     renderLanes(featured);
 
     expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveAttribute("href", "/daily");
     expect(screen.queryByRole("link", { name: /Review mistakes/ })).not.toBeInTheDocument();
-    expect(await screen.findByText("Popular right now")).toBeInTheDocument();
-    // Before the popular list arrives the catalog order is shown; popular categories then move to the front.
-    await waitFor(() =>
-      expect(screen.getAllByRole("link", { name: /Solar System Sprint|Guess the Flag/ })[0]).toHaveTextContent("Solar System Sprint"),
-    );
+    expect(screen.getByText("Choose a few topics and we'll put them first.")).toBeInTheDocument();
+    expect(screen.queryByText("Popular right now")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Solar System Sprint|Guess the Flag/ })).not.toBeInTheDocument();
+    expect(interestsApi.popularCategories).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: "Change topics" }));
     const dialog = screen.getByRole("dialog", { name: "My topics" });
@@ -275,7 +274,6 @@ describe("PersonalizedLanes", () => {
 
   it("#903: with the topic prompt hidden and nothing else to show, For you is not rendered", async () => {
     renderWithProviders(<PersonalizedLanes featuredSets={[]} hideTopicPrompt />);
-    await waitFor(() => expect(interestsApi.popularCategories).toHaveBeenCalled());
 
     expect(screen.getByRole("heading", { name: "Today" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "For you" })).not.toBeInTheDocument();
@@ -284,6 +282,7 @@ describe("PersonalizedLanes", () => {
   });
 
   it("#903: with the topic prompt hidden, the set list still shows under the For you heading", () => {
+    writeLocalInterests(["geography"]);
     renderWithProviders(<PersonalizedLanes featuredSets={featured} hideTopicPrompt />);
 
     expect(screen.getByRole("heading", { name: "For you" })).toBeInTheDocument();
@@ -295,7 +294,6 @@ describe("PersonalizedLanes", () => {
   it("focused: every chosen topic is listed and no recommended sets come from the catalog", async () => {
     writeLocalInterests(["history", "languages", "tech", "exams"]);
     renderWithProviders(<PersonalizedLanes featuredSets={featured} focused />);
-    await waitFor(() => expect(interestsApi.popularCategories).toHaveBeenCalled());
     for (const name of ["History", "Languages", "Tech", "Exams"]) {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     }
