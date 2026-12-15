@@ -187,13 +187,12 @@ describe("HomePage Fun expressions card (#664)", () => {
     renderPage();
 
     const links = await screen.findAllByRole("link", { name: /Fun expressions/ });
-    expect(links.length).toBeGreaterThanOrEqual(2);
-    for (const link of links) {
-      expect(link).toHaveAttribute("href", "/categories/languages?keywords=idioms,funny&view=items");
-    }
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "/categories/languages?keywords=idioms,funny&view=items");
+    expect(links[0].className).toContain("min-h-[44px]");
   });
 
-  it("AC 3.0.36 shows the Fun expressions entry in the first-visit hero", () => {
+  it("AC 3.0.36 does not show a Fun expressions link in the first-visit hero (#1116)", () => {
     vi.mocked(categoriesApi.getAll).mockResolvedValue({ categories: [] });
     vi.mocked(recentlyAddedApi.get).mockResolvedValue({ entries: [] });
     vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] });
@@ -201,9 +200,8 @@ describe("HomePage Fun expressions card (#664)", () => {
     renderPage();
 
     const hero = screen.getByRole("heading", { level: 1 }).closest("section")!;
-    const link = within(hero).getByRole("link", { name: "Fun expressions" });
-    expect(link).toHaveAttribute("href", "/categories/languages?keywords=idioms,funny&view=items");
-    expect(link.className).toContain("min-h-[44px]");
+    expect(within(hero).queryByRole("link", { name: /Fun expressions/ })).not.toBeInTheDocument();
+    expect(hero).not.toHaveTextContent("Fun expressions");
   });
 });
 

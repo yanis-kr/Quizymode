@@ -82,14 +82,12 @@ describe("HomePage Next up (#670, AC 3.31)", () => {
     expect(screen.queryByRole("heading", { name: /learn something new in five questions/i })).not.toBeInTheDocument();
   });
 
-  it("AC 3.0.36 shows the Fun expressions entry inside the Next up card", () => {
+  it("AC 3.0.36 does not show a Fun expressions link inside the Next up card (#1116)", () => {
     completeQuiz();
     renderPage();
     const card = screen.getByTestId("next-up-card");
-    expect(within(card).getByRole("link", { name: "Fun expressions" })).toHaveAttribute(
-      "href",
-      "/categories/languages?keywords=idioms,funny&view=items",
-    );
+    expect(within(card).queryByRole("link", { name: /Fun expressions/ })).not.toBeInTheDocument();
+    expect(card).not.toHaveTextContent("Fun expressions");
   });
 
   it("AC 3.31.2 moves to saved mistakes once the Daily is done, then to the last topic", () => {
