@@ -113,6 +113,70 @@ function gradientStartAndSurface(element: Element): { start: number[]; surface: 
   return { start: rgba(first), surface };
 }
 
+test.describe("Home without the Fun expressions shortcut (#1116)", () => {
+  for (const [name, size] of [["375 px phone", { width: 375, height: 812 }], ["desktop", { width: 1280, height: 900 }]] as const) {
+    test(`AC 3.0.36 on a ${name} the first-visit hero has no Fun expressions link, the Featured topics tile keeps it, and nothing overflows`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await signOut(page);
+      await stubCatalog(page);
+      await page.goto("/");
+      const hero = page.getByRole("heading", { level: 1 }).locator("xpath=ancestor::section[1]");
+      await expect(hero.getByRole("link", { name: "Play a 5-question quiz" })).toBeVisible();
+      await expect(hero.getByText("Fun expressions")).toHaveCount(0);
+      const tile = page.getByRole("link", { name: /Fun expressions/ });
+      await expect(tile).toHaveCount(1);
+      await expect(tile).toHaveAttribute("href", "/categories/languages?keywords=idioms,funny&view=items");
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
+});
+
+test.describe("Featured topics grid under the hero (#1117)", () => {
+  const sets = Array.from({ length: 10 }, (_, index) => ({
+    id: `00000000-0000-4000-8000-0000000001${String(index).padStart(2, "0")}`,
+    displayName: `Featured topic number ${index + 1} with a fairly long name`,
+    categorySlug: "geography",
+    navKeyword1: `topic-${index + 1}`,
+    navKeyword2: null,
+    itemCount: 10,
+    lastModifiedAt: null,
+    sortOrder: index + 1,
+  }));
+
+  for (const [name, size, shown] of [["375 px phone", { width: 375, height: 812 }, 6], ["desktop", { width: 1280, height: 900 }, 8]] as const) {
+    test(`AC 3.0.6 on a ${name} the grid shows ${shown} tiles from one request, expands in place, fits, and every tile takes keyboard focus`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await signOut(page);
+      await stubCatalog(page);
+      let featuredRequests = 0;
+      await page.route("**/api/featured", (route) => {
+        featuredRequests += 1;
+        return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ sets, collections: [] }) });
+      });
+      await page.goto("/");
+
+      const lane = page.getByRole("region", { name: "Featured topics" });
+      const tiles = lane.getByRole("link");
+      await expect(tiles).toHaveCount(shown);
+      expect(featuredRequests).toBe(1);
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+
+      for (let index = 0; index < shown; index += 1) {
+        await tiles.nth(index).focus();
+        await expect(tiles.nth(index)).toBeFocused();
+      }
+
+      const toggle = lane.getByRole("button", { name: "Show all topics" });
+      await toggle.focus();
+      await page.keyboard.press("Enter");
+      await expect(lane.getByRole("button", { name: "Show fewer" })).toBeFocused();
+      await expect(tiles).toHaveCount(11);
+      expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      expect(featuredRequests).toBe(1);
+    });
+  }
+});
+
 test.describe("Unknown addresses (#894)", () => {
   test("AC 3.37.4 on a 375 px phone the not-found page fits, shows the primary link first and opens /start", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });

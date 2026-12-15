@@ -1,5 +1,6 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Quizymode.Api.Shared.Helpers;
 using Quizymode.Api.Shared.Kernel;
 using Quizymode.Api.Shared.Models;
 using Quizymode.Api.Tests.TestFixtures;
@@ -341,6 +342,6 @@ public sealed class DailyQuizTests : DatabaseTestFixture
     [InlineData(new int[0], 0)]
     public void Streak_EndsTodayOrYesterday(int[] offsets, int expected)
     {
-        Daily.ComputeStreak(offsets.Select(o => Today.AddDays(o)), Today).Should().Be(expected);
+        DailyStreak.ComputeStreak(offsets.Select(o => Today.AddDays(o)), Today).Should().Be(expected);
     }
 }

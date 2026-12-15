@@ -13,8 +13,10 @@ import {
   resetGuestHistoryMemoryForTests,
 } from "@/features/guestHistory/guestHistoryStorage";
 import { readLocalReviewList } from "@/features/learningLoop/localReviewList";
+import { SHOWN_MILESTONES_STORAGE_KEY } from "@/features/learningLoop/streakMilestones";
+import { hasPendingDailyCompletion, readDailyCompletions, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import StarterQuizPage from "./StarterQuizPage";
-import { readStarterSeen } from "./starterSeen";
+import { readStarterHistory, STARTER_HISTORY_STORAGE_KEY } from "./starterHistory";
 import { STARTER_RUN_STORAGE_KEY as STORAGE_KEY } from "./starterRunStorage";
 import { guid, starterItems } from "./starterTestUtils";
 
@@ -25,7 +27,7 @@ vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/media/curatedImages", () => ({ resolveCuratedImage: () => "/assets/m/flag.webp" }));
 vi.mock("@/api/starter", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/api/starter")>()),
-  starterApi: { getQuestions: vi.fn() },
+  starterApi: { getQuestions: vi.fn(), complete: vi.fn(), getStreak: vi.fn() },
 }));
 vi.mock("@/features/studySessions/recordStudySession", () => ({
   recordAuthenticatedCompletion: vi.fn().mockResolvedValue(true),
@@ -95,6 +97,10 @@ describe("StarterQuizPage", () => {
     auth.value = { isAuthenticated: false, isLoading: false, userId: null };
     getQuestions.mockReset();
     getQuestions.mockResolvedValue(starterItems());
+    vi.mocked(starterApi.complete).mockReset();
+    vi.mocked(starterApi.complete).mockResolvedValue({ created: true, streak: 1 });
+    vi.mocked(starterApi.getStreak).mockReset();
+    vi.mocked(starterApi.getStreak).mockResolvedValue(null);
   });
 
   it("AC 18.3.1 makes one request and plays the five questions in slot order", async () => {
@@ -107,15 +113,59 @@ describe("StarterQuizPage", () => {
     await screen.findByRole("heading", { name: "Quiz complete" });
 
     expect(getQuestions).toHaveBeenCalledTimes(1);
-    expect([...readStarterSeen()].sort()).toEqual([1, 2, 3, 4, 5].map(guid));
+    expect(readStarterHistory().seen.map((entry) => entry.id).sort()).toEqual([1, 2, 3, 4, 5].map(guid));
   });
 
-  it("sends the seen ids with the request", async () => {
-    window.localStorage.setItem("quizymode.starter.v1", JSON.stringify({ version: 1, seen: [guid(7), guid(8)] }));
+  it("AC 18.3.1 sends the seen and answered ids with the request", async () => {
+    const at = Date.now();
+    window.localStorage.setItem(
+      STARTER_HISTORY_STORAGE_KEY,
+      JSON.stringify({ version: 2, seen: [{ id: guid(7), at }, { id: guid(8), at }], answered: [{ id: guid(8), at }] }),
+    );
     renderPage();
     await screen.findByText("Question 1 of 5");
 
-    expect(getQuestions).toHaveBeenCalledWith({ seen: [guid(7), guid(8)] });
+    expect(getQuestions).toHaveBeenCalledWith({ seen: [guid(7), guid(8)], answered: [guid(8)] });
+  });
+
+  it("AC 3.0.29 a first run migrates the v1 seen list into the request", async () => {
+    window.localStorage.setItem("quizymode.starter.v1", JSON.stringify({ version: 1, seen: [guid(7)] }));
+    renderPage();
+    await screen.findByText("Question 1 of 5");
+
+    expect(getQuestions).toHaveBeenCalledWith({ seen: [guid(7)], answered: [] });
+  });
+
+  it("AC 3.0.29 records answers as they are given, so an abandoned run still counts", async () => {
+    renderPage();
+    await answer(true);
+    fireEvent.click(await screen.findByRole("button", { name: "Next" }));
+    await answer(false);
+
+    const history = readStarterHistory();
+    expect(history.seen.map((entry) => entry.id)).toEqual([guid(1), guid(2)]);
+    expect(history.answered.map((entry) => entry.id)).toEqual([guid(1)]);
+  });
+
+  it("AC 18.3.1 shows the repeat notice only when all five were already in the history", async () => {
+    const at = Date.now();
+    const entries = [1, 2, 3, 4].map((n) => ({ id: guid(n), at }));
+    window.localStorage.setItem(
+      STARTER_HISTORY_STORAGE_KEY,
+      JSON.stringify({ version: 2, seen: entries, answered: [] }),
+    );
+    const partial = renderPage();
+    await screen.findByText("Question 1 of 5");
+    expect(screen.queryByTestId("starter-repeat-notice")).not.toBeInTheDocument();
+    partial.unmount();
+
+    window.sessionStorage.clear();
+    window.localStorage.setItem(
+      STARTER_HISTORY_STORAGE_KEY,
+      JSON.stringify({ version: 2, seen: entries.slice(0, 3), answered: [{ id: guid(4), at }, { id: guid(5), at }] }),
+    );
+    renderPage();
+    expect(await screen.findByTestId("starter-repeat-notice")).toBeInTheDocument();
   });
 
   it("offers Retry and Browse topics when the request fails, and Retry asks again", async () => {
@@ -246,11 +296,11 @@ describe("StarterQuizPage", () => {
     renderPage();
     await screen.findByText("Question 1 of 5");
 
-    expect(readStarterSeen()).toHaveLength(1);
+    expect(readStarterHistory().seen).toHaveLength(1);
     await answer(true);
     fireEvent.click(await screen.findByRole("button", { name: "Next" }));
     await screen.findByText("Question 2 of 5");
-    expect(readStarterSeen()).toHaveLength(2);
+    expect(readStarterHistory().seen).toHaveLength(2);
   });
 
   it("AC 18.3.3 finishes with a one-line score, three explore cards, and records a source-less guest run", async () => {
@@ -350,7 +400,12 @@ describe("StarterQuizPage", () => {
     await screen.findByRole("heading", { name: "Quiz complete" });
 
     expect(recordAuthenticatedCompletion).toHaveBeenCalledWith(
-      expect.objectContaining({ correct: 5, total: 5, scope: { kind: "collection", collectionId: "starter" } }),
+      expect.objectContaining({
+        correct: 5,
+        total: 5,
+        scope: { kind: "collection", collectionId: "starter" },
+        correctItemIds: [1, 2, 3, 4, 5].map(guid),
+      }),
     );
     expect(readGuestHistory()).toHaveLength(0);
   });
@@ -441,5 +496,194 @@ describe("StarterQuizPage", () => {
     view.rerenderPage();
     await playRun(2);
     expect(readLocalReviewList()).toEqual([]);
+  });
+
+  describe("quiz streak (#1111)", () => {
+    function dayOffset(days: number): string {
+      return new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+    }
+
+    it("AC2 a guest's first completion of the day writes the ledger once; a second run adds no day", async () => {
+      renderPage();
+      await finishRun();
+      expect(readDailyCompletions()).toEqual([{ date: utcToday(), correct: 5, total: 5 }]);
+
+      fireEvent.click(screen.getByRole("button", { name: /Another random five/ }));
+      await finishRun();
+      expect(readDailyCompletions()).toHaveLength(1);
+      expect(starterApi.complete).not.toHaveBeenCalled();
+    });
+
+    it("AC7 results say how the streak is earned and tell a guest it is saved in this browser only", async () => {
+      renderPage();
+      await finishRun();
+
+      const status = screen.getByTestId("starter-streak-status");
+      expect(status).toHaveTextContent("Finish a 5-question quiz each day to keep your streak.");
+      expect(status).toHaveTextContent("Your streak is saved in this browser only.");
+      expect(screen.getByRole("button", { name: "1-day streak" })).toBeInTheDocument();
+    });
+
+    it("AC7 a signed-in player is not told the streak is browser-only", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      renderPage();
+      await finishRun();
+
+      expect(screen.getByTestId("starter-streak-status")).toHaveTextContent("Finish a 5-question quiz each day");
+      expect(screen.getByTestId("starter-streak-status")).not.toHaveTextContent("this browser only");
+    });
+
+    it("AC9 a signed-in completion posts to the account and also writes the local ledger", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      renderPage();
+      await finishRun();
+
+      await waitFor(() =>
+        expect(starterApi.complete).toHaveBeenCalledWith({ date: utcToday(), correct: 5, total: 5, skipped: 0 }),
+      );
+      expect(readDailyCompletions().map((entry) => entry.date)).toEqual([utcToday()]);
+    });
+
+    it("a signed-in completion marks the day for this account, and a successful save clears the marker", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.complete).toHaveBeenCalled());
+      await waitFor(() => expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(false));
+      expect(readDailyCompletions().map((entry) => entry.date)).toEqual([utcToday()]);
+    });
+
+    it("a failed save keeps the account's marker so today still shows", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      vi.mocked(starterApi.complete).mockRejectedValue({ response: { status: 404 } });
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.complete).toHaveBeenCalledTimes(1));
+      expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(true);
+      expect(hasPendingDailyCompletion("user-2", utcToday())).toBe(false);
+    });
+
+    it("a guest completion writes no account marker", async () => {
+      renderPage();
+      await finishRun();
+      expect(window.localStorage.getItem("quizymode.daily.pending.v1")).toBeNull();
+    });
+
+    it("AC5 a failed save retries, and today still shows on this browser", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      try {
+        auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+        vi.mocked(starterApi.complete).mockRejectedValueOnce(new Error("down")).mockResolvedValue({ created: true, streak: 1 });
+        renderPage();
+        await finishRun();
+
+        expect(screen.getByRole("button", { name: "1-day streak" })).toBeInTheDocument();
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(1100);
+        });
+        expect(starterApi.complete).toHaveBeenCalledTimes(2);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("AC4 a run that finishes after 00:00 UTC counts for the new day", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date("2026-12-14T23:59:50Z") });
+      try {
+        renderPage();
+        await screen.findByText("Question 1 of 5");
+        vi.setSystemTime(new Date("2026-12-15T00:00:10Z"));
+        for (let question = 1; question <= 5; question += 1) {
+          await answer(true);
+          fireEvent.click(await screen.findByRole("button", { name: question === 5 ? "See my score" : "Next" }));
+        }
+        await screen.findByRole("heading", { name: "Quiz complete" });
+
+        expect(readDailyCompletions().map((entry) => entry.date)).toEqual(["2026-12-15"]);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("AC8 a milestone shows once on the results screen and never again", async () => {
+      recordLocalDailyCompletion({ date: dayOffset(-1), correct: 3, total: 5 });
+      recordLocalDailyCompletion({ date: dayOffset(-2), correct: 3, total: 5 });
+      renderPage();
+      await finishRun();
+
+      expect(screen.getByText(/3-day streak milestone/)).toBeInTheDocument();
+      expect(JSON.parse(window.localStorage.getItem(SHOWN_MILESTONES_STORAGE_KEY) ?? "[]")).toEqual([3]);
+
+      fireEvent.click(screen.getByRole("button", { name: /Another random five/ }));
+      await finishRun();
+      expect(screen.queryByText(/3-day streak milestone/)).not.toBeInTheDocument();
+    });
+
+    it("AC18.3.15 today stays counted until the server confirms it: no drop to the previous streak, the milestone stays", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      let confirm: (value: { streak: number; completedToday: boolean }) => void = () => undefined;
+      vi.mocked(starterApi.getStreak)
+        .mockResolvedValueOnce({ streak: 2, completedToday: false })
+        .mockImplementationOnce(() => new Promise((resolve) => { confirm = resolve; }));
+      let saved: (value: { created: boolean; streak: number }) => void = () => undefined;
+      vi.mocked(starterApi.complete).mockImplementationOnce(() => new Promise((resolve) => { saved = resolve; }));
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(1));
+      await act(async () => {
+        saved({ created: true, streak: 3 });
+      });
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(2));
+      await waitFor(() => expect(window.localStorage.getItem("quizymode.daily.pending.v1")).not.toBeNull());
+      expect(screen.getByText(/3-day streak milestone/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "3-day streak" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "2-day streak" })).not.toBeInTheDocument();
+
+      await act(async () => {
+        confirm({ streak: 3, completedToday: true });
+      });
+      expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(false);
+      expect(screen.getByText(/3-day streak milestone/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "3-day streak" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "2-day streak" })).not.toBeInTheDocument();
+    });
+
+    it("AC18.3.15 a failed post-save streak refetch keeps the marker, the 3-day badge and the milestone", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      vi.mocked(starterApi.getStreak)
+        .mockResolvedValueOnce({ streak: 2, completedToday: false })
+        .mockRejectedValueOnce(new Error("network"));
+      let saved: (value: { created: boolean; streak: number }) => void = () => undefined;
+      vi.mocked(starterApi.complete).mockImplementationOnce(() => new Promise((resolve) => { saved = resolve; }));
+      renderPage();
+      await finishRun();
+
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(1));
+      await act(async () => {
+        saved({ created: true, streak: 3 });
+      });
+      await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalledTimes(2));
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(hasPendingDailyCompletion("user-1", utcToday())).toBe(true);
+      expect(screen.getByText(/3-day streak milestone/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "3-day streak" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "2-day streak" })).not.toBeInTheDocument();
+    });
+
+    it("AC12 a 404 from the account route leaves the guest-style ledger streak on screen without an error", async () => {
+      auth.value = { isAuthenticated: true, isLoading: false, userId: "user-1" };
+      vi.mocked(starterApi.complete).mockRejectedValue({ response: { status: 404 } });
+      renderPage();
+      await finishRun();
+
+      expect(await screen.findByRole("button", { name: "1-day streak" })).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(starterApi.complete).toHaveBeenCalledTimes(1);
+    });
   });
 });

@@ -10,6 +10,8 @@ import {
   GUEST_HISTORY_MAX_SUMMARIES,
   GUEST_HISTORY_RETENTION_DAYS,
 } from "@/features/guestHistory/guestHistoryStorage";
+import { computeLongestStreak, readDailyCompletions } from "@/features/learningLoop/localLearningState";
+import { useStreak } from "@/features/learningLoop/useStreak";
 import { ActivityHeatmap } from "./ActivityHeatmap";
 import { STUDY_ACTIVITY_QUERY_KEY, STUDY_SUMMARY_QUERY_KEY } from "./queryKeys";
 import { HEATMAP_DAYS, aggregateGuestActivity } from "./activityCalendar";
@@ -32,14 +34,21 @@ function percent(value: number | null): string {
   return value === null ? "None yet" : `${value}%`;
 }
 
+/** #1111: one streak earned by finishing the 5-question quiz; Learn-only days no longer count toward it. */
 function streakHint(current: number): string {
-  return current > 0 ? "Keep it going: study again before the UTC day ends." : "Complete a quiz or Learn session to start a streak.";
+  return current > 0
+    ? "Finish a 5-question quiz each day to keep your streak."
+    : "Finish a 5-question quiz to start a streak.";
+}
+
+function localLongestStreak(): number {
+  return computeLongestStreak(readDailyCompletions().map((entry) => entry.date));
 }
 
 function Page({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SEO title="My progress | Quizymode" description="Your study streak, activity calendar and totals." noindex />
+      <SEO title="My progress | Quizymode" description="Your quiz streak, activity calendar and totals." noindex />
       <div className="mx-auto max-w-4xl min-w-0 px-3 py-4 sm:px-6">
         <header className="mb-4">
           <h1 className="text-2xl font-bold text-gray-900">My progress</h1>
@@ -66,6 +75,8 @@ function EmptyActions() {
 function GuestProgress() {
   const { summaries } = useGuestHistory();
   const guest = aggregateGuestActivity(summaries);
+  const { streak } = useStreak();
+  const longest = Math.max(localLongestStreak(), streak);
 
   return (
     <Page>
@@ -74,8 +85,8 @@ function GuestProgress() {
       </p>
       <SignupPrompt reason="track-progress" className="mb-4" />
       <dl className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <StatCard label="Current streak" value={days(guest.currentStreak)} hint={streakHint(guest.currentStreak)} />
-        <StatCard label="Longest streak" value={days(guest.longestStreak)} />
+        <StatCard label="Quiz streak" value={days(streak)} hint={streakHint(streak)} />
+        <StatCard label="Longest quiz streak" value={days(longest)} />
         <StatCard label="Quizzes in this browser" value={String(guest.totalSessions)} />
       </dl>
       <section aria-labelledby="progress-activity-heading" className="rounded-lg border border-gray-200 bg-surface p-4">
@@ -104,6 +115,10 @@ function SignedInProgress() {
 
   const summary = summaryQuery.data;
   const activity = activityQuery.data;
+  // The header's number: the account streak, or this browser's ledger when the streak route is missing or failed (#1111).
+  const { streak, source } = useStreak();
+  const streakReady = source !== "loading";
+  const longest = Math.max(source === "ledger" ? localLongestStreak() : activity?.longestStreak ?? 0, streak);
 
   return (
     <Page>
@@ -125,10 +140,10 @@ function SignedInProgress() {
         </div>
       )}
 
-      {activity && (
-        <dl className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Study streaks">
-          <StatCard label="Current streak" value={days(activity.currentStreak)} hint={streakHint(activity.currentStreak)} />
-          <StatCard label="Longest streak" value={days(activity.longestStreak)} />
+      {activity && streakReady && (
+        <dl className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Quiz streaks">
+          <StatCard label="Quiz streak" value={days(streak)} hint={streakHint(streak)} />
+          <StatCard label="Longest quiz streak" value={days(longest)} />
         </dl>
       )}
 
@@ -157,12 +172,12 @@ function SignedInProgress() {
 
       {(activity || summary) && (
         <ul className="mt-4 list-disc space-y-1 pl-5 text-xs text-gray-600">
-          <li>Days and streaks use UTC days and count completed quiz and Learn sessions.</li>
-          <li>Review-queue answers and flashcard study are not counted yet, so a streak can undercount your real studying.</li>
+          <li>Days use UTC. The quiz streak counts the days you finished a 5-question quiz; the calendar also shows Learn sessions and other quizzes.</li>
+          <li>Review-queue answers and flashcard study are not counted in the calendar yet.</li>
           <li>Sessions are kept for 365 days.</li>
           {summary && summary.importedSessions > 0 && (
             <li>
-              {`${summary.importedSessions} ${summary.importedSessions === 1 ? "session was" : "sessions were"} imported from this browser. Imported runs are unverified, but they do count toward your calendar and streaks.`}
+              {`${summary.importedSessions} ${summary.importedSessions === 1 ? "session was" : "sessions were"} imported from this browser. Imported runs are unverified, but they do count toward your calendar.`}
             </li>
           )}
         </ul>

@@ -95,7 +95,7 @@ describe("DailyQuizPage", () => {
     });
 
     renderWithProviders(<DailyQuizPage />);
-    expect(await screen.findByText(/2-day streak/)).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "2-day streak" })).toBeInTheDocument();
     await answerAll(["b"]);
 
     expect(await screen.findByText(/Counted for today · 3-day streak/)).toBeInTheDocument();
@@ -170,6 +170,15 @@ describe("DailyQuizPage", () => {
       await screen.findByText(/Counted for today/);
       expect(readLocalReviewList()).toEqual([]);
     });
+  });
+
+  it("AC10 (#1111): a /start completion written to the ledger makes /daily show Done with that score", async () => {
+    recordLocalDailyCompletion({ date: "2026-10-18", correct: 1, total: 2 });
+    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: "2026-10-18", items, completion: null, streak: null });
+
+    renderWithProviders(<DailyQuizPage />);
+
+    expect(await screen.findByText("Done for today: 1 / 2")).toBeInTheDocument();
   });
 
   it("shows the done state when today is already counted and lets the learner practice", async () => {

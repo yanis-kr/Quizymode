@@ -30,6 +30,55 @@ internal static class StarterSelector
             lastSeen[seen[index]] = index;
         }
 
+        // Unseen ranks before every seen position.
+        return SelectByRank(slots, c => lastSeen.GetValueOrDefault(c.Id, -1), random);
+    }
+
+    /// <summary>
+    /// #1109: the tiered pick of GET /daily-questions. Per slot: a question in neither list (random), else one in
+    /// <paramref name="seen"/> only (the oldest first), else one in <paramref name="answered"/> (the oldest first). A
+    /// question in both lists ranks as answered. Questions are matched by id suffix, so two candidates sharing a
+    /// suffix rank alike and both stay selectable.
+    /// </summary>
+    /// <param name="seen">Id suffixes, oldest first.</param>
+    /// <param name="answered">Id suffixes, oldest first.</param>
+    public static Selection Select(
+        IReadOnlyList<IReadOnlyList<Candidate>> slots,
+        IReadOnlyList<uint> seen,
+        IReadOnlyList<uint> answered,
+        Random random)
+    {
+        Dictionary<uint, int> seenAt = LastPositions(seen);
+        Dictionary<uint, int> answeredAt = LastPositions(answered);
+
+        const int tierSpan = 1_000_000;
+        return SelectByRank(slots, c =>
+        {
+            uint suffix = DailyQuestionHistory.SuffixOf(c.Id);
+            if (answeredAt.TryGetValue(suffix, out int answeredIndex))
+            {
+                return 2 * tierSpan + answeredIndex;
+            }
+
+            return seenAt.TryGetValue(suffix, out int seenIndex) ? tierSpan + seenIndex : 0;
+        }, random);
+    }
+
+    private static Dictionary<uint, int> LastPositions(IReadOnlyList<uint> values)
+    {
+        Dictionary<uint, int> positions = [];
+        for (int index = 0; index < values.Count; index++)
+        {
+            positions[values[index]] = index;
+        }
+
+        return positions;
+    }
+
+    /// <summary>Fills the slots in order with the lowest-ranked open candidate, at random among equals.</summary>
+    private static Selection SelectByRank(
+        IReadOnlyList<IReadOnlyList<Candidate>> slots, Func<Candidate, int> rank, Random random)
+    {
         List<Guid> picked = [];
         HashSet<string> usedAnswers = new(AnswerComparer);
         for (int slot = 0; slot < slots.Count; slot++)
@@ -42,9 +91,8 @@ internal static class StarterSelector
                 return new Selection([], slot + 1);
             }
 
-            // Unseen ranks before every seen position.
-            int best = open.Min(c => lastSeen.GetValueOrDefault(c.Id, -1));
-            List<Candidate> equals = open.Where(c => lastSeen.GetValueOrDefault(c.Id, -1) == best).ToList();
+            int best = open.Min(rank);
+            List<Candidate> equals = open.Where(c => rank(c) == best).ToList();
             Candidate choice = equals[random.Next(equals.Count)];
             picked.Add(choice.Id);
             usedAnswers.Add(NormalizeAnswer(choice.CorrectAnswer));

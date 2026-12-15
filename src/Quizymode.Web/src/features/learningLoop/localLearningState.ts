@@ -1,3 +1,4 @@
+import { z } from "@/utils/zodConfig";
 import { isTopicPath, mergeTopics } from "@/features/interests/topicPaths";
 
 /**
@@ -82,6 +83,40 @@ export function recordLocalDailyCompletion(completion: LocalDailyCompletion): Lo
   return next;
 }
 
+export const DAILY_PENDING_STORAGE_KEY = "quizymode.daily.pending.v1";
+
+const pendingSchema = z.object({ userId: z.string().min(1).max(200), date: z.string().regex(DATE_PATTERN) });
+type PendingDailyMarker = z.infer<typeof pendingSchema>;
+
+function readPendingMarkers(): PendingDailyMarker[] {
+  const doc = readJson(DAILY_PENDING_STORAGE_KEY);
+  const parsed = z.object({ version: z.literal(1), pending: z.array(z.unknown()).max(20) }).safeParse(doc);
+  if (!parsed.success) return [];
+  return parsed.data.pending.flatMap((entry) => {
+    const marker = pendingSchema.safeParse(entry);
+    return marker.success ? [marker.data] : [];
+  });
+}
+
+/** True when this account finished a daily on that date on this browser and the save has not succeeded yet (#1111). */
+export function hasPendingDailyCompletion(userId: string | null | undefined, date: string): boolean {
+  if (!userId) return false;
+  return readPendingMarkers().some((marker) => marker.userId === userId && marker.date === date);
+}
+
+/** Account-scoped marker next to the shared ledger write; another account on this browser never reads it as its own. */
+export function addPendingDailyCompletion(userId: string | null | undefined, date: string): void {
+  if (!userId || hasPendingDailyCompletion(userId, date)) return;
+  const next = [{ userId, date }, ...readPendingMarkers()].slice(0, 20);
+  writeJson(DAILY_PENDING_STORAGE_KEY, { version: 1, pending: next });
+}
+
+export function clearPendingDailyCompletion(userId: string | null | undefined, date: string): void {
+  if (!userId || !hasPendingDailyCompletion(userId, date)) return;
+  const next = readPendingMarkers().filter((marker) => !(marker.userId === userId && marker.date === date));
+  writeJson(DAILY_PENDING_STORAGE_KEY, { version: 1, pending: next });
+}
+
 function addDays(date: string, days: number): string {
   const time = Date.parse(`${date}T00:00:00Z`) + days * 86_400_000;
   return new Date(time).toISOString().slice(0, 10);
@@ -97,6 +132,20 @@ export function computeStreak(dates: Iterable<string>, today: string): number {
     cursor = addDays(cursor, -1);
   }
   return streak;
+}
+
+/** Longest run of consecutive UTC days in the set (the browser-local ledger holds at most 60 days). */
+export function computeLongestStreak(dates: Iterable<string>): number {
+  const days = [...new Set(dates)].sort();
+  let longest = 0;
+  let run = 0;
+  let previous: string | null = null;
+  for (const day of days) {
+    run = previous !== null && addDays(previous, 1) === day ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    previous = day;
+  }
+  return longest;
 }
 
 export function utcToday(now: Date = new Date()): string {

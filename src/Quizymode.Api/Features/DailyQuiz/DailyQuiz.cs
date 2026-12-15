@@ -95,7 +95,7 @@ public static class DailyQuiz
     {
         public CompleteValidator()
         {
-            RuleFor(x => x.Date).Must(d => TryParseDate(d, out _)).WithMessage("Date must be yyyy-MM-dd");
+            RuleFor(x => x.Date).Must(d => DailyStreak.TryParseDate(d, out _)).WithMessage("Date must be yyyy-MM-dd");
             RuleFor(x => x.Total).InclusiveBetween(1, SetSize);
             RuleFor(x => x.Skipped).GreaterThanOrEqualTo(0).LessThanOrEqualTo(x => x.Total);
             RuleFor(x => x.Correct).GreaterThanOrEqualTo(0).LessThanOrEqualTo(x => x.Total - x.Skipped);
@@ -154,8 +154,10 @@ public static class DailyQuiz
         private static async Task<IResult> ArchiveHandler(
             ApplicationDbContext db,
             IUserContext userContext,
+            ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "daily-quiz/archive");
             return Results.Ok(await ListArchiveAsync(db, userContext, DateTime.UtcNow, cancellationToken));
         }
 
@@ -166,6 +168,7 @@ public static class DailyQuiz
             CancellationToken cancellationToken,
             string? date = null)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "daily-quiz");
             if (date is not null)
             {
                 Result<DailyQuizResponse> archived = await GetArchiveDayAsync(date, db, userContext, DateTime.UtcNow, cancellationToken);
@@ -180,8 +183,10 @@ public static class DailyQuiz
             IValidator<CompleteRequest> validator,
             ApplicationDbContext db,
             IUserContext userContext,
+            ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "daily-quiz/completions");
             if (!userContext.IsAuthenticated || string.IsNullOrEmpty(userContext.UserId))
             {
                 return CustomResults.Unauthorized();
@@ -205,6 +210,7 @@ public static class DailyQuiz
             ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "admin/daily-quiz");
             Result<AdminDayResponse> result = await AdminGetAsync(date, db, DateTime.UtcNow, cancellationToken, loggerFactory.CreateLogger(LoggerCategory));
             return result.Match(Results.Ok, _ => CustomResults.Problem(result));
         }
@@ -217,6 +223,7 @@ public static class DailyQuiz
             ILoggerFactory loggerFactory,
             CancellationToken cancellationToken)
         {
+            LogRouteUsed(loggerFactory.CreateLogger(LoggerCategory), "admin/daily-quiz/exclude");
             Result<AdminDayResponse> result = await ExcludeAsync(date, itemId, db, userContext.UserId ?? "admin", DateTime.UtcNow, cancellationToken, loggerFactory.CreateLogger(LoggerCategory));
             return result.Match(Results.Ok, _ => CustomResults.Problem(result));
         }
@@ -244,7 +251,7 @@ public static class DailyQuiz
     {
         DateOnly today = DateOnly.FromDateTime(nowUtc);
         (DateOnly from, DateOnly to) = ArchiveWindow(today);
-        if (!TryParseDate(dateText, out DateOnly date) || date < from || date > to)
+        if (!DailyStreak.TryParseDate(dateText, out DateOnly date) || date < from || date > to)
         {
             return Result.Failure<DailyQuizResponse>(
                 Error.Validation("DailyQuiz.InvalidArchiveDate", "Only the stored daily quizzes of the last 7 days (UTC, not before 2026-11-15) can be played from the archive."));
@@ -306,7 +313,7 @@ public static class DailyQuiz
             .Where(d => totals.GetValueOrDefault(d) > 0)
             .OrderByDescending(d => d)
             .Select(d => new ArchiveEntryDto(
-                FormatDate(d),
+                DailyStreak.FormatDate(d),
                 totals[d],
                 completions.TryGetValue(d, out DailyQuizCompletion? c) ? ToDto(c) : null))
             .ToList();
@@ -348,10 +355,10 @@ public static class DailyQuiz
             List<DailyQuizCompletion> recent = await LoadRecentCompletionsAsync(db, userContext.UserId, today, cancellationToken);
             DailyQuizCompletion? match = recent.FirstOrDefault(c => c.Date == date);
             completion = match is null ? null : ToDto(match);
-            streak = ComputeStreak(recent.Select(c => c.Date), today);
+            streak = DailyStreak.ComputeStreak(recent.Select(c => c.Date), today);
         }
 
-        return new DailyQuizResponse(FormatDate(date), responses, completion, streak);
+        return new DailyQuizResponse(DailyStreak.FormatDate(date), responses, completion, streak);
     }
 
     public static async Task<Result<CompleteResponse>> CompleteAsync(
@@ -362,7 +369,7 @@ public static class DailyQuiz
         CancellationToken cancellationToken)
     {
         DateOnly today = DateOnly.FromDateTime(nowUtc);
-        if (!TryParseDate(request.Date, out DateOnly date) || date > today || date < today.AddDays(-1))
+        if (!DailyStreak.TryParseDate(request.Date, out DateOnly date) || date > today || date < today.AddDays(-1))
         {
             return Result.Failure<CompleteResponse>(
                 Error.Validation("DailyQuiz.InvalidDate", "Only today's or yesterday's daily quiz (UTC) can be completed."));
@@ -407,7 +414,7 @@ public static class DailyQuiz
         }
 
         List<DailyQuizCompletion> recent = await LoadRecentCompletionsAsync(db, userId, today, cancellationToken);
-        return Result.Success(new CompleteResponse(created, ComputeStreak(recent.Select(c => c.Date), today), ToDto(existing)));
+        return Result.Success(new CompleteResponse(created, DailyStreak.ComputeStreak(recent.Select(c => c.Date), today), ToDto(existing)));
     }
 
     public static async Task<Result<AdminDayResponse>> AdminGetAsync(
@@ -539,7 +546,7 @@ public static class DailyQuiz
             .ToHashSet();
 
         HashSet<Guid> flagged = flaggedIds ?? await LoadQualityFlaggedAsync(db, cancellationToken);
-        string seed = FormatDate(date);
+        string seed = DailyStreak.FormatDate(date);
         return rows
             .Where(r => QuizPlayability.IsPlayable(r.CorrectAnswer, r.IncorrectAnswers) && !recent.Contains(r.Id) && !flagged.Contains(r.Id) && !taken.Contains(r.Id))
             .Select(r => r.Id)
@@ -603,7 +610,7 @@ public static class DailyQuiz
 
         logger?.LogWarning(
             "Daily quiz {Date} slot {Slot} replacement: no eligible curated item, using whole-catalog seed order",
-            FormatDate(day), slot);
+            DailyStreak.FormatDate(day), slot);
         List<Guid> legacy = await RankCandidatesAsync(db, day, taken, cancellationToken, flagged);
         return legacy.Count > 0 ? legacy[0] : null;
     }
@@ -711,7 +718,7 @@ public static class DailyQuiz
     {
         HashSet<Guid> window = windowIds as HashSet<Guid> ?? windowIds.ToHashSet();
         HashSet<Guid> flagged = flaggedIds as HashSet<Guid> ?? flaggedIds.ToHashSet();
-        string seed = FormatDate(date);
+        string seed = DailyStreak.FormatDate(date);
         return rows
             .Where(r => !window.Contains(r.Id) && !flagged.Contains(r.Id) && IsDailyEligible(r))
             .OrderBy(r => SeedRank(seed, r.Id))
@@ -805,7 +812,7 @@ public static class DailyQuiz
         {
             logger.LogWarning(
                 "Daily quiz {Date}: fewer than {Needed} eligible items, using whole-catalog seed order",
-                FormatDate(selection.Date), SetSize);
+                DailyStreak.FormatDate(selection.Date), SetSize);
             return;
         }
 
@@ -816,7 +823,7 @@ public static class DailyQuiz
     }
 
     private static void LogFallback(ILogger? logger, DateOnly date, DailySlot slot, string reason) =>
-        logger?.LogWarning("Daily quiz {Date} slot {Slot} fallback: {Reason}", FormatDate(date), slot, reason);
+        logger?.LogWarning("Daily quiz {Date} slot {Slot} fallback: {Reason}", DailyStreak.FormatDate(date), slot, reason);
 
     private static async Task<HashSet<Guid>> LoadQualityFlaggedAsync(ApplicationDbContext db, CancellationToken cancellationToken)
     {
@@ -832,20 +839,6 @@ public static class DailyQuiz
     {
         byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes($"{seed}:{itemId:D}"));
         return BinaryPrimitives.ReadUInt64BigEndian(hash);
-    }
-
-    /// <summary>Consecutive days ending today, or ending yesterday when today is not completed yet.</summary>
-    internal static int ComputeStreak(IEnumerable<DateOnly> completedDates, DateOnly today)
-    {
-        HashSet<DateOnly> days = completedDates.ToHashSet();
-        DateOnly cursor = days.Contains(today) ? today : today.AddDays(-1);
-        int streak = 0;
-        while (days.Contains(cursor))
-        {
-            streak++;
-            cursor = cursor.AddDays(-1);
-        }
-        return streak;
     }
 
     private static Task<List<DailyQuizCompletion>> LoadRecentCompletionsAsync(
@@ -876,14 +869,14 @@ public static class DailyQuiz
                 s.ExcludedAt is null ? null : DateTime.SpecifyKind(s.ExcludedAt.Value, DateTimeKind.Utc),
                 items.TryGetValue(s.ItemId, out var pic) ? ItemImageReferenceHelper.FromColumns(pic.QuestionImageKey, pic.QuestionImageAlt, pic.QuestionImageAttribution, pic.QuestionImageLongDescription, pic.ImageRevision) : null))
             .ToList();
-        return new AdminDayResponse(FormatDate(day), rows);
+        return new AdminDayResponse(DailyStreak.FormatDate(day), rows);
     }
 
     private static Result<DateOnly> ParseAdminDate(string? date, DateTime nowUtc)
     {
         DateOnly today = DateOnly.FromDateTime(nowUtc);
         if (string.IsNullOrWhiteSpace(date)) return Result.Success(today);
-        if (!TryParseDate(date, out DateOnly day) || day < today || day > today.AddDays(MaxAdminDaysAhead))
+        if (!DailyStreak.TryParseDate(date, out DateOnly day) || day < today || day > today.AddDays(MaxAdminDaysAhead))
         {
             return Result.Failure<DateOnly>(
                 Error.Validation("DailyQuiz.InvalidDate", $"Date must be yyyy-MM-dd between today and {MaxAdminDaysAhead} days ahead (UTC)."));
@@ -891,13 +884,15 @@ public static class DailyQuiz
         return Result.Success(day);
     }
 
-    internal static bool TryParseDate(string? value, out DateOnly date) =>
-        DateOnly.TryParseExact(value, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date);
-
-    internal static string FormatDate(DateOnly date) => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
-
     private static CompletionDto ToDto(DailyQuizCompletion c) =>
         new(c.Correct, c.Total, DateTime.SpecifyKind(c.CompletedAt, DateTimeKind.Utc), c.Skipped);
+
+    /// <summary>
+    /// #1109: one Information event per call to a daily-quiz route, the usage evidence the #1114 removal gate reads.
+    /// The route is a fixed name; no request value is logged.
+    /// </summary>
+    internal static void LogRouteUsed(ILogger logger, string route) =>
+        logger.LogInformation("Daily quiz route used: {Route}", route);
 
     public sealed class FeatureRegistration : IFeatureRegistration
     {

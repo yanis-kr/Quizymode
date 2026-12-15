@@ -4,16 +4,18 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useAuth } from "@/contexts/AuthContext";
+import { StreakBadge } from "@/components/StreakBadge";
 import { collectionsApi } from "@/api/collections";
 import type { FeaturedSetDto } from "@/api/featured";
-import { dailyQuizApi, interestsApi, reviewQueueApi } from "@/api/learningLoop";
+import { dailyQuizApi, reviewQueueApi } from "@/api/learningLoop";
 import { studySessionsApi } from "@/api/studySessions";
 import { topicActivityApi } from "@/api/topicActivity";
 import { buildCategoryPath } from "@/utils/categorySlug";
 import { getCategoryThemeBySlug } from "@/features/categories/categoryThemes";
 import { readGuestHistory, readGuestRunSummary } from "@/features/guestHistory/guestHistoryStorage";
 import { buildGuestPracticePath, describeGuestTopic } from "@/features/guestHistory/guestHistoryLinks";
-import { computeStreak, readDailyCompletions, utcToday } from "@/features/learningLoop/localLearningState";
+import { utcToday } from "@/features/learningLoop/localLearningState";
+import { useStreak } from "@/features/learningLoop/useStreak";
 import { useInterests, useLocalVersion } from "@/features/interests/useInterests";
 import { useTopicEditor } from "@/features/interests/topicEditorContext";
 import { DAILY_QUIZ_QUERY_KEY } from "@/features/learningLoop/pages/DailyQuizPage";
@@ -134,13 +136,6 @@ export function PersonalizedLanes({
   });
   const studyPlans = useStudyPlans();
   const planActions = useStudyPlanActions();
-  const popularQuery = useQuery({
-    queryKey: ["home", "popular-categories"],
-    queryFn: () => interestsApi.popularCategories(),
-    enabled: !isAuthLoading,
-    retry: false,
-    staleTime: 30 * 60 * 1000,
-  });
 
   const runs = useMemo<ActivityRun[]>(() => {
     if (signedIn) {
@@ -159,12 +154,12 @@ export function PersonalizedLanes({
         explicitInterests,
         runs,
         featuredSets,
-        popularCategories: popularQuery.data ?? [],
+        popularCategories: [],
         knownCategories: [...knownCategories, ...explicitInterests.map(path => topicParts(path).category)],
         categoryNames,
         focused,
       }),
-    [explicitInterests, runs, featuredSets, popularQuery.data, focused],
+    [explicitInterests, runs, featuredSets, focused],
   );
 
   // Signed in: the server aggregate (#385). Guest: this browser's runs. At most one new card per UTC day (AC 3.15.6).
@@ -184,10 +179,9 @@ export function PersonalizedLanes({
     }
   }, [suggestionChoice, cardState]);
 
-  const today = utcToday();
-  const localDaily = signedIn ? [] : readDailyCompletions();
-  const dailyDone = signedIn ? Boolean(dailyQuery.data?.completion) : localDaily.some((entry) => entry.date === today);
-  const streak = signedIn ? dailyQuery.data?.streak ?? 0 : computeStreak(localDaily.map((entry) => entry.date), today);
+  // #1111: one streak number everywhere; today also counts when this browser's ledger says so.
+  const { streak, playedToday } = useStreak();
+  const dailyDone = (signedIn && Boolean(dailyQuery.data?.completion)) || playedToday;
   const review = signedIn ? reviewQuery.data : undefined;
   // Guest review list (AC 3.14.14): read on each render; localVersion re-renders when the list changes.
   const guestReviewCount = signedIn ? 0 : readLocalReviewList().length;
@@ -202,7 +196,9 @@ export function PersonalizedLanes({
   const shownPlans = upcomingPlans.slice(0, MAX_LANE_PLANS);
   const morePlans = upcomingPlans.length - shownPlans.length;
   // Without its own prompt, For you is only rendered when it has something else to show (#903).
-  const showForYou = !hideTopicPrompt || ranked.forYou.length > 0 || Boolean(suggestion) || ranked.recommended.length > 0;
+  // A visitor with no signals gets no catalog list here (#1117: Featured topics sit under the hero); only the topic prompt.
+  const recommended = ranked.isColdStart ? [] : ranked.recommended;
+  const showForYou = !hideTopicPrompt || ranked.forYou.length > 0 || Boolean(suggestion) || recommended.length > 0;
 
   return (
     <>
@@ -241,7 +237,15 @@ export function PersonalizedLanes({
               </span>
             </span>
             <span className="shrink-0 text-xs font-semibold text-amber-ink">
-              {dailyReady ? "Play" : streak > 0 ? `🔥 ${streak}-day streak` : dailyDone ? "✓ Done" : "Play"}
+              {dailyReady ? (
+                "Play"
+              ) : streak > 0 ? (
+                <StreakBadge streak={streak} playedToday={dailyDone} variant="full" interactive={false} className="text-on-panel" />
+              ) : dailyDone ? (
+                "✓ Done"
+              ) : (
+                "Play"
+              )}
             </span>
           </Link>
           {review && review.totalCount > 0 && (
@@ -341,13 +345,11 @@ export function PersonalizedLanes({
               </button>
             </div>
           )}
-          {ranked.recommended.length > 0 && (
+          {recommended.length > 0 && (
             <>
-              <h3 className="mt-3 mb-1.5 text-xs font-semibold text-on-panel-muted">
-                {ranked.isColdStart ? "Popular right now" : "Recommended next"}
-              </h3>
+              <h3 className="mt-3 mb-1.5 text-xs font-semibold text-on-panel-muted">Recommended next</h3>
               <div className="flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {ranked.recommended.map((set) => (
+                {recommended.map((set) => (
                   <FeaturedCard key={set.id} set={set} />
                 ))}
               </div>

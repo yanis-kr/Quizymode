@@ -15,6 +15,7 @@ import FeedbackDialog from "@/features/feedback/components/FeedbackDialog";
 import { getDonationUrl, getDonationHost } from "@/utils/donationLink";
 import GlobalSearch from "@/features/search/GlobalSearch";
 import UserProfileModal from "./UserProfileModal";
+import { StreakBadge } from "@/components/StreakBadge";
 import { useStreak } from "@/features/learningLoop/useStreak";
 import { useApplyTheme } from "@/theme/useApplyTheme";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -139,7 +140,7 @@ const LayoutContent = ({ children }: LayoutProps) => {
   const donationUrl = getDonationUrl();
   const { isAuthenticated, logout, username, email, isAdmin } = useAuth();
   useApplyTheme();
-  const { streak } = useStreak();
+  const { streak, playedToday } = useStreak();
   const navigate = useNavigate();
   const location = useLocation();
   const [showProfileModal, setShowProfileModal] = useState(false);
@@ -238,12 +239,12 @@ const LayoutContent = ({ children }: LayoutProps) => {
               </Link>
               {streak >= 1 && (
                 <Link
-                  to="/daily"
+                  to="/progress"
                   data-testid="streak-chip"
                   aria-label={`${streak}-day streak`}
-                  className="ml-2 flex items-center self-center rounded-full bg-amber-100 px-2.5 py-1 text-sm font-semibold text-amber-900 hover:bg-amber-200"
+                  className="group relative ml-2 flex items-center self-center rounded px-1.5 py-1 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                 >
-                  <span aria-hidden="true">{`🔥 ${streak}`}</span>
+                  <StreakBadge streak={streak} playedToday={playedToday} interactive={false} showTooltip />
                 </Link>
               )}
               <div className="hidden lg:ml-6 lg:flex lg:space-x-5 xl:space-x-8">

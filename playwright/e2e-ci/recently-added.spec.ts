@@ -42,3 +42,25 @@ test("AC 3.0.66 on a phone, with a chosen topic, sees the labelled lane without 
   await cards.nth(0).click();
   await expect(page).toHaveURL(/\/categories\/geography\/country-maps/);
 });
+
+test("AC 3.0.6a on the full Home, Recently Added comes after the plan cards and before Categories", async ({ page }) => {
+  await page.route("**/*", async (route: Route) => {
+    const pathname = new URL(route.request().url()).pathname;
+    const json = (body: unknown) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+    if (pathname === "/api/users/me/interests") return json({ categories: [] });
+    if (pathname === "/api/home/recently-added") return json({ entries });
+    return route.fallback();
+  });
+
+  await page.goto("/");
+
+  const featured = page.getByRole("region", { name: "Featured topics" });
+  const today = page.getByRole("region", { name: "Today" });
+  const recent = page.getByRole("region", { name: "Recently Added" });
+  const categories = page.locator("section").filter({ has: page.getByText("Categories", { exact: true }) }).last();
+  await expect(recent).toBeVisible();
+  const top = async (locator: typeof recent) => (await locator.boundingBox())!.y;
+  expect(await top(featured)).toBeLessThan(await top(today));
+  expect(await top(today)).toBeLessThan(await top(recent));
+  expect(await top(recent)).toBeLessThan(await top(categories));
+});

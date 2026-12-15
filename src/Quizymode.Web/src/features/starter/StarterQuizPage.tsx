@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SEO } from "@/components/SEO";
 import { starterApi } from "@/api/starter";
+import type { ItemResponse } from "@/types/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { createAnalyticsId, trackEventOnce } from "@/features/analytics/analyticsEvents";
 import { isGuestEligible, recordGuestCompletion } from "@/features/guestHistory/guestHistoryStorage";
@@ -11,7 +12,11 @@ import { summarizeQuizRun, type QuizCompletionSnapshot, type QuizRunState } from
 import { buildGlobalShare } from "@/features/items/quiz/resultShare";
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { FixedSetQuiz } from "@/features/learningLoop/FixedSetQuiz";
-import { readStarterSeen, markStarterSeen } from "./starterSeen";
+import { DAILY_QUIZ_QUERY_KEY, DAILY_STREAK_QUERY_KEY } from "@/features/learningLoop/dailyQuizQueryKey";
+import { addPendingDailyCompletion, clearPendingDailyCompletion, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
+import { saveStarterCompletion } from "./saveStarterCompletion";
+import { StarterStreakStatus } from "./StarterStreakStatus";
+import { historyIdSet, markStarterSeen, readStarterHistory, recordStarterAnswer } from "./starterHistory";
 import { clearStoredStarterRun, readStoredStarterRun, writeStoredStarterRun, STARTER_RUN_SIZE, type StoredStarterRun } from "./starterRunStorage";
 import { StarterEndCards } from "./StarterEndCards";
 
@@ -41,8 +46,17 @@ const StarterQuizPage = () => {
   const restored = storedRun && nonce === storedRun.nonce ? storedRun.items : null;
   const questionsQuery = useQuery({
     queryKey: ["starter-questions", "run", nonce],
-    // The seen list is read at request time, so a new run avoids what the last one showed.
-    queryFn: () => starterApi.getQuestions({ seen: readStarterSeen() }),
+    // The history is read at request time, so a new run avoids what the last one showed or got right (#1110).
+    queryFn: async (): Promise<{ items: ItemResponse[]; repeat: boolean }> => {
+      const history = readStarterHistory();
+      const items = await starterApi.getQuestions({
+        seen: history.seen.map((entry) => entry.id),
+        answered: history.answered.map((entry) => entry.id),
+      });
+      // The notice is for a repeat set only: every one of the five was already in the history.
+      const known = historyIdSet(history);
+      return { items, repeat: items.length > 0 && items.every((item) => known.has(item.id.toLowerCase())) };
+    },
     enabled: !restored,
     retry: 0,
     staleTime: Infinity,
@@ -53,12 +67,13 @@ const StarterQuizPage = () => {
 
   // An answer that arrives after giving up is ignored, so the retry screen does not change under the visitor.
   const failed = !restored && (questionsQuery.isError || timedOutNonce === nonce);
-  const run = restored ?? (failed ? null : questionsQuery.data ?? null);
+  const run = restored ?? (failed ? null : questionsQuery.data?.items ?? null);
+  const repeat = restored ? storedRun?.repeat === true : questionsQuery.data?.repeat === true;
 
   useEffect(() => {
     if (!run || run.length < STARTER_RUN_SIZE) return;
-    writeStoredStarterRun({ nonce, items: run });
-  }, [run, nonce]);
+    writeStoredStarterRun({ nonce, items: run, repeat });
+  }, [run, nonce, repeat]);
 
   const waiting = !run && !failed;
   useEffect(() => {
@@ -76,10 +91,47 @@ const StarterQuizPage = () => {
     [run],
   );
 
+  // #1111: the first /start completion of a UTC day is the day's one streak completion. The day is the one the run
+  // finished on, so a run that ends after 00:00 UTC counts for the new day. The browser-local ledger is written first
+  // (guests and signed-in users alike, first write of a day wins), so today shows on this browser even if the save fails.
+  const countTowardStreak = (finished: QuizRunState, summary: ReturnType<typeof summarizeQuizRun>) => {
+    if (isAuthLoading || finished.identityKey !== identityKey) return;
+    const date = utcToday(finished.completedAt ? new Date(finished.completedAt) : new Date());
+    recordLocalDailyCompletion({
+      date,
+      correct: summary.correct,
+      total: summary.total,
+      ...(summary.skipped > 0 ? { skipped: summary.skipped } : {}),
+    });
+    if (!isAuthenticated) return;
+    // The shared ledger cannot tell accounts apart, so this account's unsaved completion is marked too; the marker is
+    // cleared once the save succeeds, and a failed save keeps it so today still shows for this account.
+    const markerUserId = userId;
+    addPendingDailyCompletion(markerUserId, date);
+    void saveStarterCompletion({ date, correct: summary.correct, total: summary.total, skipped: summary.skipped }).then(async (saved) => {
+      void queryClient.invalidateQueries({ queryKey: DAILY_QUIZ_QUERY_KEY });
+      if (!saved) {
+        void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
+        return;
+      }
+      // Today stays counted by the marker until the refetched server answer includes it, so the badge and the
+      // milestone celebration never fall back to the previous streak in between.
+      const streakKey = [...DAILY_STREAK_QUERY_KEY, markerUserId ?? "unknown"];
+      await queryClient.refetchQueries({ queryKey: streakKey, type: "active" });
+      // refetchQueries swallows errors, so confirm the cached answer is the refetched one and counts today. A failed
+      // refetch keeps the marker (it adds nothing once the server counts today). No cached query: the next mount fetches fresh.
+      const state = queryClient.getQueryState<{ completedToday?: boolean }>(streakKey);
+      if (!state || (state.status === "success" && state.data?.completedToday === true)) {
+        clearPendingDailyCompletion(markerUserId, date);
+      }
+    });
+  };
+
   const handleComplete = (finished: QuizRunState) => {
     // A finished run is not restored on reload; the next visit composes a fresh five.
     clearStoredStarterRun();
     const summary = summarizeQuizRun(finished);
+    countTowardStreak(finished, summary);
     if (summary.scoredTotal === 0) return;
     const snapshot: QuizCompletionSnapshot = {
       runId: finished.runId,
@@ -89,6 +141,8 @@ const StarterQuizPage = () => {
       total: summary.scoredTotal,
       missedItemIds: summary.missedItemIds,
     };
+    // The server also stores these as known for the signed-in player (AC 3.6.14); guests keep them off the local record.
+    const correctItemIds = finished.itemIds.filter((id) => finished.outcomes[id]?.isCorrect === true);
     // Same rules as the main quiz (AC 3.6.13/3.6.14), with no practice link because the mix is random.
     const guestEligibility = {
       isAuthenticated,
@@ -102,7 +156,7 @@ const StarterQuizPage = () => {
       addLocalReviewItems(snapshot.missedItemIds);
     }
     if (isAuthenticated && !isAuthLoading && finished.identityKey === identityKey) {
-      void recordAuthenticatedCompletion(snapshot).then(() => queryClient.invalidateQueries({ queryKey: ["review-queue"] }));
+      void recordAuthenticatedCompletion({ ...snapshot, correctItemIds }).then(() => queryClient.invalidateQueries({ queryKey: ["review-queue"] }));
     }
   };
 
@@ -120,6 +174,12 @@ const StarterQuizPage = () => {
   const renderContent = () => {
     if (run && !isAuthLoading) {
       return (
+        <>
+        {repeat && (
+          <p role="status" className="mx-auto mb-3 max-w-2xl rounded-lg bg-indigo-50 px-4 py-3 text-sm text-indigo-900" data-testid="starter-repeat-notice">
+            You have already played all five of these. We ran out of new ones for now, so a repeat is a chance to lock them in.
+          </p>
+        )}
         <FixedSetQuiz
           key={`${nonce}:${identityKey}`}
           items={run}
@@ -130,14 +190,21 @@ const StarterQuizPage = () => {
           feedback="wow"
           wowLines={wowLines}
           onQuestionShown={(item) => markStarterSeen([item.id])}
+          onAnswer={(item, isCorrect) => recordStarterAnswer(item.id, isCorrect)}
           onComplete={handleComplete}
           onRestart={handleRestart}
-          endExtras={(finished) => <StarterEndCards run={run} runId={finished.runId} />}
+          endExtras={(finished) => (
+            <>
+              <StarterStreakStatus signedIn={isAuthenticated} />
+              <StarterEndCards run={run} runId={finished.runId} />
+            </>
+          )}
           share={(finished) => {
             const summary = summarizeQuizRun(finished);
             return buildGlobalShare({ correct: summary.correct, total: summary.scoredTotal, origin: window.location.origin, path: "/start" });
           }}
         />
+        </>
       );
     }
     if (failed) {

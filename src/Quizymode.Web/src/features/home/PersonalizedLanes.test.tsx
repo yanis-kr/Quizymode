@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
+import { starterApi } from "@/api/starter";
 import { dailyQuizApi, interestsApi, reviewQueueApi } from "@/api/learningLoop";
 import { studySessionsApi } from "@/api/studySessions";
 import { topicActivityApi } from "@/api/topicActivity";
@@ -13,7 +14,7 @@ import { addLocalDays } from "@/features/studyPlans/studyPlanSteps";
 import type { FeaturedSetDto } from "@/api/featured";
 import { addLocalReviewItems } from "@/features/learningLoop/localReviewList";
 import { PersonalizedLanes } from "./PersonalizedLanes";
-import { readLocalInterests, recordLocalDailyCompletion, utcToday, writeLocalInterests } from "@/features/learningLoop/localLearningState";
+import { addPendingDailyCompletion, readLocalInterests, recordLocalDailyCompletion, utcToday, writeLocalInterests } from "@/features/learningLoop/localLearningState";
 import { renderWithProviders } from "@/features/learningLoop/learningLoopTestUtils";
 import { TopicEditorProvider } from "@/features/interests/TopicEditorProvider";
 
@@ -32,6 +33,7 @@ vi.mock("@/api/learningLoop", () => ({
   reviewQueueApi: { getSummary: vi.fn() },
   interestsApi: { get: vi.fn(), replace: vi.fn(), popularCategories: vi.fn() },
 }));
+vi.mock("@/api/starter", () => ({ starterApi: { getStreak: vi.fn().mockResolvedValue(null) } }));
 vi.mock("@/api/studySessions", () => ({ studySessionsApi: { list: vi.fn() } }));
 vi.mock("@/api/topicActivity", () => ({ topicActivityApi: { get: vi.fn().mockResolvedValue({ windowDays: 30, topics: [] }) } }));
 vi.mock("@/api/studyPlans", () => ({ studyPlansApi: { list: vi.fn(), upsert: vi.fn(), remove: vi.fn() } }));
@@ -51,16 +53,15 @@ describe("PersonalizedLanes", () => {
     vi.mocked(studyPlansApi.list).mockResolvedValue([]);
   });
 
-  it("anonymous cold start: daily card, popular sets, and topics saved in this browser", async () => {
+  it("anonymous cold start: daily card, no popular list, the topic prompt, and topics saved in this browser (#1117)", async () => {
     renderLanes(featured);
 
     expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveAttribute("href", "/daily");
     expect(screen.queryByRole("link", { name: /Review mistakes/ })).not.toBeInTheDocument();
-    expect(await screen.findByText("Popular right now")).toBeInTheDocument();
-    // Before the popular list arrives the catalog order is shown; popular categories then move to the front.
-    await waitFor(() =>
-      expect(screen.getAllByRole("link", { name: /Solar System Sprint|Guess the Flag/ })[0]).toHaveTextContent("Solar System Sprint"),
-    );
+    expect(screen.getByText("Choose a few topics and we'll put them first.")).toBeInTheDocument();
+    expect(screen.queryByText("Popular right now")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Solar System Sprint|Guess the Flag/ })).not.toBeInTheDocument();
+    expect(interestsApi.popularCategories).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: "Change topics" }));
     const dialog = screen.getByRole("dialog", { name: "My topics" });
@@ -80,7 +81,8 @@ describe("PersonalizedLanes", () => {
     renderLanes([]);
 
     expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("Done for today");
-    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("1-day streak");
+    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("1 day");
+    expect(screen.getByRole("img", { name: "1-day streak" })).toBeInTheDocument();
   });
 
   it("shows 'Play today to keep your N-day streak' when today is not played and the streak is 1 or more (AC 3.32.3)", () => {
@@ -113,6 +115,22 @@ describe("PersonalizedLanes", () => {
     expect(card).toHaveTextContent(/Done for today\. Next quiz in (\d+ h( \d+ min)?|\d+ min|less than a minute)\./);
     expect(card).not.toHaveTextContent(/UTC|midnight/i);
     expect(card.querySelector("[aria-live]")).toBeNull();
+  });
+
+  it("signed in: another account's completion on this browser does not mark the Daily card Done", async () => {
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    addPendingDailyCompletion("accountA", utcToday());
+    auth.value = { isAuthenticated: true, isLoading: false, userId: "accountB" };
+    vi.mocked(interestsApi.get).mockResolvedValue([]);
+    vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 0, totalCount: 0, nextDueAt: null });
+    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 0 });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 0, completedToday: false });
+    vi.mocked(studySessionsApi.list).mockResolvedValue([]);
+    renderLanes([]);
+
+    const card = await screen.findByRole("link", { name: /Daily quiz/ });
+    await waitFor(() => expect(starterApi.getStreak).toHaveBeenCalled());
+    expect(card).not.toHaveTextContent("Done for today");
   });
 
   it("done state without a streak shows the Done chip", async () => {
@@ -188,6 +206,7 @@ describe("PersonalizedLanes", () => {
     vi.mocked(interestsApi.replace).mockResolvedValue(["history", "trivia"]);
     vi.mocked(reviewQueueApi.getSummary).mockResolvedValue({ dueCount: 4, totalCount: 9, nextDueAt: null });
     vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 5 });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 5, completedToday: false });
     vi.mocked(studySessionsApi.list).mockResolvedValue([
       {
         id: "s1",
@@ -274,7 +293,6 @@ describe("PersonalizedLanes", () => {
 
   it("#903: with the topic prompt hidden and nothing else to show, For you is not rendered", async () => {
     renderWithProviders(<PersonalizedLanes featuredSets={[]} hideTopicPrompt />);
-    await waitFor(() => expect(interestsApi.popularCategories).toHaveBeenCalled());
 
     expect(screen.getByRole("heading", { name: "Today" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "For you" })).not.toBeInTheDocument();
@@ -283,6 +301,7 @@ describe("PersonalizedLanes", () => {
   });
 
   it("#903: with the topic prompt hidden, the set list still shows under the For you heading", () => {
+    writeLocalInterests(["geography"]);
     renderWithProviders(<PersonalizedLanes featuredSets={featured} hideTopicPrompt />);
 
     expect(screen.getByRole("heading", { name: "For you" })).toBeInTheDocument();
@@ -294,7 +313,6 @@ describe("PersonalizedLanes", () => {
   it("focused: every chosen topic is listed and no recommended sets come from the catalog", async () => {
     writeLocalInterests(["history", "languages", "tech", "exams"]);
     renderWithProviders(<PersonalizedLanes featuredSets={featured} focused />);
-    await waitFor(() => expect(interestsApi.popularCategories).toHaveBeenCalled());
     for (const name of ["History", "Languages", "Tech", "Exams"]) {
       expect(screen.getByRole("link", { name })).toBeInTheDocument();
     }

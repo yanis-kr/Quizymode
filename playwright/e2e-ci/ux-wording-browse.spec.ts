@@ -177,7 +177,7 @@ async function stubApi(page: Page): Promise<void> {
         isPublic: true,
       });
     }
-    if (pathname === "/api/starter/questions") {
+    if (pathname === "/api/daily-questions") {
       const hook = { ...questions[0], source: "https://example.org/capitals" };
       return json({ items: [hook, ...[2, 3, 4, 5].map((n) => ({ ...hook, id: `00000000-0000-4000-8000-00000000001${n}` }))] });
     }
@@ -231,7 +231,11 @@ test.describe("Browse screens wording (#922)", () => {
 
   test("AC 3.4.13 Home says questions and topics", async ({ page }) => {
     await open(page, "/");
-    await expect(page.getByText("Featured topics", { exact: true })).toBeVisible(FIRST);
+    const lane = page.getByRole("region", { name: "Featured topics" });
+    await expect(lane).toBeVisible(FIRST);
+    // The lane sits under the hero, ahead of the categories (#1117).
+    await expect(lane.getByRole("link", { name: /World Capitals/ })).toBeVisible();
+    await expect(lane.getByRole("link", { name: /Fun expressions/ })).toBeVisible();
     await expect(page.getByText("12 questions", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("1 question", { exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /World Capitals/ }).first()).toBeVisible();

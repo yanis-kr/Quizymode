@@ -14,10 +14,11 @@ import { DailyCountdown } from "../DailyCountdown";
 import { DailyExploreNext } from "../DailyExploreNext";
 import { DailyArchiveLink } from "../DailyArchiveLink";
 import { FixedSetQuiz } from "../FixedSetQuiz";
+import { StreakBadge } from "@/components/StreakBadge";
 import { StreakMilestoneCelebration } from "../StreakMilestoneCelebration";
 import { computeStreak, readDailyCompletions, recordLocalDailyCompletion } from "../localLearningState";
 
-import { DAILY_QUIZ_QUERY_KEY } from "../dailyQuizQueryKey";
+import { DAILY_QUIZ_QUERY_KEY, DAILY_STREAK_QUERY_KEY } from "../dailyQuizQueryKey";
 export { DAILY_QUIZ_QUERY_KEY };
 
 type CountState =
@@ -122,6 +123,7 @@ const DailyQuizPage = () => {
       setCountState({ status: "failed" });
     }
     void queryClient.invalidateQueries({ queryKey: DAILY_QUIZ_QUERY_KEY });
+    void queryClient.invalidateQueries({ queryKey: DAILY_STREAK_QUERY_KEY });
   };
 
   return (
@@ -138,8 +140,8 @@ const DailyQuizPage = () => {
             The same five questions for everyone today.
           </p>
           {data && streak > 0 && !started && (
-            <p className="mt-2 inline-flex rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-900">
-              {`🔥 ${streakLabel(streak)}`}
+            <p className="mt-2">
+              <StreakBadge streak={streak} playedToday={Boolean(todaysResult)} variant="full" />
             </p>
           )}
           {!isAuthenticated && !isAuthLoading && (
@@ -226,9 +228,7 @@ const DailyQuizPage = () => {
               resultsStatus={
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
                   {resultsStreak > 0 && (
-                    <p className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-900">
-                      {`🔥 ${streakLabel(resultsStreak)}`}
-                    </p>
+                    <StreakBadge streak={resultsStreak} playedToday variant="full" />
                   )}
                   {countState.status === "counted" && <StreakMilestoneCelebration streak={countState.streak} />}
                   {!isAuthenticated && <p className="text-xs text-gray-500">Saved in this browser.</p>}

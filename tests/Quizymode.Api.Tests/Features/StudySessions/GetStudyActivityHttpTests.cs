@@ -82,6 +82,6 @@ public sealed class GetStudyActivityHttpTests : DatabaseTestFixture, IAsyncLifet
         GetStudyActivity.Response? body = await response.Content.ReadFromJsonAsync<GetStudyActivity.Response>();
         body!.Days.Should().Be(7);
         body.Activity.Should().ContainSingle().Which.Sessions.Should().Be(2);
-        body.CurrentStreak.Should().Be(1);
+        body.CurrentStreak.Should().Be(0, "study sessions alone no longer count toward the quiz streak (#1111)");
     }
 }

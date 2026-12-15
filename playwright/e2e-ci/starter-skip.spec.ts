@@ -28,7 +28,7 @@ async function prepareSignedOutFixture(page: Page): Promise<void> {
   await page.route("**/*", async (route: Route) => {
     const pathname = new URL(route.request().url()).pathname;
     if (!pathname.startsWith("/api/")) return route.fallback();
-    const body = pathname.endsWith("/starter/questions")
+    const body = pathname.endsWith("/daily-questions")
       ? { items }
       : { settings: {}, keywords: [], names: [], sets: [], collections: [], items: [], categories: [], totalCount: 0, page: 1, pageSize: 20, totalPages: 0 };
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });

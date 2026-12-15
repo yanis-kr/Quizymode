@@ -82,3 +82,12 @@ describe("localLearningState", () => {
     try { clearLocalInterests(); expect(readLocalInterests()).toEqual([]); } finally { remove.mockRestore(); }
   });
 });
+
+describe("computeLongestStreak (#1111)", () => {
+  it("returns the longest run of consecutive UTC days", async () => {
+    const { computeLongestStreak } = await import("./localLearningState");
+    expect(computeLongestStreak([])).toBe(0);
+    expect(computeLongestStreak(["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-14", "2026-12-15"])).toBe(3);
+    expect(computeLongestStreak(["2026-12-15", "2026-12-15"])).toBe(1);
+  });
+});

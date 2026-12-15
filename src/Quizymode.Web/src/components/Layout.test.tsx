@@ -5,9 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { USER_GUIDE_URL } from "@/utils/userGuideLink";
-import { dailyQuizApi } from "@/api/learningLoop";
+import { starterApi } from "@/api/starter";
 import { installMemoryLocalStorage } from "@/test/memoryStorage";
-import { recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
+import { addPendingDailyCompletion, recordLocalDailyCompletion, utcToday } from "@/features/learningLoop/localLearningState";
 import Layout from "./Layout";
 
 const authState = vi.hoisted(() => ({ isAuthenticated: false }));
@@ -15,6 +15,7 @@ const authState = vi.hoisted(() => ({ isAuthenticated: false }));
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: () => ({
     isAuthenticated: authState.isAuthenticated,
+    userId: authState.isAuthenticated ? "user-1" : null,
     logout: vi.fn(),
     username: null,
     email: null,
@@ -29,9 +30,9 @@ vi.mock("@/api/users", () => ({
   },
 }));
 
-vi.mock("@/api/learningLoop", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/api/learningLoop")>()),
-  dailyQuizApi: { get: vi.fn() },
+vi.mock("@/api/starter", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/api/starter")>()),
+  starterApi: { getStreak: vi.fn() },
 }));
 
 vi.mock("./UserProfileModal", () => ({
@@ -82,14 +83,45 @@ describe("Layout", () => {
     recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
     renderLayout(["/categories"]);
     expect(screen.getByTestId("streak-chip")).toHaveAccessibleName("1-day streak");
-    expect(screen.getByTestId("streak-chip")).toHaveAttribute("href", "/daily");
+    expect(screen.getByTestId("streak-chip")).toHaveAttribute("href", "/progress");
+    expect(screen.getByTestId("streak-chip").className).not.toMatch(/\bbg-amber/);
+    expect(screen.getByTestId("streak-chip")).not.toHaveTextContent("🔥");
+    expect(screen.getByTestId("streak-flame")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("streak-flame")).toHaveAttribute("data-dimmed", "false");
+  });
+
+  it("dims the header flame and explains how to keep the streak when today is not counted (AC 3.32.1)", () => {
+    recordLocalDailyCompletion({ date: new Date(Date.now() - 86_400_000).toISOString().slice(0, 10), correct: 3, total: 5 });
+    renderLayout();
+    expect(screen.getByTestId("streak-flame")).toHaveAttribute("data-dimmed", "true");
+    expect(screen.getByRole("tooltip", { hidden: true })).toHaveTextContent("Play today to keep your 1-day streak");
   });
 
   it("shows the signed-in user's server streak in the header (AC 3.32.1)", async () => {
     authState.isAuthenticated = true;
-    vi.mocked(dailyQuizApi.get).mockResolvedValue({ date: utcToday(), items: [], completion: null, streak: 5 });
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 5, completedToday: false });
     renderLayout(["/collections"]);
     expect(await screen.findByTestId("streak-chip")).toHaveAccessibleName("5-day streak");
+    expect(screen.getByTestId("streak-chip")).toHaveAttribute("href", "/progress");
+  });
+
+  it("counts today for a signed-in user when this account's unsaved completion says so even if the account does not (AC9, #1111)", async () => {
+    authState.isAuthenticated = true;
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    addPendingDailyCompletion("user-1", utcToday());
+    vi.mocked(starterApi.getStreak).mockResolvedValue({ streak: 2, completedToday: false });
+    renderLayout(["/collections"]);
+    expect(await screen.findByTestId("streak-chip")).toHaveAccessibleName("3-day streak");
+    expect(screen.getByTestId("streak-flame")).toHaveAttribute("data-dimmed", "false");
+  });
+
+  it("falls back to the browser ledger without an error when the streak route is 404 (AC12, #1111)", async () => {
+    authState.isAuthenticated = true;
+    recordLocalDailyCompletion({ date: utcToday(), correct: 3, total: 5 });
+    vi.mocked(starterApi.getStreak).mockResolvedValue(null);
+    renderLayout(["/collections"]);
+    expect(await screen.findByTestId("streak-chip")).toHaveAccessibleName("1-day streak");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("renders the search trigger in the header and titles /search as Search", () => {
