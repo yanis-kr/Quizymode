@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { useAuth } from "@/contexts/AuthContext";
+import { StreakBadge } from "@/components/StreakBadge";
 import { collectionsApi } from "@/api/collections";
 import type { FeaturedSetDto } from "@/api/featured";
 import { dailyQuizApi, interestsApi, reviewQueueApi } from "@/api/learningLoop";
@@ -241,7 +242,15 @@ export function PersonalizedLanes({
               </span>
             </span>
             <span className="shrink-0 text-xs font-semibold text-amber-ink">
-              {dailyReady ? "Play" : streak > 0 ? `🔥 ${streak}-day streak` : dailyDone ? "✓ Done" : "Play"}
+              {dailyReady ? (
+                "Play"
+              ) : streak > 0 ? (
+                <StreakBadge streak={streak} playedToday={dailyDone} variant="full" interactive={false} className="text-on-panel" />
+              ) : dailyDone ? (
+                "✓ Done"
+              ) : (
+                "Play"
+              )}
             </span>
           </Link>
           {review && review.totalCount > 0 && (

@@ -95,7 +95,7 @@ describe("DailyQuizPage", () => {
     });
 
     renderWithProviders(<DailyQuizPage />);
-    expect(await screen.findByText(/2-day streak/)).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "2-day streak" })).toBeInTheDocument();
     await answerAll(["b"]);
 
     expect(await screen.findByText(/Counted for today · 3-day streak/)).toBeInTheDocument();

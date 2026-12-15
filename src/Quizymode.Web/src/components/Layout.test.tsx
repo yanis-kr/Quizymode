@@ -83,6 +83,17 @@ describe("Layout", () => {
     renderLayout(["/categories"]);
     expect(screen.getByTestId("streak-chip")).toHaveAccessibleName("1-day streak");
     expect(screen.getByTestId("streak-chip")).toHaveAttribute("href", "/daily");
+    expect(screen.getByTestId("streak-chip").className).not.toMatch(/\bbg-amber/);
+    expect(screen.getByTestId("streak-chip")).not.toHaveTextContent("🔥");
+    expect(screen.getByTestId("streak-flame")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByTestId("streak-flame")).toHaveAttribute("data-dimmed", "false");
+  });
+
+  it("dims the header flame and explains how to keep the streak when today is not counted (AC 3.32.1)", () => {
+    recordLocalDailyCompletion({ date: new Date(Date.now() - 86_400_000).toISOString().slice(0, 10), correct: 3, total: 5 });
+    renderLayout();
+    expect(screen.getByTestId("streak-flame")).toHaveAttribute("data-dimmed", "true");
+    expect(screen.getByRole("tooltip", { hidden: true })).toHaveTextContent("Play today to keep your 1-day streak");
   });
 
   it("shows the signed-in user's server streak in the header (AC 3.32.1)", async () => {

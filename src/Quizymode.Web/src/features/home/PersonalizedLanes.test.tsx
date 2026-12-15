@@ -80,7 +80,8 @@ describe("PersonalizedLanes", () => {
     renderLanes([]);
 
     expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("Done for today");
-    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("1-day streak");
+    expect(screen.getByRole("link", { name: /Daily quiz/ })).toHaveTextContent("1 day");
+    expect(screen.getByRole("img", { name: "1-day streak" })).toBeInTheDocument();
   });
 
   it("shows 'Play today to keep your N-day streak' when today is not played and the streak is 1 or more (AC 3.32.3)", () => {
