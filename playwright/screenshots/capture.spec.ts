@@ -11,7 +11,7 @@ import { verifyFixedKeywordFilter, verifyPlannedCapture } from "./planned-captur
 import { setAnonymousCaptureTheme, setAppTheme, type GuideTheme } from "./theme-switch";
 import { preparePublicCapture, publicCaptureTest, publicShotSlugs, saveGuideVariant } from "./public-capture";
 import {
-  STARTER_COLLECTION_IDS,
+  GUIDE_COLLECTIONS,
   FIXED_GUIDE_QUESTION_IDS,
   STARTER_QUESTION_STEM_BY_ID,
   STARTER_WORLD_ITEM_IDS,
@@ -703,9 +703,9 @@ async function openStarterItem(page: Page, itemId: string) {
   ]);
 }
 
-/** Opens a starter-world collection by its fixed ID (repo-managed public collection, #563). */
-async function openStarterCollection(page: Page, world: keyof typeof STARTER_COLLECTION_IDS) {
-  await safeGoto(page, withShowAnswers(`/collections/${STARTER_COLLECTION_IDS[world]}`));
+/** Opens a public repo-managed guide collection by its fixed ID (#563, #1120). */
+async function openGuideCollection(page: Page, which: keyof typeof GUIDE_COLLECTIONS) {
+  await safeGoto(page, withShowAnswers(`/collections/${GUIDE_COLLECTIONS[which].id}`));
   await waitForCollectionDetailLoaded(page);
 }
 
@@ -844,7 +844,7 @@ test.describe("User guide screenshots", () => {
 
   shotTest("collection-detail", async (page, testInfo) => {
     recordGuideQuestions("collection-detail", FIXED_GUIDE_QUESTION_IDS["collection-detail"]);
-    await openStarterCollection(page, "animals");
+    await openGuideCollection(page, "detail");
     await captureCurrentPage(page, testInfo, "collection-detail");
   });
 
@@ -940,14 +940,14 @@ test.describe("User guide screenshots", () => {
 
   shotTest("collection-detail-flashcards", async (page, testInfo) => {
     recordGuideQuestions("collection-detail-flashcards", FIXED_GUIDE_QUESTION_IDS["collection-detail-flashcards"]);
-    await openStarterCollection(page, "time");
+    await openGuideCollection(page, "flashcards");
     await clickMode(page, "flashcards");
     await captureCurrentPage(page, testInfo, "collection-detail-flashcards");
   });
 
   shotTest("collection-detail-quiz", async (page, testInfo) => {
     recordGuideQuestions("collection-detail-quiz", FIXED_GUIDE_QUESTION_IDS["collection-detail-quiz"]);
-    await openStarterCollection(page, "body");
+    await openGuideCollection(page, "quiz");
     await clickMode(page, "quiz");
     await waitForCollectionQuizModeLoaded(page);
     await captureCurrentPage(page, testInfo, "collection-detail-quiz");
