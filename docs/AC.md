@@ -2810,7 +2810,7 @@ A public page at `/featured` shows Admin-curated topics and Collections with mod
 - **AC 10.2.3** [Anonymous, Authenticated] Each Collection entry includes: `id`, `collectionId`, `displayName`, `description`, `itemCount`, `lastModifiedAt` (max of `COALESCE(UpdatedAt, CreatedAt)` across items in the collection, or `null` if no items), `sortOrder`. [verify: api] (#1119: no `isStarter` field.)
 - **AC 10.2.4** [Anonymous, Authenticated] [verify: api] (#1119, replaces the #1027 fallback) **Given** no collection is featured, even with a public Games startup collection or the public Home sample collection, **then** `GET /featured` returns `collections: []`.
 - **AC 10.2.5** [Anonymous, Authenticated] [verify: api] (#1119) **Given** admins featured collections, **then** `collections` lists only those, in `SortOrder ASC, DisplayName ASC`, with no extra entry.
-- **AC 10.2.6** [Anonymous, Authenticated] (#1119, retired) No starter entry follows the manual entries; the #1027 rule that gave it `sortOrder` = highest + 1 no longer applies.
+- **AC 10.2.6** [Anonymous, Authenticated] [verify: api] (#1119, retired) No starter entry follows the manual entries; the #1027 rule that gave it `sortOrder` = highest + 1 no longer applies.
 - **AC 10.2.7** [Anonymous, Authenticated] [verify: api] (#1083) **Given** a featured collection that is not public, **then** `GET /featured` does not return it, including right after it is made private.
 
 ### AC 10.3 API — Admin
