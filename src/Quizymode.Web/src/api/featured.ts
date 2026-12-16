@@ -19,8 +19,6 @@ export interface FeaturedCollectionDto {
   itemCount: number;
   lastModifiedAt: string | null;
   sortOrder: number;
-  /** #1027: the starter collection the API adds after the manually featured ones. */
-  isStarter?: boolean;
 }
 
 export interface FeaturedResponse {

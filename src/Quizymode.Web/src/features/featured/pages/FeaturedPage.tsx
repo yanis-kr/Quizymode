@@ -116,9 +116,6 @@ const FeaturedPage = () => {
   const sortedCollections = useMemo(() => {
     const cols = data?.collections ?? [];
     return [...cols].sort((a, b) => {
-      // #1027: manually featured cards first, the starter collection last, under either sort.
-      const starterOrder = Number(a.isStarter ?? false) - Number(b.isStarter ?? false);
-      if (starterOrder !== 0) return starterOrder;
       if (sortBy === "admin") return 0;
       if (sortBy === "name") return a.displayName.localeCompare(b.displayName);
       const ta = a.lastModifiedAt ? new Date(a.lastModifiedAt).getTime() : 0;
@@ -140,7 +137,11 @@ const FeaturedPage = () => {
   if (isLoading) return <LoadingSpinner />;
   if (error) return <ErrorMessage message="Failed to load featured content" onRetry={() => refetch()} />;
 
-  const isEmpty = activeTab === "sets" ? sortedSets.length === 0 : sortedCollections.length === 0;
+  // #1119: the Collections tab is hidden when no collection is featured, so a stale selection falls back to Topics.
+  const hasCollections = sortedCollections.length > 0;
+  const shownTab: Tab = activeTab === "collections" && !hasCollections ? "sets" : activeTab;
+  const tabs: Tab[] = hasCollections ? ["sets", "collections"] : ["sets"];
+  const isEmpty = shownTab === "sets" ? sortedSets.length === 0 : sortedCollections.length === 0;
 
   return (
     <>
@@ -160,13 +161,13 @@ const FeaturedPage = () => {
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex overflow-hidden rounded-xl border border-on-panel/15 bg-panel-raised/50 shadow-sm">
-              {(["sets", "collections"] as const).map((tab) => (
+              {tabs.map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
                   className={`px-5 py-2 text-sm font-medium capitalize ${
-                    activeTab === tab
+                    shownTab === tab
                       ? "bg-indigo-700 text-white"
                       : "bg-transparent text-on-panel-muted hover:bg-on-panel/10"
                   }`}
@@ -201,12 +202,12 @@ const FeaturedPage = () => {
           {isEmpty ? (
             <div className="rounded-[28px] border border-dashed border-on-panel/20 bg-panel-raised/30 py-16 text-center">
               <p className="text-slate-400">
-                {`No featured ${TAB_LABELS[activeTab].toLowerCase()} yet. Check back soon.`}
+                {`No featured ${TAB_LABELS[shownTab].toLowerCase()} yet. Check back soon.`}
               </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {activeTab === "sets"
+              {shownTab === "sets"
                 ? sortedSets.map((item) => (
                     <SetCard
                       key={item.id}
