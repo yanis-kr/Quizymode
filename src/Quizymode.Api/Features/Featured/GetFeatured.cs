@@ -239,7 +239,9 @@ public static class GetFeatured
     /// <summary>Direct, nested and live-topic content, as the collection's roster reads it for an anonymous viewer (AC 1.16c.3).</summary>
     private static async Task<DateTime?> LastModifiedAsync(ApplicationDbContext db, Guid collectionId, CancellationToken cancellationToken)
     {
-        IQueryable<Guid> memberIds = CollectionScope.AccessibleMemberItemIds(db, collectionId, null);
+        // A collection with no child links or topics has only its own rows, so the roster reads them flat, as the roster readers do.
+        bool hasStructure = await CollectionScope.HasStructureAsync(db, collectionId, cancellationToken);
+        IQueryable<Guid> memberIds = CollectionScope.RosterItemIds(db, collectionId, null, hasStructure);
         return await db.Items
             .AsNoTracking()
             .Where(ItemVisibility.MediaEligible)
