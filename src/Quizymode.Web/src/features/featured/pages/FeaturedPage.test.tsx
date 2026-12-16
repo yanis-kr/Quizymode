@@ -69,8 +69,8 @@ describe("FeaturedPage questions and topics wording (#922)", () => {
     const { unmount } = renderPage();
 
     expect(await screen.findByText("No featured topics yet. Check back soon.")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Collections" }));
-    expect(screen.getByText("No featured collections yet. Check back soon.")).toBeInTheDocument();
+    // #1119: with no featured collection the Collections tab is hidden.
+    expect(screen.queryByRole("button", { name: "Collections" })).not.toBeInTheDocument();
     unmount();
 
     vi.mocked(featuredApi.get).mockResolvedValue({
@@ -94,60 +94,40 @@ describe("FeaturedPage questions and topics wording (#922)", () => {
   });
 });
 
-describe("FeaturedPage starter collection (#1027)", () => {
+describe("FeaturedPage has no starter fallback (#1119)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  const collection = (id: string, displayName: string, lastModifiedAt: string, isStarter: boolean) => ({
-    id,
-    collectionId: id,
-    displayName,
-    description: null,
-    itemCount: 5,
-    lastModifiedAt,
-    sortOrder: isStarter ? 9 : 1,
-    isStarter,
+  it("hides the Collections tab when no collection is featured", async () => {
+    vi.mocked(featuredApi.get).mockResolvedValue({ sets: [], collections: [] } as never);
+    renderPage();
+
+    await screen.findByRole("button", { name: "Topics" });
+    expect(screen.queryByRole("button", { name: "Collections" })).not.toBeInTheDocument();
   });
 
-  it("AC 10.4.8 renders the starter as a collection card last under both sorts and links to the collection", async () => {
+  it("lists only the featured collections, with no starter card", async () => {
     const user = userEvent.setup();
     vi.mocked(featuredApi.get).mockResolvedValue({
       sets: [],
       collections: [
-        collection("8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511", "Aardvark Starter", "2026-12-01T00:00:00Z", true),
-        collection("22222222-2222-4222-8222-222222222222", "Zebra Facts", "2026-01-01T00:00:00Z", false),
-        collection("33333333-3333-4333-8333-333333333333", "Mango Trivia", "2026-02-01T00:00:00Z", false),
+        {
+          id: "22222222-2222-4222-8222-222222222222",
+          collectionId: "22222222-2222-4222-8222-222222222222",
+          displayName: "Zebra Facts",
+          description: null,
+          itemCount: 5,
+          lastModifiedAt: "2026-01-01T00:00:00Z",
+          sortOrder: 0,
+        },
       ],
     } as never);
     renderPage();
 
     await user.click(await screen.findByRole("button", { name: "Collections" }));
-    const names = () =>
-      screen.getAllByRole("button", { name: /Aardvark Starter|Zebra Facts|Mango Trivia/ }).map((b) => b.textContent ?? "");
-    // Default: admin order as sent, manual cards first and the starter last.
-    let order = names();
-    expect(order[0]).toContain("Zebra Facts");
-    expect(order[1]).toContain("Mango Trivia");
-    expect(order[2]).toContain("Aardvark Starter");
-
-    await user.click(screen.getByRole("button", { name: "Last Modified" }));
-    order = names();
-    expect(order[0]).toContain("Mango Trivia");
-    expect(order[1]).toContain("Zebra Facts");
-    expect(order[2]).toContain("Aardvark Starter");
-    expect(screen.getAllByText(/^Updated /)).toHaveLength(3);
-
-    await user.click(screen.getByRole("button", { name: "Name" }));
-    order = names();
-    expect(order[0]).toContain("Mango Trivia");
-    expect(order[1]).toContain("Zebra Facts");
-    expect(order[2]).toContain("Aardvark Starter");
-
-    await user.click(screen.getByRole("button", { name: /Aardvark Starter/ }));
-    expect(mockNavigate).toHaveBeenCalledWith(
-      expect.stringMatching(/^\/collections\/8f9b8c14-8d30-4d94-9b20-4c7bb7f7f511\/.*\?from=featured$/)
-    );
+    expect(screen.getByRole("button", { name: /Zebra Facts/ })).toBeInTheDocument();
+    expect(screen.queryByText(/Starter/)).not.toBeInTheDocument();
   });
 });
 

@@ -16773,9 +16773,6 @@
           },
           "sortOrder": {
             "$ref": "#/components/schemas/System.Int32"
-          },
-          "isStarter": {
-            "$ref": "#/components/schemas/System.Boolean"
           }
         }
       },
