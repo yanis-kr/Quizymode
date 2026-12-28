@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T19:41:43.155342+00:00",
-  "totalItems": 15204,
+  "generatedAt": "2026-12-28T22:31:06.398597+00:00",
+  "totalItems": 15279,
   "files": [
     {
       "path": "data/seed-source/items/business/business.accounting.audit.json",
@@ -1545,6 +1545,14 @@
       "nav2": "pde",
       "itemCount": 10,
       "modifiedAt": "2026-11-26T11:49:43.181969+00:00"
+    },
+    {
+      "path": "data/seed-source/items/exams/exams.github.gh-300.json",
+      "category": "exams",
+      "nav1": "github",
+      "nav2": "gh-300",
+      "itemCount": 75,
+      "modifiedAt": "2026-12-28T22:31:06.398597+00:00"
     },
     {
       "path": "data/seed-source/items/exams/exams.gre.general-gre.json",

@@ -2360,6 +2360,81 @@ ecf04d71-0586-4e4a-9bd7-2cfdec81000a,exams,gcp,pde,Which Google Cloud service is
 ffac2bca-53b3-4a31-8071-5c504104cdad,exams,gcp,pde,Which Google Cloud service provides managed relati,data/seed-source/items/exams/exams.gcp.pde.json
 cb74d8b9-724b-45bd-99f7-52a0e3bde39e,exams,gcp,pde,Which Google Cloud service runs managed Apache Spa,data/seed-source/items/exams/exams.gcp.pde.json
 246be622-b231-4646-b84b-c6f5bf963bdf,exams,gcp,pde,Which Google Cloud service supports both batch and,data/seed-source/items/exams/exams.gcp.pde.json
+b275377e-c28e-5ec3-8aae-ed4cc0887228,exams,github,gh-300,A Copilot CLI investigation needs a precise failur,data/seed-source/items/exams/exams.github.gh-300.json
+b55c240d-f739-5066-a095-d15ba6672c54,exams,github,gh-300,A Copilot change to refund eligibility builds and ,data/seed-source/items/exams/exams.github.gh-300.json
+d09a2ed3-78c0-5c0d-845e-2d18ccadf134,exams,github,gh-300,A Copilot exclusion works on a normal local checko,data/seed-source/items/exams/exams.github.gh-300.json
+d0ca7a8f-190c-50de-b9c7-8ebe83519c0d,exams,github,gh-300,A Copilot session uses much of its context window ,data/seed-source/items/exams/exams.github.gh-300.json
+2c7cc2e2-ef0c-50d1-9684-07a1b3313ced,exams,github,gh-300,A Copilot-assisted retry handler works on every su,data/seed-source/items/exams/exams.github.gh-300.json
+de312e6e-fecc-5ba2-812e-e58b5dac3feb,exams,github,gh-300,A Copilot-generated diagnostic handler logs the co,data/seed-source/items/exams/exams.github.gh-300.json
+c3e9596c-69cf-5f66-ba52-e6a7bcbcb3cc,exams,github,gh-300,A Copilot-generated ranking rule routes support re,data/seed-source/items/exams/exams.github.gh-300.json
+b0ec6490-555a-51bf-bfb6-804948699811,exams,github,gh-300,A JetBrains IDE was already open when an administr,data/seed-source/items/exams/exams.github.gh-300.json
+2928f027-569d-5b68-ae14-255ae017ee2c,exams,github,gh-300,"A Minimal API handler passes direct unit tests, bu",data/seed-source/items/exams/exams.github.gh-300.json
+bb6c6047-c2c0-5659-968a-6f7b3eb96d18,exams,github,gh-300,A cloud agent must implement an approved layout on,data/seed-source/items/exams/exams.github.gh-300.json
+d91efa7f-a1fb-5104-a47a-c011c4c1ec66,exams,github,gh-300,A developer asks Copilot to write a Go function th,data/seed-source/items/exams/exams.github.gh-300.json
+743cc05d-6738-5607-8b46-d1af08362942,exams,github,gh-300,A developer has several past Copilot CLI sessions ,data/seed-source/items/exams/exams.github.gh-300.json
+8e43c8ad-496d-5951-8334-0e764249552d,exams,github,gh-300,A developer received Copilot automatically on join,data/seed-source/items/exams/exams.github.gh-300.json
+394af0fb-1363-5f23-bc93-ccc8a7c75e75,exams,github,gh-300,A developer repeats a Copilot completion request w,data/seed-source/items/exams/exams.github.gh-300.json
+30a75896-5366-5142-93b4-f3e9a2b3554d,exams,github,gh-300,A developer types a function signature without wri,data/seed-source/items/exams/exams.github.gh-300.json
+fd678dcb-3009-5644-8734-8f04b0b6eebf,exams,github,gh-300,A developer with a Copilot Business seat can confi,data/seed-source/items/exams/exams.github.gh-300.json
+a6f779c1-dc73-5f3c-bc24-41e1192d6e4c,exams,github,gh-300,A failing build needs changes in an unknown set of,data/seed-source/items/exams/exams.github.gh-300.json
+fb76b6e3-588e-5bbf-989a-800403065979,exams,github,gh-300,A file excluded from Copilot defines a type used i,data/seed-source/items/exams/exams.github.gh-300.json
+9dfc9a94-afd4-5029-a81d-e0bf7b1b4fa5,exams,github,gh-300,"A generated fixture file must stay in Git, but the",data/seed-source/items/exams/exams.github.gh-300.json
+597dc5a1-4427-52f5-8895-f400f33109d5,exams,github,gh-300,A legal team requires detected public code matches,data/seed-source/items/exams/exams.github.gh-300.json
+9c9f2c30-eeb8-5675-b330-c6af02c407ed,exams,github,gh-300,"A long import function mixes parsing, validation a",data/seed-source/items/exams/exams.github.gh-300.json
+4f7e0e7e-6f6f-527b-b96a-1335a00ed7a6,exams,github,gh-300,A maintainer has a well-scoped GitHub issue and wa,data/seed-source/items/exams/exams.github.gh-300.json
+f7e5f21c-3b5f-5014-aaa1-be256064d301,exams,github,gh-300,A maintainer wants to understand how an unfamiliar,data/seed-source/items/exams/exams.github.gh-300.json
+07c7c429-56e6-5b22-9bd3-db947192cd19,exams,github,gh-300,A migration agent must investigate three unrelated,data/seed-source/items/exams/exams.github.gh-300.json
+9fe7da11-f5c3-500d-a617-2494c967b6e8,exams,github,gh-300,A protected branch requires an approving review. C,data/seed-source/items/exams/exams.github.gh-300.json
+83def0cf-b351-598e-ac96-c42418464486,exams,github,gh-300,A pull request description already contains the op,data/seed-source/items/exams/exams.github.gh-300.json
+84676bbf-7e89-525e-95d7-ebae018fe84c,exams,github,gh-300,A quantity validator accepts integers from 1 throu,data/seed-source/items/exams/exams.github.gh-300.json
+3ff30fde-3e9e-54a7-9835-95855ada7651,exams,github,gh-300,A report scans the same list of unique product IDs,data/seed-source/items/exams/exams.github.gh-300.json
+eb4db426-5e18-562e-b525-70df3f2d3db4,exams,github,gh-300,A repository automatically requests Copilot review,data/seed-source/items/exams/exams.github.gh-300.json
+1b0dd5a1-3e7a-5dbd-9744-a2f046d8cf30,exams,github,gh-300,A security team traces how a Copilot IDE extension,data/seed-source/items/exams/exams.github.gh-300.json
+686b1097-55d4-5b8c-8ac3-e3c21081b7ac,exams,github,gh-300,A service has twelve nearly identical field conver,data/seed-source/items/exams/exams.github.gh-300.json
+12260be9-b13b-5a9e-86c8-ccc25d0f0cbf,exams,github,gh-300,A shell script loops over source files and capture,data/seed-source/items/exams/exams.github.gh-300.json
+b5d187a0-519f-5c95-9a97-8604f5473f73,exams,github,gh-300,A tax calculation rule is easier to demonstrate th,data/seed-source/items/exams/exams.github.gh-300.json
+9c2e6567-1625-5b8a-bd7e-8abbcca775cc,exams,github,gh-300,A team asks Copilot for synthetic orders to test a,data/seed-source/items/exams/exams.github.gh-300.json
+91d02892-1b6f-5952-b76f-3d1cd502fc0f,exams,github,gh-300,A team asks developers who use screen readers to h,data/seed-source/items/exams/exams.github.gh-300.json
+62d1ad71-5803-5426-ad27-b39585f839fa,exams,github,gh-300,A team configures Copilot Chat with its own key fo,data/seed-source/items/exams/exams.github.gh-300.json
+26e3821d-361f-501e-8e1f-e03aa8d47d89,exams,github,gh-300,A team excludes a payroll directory from Copilot a,data/seed-source/items/exams/exams.github.gh-300.json
+a25f1de7-5c5e-5d62-a27c-28fc493c6ac4,exams,github,gh-300,A team exported a Spark app to a GitHub repository,data/seed-source/items/exams/exams.github.gh-300.json
+8917d888-cdc5-5fbf-8d0e-4b3c8db06089,exams,github,gh-300,A team gives Copilot three completed release notes,data/seed-source/items/exams/exams.github.gh-300.json
+f8c27b83-56d6-598c-b62b-8190eafc00dd,exams,github,gh-300,A team has measured high acceptance of Copilot sug,data/seed-source/items/exams/exams.github.gh-300.json
+a2b93f5e-3e86-5219-92b0-325d6687bd74,exams,github,gh-300,A team is porting a billing service to a new langu,data/seed-source/items/exams/exams.github.gh-300.json
+a296e2c7-1652-5cc3-a10e-fc24dc58114c,exams,github,gh-300,A team requires a named maintainer to approve Copi,data/seed-source/items/exams/exams.github.gh-300.json
+de77ccbf-3b84-51c4-a85c-a1dac6284720,exams,github,gh-300,A team uses Copilot Chat with its own model provid,data/seed-source/items/exams/exams.github.gh-300.json
+f1ecc3e9-114a-596a-b895-5e7ed4a2b624,exams,github,gh-300,A team wants a shared place to ask Copilot questio,data/seed-source/items/exams/exams.github.gh-300.json
+50f9166d-d571-50fc-b165-22359e3fd353,exams,github,gh-300,A team wants an optional release-note drafting tas,data/seed-source/items/exams/exams.github.gh-300.json
+88b6c035-be05-59b3-ab75-71ca64cd5ad5,exams,github,gh-300,A test intermittently fails in GitHub Actions on t,data/seed-source/items/exams/exams.github.gh-300.json
+968aa8d5-3b3f-5982-b688-b97fb708e145,exams,github,gh-300,A user governed by GitHub's Terms of Service plans,data/seed-source/items/exams/exams.github.gh-300.json
+df051f96-4654-5982-9ee0-a7a42dc8d666,exams,github,gh-300,After a lengthy discussion of an obsolete REST API,data/seed-source/items/exams/exams.github.gh-300.json
+af327189-60f9-5f10-9d65-b5cd2e7833d4,exams,github,gh-300,"After compaction in a long Copilot CLI session, th",data/seed-source/items/exams/exams.github.gh-300.json
+c639f28e-dba7-5ba2-a64b-7c408ebd02f8,exams,github,gh-300,An AI triage feature built with Copilot is 98% acc,data/seed-source/items/exams/exams.github.gh-300.json
+f5a0cf82-56ce-5514-9528-cc319debaf48,exams,github,gh-300,An IDE agent needs to query live deployment status,data/seed-source/items/exams/exams.github.gh-300.json
+091774a4-584f-52b4-a501-a146484c9f20,exams,github,gh-300,An IDE log shows a Copilot public code match with ,data/seed-source/items/exams/exams.github.gh-300.json
+5c8dd6b6-8941-5a91-a1b6-279cd33a9744,exams,github,gh-300,An IDE offers both Edit and Agent modes. A maintai,data/seed-source/items/exams/exams.github.gh-300.json
+93a9a5a1-2ffd-5726-a439-48be13fe8aad,exams,github,gh-300,An architecture diagram needs to show where Copilo,data/seed-source/items/exams/exams.github.gh-300.json
+842c2e38-f352-5e13-a759-48f20b2bca19,exams,github,gh-300,An auditor argues that because GitHub does not tra,data/seed-source/items/exams/exams.github.gh-300.json
+84635a39-d368-5e11-ad3c-7c04e4e8d0fc,exams,github,gh-300,An enterprise administrator wants to grant Copilot,data/seed-source/items/exams/exams.github.gh-300.json
+1b0cae35-89e2-5f95-a9b3-e146ecb634b5,exams,github,gh-300,An enterprise sets a Copilot feature policy to Let,data/seed-source/items/exams/exams.github.gh-300.json
+2e4af527-4255-53be-a7c9-aa410221e62b,exams,github,gh-300,An organization changes the provider behind a brin,data/seed-source/items/exams/exams.github.gh-300.json
+a75a5110-33bd-5c39-bbcb-45a107238d4d,exams,github,gh-300,"Before rolling out Copilot Chat, a lead publishes ",data/seed-source/items/exams/exams.github.gh-300.json
+cb097054-41e7-5032-8bca-94ef877c5d98,exams,github,gh-300,Callers of an undocumented function keep confusing,data/seed-source/items/exams/exams.github.gh-300.json
+fdb765f0-5213-5902-b0f8-240f4fa951d8,exams,github,gh-300,Copilot Chat describes an overload that has never ,data/seed-source/items/exams/exams.github.gh-300.json
+6bd6acd1-ea46-5807-88f9-6e9593909e1b,exams,github,gh-300,Copilot Chat proposes a correct invoice formatter ,data/seed-source/items/exams/exams.github.gh-300.json
+6a16646f-af76-5cf9-bd57-5659020cc63b,exams,github,gh-300,Copilot drafts release notes claiming that a depre,data/seed-source/items/exams/exams.github.gh-300.json
+03e6e24e-65a8-510e-ab71-421521452d89,exams,github,gh-300,Copilot generates a test for a function required t,data/seed-source/items/exams/exams.github.gh-300.json
+b67a06ec-ed21-5882-8cfb-3959cb874cb0,exams,github,gh-300,Copilot keeps skipping validation when asked to bu,data/seed-source/items/exams/exams.github.gh-300.json
+0c408d57-1cf0-5d5f-b120-5d0fd12b6e22,exams,github,gh-300,Copilot keeps using a different date library from ,data/seed-source/items/exams/exams.github.gh-300.json
+80f394e8-3123-5933-a4f0-ad22294f7c67,exams,github,gh-300,Every supported Copilot Chat request in a reposito,data/seed-source/items/exams/exams.github.gh-300.json
+ea9e0e38-959a-527c-9383-eca8bb5594c4,exams,github,gh-300,"In Copilot CLI, a developer wants to explicitly at",data/seed-source/items/exams/exams.github.gh-300.json
+b747f743-b747-51cf-9f32-cff38e41f259,exams,github,gh-300,One account receives Copilot Business from one org,data/seed-source/items/exams/exams.github.gh-300.json
+0d55c29e-6592-5147-a626-c0715bee9232,exams,github,gh-300,Only the first identifier in a Copilot inline sugg,data/seed-source/items/exams/exams.github.gh-300.json
+51bf3081-2dad-5c8d-ab89-d6a0dc7cd1d0,exams,github,gh-300,Two functions named parse exist in separate module,data/seed-source/items/exams/exams.github.gh-300.json
+bd428696-4de1-57c6-b9eb-88f750071a1e,exams,github,gh-300,"Two languages have similar editor support, identic",data/seed-source/items/exams/exams.github.gh-300.json
+59e1b9d6-e9a6-537e-ae72-d97e77d37d5a,exams,github,gh-300,What is the language model's role in generating a ,data/seed-source/items/exams/exams.github.gh-300.json
+b6bbaeac-4d1e-52f9-84ca-0a3b2ce74f6c,exams,github,gh-300,Which event is an example of post-processing in th,data/seed-source/items/exams/exams.github.gh-300.json
+1fc85a61-b0cc-5885-9bf4-f3de137b73b8,exams,github,gh-300,Which npm command installs the stable GitHub Copil,data/seed-source/items/exams/exams.github.gh-300.json
 63eba60c-6056-4116-b252-02ebb8e81a3b,exams,gre,general-gre,How long is each GRE Verbal or Quantitative sectio,data/seed-source/items/exams/exams.gre.general-gre.json
 904b7cef-d95f-4718-bee0-6f96efbd58f4,exams,gre,general-gre,How many tasks are in the current GRE Analytical W,data/seed-source/items/exams/exams.gre.general-gre.json
 64424b89-ddb1-498d-b275-2b90390fc620,exams,gre,general-gre,How much time is given for the current GRE Analyti,data/seed-source/items/exams/exams.gre.general-gre.json
