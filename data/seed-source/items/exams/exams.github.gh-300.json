@@ -14,7 +14,8 @@
     "explanation": "Accept Word inserts the next word of the current suggestion. Showing the next suggestion cycles through alternatives instead of inserting text.",
     "keywords": [
       "copilot-features",
-      "inline-suggestions"
+      "inline-suggestions",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions"
   },
@@ -33,7 +34,8 @@
     "explanation": "Ask mode explains selected code without applying changes. An inline completion predicts what to write next, while an edit session is geared toward modifying code.",
     "keywords": [
       "copilot-features",
-      "copilot-chat"
+      "copilot-chat",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide"
   },
@@ -52,7 +54,8 @@
     "explanation": "Edit mode gives the developer control of the working set and the opportunity to review proposed changes after each turn. Agent mode can determine for itself which files need changes.",
     "keywords": [
       "copilot-features",
-      "copilot-edits"
+      "copilot-edits",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide"
   },
@@ -71,7 +74,8 @@
     "explanation": "Agent mode can select files, invoke available tools and iterate on the results within granted permissions. Edit mode relies on the developer to choose the files and guide each iteration.",
     "keywords": [
       "copilot-features",
-      "agent-mode"
+      "agent-mode",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide"
   },
@@ -90,7 +94,8 @@
     "explanation": "The global install flag makes the CLI available outside a single project. The prerelease tag selects a preview build, while a development dependency belongs to a particular project.",
     "keywords": [
       "copilot-features",
-      "copilot-cli"
+      "copilot-cli",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/get-started/cli-quickstart"
   },
@@ -109,7 +114,8 @@
     "explanation": "The resume option without an ID opens the session picker. The continue option chooses a recent session automatically, which may return to the wrong task.",
     "keywords": [
       "copilot-features",
-      "cli-sessions"
+      "cli-sessions",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
   },
@@ -128,7 +134,8 @@
     "explanation": "The -p flag runs a prompt programmatically so a script can capture its output. The -i flag starts an interactive conversation, and --resume targets a prior session.",
     "keywords": [
       "copilot-features",
-      "cli-automation"
+      "cli-automation",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/quickstart"
   },
@@ -147,7 +154,8 @@
     "explanation": "An MCP server can expose tools that Copilot invokes to retrieve current data. Instructions and saved prompts can describe how to use a service but do not implement the connection.",
     "keywords": [
       "copilot-features",
-      "mcp"
+      "mcp",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/customizations/mcp"
   },
@@ -166,7 +174,8 @@
     "explanation": "Each subagent works in a separate context and returns a result to the parent. Parallel searches in the main session still consume its context, and unrelated chats do not automatically relay conclusions.",
     "keywords": [
       "copilot-features",
-      "subagents"
+      "subagents",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://code.visualstudio.com/docs/agents/run/subagents"
   },
@@ -185,7 +194,8 @@
     "explanation": "The cloud agent can work asynchronously in a temporary hosted environment and open a pull request from an assigned issue. A local agent session depends on the workstation remaining available.",
     "keywords": [
       "copilot-features",
-      "cloud-agent"
+      "cloud-agent",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/agents"
   },
@@ -204,7 +214,8 @@
     "explanation": "A Space groups relevant sources around a topic so chat can draw on the collection. Code review focuses on proposed changes rather than maintaining a shared set of project references.",
     "keywords": [
       "copilot-features",
-      "copilot-spaces"
+      "copilot-spaces",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview"
   },
@@ -242,7 +253,8 @@
     "explanation": "Copilot can generate a summary in a comment without disturbing the description. It does not use existing description text as context, so rearranging that text cannot ensure the rationale survives.",
     "keywords": [
       "copilot-features",
-      "pr-summaries"
+      "pr-summaries",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/copilot-for-github-tasks/create-a-pr-summary"
   },
@@ -261,7 +273,8 @@
     "explanation": "An assessment in review text does not change the submitted review type. A Comment review cannot satisfy an approval requirement, even after discussions are resolved or checks pass.",
     "keywords": [
       "copilot-features",
-      "code-review"
+      "code-review",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review"
   },
@@ -280,7 +293,8 @@
     "explanation": "Review new pushes explicitly triggers another Copilot review after commits arrive. Dismissing approvals invalidates prior approvals but does not itself request a new Copilot review.",
     "keywords": [
       "copilot-features",
-      "review-rulesets"
+      "review-rulesets",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review"
   },
@@ -299,7 +313,8 @@
     "explanation": "An automatic seat addition can be attributed to the original grantor of team access. The membership event records the actor responsible for the team change, whereas an inventory describes current assignments.",
     "keywords": [
       "copilot-features",
-      "audit-logs"
+      "audit-logs",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/reference/copilot-billing/seat-assignment"
   },
@@ -318,7 +333,8 @@
     "explanation": "Posting selected usernames to the selected_users endpoint grants individual access. Listing seats reads existing assignments, and the organization endpoint would grant access through an organization instead of directly through the enterprise.",
     "keywords": [
       "copilot-features",
-      "copilot-rest-api"
+      "copilot-rest-api",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/enterprise-cloud%40latest/rest/copilot/copilot-user-management"
   },
@@ -337,7 +353,8 @@
     "explanation": "Delegation to organizations covers users who receive access through those organizations. A separate enterprise setting supplies the default for directly assigned users when a policy is delegated.",
     "keywords": [
       "copilot-features",
-      "copilot-policies"
+      "copilot-policies",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/enterprise/policies"
   },
@@ -356,7 +373,8 @@
     "explanation": "Overlapping assignments within the same enterprise are billed once per unique user. When the plans differ, the Enterprise seat takes precedence regardless of which organization assigned access first.",
     "keywords": [
       "copilot-features",
-      "copilot-plans"
+      "copilot-plans",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/reference/copilot-billing/seat-assignment"
   },
@@ -375,7 +393,8 @@
     "explanation": "A prompt file is an on-demand task template that can accept input variables. Custom instructions apply automatically within their scope, and a pull request template prepopulates a different workflow.",
     "keywords": [
       "copilot-features",
-      "prompt-files"
+      "prompt-files",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files"
   },
@@ -394,7 +413,8 @@
     "explanation": "Repository-wide Copilot instructions provide recurring project context automatically. A prompt file needs to be invoked, and a workflow file defines automation rather than standing guidance for Copilot.",
     "keywords": [
       "copilot-features",
-      "custom-instructions"
+      "custom-instructions",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview"
   },
@@ -413,7 +433,8 @@
     "explanation": "An existing implementation demonstrates the local pattern, while the field details identify what must change. Package versions alone cannot tell Copilot how this service handles missing values.",
     "keywords": [
       "developer-productivity",
-      "code-generation"
+      "code-generation",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/get-started/best-practices"
   },
@@ -432,7 +453,8 @@
     "explanation": "A function-level doc comment can explain the value where callers look up the API. Comments about internal assignments address implementation details and may leave the public contract unclear.",
     "keywords": [
       "developer-productivity",
-      "documentation"
+      "documentation",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -451,7 +473,8 @@
     "explanation": "Extracting helpers separates responsibilities while retaining the original control flow. Saving earlier or changing which error is reported can alter observable behavior even when successful imports look identical.",
     "keywords": [
       "developer-productivity",
-      "refactoring"
+      "refactoring",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -470,7 +493,8 @@
     "explanation": "Repeated customer IDs force the report to combine orders, while a second customer checks separation between groups. Unique IDs on every order would let a per-order implementation appear correct.",
     "keywords": [
       "developer-productivity",
-      "sample-data"
+      "sample-data",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/generate-unit-tests"
   },
@@ -489,7 +513,8 @@
     "explanation": "Zero and 51 are the first rejected values outside the valid range, while 1 and 50 must pass. Testing only valid values cannot detect a validator that admits one extra value on either side.",
     "keywords": [
       "developer-productivity",
-      "unit-tests"
+      "unit-tests",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests"
   },
@@ -508,7 +533,8 @@
     "explanation": "A specific exception assertion verifies the error contract for an unknown code. An unrelated file error may also prevent a transaction or produce a message, so those checks can pass for the wrong reason.",
     "keywords": [
       "developer-productivity",
-      "test-assertions"
+      "test-assertions",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests"
   },
@@ -527,7 +553,8 @@
     "explanation": "A request through the test host exercises routing and binding before the handler while allowing isolated dependencies. Direct calls bypass binding, and a mocked response merely repeats the symptom.",
     "keywords": [
       "developer-productivity",
-      "integration-tests"
+      "integration-tests",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/test-min-api"
   },
@@ -546,7 +573,8 @@
     "explanation": "Comparing both outcomes on the same revision can reveal differences in timing, environment or setup. Studying failures alone can highlight a shared symptom without revealing what changes on successful runs.",
     "keywords": [
       "developer-productivity",
-      "debugging"
+      "debugging",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/debug-errors/diagnose-ci-test-failures"
   },
@@ -565,7 +593,8 @@
     "explanation": "Small increments make discrepancies easier to locate, and shared cases compare the new behavior with the original. Deriving expectations from the translated code can preserve a translation defect as the new expected result.",
     "keywords": [
       "developer-productivity",
-      "modernization"
+      "modernization",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/tutorials/automate-workflows/modernize-legacy-code"
   },
@@ -584,7 +613,8 @@
     "explanation": "A map indexes products once so each line can retrieve its product by key. Moving the original scan to a helper may improve readability but leaves the repeated search cost intact.",
     "keywords": [
       "developer-productivity",
-      "performance"
+      "performance",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization"
   },
@@ -603,7 +633,8 @@
     "explanation": "An invented signature presented as fact is a hallucination. Missing context can contribute to one, but the response alone does not establish that context was truncated.",
     "keywords": [
       "responsible-ai",
-      "hallucination"
+      "hallucination",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -622,7 +653,8 @@
     "explanation": "Accountability puts a person or organization in charge of decisions and their consequences. Transparency helps others understand the process but does not assign responsibility.",
     "keywords": [
       "responsible-ai",
-      "accountability"
+      "accountability",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
   },
@@ -641,7 +673,8 @@
     "explanation": "Inclusiveness involves people with diverse abilities in shaping a usable system. Reliability testing alone could leave barriers to participation undiscovered.",
     "keywords": [
       "responsible-ai",
-      "inclusiveness"
+      "inclusiveness",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://devblogs.microsoft.com/premier-developer/microsoft-inclusive-design/"
   },
@@ -660,7 +693,8 @@
     "explanation": "Transparency gives users information to understand the system and its limits. Assigning decision owners would instead be an accountability measure.",
     "keywords": [
       "responsible-ai",
-      "transparency"
+      "transparency",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -679,7 +713,8 @@
     "explanation": "Matched cases isolate the effect of the irrelevant attribute. Overall accuracy can conceal unequal treatment, and ticket counts reflect demand as well as routing.",
     "keywords": [
       "responsible-ai",
-      "fairness"
+      "fairness",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
   },
@@ -698,7 +733,8 @@
     "explanation": "Generated code may disclose sensitive information. Limiting what the handler records prevents credential capture, while access and retention controls still leave secrets in the logs.",
     "keywords": [
       "responsible-ai",
-      "security-review"
+      "security-review",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -717,7 +753,8 @@
     "explanation": "People using Copilot remain responsible for validating its output. A successful build or agreement with a generated example does not establish that the business rule is correct.",
     "keywords": [
       "responsible-ai",
-      "human-review"
+      "human-review",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -736,7 +773,8 @@
     "explanation": "Suggestion quality can vary with language coverage in training data. More observations in TypeScript improve the original estimate without establishing quality in the other language.",
     "keywords": [
       "responsible-ai",
-      "evaluation"
+      "evaluation",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -755,7 +793,8 @@
     "explanation": "Generated prose can assert a change that never shipped. A milestone records intent, whereas the released implementation establishes what users can call.",
     "keywords": [
       "responsible-ai",
-      "output-validation"
+      "output-validation",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -774,7 +813,8 @@
     "explanation": "Reliability evaluation should cover the unusual condition that can cause harm. A failure before sending leaves no committed order, so it misses the uncertain outcome the retry must handle.",
     "keywords": [
       "responsible-ai",
-      "reliability"
+      "reliability",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
   },
@@ -793,7 +833,8 @@
     "explanation": "The affected population consists of actual urgent reports, including those the system missed. Sampling predicted urgent reports omits the misses, while pooled accuracy can hide a disparity.",
     "keywords": [
       "responsible-ai",
-      "harm-assessment"
+      "harm-assessment",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
   },
@@ -812,7 +853,8 @@
     "explanation": "Safety behavior depends on the selected model and provider. Interface compatibility and unchanged instructions leave the replacement model’s actual responses untested.",
     "keywords": [
       "responsible-ai",
-      "model-evaluation"
+      "model-evaluation",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -831,7 +873,8 @@
     "explanation": "Human review before a consequential decision lets a reviewer correct omissions against the original evidence. Agreement between generated summaries can preserve the same error, and a later audit comes too late for this cohort.",
     "keywords": [
       "responsible-ai",
-      "oversight"
+      "oversight",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -850,7 +893,8 @@
     "explanation": "Inline completion builds a prompt from editor context. It can draw on neighboring code and open tabs without a separate chat request.",
     "keywords": [
       "data-architecture",
-      "prompt-building"
+      "prompt-building",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
   },
@@ -869,7 +913,8 @@
     "explanation": "The model generates a candidate based on the prompt. Display formatting and policy checks are separate parts of the system.",
     "keywords": [
       "data-architecture",
-      "language-model"
+      "language-model",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
   },
@@ -888,7 +933,8 @@
     "explanation": "The volume and variety of examples available during training affect how well a model learns language patterns. The popularity of one repository or the developer’s recent activity does not establish training coverage.",
     "keywords": [
       "data-architecture",
-      "training-data"
+      "training-data",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
   },
@@ -907,7 +953,8 @@
     "explanation": "The proxy screens incoming requests for manipulation attempts. A public code check examines generated content, after this input stage.",
     "keywords": [
       "data-architecture",
-      "proxy-filter"
+      "proxy-filter",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow"
   },
@@ -926,7 +973,8 @@
     "explanation": "Post-processing operates on a generated candidate before delivery. Gathering context and screening the incoming request occur before that candidate exists.",
     "keywords": [
       "data-architecture",
-      "post-processing"
+      "post-processing",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow"
   },
@@ -945,7 +993,8 @@
     "explanation": "Generative models can produce varied code from the same input. Variation alone provides no evidence of retraining, a deployment change or source retrieval.",
     "keywords": [
       "data-architecture",
-      "model-variation"
+      "model-variation",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
   },
@@ -964,7 +1013,8 @@
     "explanation": "The portion of command output returned to the model consumes context tokens. Its text can consume many tokens even when the command and the user's messages are short.",
     "keywords": [
       "data-architecture",
-      "context-window"
+      "context-window",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
   },
@@ -983,7 +1033,8 @@
     "explanation": "The repository URL lets GitHub return the applicable policy. The client need not submit the excluded file bodies for this lookup.",
     "keywords": [
       "data-architecture",
-      "policy-lookup"
+      "policy-lookup",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
   },
@@ -1002,7 +1053,8 @@
     "explanation": "Compaction preserves key decisions in a summary to free context space. The summary can omit a diagnostic, so rerun the command or supply the warning again.",
     "keywords": [
       "data-architecture",
-      "compaction"
+      "compaction",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
   },
@@ -1021,7 +1073,8 @@
     "explanation": "With Bring Your Own Key, the selected provider processes prompts and responses. Its retention and privacy terms can apply even though Copilot supplies the chat interface.",
     "keywords": [
       "data-architecture",
-      "provider-data"
+      "provider-data",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/responsible-use/chat"
   },
@@ -1040,7 +1093,8 @@
     "explanation": "Training use and storage duration are separate questions. Chat retention can vary between the IDE, CLI and GitHub.com, even when the plan's training rule is known.",
     "keywords": [
       "data-architecture",
-      "training-vs-retention"
+      "training-vs-retention",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data"
   },
@@ -1059,7 +1113,8 @@
     "explanation": "A path exclusion disables inline suggestions in the affected file. A language setting also affects other files, and public code filtering checks the suggested text instead of the file path.",
     "keywords": [
       "privacy-security",
-      "content-exclusion"
+      "content-exclusion",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
   },
@@ -1078,7 +1133,8 @@
     "explanation": "Block filters detected matches before they reach the developer. Allowing references lets developers inspect matching code after it is suggested.",
     "keywords": [
       "privacy-security",
-      "public-code-filter"
+      "public-code-filter",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow"
   },
@@ -1097,7 +1153,8 @@
     "explanation": "NOASSERTION indicates that no license was found for the reported match. It supplies no permission to reuse the code, so investigate the linked source.",
     "keywords": [
       "privacy-security",
-      "code-references"
+      "code-references",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code"
   },
@@ -1116,7 +1173,8 @@
     "explanation": "GitHub does not claim ownership of the output under these terms. A third party may still have rights in matching material, and the user must assess applicable licenses.",
     "keywords": [
       "privacy-security",
-      "output-ownership"
+      "output-ownership",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
   },
@@ -1135,7 +1193,8 @@
     "explanation": "An organization seat does not change who owns the repository. Repository-level exclusions are available for eligible organization-owned repositories.",
     "keywords": [
       "privacy-security",
-      "exclusion-scope"
+      "exclusion-scope",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
   },
@@ -1154,7 +1213,8 @@
     "explanation": "An open IDE can retain previously loaded exclusion settings. Restarting JetBrains reloads them, whereas a Git fetch updates repository content.",
     "keywords": [
       "privacy-security",
-      "policy-refresh"
+      "policy-refresh",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
   },
@@ -1173,7 +1233,8 @@
     "explanation": "An IDE can pass along type or hover information while the source file remains excluded. A reference to a member does not establish that Copilot read the file directly.",
     "keywords": [
       "privacy-security",
-      "indirect-context"
+      "indirect-context",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
   },
@@ -1192,7 +1253,8 @@
     "explanation": "Third-party tools may not respect Copilot exclusions. Limiting the server's underlying read privileges enforces the restriction even when an agent requests the data indirectly.",
     "keywords": [
       "privacy-security",
-      "access-controls"
+      "access-controls",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
   },
@@ -1211,7 +1273,8 @@
     "explanation": "GitHub identifies both symlinks and remote filesystems as unsupported for these exclusions. Rewriting the pattern or changing its policy scope cannot remove those limitations.",
     "keywords": [
       "privacy-security",
-      "exclusion-limits"
+      "exclusion-limits",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
   },
@@ -1230,7 +1293,8 @@
     "explanation": "Zero-shot prompts can include detailed requirements. A worked example would demonstrate the desired behavior on a specific input, and chaining would require linked requests.",
     "keywords": [
       "prompt-engineering",
-      "zero-shot"
+      "zero-shot",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices"
   },
@@ -1249,7 +1313,8 @@
     "explanation": "The prompt contains several demonstrations of the mapping from commits to notes. Fine-tuning would change a model through training, while these examples guide the current request.",
     "keywords": [
       "prompt-engineering",
-      "few-shot"
+      "few-shot",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices"
   },
@@ -1268,7 +1333,8 @@
     "explanation": "Selecting the code and naming the module resolves which implementation to explain. Length, audience and examples affect the response style without resolving the name conflict.",
     "keywords": [
       "prompt-engineering",
-      "prompt-clarity"
+      "prompt-clarity",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1287,7 +1353,8 @@
     "explanation": "Smaller dependent requests create a chance to check each result before it becomes input to the next stage. Reordering one large request provides no intermediate checkpoint.",
     "keywords": [
       "prompt-engineering",
-      "prompt-decomposition"
+      "prompt-decomposition",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1306,7 +1373,8 @@
     "explanation": "Chat uses earlier turns as context. A fresh conversation drops the unrelated discussion, whereas changing open files alone leaves that history in place.",
     "keywords": [
       "prompt-engineering",
-      "chat-history"
+      "chat-history",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1325,7 +1393,8 @@
     "explanation": "A focused follow-up reuses the working solution and adds the missing rule. Repeating the original request leaves the stage at which rounding occurs unclear.",
     "keywords": [
       "prompt-engineering",
-      "prompt-iteration"
+      "prompt-iteration",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1344,7 +1413,8 @@
     "explanation": "An import identifies the intended dependency and the comment describes the task. Several libraries can produce the same output format, so that detail alone is insufficient.",
     "keywords": [
       "prompt-engineering",
-      "library-selection"
+      "library-selection",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1363,7 +1433,8 @@
     "explanation": "Copilot CLI supports @ followed by a path to attach a repository file. A hash followed by a number references an issue or pull request, and a plain path does not use the attachment syntax.",
     "keywords": [
       "prompt-engineering",
-      "cli-context"
+      "cli-context",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1382,7 +1453,8 @@
     "explanation": "Approved assertions give concrete examples of the required input and output behavior. Coverage numbers show what ran, while deriving expectations from generated code risks preserving its mistakes.",
     "keywords": [
       "prompt-engineering",
-      "test-examples"
+      "test-examples",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1401,7 +1473,8 @@
     "explanation": "The branch establishes the code baseline, while the decisions, visual reference and checks define the intended change. An inaccessible link cannot carry those decisions into a new task.",
     "keywords": [
       "prompt-engineering",
-      "agent-context"
+      "agent-context",
+      "copilot-fundamentals-part-2"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
   },
@@ -1420,7 +1493,8 @@
     "explanation": "A focused excerpt and hypothesis keep the needed details available while limiting input size. Compaction can omit exact output, and a shorter response does not shrink the pasted log.",
     "keywords": [
       "prompt-engineering",
-      "context-budget"
+      "context-budget",
+      "copilot-fundamentals-part-1"
     ],
     "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
   }

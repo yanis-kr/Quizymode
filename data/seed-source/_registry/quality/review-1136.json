@@ -1283,5 +1283,10 @@
       "reviewerDifficulty": "easy",
       "multipleDefensibleAnswers": false
     }
-  ]
+  ],
+  "learningPaths": {
+    "basis": "Primary practice topic, not question provenance. Agent workflows, MCP and pull request review map to Part 2. General editor, CLI, management, responsible use, prompting and developer practices map to Part 1. Spark retirement is exam-only.",
+    "copilot-fundamentals-part-1": "https://learn.microsoft.com/en-us/training/paths/copilot/",
+    "copilot-fundamentals-part-2": "https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/"
+  }
 }

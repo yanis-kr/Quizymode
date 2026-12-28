@@ -58,3 +58,17 @@ class CopilotExamTests(unittest.TestCase):
                 self.assertEqual(url.scheme, "https")
                 self.assertIn(url.hostname, {"docs.github.com", "github.blog", "learn.microsoft.com",
                                              "code.visualstudio.com", "devblogs.microsoft.com"})
+
+    def test_fundamentals_filters(self):
+        paths = read("_registry/quality/review-1136.json")["learningPaths"]
+        first, second = "copilot-fundamentals-part-1", "copilot-fundamentals-part-2"
+        self.assertEqual(paths[first], "https://learn.microsoft.com/en-us/training/paths/copilot/")
+        self.assertEqual(paths[second], "https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/")
+        part_two = {"agent-mode", "cloud-agent", "subagents", "mcp", "access-controls",
+                    "agent-context", "pr-summaries", "code-review", "review-rulesets"}
+        for item in self.bank:
+            tags = set(item["keywords"])
+            expected = set() if "github-spark" in tags else {second if tags & part_two else first}
+            self.assertEqual(tags & {first, second}, expected, item["itemId"])
+        self.assertEqual(sum(first in i["keywords"] for i in self.bank), 65)
+        self.assertEqual(sum(second in i["keywords"] for i in self.bank), 9)
