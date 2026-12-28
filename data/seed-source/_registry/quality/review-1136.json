@@ -1,0 +1,1292 @@
+{
+  "issue": 1136,
+  "exam": "exams/github/gh-300",
+  "guide": {
+    "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300",
+    "version": "2026-08-07",
+    "checkedOn": "2026-12-28"
+  },
+  "reviewMethod": "Independent documentation review. Difficulty is editorial. Review order is for blind checking only. The application controls presentation.",
+  "items": [
+    {
+      "itemId": "0d55c29e-6592-5147-a626-c0715bee9232",
+      "domain": "copilot-features",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Accept Line",
+        "Show Next Suggestion",
+        "Accept Word",
+        "Trigger Inline Suggestion"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "f7e5f21c-3b5f-5014-aaa1-be256064d301",
+      "domain": "copilot-features",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Trigger a completion after the loop",
+        "Select the loop and use Ask mode",
+        "Start an agent task to refactor the loop",
+        "Open an edit session for the enclosing file"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "5c8dd6b6-8941-5a91-a1b6-279cd33a9744",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Use Agent mode and let it discover the relevant files",
+        "Assign a repository issue to the Copilot cloud agent",
+        "Attach the files in Ask mode and request an explanation",
+        "Use Copilot Edits in Edit mode with the selected files"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "a6f779c1-dc73-5f3c-bc24-41e1192d6e4c",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "IDE Agent mode",
+        "Copilot Edits in manual Edit mode",
+        "Copilot pull request review",
+        "IDE Ask mode with build output attached"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "1fc85a61-b0cc-5885-9bf4-f3de137b73b8",
+      "domain": "copilot-features",
+      "difficulty": "easy",
+      "questionType": "definition",
+      "sourceUrl": "https://docs.github.com/en/copilot/get-started/cli-quickstart",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "npm install --save-dev @github/copilot",
+        "npm install -g @github/copilot",
+        "npm install -g @github/copilot@prerelease",
+        "npm install --save-exact @github/copilot"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "743cc05d-6738-5607-8b46-d1af08362942",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Run copilot --resume without a session ID",
+        "Run copilot -p with the old session title",
+        "Run copilot --continue from the branch",
+        "Run copilot in the same working directory"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "12260be9-b13b-5a9e-86c8-ccc25d0f0cbf",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/quickstart",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "copilot -i \"Describe ./parser.js\"",
+        "copilot --agent \"Describe ./parser.js\"",
+        "copilot --resume \"Describe ./parser.js\"",
+        "copilot -p \"Describe ./parser.js\""
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "f5a0cf82-56ce-5514-9528-cc319debaf48",
+      "domain": "copilot-features",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/customizations/mcp",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "A repository prompt file",
+        "A Copilot Space with deployment notes",
+        "A Model Context Protocol server",
+        "A repository instructions file"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "07c7c429-56e6-5b22-9bd3-db947192cd19",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://code.visualstudio.com/docs/agents/run/subagents",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Run three searches in the main session and keep their full outputs",
+        "Attach each library's source tree to the main request before planning",
+        "Start three unrelated chats and rely on shared conversation history",
+        "Delegate each investigation to a subagent and collect its findings"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "4f7e0e7e-6f6f-527b-b96a-1335a00ed7a6",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/agents",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Request a Copilot review on the default branch",
+        "Assign the issue to Copilot cloud agent",
+        "Open the issue in a local IDE Agent session",
+        "Start an interactive Copilot CLI session locally"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "f1ecc3e9-114a-596a-b895-5e7ed4a2b624",
+      "domain": "copilot-features",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Copilot inline suggestions",
+        "Copilot Spaces",
+        "GitHub Spark",
+        "Copilot code review"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "a25f1de7-5c5e-5d62-a27c-28fc493c6ac4",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://github.blog/changelog/2026-08-04-upcoming-deprecation-of-github-spark-on-github-com/",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Restore the workbench from the repository’s deployment history",
+        "Open the exported project in VS Code and use Copilot there",
+        "Enable the workbench through the organization’s Copilot policy",
+        "Import the repository as a Space and edit its files in the Space"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "83def0cf-b351-598e-ac96-c42418464486",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/copilot-for-github-tasks/create-a-pr-summary",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Quote the rationale in the description so Copilot includes it automatically",
+        "Move the rationale into a description checklist before generating the summary",
+        "Put the rationale first so the summary generator treats it as instructions",
+        "Generate the summary in a comment and combine it with the rationale manually"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "9fe7da11-f5c3-500d-a617-2494c967b6e8",
+      "domain": "copilot-features",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The assessment becomes an approval after required checks succeed",
+        "The author must accept a Copilot suggestion to activate the approval",
+        "A comment review becomes an approval only after every thread is resolved",
+        "The readiness assessment is separate from a formal approving review"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "eb4db426-5e18-562e-b525-70df3f2d3db4",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Enable review of draft pull requests in the ruleset",
+        "Enable Review new pushes in the automatic review ruleset",
+        "Dismiss stale approvals when new commits are pushed",
+        "Require resolution of all review conversations before merging"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "8e43c8ad-496d-5951-8334-0e764249552d",
+      "domain": "copilot-features",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/copilot-billing/seat-assignment",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The corresponding team.add_member event",
+        "The developer's first Copilot activity record",
+        "The original Copilot team access grant",
+        "The latest Copilot seat assignment inventory"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "84635a39-d368-5e11-ad3c-7c04e4e8d0fc",
+      "domain": "copilot-features",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/enterprise-cloud%40latest/rest/copilot/copilot-user-management",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "DELETE /enterprises/{enterprise}/copilot/billing/selected_users",
+        "POST /orgs/{org}/copilot/billing/selected_users",
+        "POST /enterprises/{enterprise}/copilot/billing/selected_users",
+        "GET /enterprises/{enterprise}/copilot/billing/seats"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "1b0cae35-89e2-5f95-a9b3-e146ecb634b5",
+      "domain": "copilot-features",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/enterprise/policies",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The most restrictive setting across enterprise organizations",
+        "The policy of the organization hosting the active repository",
+        "The policy of the first organization the contractor joined",
+        "The policy default for enterprise-assigned users"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "hard",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "b747f743-b747-51cf-9f32-cff38e41f259",
+      "domain": "copilot-features",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/reference/copilot-billing/seat-assignment",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "One Copilot Enterprise seat for that account",
+        "One seat at the rate of the first plan assigned",
+        "One Copilot Business seat for that account",
+        "One seat at each plan's rate for the same account"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "hard",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "50f9166d-d571-50fc-b165-22359e3fd353",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        ".github/pull_request_template.md",
+        ".github/prompts/release-notes.prompt.md",
+        ".github/instructions/release-notes.instructions.md",
+        ".github/copilot-instructions.md"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "80f394e8-3123-5933-a4f0-ad22294f7c67",
+      "domain": "copilot-features",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        ".github/workflows/build.yml",
+        ".github/copilot-instructions.md",
+        ".github/CONTRIBUTING.md",
+        ".github/prompts/build.prompt.md"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "686b1097-55d4-5b8c-8ac3-e3c21081b7ac",
+      "domain": "developer-productivity",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/get-started/best-practices",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Provide a matching converter and the new field's type and name",
+        "Provide the field name and ask Copilot to choose a null policy",
+        "Provide the package list and ask for standard conversion code",
+        "Provide the release history and ask for a compatible converter"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "cb097054-41e7-5032-8bca-94ef877c5d98",
+      "domain": "developer-productivity",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Draft a module overview listing each exported function by name",
+        "Write a changelog entry describing when the function was added",
+        "Draft a doc comment explaining the return value with an example",
+        "Write an inline comment for each assignment in the function body"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "9c9f2c30-eeb8-5675-b330-c6af02c407ed",
+      "domain": "developer-productivity",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Combine parsing and persistence so each row is saved immediately",
+        "Replace validation exceptions with a list of warnings for callers",
+        "Process batches concurrently and report the first error to finish",
+        "Extract named helpers that keep the existing order and error paths"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "9c2e6567-1625-5b8a-bd7e-8abbcca775cc",
+      "domain": "developer-productivity",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/generate-unit-tests",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Three orders for three customers with the same amount on each order",
+        "Three orders for different customers with matching shipping addresses",
+        "Three registered customers and one order for the first customer",
+        "Two orders for one customer and one for a second, with distinct amounts"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "84676bbf-7e89-525e-95d7-ebae018fe84c",
+      "domain": "developer-productivity",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "0, 1, 50, 51",
+        "1, 2, 49, 50",
+        "-1, 1, 50, 52",
+        "0, 2, 49, 51"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "03e6e24e-65a8-510e-ab71-421521452d89",
+      "domain": "developer-productivity",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Assert that the call raises InvalidCurrencyError specifically",
+        "Assert that the call raises any exception with a nonempty message",
+        "Assert that execution stops before the success callback runs",
+        "Assert that no transaction is recorded after the call fails"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "2928f027-569d-5b68-ae14-255ae017ee2c",
+      "domain": "developer-productivity",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/test-min-api",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Run the repository method with matching rows in a test database",
+        "Mock the HTTP client to return the observed binding error",
+        "Invoke the handler directly with a preconstructed request object",
+        "Send the failing HTTP payload through a test host with a test database"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "88b6c035-be05-59b3-ab75-71ca64cd5ad5",
+      "domain": "developer-productivity",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/debug-errors/diagnose-ci-test-failures",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Trace the last change to the failing assertion in the commit history",
+        "Compare the failing stack traces across the last ten failures",
+        "Compare passing and failing job logs against the relevant test setup",
+        "Compare the job definition with the workflow on the default branch"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "a2b93f5e-3e86-5219-92b0-325d6687bd74",
+      "domain": "developer-productivity",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/tutorials/automate-workflows/modernize-legacy-code",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Port one component at a time and compare both versions on shared cases",
+        "Port the full service first and compare the exported method signatures",
+        "Translate components separately and compare only their build results",
+        "Generate new expectations from each translated component's own outputs"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "3ff30fde-3e9e-54a7-9835-95855ada7651",
+      "domain": "developer-productivity",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Extract the scan into a helper called once for each order line",
+        "Sort the order lines by quantity before scanning the product list",
+        "Build an ID-to-product map once and look up each line by ID",
+        "Copy the product list into a fresh array for each lookup"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "fdb765f0-5213-5902-b0f8-240f4fa951d8",
+      "domain": "responsible-ai",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Context truncation",
+        "Output filtering",
+        "Hallucination",
+        "Training data imbalance"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "a296e2c7-1652-5cc3-a10e-fc24dc58114c",
+      "domain": "responsible-ai",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Accountability",
+        "Inclusiveness",
+        "Fairness",
+        "Transparency"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "91d02892-1b6f-5952-b76f-3d1cd502fc0f",
+      "domain": "responsible-ai",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://devblogs.microsoft.com/premier-developer/microsoft-inclusive-design/",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Privacy and security",
+        "Reliability and safety",
+        "Inclusiveness",
+        "Transparency"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "a75a5110-33bd-5c39-bbcb-45a107238d4d",
+      "domain": "responsible-ai",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Privacy and security",
+        "Accountability",
+        "Transparency",
+        "Fairness"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "c3e9596c-69cf-5f66-ba52-e6a7bcbcb3cc",
+      "domain": "responsible-ai",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Compare overall accuracy against last quarter’s tickets",
+        "Compare matched tickets that differ only in region",
+        "Compare response times for all high-priority tickets",
+        "Compare the number of tickets submitted per region"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "de312e6e-fecc-5ba2-812e-e58b5dac3feb",
+      "domain": "responsible-ai",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Encrypt the log volume and preserve full request logging",
+        "Restrict the log viewer to the incident response team",
+        "Shorten the retention period for the diagnostic log stream",
+        "Log only approved fields and test that credentials stay out of logs"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "b55c240d-f739-5066-a095-d15ba6672c54",
+      "domain": "responsible-ai",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "A maintainer confirms the change preserves the previous API contract",
+        "A domain reviewer checks boundary cases against the published rules",
+        "A test author verifies snapshots generated from the new implementation",
+        "An engineer compares the cutoff with a second Copilot implementation"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "f8c27b83-56d6-598c-b62b-8190eafc00dd",
+      "domain": "responsible-ai",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Measure acceptance on more TypeScript repositories of similar size",
+        "Confirm that both languages have editor syntax highlighting",
+        "Review and test suggestions on representative tasks in that language",
+        "Compare the average length of completions across the two languages"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "6a16646f-af76-5cf9-bd57-5659020cc63b",
+      "domain": "responsible-ai",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The issue milestone that scheduled the endpoint removal",
+        "The phrasing of a second summary of the same issue",
+        "The released code and API behavior for that endpoint",
+        "The date of the original deprecation announcement"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "2c7cc2e2-ef0c-50d1-9684-07a1b3313ced",
+      "domain": "responsible-ai",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Drop the acknowledgment after commit and count durable orders after retry",
+        "Replay successful requests with distinct order IDs and compare latency",
+        "Reject the connection before sending and count attempts after recovery",
+        "Delay the initial response within the timeout and compare order totals"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "c639f28e-dba7-5ba2-a64b-7c408ebd02f8",
+      "domain": "responsible-ai",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Compare overall accuracy by dialect after removing rare categories",
+        "Compare miss rates by dialect among independently confirmed urgent reports",
+        "Compare the dialect mix among reports that the system marked urgent",
+        "Compare false alarm rates by dialect among confirmed routine reports"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "2e4af527-4255-53be-a7c9-aa410221e62b",
+      "domain": "responsible-ai",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "A comparison of the two providers’ availability commitments",
+        "A record that the new endpoint accepts the same request format",
+        "Confirmation that the team retained its previous repository instructions",
+        "Results from rerunning safety and quality cases with the replacement model"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "de77ccbf-3b84-51c4-a85c-a1dac6284720",
+      "domain": "responsible-ai",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Require two matching AI summaries before an automatic rejection",
+        "Require a confidence score and route only low scores to a person",
+        "Have a person sample rejected applications after the cohort starts",
+        "Have a person check source applications before decisions take effect"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "30a75896-5366-5142-93b4-f3e9a2b3554d",
+      "domain": "data-architecture",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Code near the cursor and snippets from other open tabs",
+        "A transcript of the most recent pull request review by default",
+        "The last saved revision of the file in place of unsaved edits",
+        "The current line in isolation until the developer opens Chat"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "59e1b9d6-e9a6-537e-ae72-d97e77d37d5a",
+      "domain": "data-architecture",
+      "difficulty": "easy",
+      "questionType": "definition",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Look up a matching source license for the suggestion",
+        "Predict a continuation from the supplied context",
+        "Determine which organization policies take precedence",
+        "Format the proposed change for the editor display"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "bd428696-4de1-57c6-b9eb-88f750071a1e",
+      "domain": "data-architecture",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "A lower repository star count reducing the weight of local examples",
+        "Less variety and volume of examples in that language",
+        "A smaller pool of active users available for live completion ranking",
+        "A lower share of that language in the developer’s recent commits"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "93a9a5a1-2ffd-5726-a439-48be13fe8aad",
+      "domain": "data-architecture",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The public code matcher after generation",
+        "The tool that summarizes earlier conversation turns",
+        "The editor's inline suggestion renderer",
+        "The proxy filter before model generation"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "b6bbaeac-4d1e-52f9-84ca-0a3b2ce74f6c",
+      "domain": "data-architecture",
+      "difficulty": "medium",
+      "questionType": "definition",
+      "sourceUrl": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The editor gathers nearby declarations for a prompt",
+        "The model interprets the intent of a code comment",
+        "A proxy screens a request before forwarding it to a model",
+        "A candidate response is discarded after a failed output check"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "394af0fb-1363-5f23-bc93-ccc8a7c75e75",
+      "domain": "data-architecture",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "A different answer establishes that a model update occurred",
+        "Probabilistic generation can yield different plausible continuations",
+        "The second result shows that Copilot retrained on the first request",
+        "Two results imply that Copilot retrieved two public implementations"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "d0ca7a8f-190c-50de-b9c7-8ebe83519c0d",
+      "domain": "data-architecture",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The window reserves space for every tracked file when a tool runs",
+        "The window shrinks as the account consumes its usage allowance",
+        "Tool results occupy tokens alongside prompts and responses",
+        "Command duration is converted to tokens for context accounting"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "1b0dd5a1-3e7a-5dbd-9744-a2f046d8cf30",
+      "domain": "data-architecture",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "A list of symbols from the active editor",
+        "A digest of each excluded file",
+        "The current repository URL",
+        "The current file's complete contents"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "hard",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "af327189-60f9-5f10-9d65-b5cd2e7833d4",
+      "domain": "data-architecture",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Compaction moved earlier tool results into the repository's search index",
+        "The session switched to a smaller model that cannot read earlier warnings",
+        "A structured summary replaced old turns and may omit exact tool output",
+        "Compaction preserved tool output verbatim but removed the session goals"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "62d1ad71-5803-5426-ad27-b39585f839fa",
+      "domain": "data-architecture",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/responsible-use/chat",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Only billing metadata sent to the provider while GitHub runs the model",
+        "Prompts sent to the provider only when the user submits feedback",
+        "Prompts and responses exchanged with that provider under its data policies",
+        "Only the developer's typed message sent to the provider without a response path"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "842c2e38-f352-5e13-a759-48f20b2bca19",
+      "domain": "data-architecture",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Check retention by plan, settings and surface separately from training use",
+        "Use the IDE completion policy for every chat surface under that seat",
+        "Treat disabling conversation history as the organization-wide retention policy",
+        "Infer the retention period from the model's maximum context size"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "9dfc9a94-afd4-5029-a81d-e0bf7b1b4fa5",
+      "domain": "privacy-security",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Block suggestions that resemble public source code",
+        "Add the fixture's path to Copilot content exclusions",
+        "Add the tracked fixture's path to the Git ignore file",
+        "Turn off inline suggestions for the fixture's language"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "597dc5a1-4427-52f5-8895-f400f33109d5",
+      "domain": "privacy-security",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Set suggestions matching public code to Block",
+        "Exclude the project's open source dependency directory",
+        "Disable the use of interaction data for model training",
+        "Allow matching suggestions and inspect their references"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "091774a4-584f-52b4-a501-a146484c9f20",
+      "domain": "privacy-security",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "A match was found but no license was identified",
+        "The match was checked and needs no attribution",
+        "The matched repository has explicitly waived its rights",
+        "The code matcher could not identify a source repository"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "968aa8d5-3b3f-5982-b688-b97fb708e145",
+      "domain": "privacy-security",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Determine whether third-party license terms apply and comply with them",
+        "Use the Copilot subscription as permission to redistribute the library",
+        "Rely on the repository's own license to supersede the library's terms",
+        "Request an ownership transfer from GitHub for the generated code"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "fd678dcb-3009-5644-8734-8f04b0b6eebf",
+      "domain": "privacy-security",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "The developer needs to activate Copilot Chat in the personal repository first",
+        "A Business seat enables repository exclusions only on the default branch",
+        "Repository-level exclusions require ownership by an organization with Copilot enabled",
+        "Personal repositories inherit exclusions from the most recent organization clone"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "b0ec6490-555a-51bf-bfb6-804948699811",
+      "domain": "privacy-security",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Rebuild the project's language indexes",
+        "Clear the active Copilot Chat conversation",
+        "Fetch the latest changes to the default branch",
+        "Close and reopen the JetBrains IDE"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "fb76b6e3-588e-5bbf-989a-800403065979",
+      "domain": "privacy-security",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Exclusions apply only to files without exported declarations",
+        "Importing a type automatically cancels the defining file's exclusion",
+        "A caller inherits an exception for files in its dependency graph",
+        "The IDE can supply semantic information about referenced types indirectly"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "26e3821d-361f-501e-8e1f-e03aa8d47d89",
+      "domain": "privacy-security",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Disable public code matches for requests involving the server",
+        "Tell the agent in its instructions to avoid the payroll directory",
+        "Repeat the exclusion at both repository and organization levels",
+        "Restrict the server's filesystem permissions to approved directories"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "d09a2ed3-78c0-5c0d-845e-2d18ccadf134",
+      "domain": "privacy-security",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Only the link matters because remote and local paths are filtered identically",
+        "Only the remote location matters because links are resolved before filtering",
+        "Both symbolic links and remote filesystems are documented exclusion limitations",
+        "Both are supported once the pattern is relative to the repository root"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "d91efa7f-a1fb-5104-a47a-c011c4c1ec66",
+      "domain": "prompt-engineering",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "One-shot prompting",
+        "Prompt chaining",
+        "Few-shot prompting",
+        "Zero-shot prompting"
+      ],
+      "reviewerAnswer": "D",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "8917d888-cdc5-5fbf-8d0e-4b3c8db06089",
+      "domain": "prompt-engineering",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Model fine-tuning",
+        "Few-shot prompting",
+        "Zero-shot prompting",
+        "One-shot prompting"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "51bf3081-2dad-5c8d-ab89-d6a0dc7cd1d0",
+      "domain": "prompt-engineering",
+      "difficulty": "easy",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Describe the intended audience for the explanation",
+        "Ask for a line-by-line explanation of the parser",
+        "Select the function and name its module in the question",
+        "Ask for a shorter answer with a usage example"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "b67a06ec-ed21-5882-8cfb-3959cb874cb0",
+      "domain": "prompt-engineering",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Ask for all three components again with validation listed first",
+        "Request the parser, verify it, then build validation and reporting in sequence",
+        "Ask for a single shorter implementation with a summary of each stage",
+        "Request three independent implementations of the entire importer"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "df051f96-4654-5982-9ee0-a7a42dc8d666",
+      "domain": "prompt-engineering",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Append the GraphQL schema to the existing conversation",
+        "Start a fresh conversation with the GraphQL schema",
+        "Ask for a summary of the REST discussion before switching topics",
+        "Close the REST files and continue in the same conversation"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "6bd6acd1-ea46-5807-88f9-6e9593909e1b",
+      "domain": "prompt-engineering",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Request a review of the naming and formatting conventions in the last solution",
+        "Open a fresh chat and ask for a general explanation of decimal arithmetic",
+        "Refer to the last solution and specify rounding only after summing the amounts",
+        "Ask for another invoice formatter using the original requirements unchanged"
+      ],
+      "reviewerAnswer": "C",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "0c408d57-1cf0-5d5f-b120-5d0fd12b6e22",
+      "domain": "prompt-engineering",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Add the intended library import and name the required operation in a comment",
+        "Open the changelog for the project's previous major release",
+        "Rename the output variable to indicate that it contains a date",
+        "Add a comment describing the desired date format without naming a library"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "ea9e0e38-959a-527c-9383-eca8bb5594c4",
+      "domain": "prompt-engineering",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "@docs/schema.md",
+        "https://docs/schema.md",
+        "#docs/schema.md",
+        "/docs/schema.md"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "medium",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "b5d187a0-519f-5c95-9a97-8604f5473f73",
+      "domain": "prompt-engineering",
+      "difficulty": "medium",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Attach the tests and ask for a function satisfying their assertions",
+        "Supply a report of the current test coverage percentages",
+        "Show the test names but omit their expected values",
+        "Ask for an implementation first and derive the expected values from it"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "bb6c6047-c2c0-5659-968a-6f7b3eb96d18",
+      "domain": "prompt-engineering",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Select the release branch, link the original discussion and request the most recent design",
+        "Select the release branch, summarize the decisions, attach the mockup and state acceptance checks",
+        "Select the default branch, attach the mockup and ask the agent to infer the release target",
+        "Select the release branch, attach the existing page and ask the agent to match its current layout"
+      ],
+      "reviewerAnswer": "B",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    },
+    {
+      "itemId": "b275377e-c28e-5ec3-8aae-ed4cc0887228",
+      "domain": "prompt-engineering",
+      "difficulty": "challenging",
+      "questionType": "scenario",
+      "sourceUrl": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management",
+      "checkedOn": "2026-12-28",
+      "reviewOrder": [
+        "Filter subsequent logs to the relevant failure and restate the current hypothesis",
+        "Compact the session and rely on it to reproduce the exact earlier log text",
+        "Paste the complete build log again and ask for a one-line response",
+        "Start a new session with only the build command and no observed failure"
+      ],
+      "reviewerAnswer": "A",
+      "reviewerDifficulty": "easy",
+      "multipleDefensibleAnswers": false
+    }
+  ],
+  "learningPaths": {
+    "basis": "Primary practice topic, not question provenance. Agent workflows, MCP and pull request review map to Part 2. General editor, CLI, management, responsible use, prompting and developer practices map to Part 1. Spark retirement is exam-only.",
+    "copilot-fundamentals-part-1": "https://learn.microsoft.com/en-us/training/paths/copilot/",
+    "copilot-fundamentals-part-2": "https://learn.microsoft.com/en-us/training/paths/gh-copilot-2/"
+  }
+}

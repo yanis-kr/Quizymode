@@ -1,0 +1,1501 @@
+[
+  {
+    "itemId": "0d55c29e-6592-5147-a626-c0715bee9232",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Only the first identifier in a Copilot inline suggestion is useful. Which VS Code action inserts just that word at the cursor?",
+    "correctAnswer": "Accept Word",
+    "incorrectAnswers": [
+      "Show Next Suggestion",
+      "Accept Line",
+      "Trigger Inline Suggestion"
+    ],
+    "explanation": "Accept Word inserts the next word of the current suggestion. Showing the next suggestion cycles through alternatives instead of inserting text.",
+    "keywords": [
+      "copilot-features",
+      "inline-suggestions",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions"
+  },
+  {
+    "itemId": "f7e5f21c-3b5f-5014-aaa1-be256064d301",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A maintainer wants to understand how an unfamiliar retry loop terminates without changing any files. Which Copilot interaction most directly fits this goal?",
+    "correctAnswer": "Select the loop and use Ask mode",
+    "incorrectAnswers": [
+      "Start an agent task to refactor the loop",
+      "Open an edit session for the enclosing file",
+      "Trigger a completion after the loop"
+    ],
+    "explanation": "Ask mode explains selected code without applying changes. An inline completion predicts what to write next, while an edit session is geared toward modifying code.",
+    "keywords": [
+      "copilot-features",
+      "copilot-chat",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide"
+  },
+  {
+    "itemId": "5c8dd6b6-8941-5a91-a1b6-279cd33a9744",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An IDE offers both Edit and Agent modes. A maintainer wants to choose the three files Copilot may modify and decide which edits to keep after each turn. Which workflow provides that control?",
+    "correctAnswer": "Use Copilot Edits in Edit mode with the selected files",
+    "incorrectAnswers": [
+      "Use Agent mode and let it discover the relevant files",
+      "Attach the files in Ask mode and request an explanation",
+      "Assign a repository issue to the Copilot cloud agent"
+    ],
+    "explanation": "Edit mode gives the developer control of the working set and the opportunity to review proposed changes after each turn. Agent mode can determine for itself which files need changes.",
+    "keywords": [
+      "copilot-features",
+      "copilot-edits",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide"
+  },
+  {
+    "itemId": "a6f779c1-dc73-5f3c-bc24-41e1192d6e4c",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A failing build needs changes in an unknown set of files. A developer wants Copilot to investigate in the local IDE, run permitted commands and adapt the fix to subsequent errors. Which feature fits?",
+    "correctAnswer": "IDE Agent mode",
+    "incorrectAnswers": [
+      "Copilot pull request review",
+      "Copilot Edits in manual Edit mode",
+      "IDE Ask mode with build output attached"
+    ],
+    "explanation": "Agent mode can select files, invoke available tools and iterate on the results within granted permissions. Edit mode relies on the developer to choose the files and guide each iteration.",
+    "keywords": [
+      "copilot-features",
+      "agent-mode",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide"
+  },
+  {
+    "itemId": "1fc85a61-b0cc-5885-9bf4-f3de137b73b8",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Which npm command installs the stable GitHub Copilot CLI globally on a supported workstation?",
+    "correctAnswer": "npm install -g @github/copilot",
+    "incorrectAnswers": [
+      "npm install --save-dev @github/copilot",
+      "npm install -g @github/copilot@prerelease",
+      "npm install --save-exact @github/copilot"
+    ],
+    "explanation": "The global install flag makes the CLI available outside a single project. The prerelease tag selects a preview build, while a development dependency belongs to a particular project.",
+    "keywords": [
+      "copilot-features",
+      "copilot-cli",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/get-started/cli-quickstart"
+  },
+  {
+    "itemId": "743cc05d-6738-5607-8b46-d1af08362942",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A developer has several past Copilot CLI sessions for one branch. From the shell, how can they open a picker to return to an older session whose ID they do not know?",
+    "correctAnswer": "Run copilot --resume without a session ID",
+    "incorrectAnswers": [
+      "Run copilot --continue from the branch",
+      "Run copilot -p with the old session title",
+      "Run copilot in the same working directory"
+    ],
+    "explanation": "The resume option without an ID opens the session picker. The continue option chooses a recent session automatically, which may return to the wrong task.",
+    "keywords": [
+      "copilot-features",
+      "cli-sessions",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+  },
+  {
+    "itemId": "12260be9-b13b-5a9e-86c8-ccc25d0f0cbf",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A shell script loops over source files and captures a brief description of each. Which Copilot CLI invocation supplies a single prompt without opening interactive chat?",
+    "correctAnswer": "copilot -p \"Describe ./parser.js\"",
+    "incorrectAnswers": [
+      "copilot -i \"Describe ./parser.js\"",
+      "copilot --resume \"Describe ./parser.js\"",
+      "copilot --agent \"Describe ./parser.js\""
+    ],
+    "explanation": "The -p flag runs a prompt programmatically so a script can capture its output. The -i flag starts an interactive conversation, and --resume targets a prior session.",
+    "keywords": [
+      "copilot-features",
+      "cli-automation",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/quickstart"
+  },
+  {
+    "itemId": "f5a0cf82-56ce-5514-9528-cc319debaf48",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An IDE agent needs to query live deployment status through a standard interface exposed by an external service. Which integration provides callable tools to Copilot?",
+    "correctAnswer": "A Model Context Protocol server",
+    "incorrectAnswers": [
+      "A repository prompt file",
+      "A Copilot Space with deployment notes",
+      "A repository instructions file"
+    ],
+    "explanation": "An MCP server can expose tools that Copilot invokes to retrieve current data. Instructions and saved prompts can describe how to use a service but do not implement the connection.",
+    "keywords": [
+      "copilot-features",
+      "mcp",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/customizations/mcp"
+  },
+  {
+    "itemId": "07c7c429-56e6-5b22-9bd3-db947192cd19",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A migration agent must investigate three unrelated libraries. Detailed search results would crowd its conversation, but the agent needs each investigation's conclusions before editing. Which design best preserves its context budget?",
+    "correctAnswer": "Delegate each investigation to a subagent and collect its findings",
+    "incorrectAnswers": [
+      "Run three searches in the main session and keep their full outputs",
+      "Attach each library's source tree to the main request before planning",
+      "Start three unrelated chats and rely on shared conversation history"
+    ],
+    "explanation": "Each subagent works in a separate context and returns a result to the parent. Parallel searches in the main session still consume its context, and unrelated chats do not automatically relay conclusions.",
+    "keywords": [
+      "copilot-features",
+      "subagents",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://code.visualstudio.com/docs/agents/run/subagents"
+  },
+  {
+    "itemId": "4f7e0e7e-6f6f-527b-b96a-1335a00ed7a6",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A maintainer has a well-scoped GitHub issue and wants work to continue after shutting down the laptop. Which workflow can produce a branch and pull request for later review?",
+    "correctAnswer": "Assign the issue to Copilot cloud agent",
+    "incorrectAnswers": [
+      "Open the issue in a local IDE Agent session",
+      "Request a Copilot review on the default branch",
+      "Start an interactive Copilot CLI session locally"
+    ],
+    "explanation": "The cloud agent can work asynchronously in a temporary hosted environment and open a pull request from an assigned issue. A local agent session depends on the workstation remaining available.",
+    "keywords": [
+      "copilot-features",
+      "cloud-agent",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/agents"
+  },
+  {
+    "itemId": "f1ecc3e9-114a-596a-b895-5e7ed4a2b624",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team wants a shared place to ask Copilot questions grounded in a curated set of issues, source files and design notes. Which feature should it use?",
+    "correctAnswer": "Copilot Spaces",
+    "incorrectAnswers": [
+      "Copilot code review",
+      "GitHub Spark",
+      "Copilot inline suggestions"
+    ],
+    "explanation": "A Space groups relevant sources around a topic so chat can draw on the collection. Code review focuses on proposed changes rather than maintaining a shared set of project references.",
+    "keywords": [
+      "copilot-features",
+      "copilot-spaces",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview"
+  },
+  {
+    "itemId": "a25f1de7-5c5e-5d62-a27c-28fc493c6ac4",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team exported a Spark app to a GitHub repository. After the github.com Spark workbench retirement, which path keeps the existing application code editable with Copilot?",
+    "correctAnswer": "Open the exported project in VS Code and use Copilot there",
+    "incorrectAnswers": [
+      "Restore the workbench from the repository’s deployment history",
+      "Import the repository as a Space and edit its files in the Space",
+      "Enable the workbench through the organization’s Copilot policy"
+    ],
+    "explanation": "The exported repository contains the application code for continued work with tools such as Copilot in VS Code. A Space provides context for questions and cannot restore the retired Spark editor.",
+    "keywords": [
+      "copilot-features",
+      "github-spark"
+    ],
+    "source": "https://github.blog/changelog/2026-08-04-upcoming-deprecation-of-github-spark-on-github-com/"
+  },
+  {
+    "itemId": "83def0cf-b351-598e-ac96-c42418464486",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A pull request description already contains the operational reason for a rollback. How should the author preserve that information when using Copilot to summarize the diff?",
+    "correctAnswer": "Generate the summary in a comment and combine it with the rationale manually",
+    "incorrectAnswers": [
+      "Put the rationale first so the summary generator treats it as instructions",
+      "Quote the rationale in the description so Copilot includes it automatically",
+      "Move the rationale into a description checklist before generating the summary"
+    ],
+    "explanation": "Copilot can generate a summary in a comment without disturbing the description. It does not use existing description text as context, so rearranging that text cannot ensure the rationale survives.",
+    "keywords": [
+      "copilot-features",
+      "pr-summaries",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/copilot-for-github-tasks/create-a-pr-summary"
+  },
+  {
+    "itemId": "9fe7da11-f5c3-500d-a617-2494c967b6e8",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A protected branch requires an approving review. Copilot's review overview says the change looks ready, but the review is recorded as Comment. Why is the approval requirement still pending?",
+    "correctAnswer": "The readiness assessment is separate from a formal approving review",
+    "incorrectAnswers": [
+      "A comment review becomes an approval only after every thread is resolved",
+      "The author must accept a Copilot suggestion to activate the approval",
+      "The assessment becomes an approval after required checks succeed"
+    ],
+    "explanation": "An assessment in review text does not change the submitted review type. A Comment review cannot satisfy an approval requirement, even after discussions are resolved or checks pass.",
+    "keywords": [
+      "copilot-features",
+      "code-review",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review"
+  },
+  {
+    "itemId": "eb4db426-5e18-562e-b525-70df3f2d3db4",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A repository automatically requests Copilot review when a pull request becomes ready. Later commits frequently invalidate the original findings. Which change requests fresh reviews on subsequent pushes without author intervention?",
+    "correctAnswer": "Enable Review new pushes in the automatic review ruleset",
+    "incorrectAnswers": [
+      "Enable review of draft pull requests in the ruleset",
+      "Dismiss stale approvals when new commits are pushed",
+      "Require resolution of all review conversations before merging"
+    ],
+    "explanation": "Review new pushes explicitly triggers another Copilot review after commits arrive. Dismissing approvals invalidates prior approvals but does not itself request a new Copilot review.",
+    "keywords": [
+      "copilot-features",
+      "review-rulesets",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review"
+  },
+  {
+    "itemId": "8e43c8ad-496d-5951-8334-0e764249552d",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A developer received Copilot automatically on joining a team. The seat-added audit event names the administrator who enabled Copilot for that team months ago. Which record identifies who added the developer to the team?",
+    "correctAnswer": "The corresponding team.add_member event",
+    "incorrectAnswers": [
+      "The original Copilot team access grant",
+      "The developer's first Copilot activity record",
+      "The latest Copilot seat assignment inventory"
+    ],
+    "explanation": "An automatic seat addition can be attributed to the original grantor of team access. The membership event records the actor responsible for the team change, whereas an inventory describes current assignments.",
+    "keywords": [
+      "copilot-features",
+      "audit-logs",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/reference/copilot-billing/seat-assignment"
+  },
+  {
+    "itemId": "84635a39-d368-5e11-ad3c-7c04e4e8d0fc",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An enterprise administrator wants to grant Copilot access directly to named enterprise users through automation. Which REST request adds these assignments?",
+    "correctAnswer": "POST /enterprises/{enterprise}/copilot/billing/selected_users",
+    "incorrectAnswers": [
+      "GET /enterprises/{enterprise}/copilot/billing/seats",
+      "DELETE /enterprises/{enterprise}/copilot/billing/selected_users",
+      "POST /orgs/{org}/copilot/billing/selected_users"
+    ],
+    "explanation": "Posting selected usernames to the selected_users endpoint grants individual access. Listing seats reads existing assignments, and the organization endpoint would grant access through an organization instead of directly through the enterprise.",
+    "keywords": [
+      "copilot-features",
+      "copilot-rest-api",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/enterprise-cloud%40latest/rest/copilot/copilot-user-management"
+  },
+  {
+    "itemId": "1b0cae35-89e2-5f95-a9b3-e146ecb634b5",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An enterprise sets a Copilot feature policy to Let organizations decide. A contractor has a seat assigned directly by the enterprise and no organization-issued seat. Which setting determines the default for this user?",
+    "correctAnswer": "The policy default for enterprise-assigned users",
+    "incorrectAnswers": [
+      "The policy of the organization hosting the active repository",
+      "The most restrictive setting across enterprise organizations",
+      "The policy of the first organization the contractor joined"
+    ],
+    "explanation": "Delegation to organizations covers users who receive access through those organizations. A separate enterprise setting supplies the default for directly assigned users when a policy is delegated.",
+    "keywords": [
+      "copilot-features",
+      "copilot-policies",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/enterprise/policies"
+  },
+  {
+    "itemId": "b747f743-b747-51cf-9f32-cff38e41f259",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "One account receives Copilot Business from one organization and Copilot Enterprise from another within the same enterprise. Once both assignments are active, how is this overlapping access billed?",
+    "correctAnswer": "One Copilot Enterprise seat for that account",
+    "incorrectAnswers": [
+      "One Copilot Business seat for that account",
+      "One seat at each plan's rate for the same account",
+      "One seat at the rate of the first plan assigned"
+    ],
+    "explanation": "Overlapping assignments within the same enterprise are billed once per unique user. When the plans differ, the Enterprise seat takes precedence regardless of which organization assigned access first.",
+    "keywords": [
+      "copilot-features",
+      "copilot-plans",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/reference/copilot-billing/seat-assignment"
+  },
+  {
+    "itemId": "50f9166d-d571-50fc-b165-22359e3fd353",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team wants an optional release-note drafting task with a different version number each time. It should run only when a developer invokes it in a supported IDE. Where should the team save it by default?",
+    "correctAnswer": ".github/prompts/release-notes.prompt.md",
+    "incorrectAnswers": [
+      ".github/copilot-instructions.md",
+      ".github/instructions/release-notes.instructions.md",
+      ".github/pull_request_template.md"
+    ],
+    "explanation": "A prompt file is an on-demand task template that can accept input variables. Custom instructions apply automatically within their scope, and a pull request template prepopulates a different workflow.",
+    "keywords": [
+      "copilot-features",
+      "prompt-files",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files"
+  },
+  {
+    "itemId": "80f394e8-3123-5933-a4f0-ad22294f7c67",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Every supported Copilot Chat request in a repository should receive the same build command and naming conventions without developers selecting a template. Which repository file provides this guidance?",
+    "correctAnswer": ".github/copilot-instructions.md",
+    "incorrectAnswers": [
+      ".github/prompts/build.prompt.md",
+      ".github/CONTRIBUTING.md",
+      ".github/workflows/build.yml"
+    ],
+    "explanation": "Repository-wide Copilot instructions provide recurring project context automatically. A prompt file needs to be invoked, and a workflow file defines automation rather than standing guidance for Copilot.",
+    "keywords": [
+      "copilot-features",
+      "custom-instructions",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview"
+  },
+  {
+    "itemId": "686b1097-55d4-5b8c-8ac3-e3c21081b7ac",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A service has twelve nearly identical field converters. A new field needs the same null handling and naming convention. How can Copilot draft the next converter with the least guesswork?",
+    "correctAnswer": "Provide a matching converter and the new field's type and name",
+    "incorrectAnswers": [
+      "Provide the package list and ask for standard conversion code",
+      "Provide the release history and ask for a compatible converter",
+      "Provide the field name and ask Copilot to choose a null policy"
+    ],
+    "explanation": "An existing implementation demonstrates the local pattern, while the field details identify what must change. Package versions alone cannot tell Copilot how this service handles missing values.",
+    "keywords": [
+      "developer-productivity",
+      "code-generation",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/get-started/best-practices"
+  },
+  {
+    "itemId": "cb097054-41e7-5032-8bca-94ef877c5d98",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Callers of an undocumented function keep confusing its return value with a status code. Which Copilot request most directly helps future callers without changing the implementation?",
+    "correctAnswer": "Draft a doc comment explaining the return value with an example",
+    "incorrectAnswers": [
+      "Write an inline comment for each assignment in the function body",
+      "Draft a module overview listing each exported function by name",
+      "Write a changelog entry describing when the function was added"
+    ],
+    "explanation": "A function-level doc comment can explain the value where callers look up the API. Comments about internal assignments address implementation details and may leave the public contract unclear.",
+    "keywords": [
+      "developer-productivity",
+      "documentation",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "9c9f2c30-eeb8-5675-b330-c6af02c407ed",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A long import function mixes parsing, validation and persistence. Which task should a developer give Copilot to improve readability while preserving behavior?",
+    "correctAnswer": "Extract named helpers that keep the existing order and error paths",
+    "incorrectAnswers": [
+      "Combine parsing and persistence so each row is saved immediately",
+      "Replace validation exceptions with a list of warnings for callers",
+      "Process batches concurrently and report the first error to finish"
+    ],
+    "explanation": "Extracting helpers separates responsibilities while retaining the original control flow. Saving earlier or changing which error is reported can alter observable behavior even when successful imports look identical.",
+    "keywords": [
+      "developer-productivity",
+      "refactoring",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "9c2e6567-1625-5b8a-bd7e-8abbcca775cc",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team asks Copilot for synthetic orders to test a report that groups totals by customer. Which fixture best exposes a report that mistakenly counts each order as a distinct customer?",
+    "correctAnswer": "Two orders for one customer and one for a second, with distinct amounts",
+    "incorrectAnswers": [
+      "Three orders for three customers with the same amount on each order",
+      "Three registered customers and one order for the first customer",
+      "Three orders for different customers with matching shipping addresses"
+    ],
+    "explanation": "Repeated customer IDs force the report to combine orders, while a second customer checks separation between groups. Unique IDs on every order would let a per-order implementation appear correct.",
+    "keywords": [
+      "developer-productivity",
+      "sample-data",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/tutorials/customization-library/prompt-files/generate-unit-tests"
+  },
+  {
+    "itemId": "84676bbf-7e89-525e-95d7-ebae018fe84c",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A quantity validator accepts integers from 1 through 50 inclusive. Which Copilot-generated set checks both endpoints and the nearest rejected value on each side?",
+    "correctAnswer": "0, 1, 50, 51",
+    "incorrectAnswers": [
+      "1, 2, 49, 50",
+      "0, 2, 49, 51",
+      "-1, 1, 50, 52"
+    ],
+    "explanation": "Zero and 51 are the first rejected values outside the valid range, while 1 and 50 must pass. Testing only valid values cannot detect a validator that admits one extra value on either side.",
+    "keywords": [
+      "developer-productivity",
+      "unit-tests",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests"
+  },
+  {
+    "itemId": "03e6e24e-65a8-510e-ab71-421521452d89",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Copilot generates a test for a function required to raise InvalidCurrencyError for an unknown code. The test passes even when a missing configuration file causes an unrelated exception. What should change?",
+    "correctAnswer": "Assert that the call raises InvalidCurrencyError specifically",
+    "incorrectAnswers": [
+      "Assert that the call raises any exception with a nonempty message",
+      "Assert that execution stops before the success callback runs",
+      "Assert that no transaction is recorded after the call fails"
+    ],
+    "explanation": "A specific exception assertion verifies the error contract for an unknown code. An unrelated file error may also prevent a transaction or produce a message, so those checks can pass for the wrong reason.",
+    "keywords": [
+      "developer-productivity",
+      "test-assertions",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests"
+  },
+  {
+    "itemId": "2928f027-569d-5b68-ae14-255ae017ee2c",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Minimal API handler passes direct unit tests, but clients get a binding error before the handler runs. Which test should Copilot generate to reproduce the failure while isolating production data?",
+    "correctAnswer": "Send the failing HTTP payload through a test host with a test database",
+    "incorrectAnswers": [
+      "Invoke the handler directly with a preconstructed request object",
+      "Mock the HTTP client to return the observed binding error",
+      "Run the repository method with matching rows in a test database"
+    ],
+    "explanation": "A request through the test host exercises routing and binding before the handler while allowing isolated dependencies. Direct calls bypass binding, and a mocked response merely repeats the symptom.",
+    "keywords": [
+      "developer-productivity",
+      "integration-tests",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/test-min-api"
+  },
+  {
+    "itemId": "88b6c035-be05-59b3-ab75-71ca64cd5ad5",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A test intermittently fails in GitHub Actions on the same commit. Copilot CLI has access to the workflow logs. Which task is most likely to isolate what differs between outcomes?",
+    "correctAnswer": "Compare passing and failing job logs against the relevant test setup",
+    "incorrectAnswers": [
+      "Compare the failing stack traces across the last ten failures",
+      "Trace the last change to the failing assertion in the commit history",
+      "Compare the job definition with the workflow on the default branch"
+    ],
+    "explanation": "Comparing both outcomes on the same revision can reveal differences in timing, environment or setup. Studying failures alone can highlight a shared symptom without revealing what changes on successful runs.",
+    "keywords": [
+      "developer-productivity",
+      "debugging",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/debug-errors/diagnose-ci-test-failures"
+  },
+  {
+    "itemId": "a2b93f5e-3e86-5219-92b0-325d6687bd74",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team is porting a billing service to a new language while the original still receives changes. Which Copilot workflow best detects behavior drift before it spreads across the port?",
+    "correctAnswer": "Port one component at a time and compare both versions on shared cases",
+    "incorrectAnswers": [
+      "Port the full service first and compare the exported method signatures",
+      "Generate new expectations from each translated component's own outputs",
+      "Translate components separately and compare only their build results"
+    ],
+    "explanation": "Small increments make discrepancies easier to locate, and shared cases compare the new behavior with the original. Deriving expectations from the translated code can preserve a translation defect as the new expected result.",
+    "keywords": [
+      "developer-productivity",
+      "modernization",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/tutorials/automate-workflows/modernize-legacy-code"
+  },
+  {
+    "itemId": "3ff30fde-3e9e-54a7-9835-95855ada7651",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A report scans the same list of unique product IDs for every order line. The product list is fixed during the run and memory is available. Which Copilot suggestion directly avoids repeated full scans?",
+    "correctAnswer": "Build an ID-to-product map once and look up each line by ID",
+    "incorrectAnswers": [
+      "Extract the scan into a helper called once for each order line",
+      "Sort the order lines by quantity before scanning the product list",
+      "Copy the product list into a fresh array for each lookup"
+    ],
+    "explanation": "A map indexes products once so each line can retrieve its product by key. Moving the original scan to a helper may improve readability but leaves the repeated search cost intact.",
+    "keywords": [
+      "developer-productivity",
+      "performance",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization"
+  },
+  {
+    "itemId": "fdb765f0-5213-5902-b0f8-240f4fa951d8",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Copilot Chat describes an overload that has never existed in any release of a library. Which limitation does this illustrate?",
+    "correctAnswer": "Hallucination",
+    "incorrectAnswers": [
+      "Context truncation",
+      "Training data imbalance",
+      "Output filtering"
+    ],
+    "explanation": "An invented signature presented as fact is a hallucination. Missing context can contribute to one, but the response alone does not establish that context was truncated.",
+    "keywords": [
+      "responsible-ai",
+      "hallucination",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "a296e2c7-1652-5cc3-a10e-fc24dc58114c",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team requires a named maintainer to approve Copilot-assisted changes and handle reports of harm. Which principle most directly motivates assigning that responsibility?",
+    "correctAnswer": "Accountability",
+    "incorrectAnswers": [
+      "Transparency",
+      "Inclusiveness",
+      "Fairness"
+    ],
+    "explanation": "Accountability puts a person or organization in charge of decisions and their consequences. Transparency helps others understand the process but does not assign responsibility.",
+    "keywords": [
+      "responsible-ai",
+      "accountability",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
+  },
+  {
+    "itemId": "91d02892-1b6f-5952-b76f-3d1cd502fc0f",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team asks developers who use screen readers to help design an AI coding assistant interface. Which principle is most directly reflected in involving these developers in design?",
+    "correctAnswer": "Inclusiveness",
+    "incorrectAnswers": [
+      "Privacy and security",
+      "Reliability and safety",
+      "Transparency"
+    ],
+    "explanation": "Inclusiveness involves people with diverse abilities in shaping a usable system. Reliability testing alone could leave barriers to participation undiscovered.",
+    "keywords": [
+      "responsible-ai",
+      "inclusiveness",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://devblogs.microsoft.com/premier-developer/microsoft-inclusive-design/"
+  },
+  {
+    "itemId": "a75a5110-33bd-5c39-bbcb-45a107238d4d",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Before rolling out Copilot Chat, a lead publishes a guide explaining its intended uses, known limitations and how suggestions are generated. Which principle does this support most directly?",
+    "correctAnswer": "Transparency",
+    "incorrectAnswers": [
+      "Accountability",
+      "Fairness",
+      "Privacy and security"
+    ],
+    "explanation": "Transparency gives users information to understand the system and its limits. Assigning decision owners would instead be an accountability measure.",
+    "keywords": [
+      "responsible-ai",
+      "transparency",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "c3e9596c-69cf-5f66-ba52-e6a7bcbcb3cc",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Copilot-generated ranking rule routes support requests to priority queues. Which check best isolates whether a customer’s region unfairly changes priority when region is irrelevant?",
+    "correctAnswer": "Compare matched tickets that differ only in region",
+    "incorrectAnswers": [
+      "Compare overall accuracy against last quarter’s tickets",
+      "Compare response times for all high-priority tickets",
+      "Compare the number of tickets submitted per region"
+    ],
+    "explanation": "Matched cases isolate the effect of the irrelevant attribute. Overall accuracy can conceal unequal treatment, and ticket counts reflect demand as well as routing.",
+    "keywords": [
+      "responsible-ai",
+      "fairness",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
+  },
+  {
+    "itemId": "de312e6e-fecc-5ba2-812e-e58b5dac3feb",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Copilot-generated diagnostic handler logs the complete request, including authorization headers. Which revision addresses the disclosure risk at its source?",
+    "correctAnswer": "Log only approved fields and test that credentials stay out of logs",
+    "incorrectAnswers": [
+      "Shorten the retention period for the diagnostic log stream",
+      "Encrypt the log volume and preserve full request logging",
+      "Restrict the log viewer to the incident response team"
+    ],
+    "explanation": "Generated code may disclose sensitive information. Limiting what the handler records prevents credential capture, while access and retention controls still leave secrets in the logs.",
+    "keywords": [
+      "responsible-ai",
+      "security-review",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "b55c240d-f739-5066-a095-d15ba6672c54",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Copilot change to refund eligibility builds and passes a sample transaction. Which sign-off best establishes that the new cutoff date is correct?",
+    "correctAnswer": "A domain reviewer checks boundary cases against the published rules",
+    "incorrectAnswers": [
+      "A test author verifies snapshots generated from the new implementation",
+      "An engineer compares the cutoff with a second Copilot implementation",
+      "A maintainer confirms the change preserves the previous API contract"
+    ],
+    "explanation": "People using Copilot remain responsible for validating its output. A successful build or agreement with a generated example does not establish that the business rule is correct.",
+    "keywords": [
+      "responsible-ai",
+      "human-review",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "f8c27b83-56d6-598c-b62b-8190eafc00dd",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team has measured high acceptance of Copilot suggestions in TypeScript. It plans to adopt Copilot for an obscure language. What is the strongest evidence for expected correctness there?",
+    "correctAnswer": "Review and test suggestions on representative tasks in that language",
+    "incorrectAnswers": [
+      "Measure acceptance on more TypeScript repositories of similar size",
+      "Compare the average length of completions across the two languages",
+      "Confirm that both languages have editor syntax highlighting"
+    ],
+    "explanation": "Suggestion quality can vary with language coverage in training data. More observations in TypeScript improve the original estimate without establishing quality in the other language.",
+    "keywords": [
+      "responsible-ai",
+      "evaluation",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "6a16646f-af76-5cf9-bd57-5659020cc63b",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Copilot drafts release notes claiming that a deprecated endpoint was removed. What should the release manager check before announcing the removal?",
+    "correctAnswer": "The released code and API behavior for that endpoint",
+    "incorrectAnswers": [
+      "The issue milestone that scheduled the endpoint removal",
+      "The date of the original deprecation announcement",
+      "The phrasing of a second summary of the same issue"
+    ],
+    "explanation": "Generated prose can assert a change that never shipped. A milestone records intent, whereas the released implementation establishes what users can call.",
+    "keywords": [
+      "responsible-ai",
+      "output-validation",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "2c7cc2e2-ef0c-50d1-9684-07a1b3313ced",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Copilot-assisted retry handler works on every successful request. A timeout can occur after the server commits an order but before it acknowledges it. Which evaluation most directly tests the risk of duplicate orders?",
+    "correctAnswer": "Drop the acknowledgment after commit and count durable orders after retry",
+    "incorrectAnswers": [
+      "Reject the connection before sending and count attempts after recovery",
+      "Delay the initial response within the timeout and compare order totals",
+      "Replay successful requests with distinct order IDs and compare latency"
+    ],
+    "explanation": "Reliability evaluation should cover the unusual condition that can cause harm. A failure before sending leaves no committed order, so it misses the uncertain outcome the retry must handle.",
+    "keywords": [
+      "responsible-ai",
+      "reliability",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
+  },
+  {
+    "itemId": "c639f28e-dba7-5ba2-a64b-7c408ebd02f8",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An AI triage feature built with Copilot is 98% accurate. Rare urgent reports written in one dialect appear to be missed. Which analysis most directly measures the suspected harm?",
+    "correctAnswer": "Compare miss rates by dialect among independently confirmed urgent reports",
+    "incorrectAnswers": [
+      "Compare false alarm rates by dialect among confirmed routine reports",
+      "Compare the dialect mix among reports that the system marked urgent",
+      "Compare overall accuracy by dialect after removing rare categories"
+    ],
+    "explanation": "The affected population consists of actual urgent reports, including those the system missed. Sampling predicted urgent reports omits the misses, while pooled accuracy can hide a disparity.",
+    "keywords": [
+      "responsible-ai",
+      "harm-assessment",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai?view=azureml-api-2"
+  },
+  {
+    "itemId": "2e4af527-4255-53be-a7c9-aa410221e62b",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An organization changes the provider behind a bring-your-own-key Copilot Chat setup. Its prior provider passed internal safety tests. Which evidence addresses the remaining model-specific risk?",
+    "correctAnswer": "Results from rerunning safety and quality cases with the replacement model",
+    "incorrectAnswers": [
+      "A record that the new endpoint accepts the same request format",
+      "Confirmation that the team retained its previous repository instructions",
+      "A comparison of the two providers’ availability commitments"
+    ],
+    "explanation": "Safety behavior depends on the selected model and provider. Interface compatibility and unchanged instructions leave the replacement model’s actual responses untested.",
+    "keywords": [
+      "responsible-ai",
+      "model-evaluation",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "de77ccbf-3b84-51c4-a85c-a1dac6284720",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team uses Copilot Chat with its own model provider to summarize applications for a mentorship program. A summary may omit qualifying experience. Which process best prevents an omission from determining an applicant’s outcome?",
+    "correctAnswer": "Have a person check source applications before decisions take effect",
+    "incorrectAnswers": [
+      "Have a person sample rejected applications after the cohort starts",
+      "Require two matching AI summaries before an automatic rejection",
+      "Require a confidence score and route only low scores to a person"
+    ],
+    "explanation": "Human review before a consequential decision lets a reviewer correct omissions against the original evidence. Agreement between generated summaries can preserve the same error, and a later audit comes too late for this cohort.",
+    "keywords": [
+      "responsible-ai",
+      "oversight",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "30a75896-5366-5142-93b4-f3e9a2b3554d",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A developer types a function signature without writing a chat message. What can Copilot use to build the prompt for an inline suggestion?",
+    "correctAnswer": "Code near the cursor and snippets from other open tabs",
+    "incorrectAnswers": [
+      "The last saved revision of the file in place of unsaved edits",
+      "A transcript of the most recent pull request review by default",
+      "The current line in isolation until the developer opens Chat"
+    ],
+    "explanation": "Inline completion builds a prompt from editor context. It can draw on neighboring code and open tabs without a separate chat request.",
+    "keywords": [
+      "data-architecture",
+      "prompt-building",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+  },
+  {
+    "itemId": "59e1b9d6-e9a6-537e-ae72-d97e77d37d5a",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "What is the language model's role in generating a GitHub Copilot inline completion?",
+    "correctAnswer": "Predict a continuation from the supplied context",
+    "incorrectAnswers": [
+      "Determine which organization policies take precedence",
+      "Format the proposed change for the editor display",
+      "Look up a matching source license for the suggestion"
+    ],
+    "explanation": "The model generates a candidate based on the prompt. Display formatting and policy checks are separate parts of the system.",
+    "keywords": [
+      "data-architecture",
+      "language-model",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+  },
+  {
+    "itemId": "bd428696-4de1-57c6-b9eb-88f750071a1e",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Two languages have similar editor support, identical context budgets and comparable local examples. Why might Copilot still perform worse in the less common language?",
+    "correctAnswer": "Less variety and volume of examples in that language",
+    "incorrectAnswers": [
+      "A smaller pool of active users available for live completion ranking",
+      "A lower repository star count reducing the weight of local examples",
+      "A lower share of that language in the developer’s recent commits"
+    ],
+    "explanation": "The volume and variety of examples available during training affect how well a model learns language patterns. The popularity of one repository or the developer’s recent activity does not establish training coverage.",
+    "keywords": [
+      "data-architecture",
+      "training-data",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+  },
+  {
+    "itemId": "93a9a5a1-2ffd-5726-a439-48be13fe8aad",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An architecture diagram needs to show where Copilot checks incoming traffic for attempts to manipulate the model into revealing internal details. Which component belongs there?",
+    "correctAnswer": "The proxy filter before model generation",
+    "incorrectAnswers": [
+      "The public code matcher after generation",
+      "The editor's inline suggestion renderer",
+      "The tool that summarizes earlier conversation turns"
+    ],
+    "explanation": "The proxy screens incoming requests for manipulation attempts. A public code check examines generated content, after this input stage.",
+    "keywords": [
+      "data-architecture",
+      "proxy-filter",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow"
+  },
+  {
+    "itemId": "b6bbaeac-4d1e-52f9-84ca-0a3b2ce74f6c",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Which event is an example of post-processing in the Copilot suggestion lifecycle?",
+    "correctAnswer": "A candidate response is discarded after a failed output check",
+    "incorrectAnswers": [
+      "The editor gathers nearby declarations for a prompt",
+      "The model interprets the intent of a code comment",
+      "A proxy screens a request before forwarding it to a model"
+    ],
+    "explanation": "Post-processing operates on a generated candidate before delivery. Gathering context and screening the incoming request occur before that candidate exists.",
+    "keywords": [
+      "data-architecture",
+      "post-processing",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow"
+  },
+  {
+    "itemId": "394af0fb-1363-5f23-bc93-ccc8a7c75e75",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A developer repeats a Copilot completion request with the same editor context and gets two valid implementations. Which explanation fits the model's design?",
+    "correctAnswer": "Probabilistic generation can yield different plausible continuations",
+    "incorrectAnswers": [
+      "A different answer establishes that a model update occurred",
+      "The second result shows that Copilot retrained on the first request",
+      "Two results imply that Copilot retrieved two public implementations"
+    ],
+    "explanation": "Generative models can produce varied code from the same input. Variation alone provides no evidence of retraining, a deployment change or source retrieval.",
+    "keywords": [
+      "data-architecture",
+      "model-variation",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/inline-suggestions"
+  },
+  {
+    "itemId": "d0ca7a8f-190c-50de-b9c7-8ebe83519c0d",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Copilot session uses much of its context window after two short messages and a command that prints thousands of log lines. What explains the usage?",
+    "correctAnswer": "Tool results occupy tokens alongside prompts and responses",
+    "incorrectAnswers": [
+      "The window reserves space for every tracked file when a tool runs",
+      "Command duration is converted to tokens for context accounting",
+      "The window shrinks as the account consumes its usage allowance"
+    ],
+    "explanation": "The portion of command output returned to the model consumes context tokens. Its text can consume many tokens even when the command and the user's messages are short.",
+    "keywords": [
+      "data-architecture",
+      "context-window",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
+  },
+  {
+    "itemId": "1b0dd5a1-3e7a-5dbd-9744-a2f046d8cf30",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A security team traces how a Copilot IDE extension retrieves the appropriate content exclusion policy after exclusions are configured. What does the client send for this lookup?",
+    "correctAnswer": "The current repository URL",
+    "incorrectAnswers": [
+      "The current file's complete contents",
+      "A digest of each excluded file",
+      "A list of symbols from the active editor"
+    ],
+    "explanation": "The repository URL lets GitHub return the applicable policy. The client need not submit the excluded file bodies for this lookup.",
+    "keywords": [
+      "data-architecture",
+      "policy-lookup",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+  },
+  {
+    "itemId": "af327189-60f9-5f10-9d65-b5cd2e7833d4",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "After compaction in a long Copilot CLI session, the agent recalls the chosen migration approach but misses a precise warning from an earlier command. Why can that happen?",
+    "correctAnswer": "A structured summary replaced old turns and may omit exact tool output",
+    "incorrectAnswers": [
+      "Compaction preserved tool output verbatim but removed the session goals",
+      "The session switched to a smaller model that cannot read earlier warnings",
+      "Compaction moved earlier tool results into the repository's search index"
+    ],
+    "explanation": "Compaction preserves key decisions in a summary to free context space. The summary can omit a diagnostic, so rerun the command or supply the warning again.",
+    "keywords": [
+      "data-architecture",
+      "compaction",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
+  },
+  {
+    "itemId": "62d1ad71-5803-5426-ad27-b39585f839fa",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team configures Copilot Chat with its own key for a supported external model provider. Which data flow should its privacy review include?",
+    "correctAnswer": "Prompts and responses exchanged with that provider under its data policies",
+    "incorrectAnswers": [
+      "Only billing metadata sent to the provider while GitHub runs the model",
+      "Only the developer's typed message sent to the provider without a response path",
+      "Prompts sent to the provider only when the user submits feedback"
+    ],
+    "explanation": "With Bring Your Own Key, the selected provider processes prompts and responses. Its retention and privacy terms can apply even though Copilot supplies the chat interface.",
+    "keywords": [
+      "data-architecture",
+      "provider-data",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/responsible-use/chat"
+  },
+  {
+    "itemId": "842c2e38-f352-5e13-a759-48f20b2bca19",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An auditor argues that because GitHub does not train AI models on Copilot Business data, the organization can record a zero retention period for every chat surface. How should the team respond?",
+    "correctAnswer": "Check retention by plan, settings and surface separately from training use",
+    "incorrectAnswers": [
+      "Use the IDE completion policy for every chat surface under that seat",
+      "Treat disabling conversation history as the organization-wide retention policy",
+      "Infer the retention period from the model's maximum context size"
+    ],
+    "explanation": "Training use and storage duration are separate questions. Chat retention can vary between the IDE, CLI and GitHub.com, even when the plan's training rule is known.",
+    "keywords": [
+      "data-architecture",
+      "training-vs-retention",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data"
+  },
+  {
+    "itemId": "9dfc9a94-afd4-5029-a81d-e0bf7b1b4fa5",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A generated fixture file must stay in Git, but the team wants to suppress inline Copilot suggestions in that file while keeping them in neighboring source files. Which control fits a supported organization repository?",
+    "correctAnswer": "Add the fixture's path to Copilot content exclusions",
+    "incorrectAnswers": [
+      "Add the tracked fixture's path to the Git ignore file",
+      "Block suggestions that resemble public source code",
+      "Turn off inline suggestions for the fixture's language"
+    ],
+    "explanation": "A path exclusion disables inline suggestions in the affected file. A language setting also affects other files, and public code filtering checks the suggested text instead of the file path.",
+    "keywords": [
+      "privacy-security",
+      "content-exclusion",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+  },
+  {
+    "itemId": "597dc5a1-4427-52f5-8895-f400f33109d5",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A legal team requires detected public code matches to be removed before developers see inline suggestions. Which setting should an administrator use in a supported IDE?",
+    "correctAnswer": "Set suggestions matching public code to Block",
+    "incorrectAnswers": [
+      "Allow matching suggestions and inspect their references",
+      "Exclude the project's open source dependency directory",
+      "Disable the use of interaction data for model training"
+    ],
+    "explanation": "Block filters detected matches before they reach the developer. Allowing references lets developers inspect matching code after it is suggested.",
+    "keywords": [
+      "privacy-security",
+      "public-code-filter",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow"
+  },
+  {
+    "itemId": "091774a4-584f-52b4-a501-a146484c9f20",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "An IDE log shows a Copilot public code match with a repository link and NOASSERTION in its license field. How should the developer interpret this entry?",
+    "correctAnswer": "A match was found but no license was identified",
+    "incorrectAnswers": [
+      "The match was checked and needs no attribution",
+      "The matched repository has explicitly waived its rights",
+      "The code matcher could not identify a source repository"
+    ],
+    "explanation": "NOASSERTION indicates that no license was found for the reported match. It supplies no permission to reuse the code, so investigate the linked source.",
+    "keywords": [
+      "privacy-security",
+      "code-references",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code"
+  },
+  {
+    "itemId": "968aa8d5-3b3f-5982-b688-b97fb708e145",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A user governed by GitHub's Terms of Service plans to distribute a Copilot suggestion that resembles an open source library. What responsibility remains with the user?",
+    "correctAnswer": "Determine whether third-party license terms apply and comply with them",
+    "incorrectAnswers": [
+      "Request an ownership transfer from GitHub for the generated code",
+      "Rely on the repository's own license to supersede the library's terms",
+      "Use the Copilot subscription as permission to redistribute the library"
+    ],
+    "explanation": "GitHub does not claim ownership of the output under these terms. A third party may still have rights in matching material, and the user must assess applicable licenses.",
+    "keywords": [
+      "privacy-security",
+      "output-ownership",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+  },
+  {
+    "itemId": "fd678dcb-3009-5644-8734-8f04b0b6eebf",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A developer with a Copilot Business seat can configure repository exclusions in an organization project they administer but cannot find the same setting in a personally owned repository. Why?",
+    "correctAnswer": "Repository-level exclusions require ownership by an organization with Copilot enabled",
+    "incorrectAnswers": [
+      "A Business seat enables repository exclusions only on the default branch",
+      "Personal repositories inherit exclusions from the most recent organization clone",
+      "The developer needs to activate Copilot Chat in the personal repository first"
+    ],
+    "explanation": "An organization seat does not change who owns the repository. Repository-level exclusions are available for eligible organization-owned repositories.",
+    "keywords": [
+      "privacy-security",
+      "exclusion-scope",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+  },
+  {
+    "itemId": "b0ec6490-555a-51bf-bfb6-804948699811",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A JetBrains IDE was already open when an administrator saved a valid Copilot exclusion. Suggestions still appear immediately afterward. How can the developer force a policy refresh?",
+    "correctAnswer": "Close and reopen the JetBrains IDE",
+    "incorrectAnswers": [
+      "Rebuild the project's language indexes",
+      "Fetch the latest changes to the default branch",
+      "Clear the active Copilot Chat conversation"
+    ],
+    "explanation": "An open IDE can retain previously loaded exclusion settings. Restarting JetBrains reloads them, whereas a Git fetch updates repository content.",
+    "keywords": [
+      "privacy-security",
+      "policy-refresh",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot"
+  },
+  {
+    "itemId": "fb76b6e3-588e-5bbf-989a-800403065979",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A file excluded from Copilot defines a type used in a nonexcluded caller. A suggestion in the caller mentions a member visible in the IDE's hover information. What could explain this without direct access to the excluded file?",
+    "correctAnswer": "The IDE can supply semantic information about referenced types indirectly",
+    "incorrectAnswers": [
+      "Importing a type automatically cancels the defining file's exclusion",
+      "A caller inherits an exception for files in its dependency graph",
+      "Exclusions apply only to files without exported declarations"
+    ],
+    "explanation": "An IDE can pass along type or hover information while the source file remains excluded. A reference to a member does not establish that Copilot read the file directly.",
+    "keywords": [
+      "privacy-security",
+      "indirect-context",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+  },
+  {
+    "itemId": "26e3821d-361f-501e-8e1f-e03aa8d47d89",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team excludes a payroll directory from Copilot and connects a third-party MCP server that can read the whole workspace. What additional control directly addresses the server's access?",
+    "correctAnswer": "Restrict the server's filesystem permissions to approved directories",
+    "incorrectAnswers": [
+      "Repeat the exclusion at both repository and organization levels",
+      "Tell the agent in its instructions to avoid the payroll directory",
+      "Disable public code matches for requests involving the server"
+    ],
+    "explanation": "Third-party tools may not respect Copilot exclusions. Limiting the server's underlying read privileges enforces the restriction even when an agent requests the data indirectly.",
+    "keywords": [
+      "privacy-security",
+      "access-controls",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+  },
+  {
+    "itemId": "d09a2ed3-78c0-5c0d-845e-2d18ccadf134",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Copilot exclusion works on a normal local checkout. A second developer accesses the same files through symbolic links on a remote filesystem. Why is relying on the same rule unsafe?",
+    "correctAnswer": "Both symbolic links and remote filesystems are documented exclusion limitations",
+    "incorrectAnswers": [
+      "Only the remote location matters because links are resolved before filtering",
+      "Only the link matters because remote and local paths are filtered identically",
+      "Both are supported once the pattern is relative to the repository root"
+    ],
+    "explanation": "GitHub identifies both symlinks and remote filesystems as unsupported for these exclusions. Rewriting the pattern or changing its policy scope cannot remove those limitations.",
+    "keywords": [
+      "privacy-security",
+      "exclusion-limits",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion"
+  },
+  {
+    "itemId": "d91efa7f-a1fb-5104-a47a-c011c4c1ec66",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A developer asks Copilot to write a Go function that counts words, specifies the return type and describes how to handle tabs. No worked examples are supplied. Which prompting approach is this?",
+    "correctAnswer": "Zero-shot prompting",
+    "incorrectAnswers": [
+      "One-shot prompting",
+      "Few-shot prompting",
+      "Prompt chaining"
+    ],
+    "explanation": "Zero-shot prompts can include detailed requirements. A worked example would demonstrate the desired behavior on a specific input, and chaining would require linked requests.",
+    "keywords": [
+      "prompt-engineering",
+      "zero-shot",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices"
+  },
+  {
+    "itemId": "8917d888-cdc5-5fbf-8d0e-4b3c8db06089",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A team gives Copilot three completed release notes paired with their original commit lists, then asks it to write notes for a new list. Which technique teaches the format within this prompt?",
+    "correctAnswer": "Few-shot prompting",
+    "incorrectAnswers": [
+      "One-shot prompting",
+      "Zero-shot prompting",
+      "Model fine-tuning"
+    ],
+    "explanation": "The prompt contains several demonstrations of the mapping from commits to notes. Fine-tuning would change a model through training, while these examples guide the current request.",
+    "keywords": [
+      "prompt-engineering",
+      "few-shot",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/2-prompt-engineering-foundations-best-practices"
+  },
+  {
+    "itemId": "51bf3081-2dad-5c8d-ab89-d6a0dc7cd1d0",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Two functions named parse exist in separate modules. Copilot Chat explains the wrong one when asked how parsing works. Which revision best identifies the target?",
+    "correctAnswer": "Select the function and name its module in the question",
+    "incorrectAnswers": [
+      "Ask for a line-by-line explanation of the parser",
+      "Ask for a shorter answer with a usage example",
+      "Describe the intended audience for the explanation"
+    ],
+    "explanation": "Selecting the code and naming the module resolves which implementation to explain. Length, audience and examples affect the response style without resolving the name conflict.",
+    "keywords": [
+      "prompt-engineering",
+      "prompt-clarity",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "b67a06ec-ed21-5882-8cfb-3959cb874cb0",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Copilot keeps skipping validation when asked to build an importer, validate rows and produce an error report in one response. Which approach lets the developer check each dependency before moving on?",
+    "correctAnswer": "Request the parser, verify it, then build validation and reporting in sequence",
+    "incorrectAnswers": [
+      "Ask for all three components again with validation listed first",
+      "Request three independent implementations of the entire importer",
+      "Ask for a single shorter implementation with a summary of each stage"
+    ],
+    "explanation": "Smaller dependent requests create a chance to check each result before it becomes input to the next stage. Reordering one large request provides no intermediate checkpoint.",
+    "keywords": [
+      "prompt-engineering",
+      "prompt-decomposition",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "df051f96-4654-5982-9ee0-a7a42dc8d666",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "After a lengthy discussion of an obsolete REST API, Copilot Chat keeps applying its conventions to a new GraphQL project. How can the developer remove the previous discussion from the prompt context?",
+    "correctAnswer": "Start a fresh conversation with the GraphQL schema",
+    "incorrectAnswers": [
+      "Close the REST files and continue in the same conversation",
+      "Ask for a summary of the REST discussion before switching topics",
+      "Append the GraphQL schema to the existing conversation"
+    ],
+    "explanation": "Chat uses earlier turns as context. A fresh conversation drops the unrelated discussion, whereas changing open files alone leaves that history in place.",
+    "keywords": [
+      "prompt-engineering",
+      "chat-history",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "6bd6acd1-ea46-5807-88f9-6e9593909e1b",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Copilot Chat proposes a correct invoice formatter except that it rounds fractional amounts too early. Which follow-up best preserves the working parts while correcting the error?",
+    "correctAnswer": "Refer to the last solution and specify rounding only after summing the amounts",
+    "incorrectAnswers": [
+      "Ask for another invoice formatter using the original requirements unchanged",
+      "Request a review of the naming and formatting conventions in the last solution",
+      "Open a fresh chat and ask for a general explanation of decimal arithmetic"
+    ],
+    "explanation": "A focused follow-up reuses the working solution and adds the missing rule. Repeating the original request leaves the stage at which rounding occurs unclear.",
+    "keywords": [
+      "prompt-engineering",
+      "prompt-iteration",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "0c408d57-1cf0-5d5f-b120-5d0fd12b6e22",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "Copilot keeps using a different date library from the one required by a project. Which change to an inline coding prompt most directly reduces this ambiguity?",
+    "correctAnswer": "Add the intended library import and name the required operation in a comment",
+    "incorrectAnswers": [
+      "Add a comment describing the desired date format without naming a library",
+      "Open the changelog for the project's previous major release",
+      "Rename the output variable to indicate that it contains a date"
+    ],
+    "explanation": "An import identifies the intended dependency and the comment describes the task. Several libraries can produce the same output format, so that detail alone is insufficient.",
+    "keywords": [
+      "prompt-engineering",
+      "library-selection",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "ea9e0e38-959a-527c-9383-eca8bb5594c4",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "In Copilot CLI, a developer wants to explicitly attach the local file docs/schema.md as context for one question about a data migration. Which reference should the prompt contain?",
+    "correctAnswer": "@docs/schema.md",
+    "incorrectAnswers": [
+      "#docs/schema.md",
+      "/docs/schema.md",
+      "https://docs/schema.md"
+    ],
+    "explanation": "Copilot CLI supports @ followed by a path to attach a repository file. A hash followed by a number references an issue or pull request, and a plain path does not use the attachment syntax.",
+    "keywords": [
+      "prompt-engineering",
+      "cli-context",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "b5d187a0-519f-5c95-9a97-8604f5473f73",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A tax calculation rule is easier to demonstrate than describe. The team has approved unit tests covering boundary values. How should the developer use them to guide Copilot before it writes the implementation?",
+    "correctAnswer": "Attach the tests and ask for a function satisfying their assertions",
+    "incorrectAnswers": [
+      "Show the test names but omit their expected values",
+      "Supply a report of the current test coverage percentages",
+      "Ask for an implementation first and derive the expected values from it"
+    ],
+    "explanation": "Approved assertions give concrete examples of the required input and output behavior. Coverage numbers show what ran, while deriving expectations from generated code risks preserving its mistakes.",
+    "keywords": [
+      "prompt-engineering",
+      "test-examples",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "bb6c6047-c2c0-5659-968a-6f7b3eb96d18",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A cloud agent must implement an approved layout on a release branch. The design decisions are in a separate discussion unavailable to the new session. Which task setup gives the agent the necessary context?",
+    "correctAnswer": "Select the release branch, summarize the decisions, attach the mockup and state acceptance checks",
+    "incorrectAnswers": [
+      "Select the release branch, link the original discussion and request the most recent design",
+      "Select the default branch, attach the mockup and ask the agent to infer the release target",
+      "Select the release branch, attach the existing page and ask the agent to match its current layout"
+    ],
+    "explanation": "The branch establishes the code baseline, while the decisions, visual reference and checks define the intended change. An inaccessible link cannot carry those decisions into a new task.",
+    "keywords": [
+      "prompt-engineering",
+      "agent-context",
+      "copilot-fundamentals-part-2"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering"
+  },
+  {
+    "itemId": "b275377e-c28e-5ec3-8aae-ed4cc0887228",
+    "category": "exams",
+    "navigationKeyword1": "github",
+    "navigationKeyword2": "gh-300",
+    "question": "A Copilot CLI investigation needs a precise failure message and the latest hypothesis. Repeated full build logs are crowding out useful context. Which approach best preserves the evidence needed for the next step?",
+    "correctAnswer": "Filter subsequent logs to the relevant failure and restate the current hypothesis",
+    "incorrectAnswers": [
+      "Compact the session and rely on it to reproduce the exact earlier log text",
+      "Start a new session with only the build command and no observed failure",
+      "Paste the complete build log again and ask for a one-line response"
+    ],
+    "explanation": "A focused excerpt and hypothesis keep the needed details available while limiting input size. Compaction can omit exact output, and a shorter response does not shrink the pasted log.",
+    "keywords": [
+      "prompt-engineering",
+      "context-budget",
+      "copilot-fundamentals-part-1"
+    ],
+    "source": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management"
+  }
+]

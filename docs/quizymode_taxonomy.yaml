@@ -182,6 +182,10 @@ exams:
         general-togaf: TOGAF overview
         ea-foundation: EA foundation
         ea-practitioner: EA practitioner
+    github:
+      description: GitHub certifications
+      keywords:
+        gh-300: GitHub Copilot Certification practice questions
 tech:
   description: Software, hardware, networking, databases, and modern development practices.
   keywords:
