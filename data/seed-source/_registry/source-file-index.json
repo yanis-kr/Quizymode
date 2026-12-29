@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T23:11:56.977135+00:00",
-  "totalItems": 15279,
+  "generatedAt": "2026-12-29T04:23:34.883944+00:00",
+  "totalItems": 15314,
   "files": [
     {
       "path": "data/seed-source/items/business/business.accounting.audit.json",
@@ -7089,6 +7089,14 @@
       "nav2": "wonders",
       "itemCount": 10,
       "modifiedAt": "2026-04-05T10:34:42-05:00"
+    },
+    {
+      "path": "data/seed-source/items/trivia/trivia.year-in-review.2026.json",
+      "category": "trivia",
+      "nav1": "year-in-review",
+      "nav2": "2026",
+      "itemCount": 35,
+      "modifiedAt": "2026-12-29T04:23:34.883944+00:00"
     }
   ]
 }
