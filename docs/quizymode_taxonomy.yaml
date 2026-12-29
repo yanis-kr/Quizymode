@@ -1672,6 +1672,10 @@ trivia:
         party: Party quiz
         family: Family fun
         random: Random mix
+    year-in-review:
+      description: Year in Review
+      keywords:
+        2026: 2026 highlights and New Year traditions
 _notes:
 - niche exam families like lsat mcat bar pmp scrum and real-estate are not first-class yet
 - rare languages fit under other-langs until one earns enough volume for its own l1
