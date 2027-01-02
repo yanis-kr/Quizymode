@@ -20,6 +20,8 @@ import {
 } from "../utils/activeFilterChips";
 import { SHUFFLE_SEED_PARAM, generateShuffleSeed, isValidShuffleSeed } from "../utils/shuffleSeed";
 import { BucketGridView } from "@/components/BucketGridView";
+import { isPlainLeftClick } from "@/utils/linkClick";
+import { scopeSeo } from "@/utils/scopeSeo";
 import { useAuth } from "@/contexts/AuthContext";
 import { categorySetKey } from "@/features/progress/knownItems";
 import { useKnownCount } from "@/features/progress/useKnownCount";
@@ -629,6 +631,14 @@ const CategoriesPage = () => {
     enabled: showLanding,
   });
   const landingCategorySlug = categoryName ? categoryNameToSlug(categoryName) : "";
+  const generatedSeo = scopeSeo({
+    categorySlug: landingCategorySlug,
+    nav: pathKeywordsFromUrl,
+    title: landing.title,
+    description: landing.description,
+  });
+  // A page with no questions is a soft 404 for a search engine (AC 5.2.73).
+  const scopeIsEmpty = showLanding && landing.countState === "ready" && landing.count === 0;
   const landingShowsCategoryDescription =
     showLanding &&
     landing.description?.trim().toLowerCase() === currentCategoryMeta?.description?.trim().toLowerCase();
@@ -1003,6 +1013,7 @@ const CategoriesPage = () => {
   if (categorySlugParam && !isAllCategoriesSlug(categorySlugParam) && !categoryName && categoriesData?.categories) {
     return (
       <div className="px-4 py-6">
+        <SEO title="Category not found" noindex />
         <div className="max-w-2xl mx-auto">
           <p className="text-gray-600 mb-4">That category does not exist.</p>
           <Link
@@ -1069,9 +1080,10 @@ const CategoriesPage = () => {
     return (
       <>
         <SEO
-          title={showLanding ? (landing.seoTitle ?? landing.title) : "All categories"}
-          description={landing.seoDescription ?? (categoryName ? (currentCategoryMeta?.description ?? `Browse questions in the ${categoryName} category on Quizymode.`) : "Browse questions across all categories on Quizymode.")}
+          title={showLanding ? (landing.seoTitle ?? generatedSeo.title) : "All categories"}
+          description={showLanding ? (landing.seoDescription ?? generatedSeo.description) : "Browse questions across all categories on Quizymode."}
           canonical={`https://www.quizymode.com${scopePath}`}
+          noindex={scopeIsEmpty}
         />
         <div className="space-y-4 px-3 py-4 sm:px-0">
           {fromFeatured && (
@@ -1497,9 +1509,10 @@ const CategoriesPage = () => {
     return (
       <>
         <SEO
-          title={landing.seoTitle ?? landing.title}
-          description={landing.seoDescription ?? currentCategoryMeta?.description ?? `Browse topics in the ${categoryName} category on Quizymode.`}
+          title={landing.seoTitle ?? generatedSeo.title}
+          description={landing.seoDescription ?? generatedSeo.description}
           canonical={`https://www.quizymode.com${scopePathWithNav}${filterKeywordsFromQuery.length > 0 ? `?keywords=${filterKeywordsFromQuery.map(encodeURIComponent).join(",")}` : ""}`}
+          noindex={scopeIsEmpty}
         />
         <div className="space-y-4 px-3 py-4 sm:px-0">
           {fromFeatured && (
@@ -1775,6 +1788,11 @@ const CategoriesPage = () => {
                   backgroundImage: currentCategoryTheme.image,
                   eyebrow: categoryDisplayName(categoryName),
                 }))}
+                bucketHref={(bucket) =>
+                  isLeaf
+                    ? undefined
+                    : buildCategoryPath(categoryNameToSlug(categoryName), [...pathKeywordsFromUrl, bucket.id])
+                }
                 onOpenBucket={(bucket) => {
                   if (isLeaf) {
                     navigateToItems(
@@ -1869,6 +1887,7 @@ const CategoriesPage = () => {
               }))}
               columnsClassName="grid-cols-2 gap-2.5 md:grid-cols-3 xl:grid-cols-4"
               compact
+              bucketHref={(bucket) => buildCategoryPath(categoryNameToSlug(bucket.id))}
               onOpenBucket={(bucket) =>
                 navigateToSets(`/categories/${categoryNameToSlug(bucket.id)}`)
               }
@@ -1974,13 +1993,18 @@ function Breadcrumb({
       {pathSegments.map((seg, i) => (
         <span key={i} className="flex items-center gap-1">
           {i > 0 && <BreadcrumbChevron className="h-4 w-4 text-gray-400" />}
-          <button
-            onClick={() => onNavigate(seg.path)}
+          <Link
+            to={seg.path}
+            onClick={(e) => {
+              if (!isPlainLeftClick(e)) return;
+              e.preventDefault();
+              onNavigate(seg.path);
+            }}
             className="text-indigo-ink hover:text-indigo-ink"
             title={seg.description ?? undefined}
           >
             {seg.label}
-          </button>
+          </Link>
         </span>
       ))}
     </nav>

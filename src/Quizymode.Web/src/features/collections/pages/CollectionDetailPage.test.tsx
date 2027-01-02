@@ -202,6 +202,15 @@ describe("CollectionDetailPage export and print (#258)", () => {
     renderPage();
     await waitFor(() => expect(document.title).toBe("Bio Set | Quizymode"));
   });
+
+  it("AC 5.2.70 the canonical address is the collection's own page, not the home page", async () => {
+    renderPage();
+    await waitFor(() =>
+      expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toMatch(
+        /^https:\/\/www\.quizymode\.com\/collections\/[^/]+\/bio\+set$/,
+      ),
+    );
+  });
 });
 
 describe("CollectionDetailPage wording (#923)", () => {

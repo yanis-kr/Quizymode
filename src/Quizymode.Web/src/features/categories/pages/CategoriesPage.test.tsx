@@ -120,6 +120,37 @@ describe("CategoriesPage landing header and hidden answers (#646, #647, #650)", 
     });
   });
 
+  const robots = () => document.head.querySelector('meta[name="robots"]')?.getAttribute("content") ?? null;
+  const canonical = () => document.head.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
+
+  it("AC 5.2.73 an unknown category is not indexed and names no canonical page", async () => {
+    document.head.innerHTML = "";
+    renderAt("/categories/no-such-category");
+    await waitFor(() => expect(robots()).toContain("noindex"));
+    expect(canonical()).toBeNull();
+  });
+
+  it.each([
+    [0, true],
+    [33, false],
+  ])("AC 5.2.73 a topic with %i questions has noindex: %s", async (totalCount, noindex) => {
+    document.head.innerHTML = "";
+    vi.mocked(itemsApi.getAll).mockResolvedValue({ items: [], totalCount, page: 1, pageSize: 1, totalPages: 1 } as never);
+    renderAt("/categories/trivia");
+    await screen.findAllByText(totalCount === 0 ? "No questions here yet." : "33 questions");
+    await waitFor(() => expect(canonical()).toBe("https://www.quizymode.com/categories/trivia"));
+    await waitFor(() => expect(robots()?.includes("noindex") ?? false).toBe(noindex));
+  });
+
+  it("AC 5.2.71 topic cards and breadcrumbs are links to the topic's own address", async () => {
+    renderAt("/categories/trivia?view=sets");
+    expect(await screen.findByRole("link", { name: /Brain Teasers/ })).toHaveAttribute(
+      "href",
+      "/categories/trivia/brain-teasers",
+    );
+    expect(screen.getByRole("link", { name: "Trivia" })).toHaveAttribute("href", "/categories/trivia");
+  });
+
   it("shows the Featured set title, description, unfiltered count and buttons in the List branch", async () => {
     renderAt(`${LEAF}?view=items`);
 
@@ -145,7 +176,7 @@ describe("CategoriesPage landing header and hidden answers (#646, #647, #650)", 
     expect(screen.queryByTestId("set-progress")).toBeNull();
     // The scope path header does not repeat the count.
     expect(screen.queryByLabelText("Question count")).not.toBeInTheDocument();
-    await waitFor(() => expect(document.title).toBe("Aha! Brain Teasers | Quizymode"));
+    await waitFor(() => expect(document.title).toBe("Aha! Brain Teasers quiz and flashcards | Quizymode"));
     // The count request is the unfiltered scope: page size 1, path keywords only.
     expect(itemsApi.getAll).toHaveBeenCalledWith("Trivia", undefined, undefined, undefined, undefined, 1, 1, {
       navigationKeywords: ["brain-teasers", "aha-moments"],
@@ -168,14 +199,14 @@ describe("CategoriesPage landing header and hidden answers (#646, #647, #650)", 
     expect(await within(header).findByText("33 questions")).toBeInTheDocument();
     expect(within(header).getByText("Fun facts and puzzles.")).toBeInTheDocument();
     expect(within(header).getByRole("link", { name: "Play 5" })).toHaveAttribute("href", "/quiz/trivia?size=5");
-    await waitFor(() => expect(document.title).toBe("Trivia | Quizymode"));
+    await waitFor(() => expect(document.title).toBe("Trivia quiz and flashcards | Quizymode"));
   });
 
   it("AC 3.4.6 shows the category description once on the Topics view", async () => {
     renderAt("/categories/trivia");
 
     await within(await screen.findByTestId("scope-landing-header")).findByText("33 questions");
-    expect(await screen.findByRole("button", { name: /Brain Teasers/ })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /Brain Teasers/ })).toBeInTheDocument();
     expect(screen.getAllByText("Fun facts and puzzles.")).toHaveLength(1);
     expect(screen.getByText("Browse subtopics in this scope.")).toBeInTheDocument();
   });
@@ -194,7 +225,7 @@ describe("CategoriesPage landing header and hidden answers (#646, #647, #650)", 
     renderAt("/categories/trivia/brain-teasers");
 
     await screen.findByRole("heading", { level: 1, name: "Brain Teasers" });
-    await waitFor(() => expect(document.title).toBe("Brain Teasers | Quizymode"));
+    await waitFor(() => expect(document.title).toBe("Brain Teasers quiz and flashcards | Quizymode"));
   });
 
   it("renders no header on the /categories index", async () => {
@@ -505,8 +536,8 @@ describe("Empty topics (#900)", () => {
   /** Names on the bucket tiles, in page order. */
   const tiles = () =>
     screen
-      .queryAllByRole("button")
-      .filter((el) => el.tagName === "DIV")
+      .queryAllByRole("link")
+      .filter((el) => el.querySelector("h3") !== null)
       .map((el) => el.querySelector("h3")?.textContent);
 
   const expectNoTopicsTab = async () => {
@@ -522,7 +553,7 @@ describe("Empty topics (#900)", () => {
     rows[key] = [bucket("apple", 5), bucket("general", 0), bucket("zebra", 9)];
     renderAt(url);
 
-    await screen.findByRole("button", { name: /Apple/ });
+    await screen.findByRole("link", { name: /Apple/ });
     expect(tiles()).toEqual(["Apple", "Zebra"]);
     expect(screen.queryByText("0 questions")).not.toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Topics" })).toBeInTheDocument();
@@ -665,7 +696,7 @@ describe("CategoriesPage category display names (#902)", () => {
     const user = userEvent.setup({ delay: null });
     renderWithLocation("/categories");
 
-    await user.click(await screen.findByRole("button", { name: new RegExp(name) }));
+    await user.click(await screen.findByRole("link", { name: new RegExp(name) }));
 
     await waitFor(() => expect(screen.getByTestId("location").textContent).toBe(address));
   });
@@ -673,7 +704,7 @@ describe("CategoriesPage category display names (#902)", () => {
   it("capitalises the category eyebrow on topic tiles and shows the topic name readably", async () => {
     renderWithLocation("/categories/geography");
 
-    const tile = await screen.findByRole("button", { name: /Capitals/ });
+    const tile = await screen.findByRole("link", { name: /Capitals/ });
     expect(within(tile).getByText("Geography")).toBeInTheDocument();
     expect(within(tile).getByRole("heading", { name: "Capitals" })).toBeInTheDocument();
   });
@@ -684,7 +715,7 @@ describe("CategoriesPage category display names (#902)", () => {
       const user = userEvent.setup({ delay: null });
       renderWithLocation(url);
 
-      await user.click(await screen.findByRole("button", { name: "Geography" }));
+      await user.click(await screen.findByRole("link", { name: "Geography" }));
 
       await waitFor(() => expect(screen.getByTestId("location").textContent).toMatch(/^\/categories\/geography\?/));
     }
@@ -729,12 +760,12 @@ describe("Questions and topics wording (#922)", () => {
   ])("AC 3.4.14 %s opens the Topics view with the Topics tab and the Question count sort (#922)", async (url) => {
     renderAt(url);
 
-    expect(await screen.findByRole("button", { name: /Capitals/ })).toHaveTextContent("12 questions");
+    expect(await screen.findByRole("link", { name: /Capitals/ })).toHaveTextContent("12 questions");
     expect(screen.getByRole("tab", { name: "Topics" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("option", { name: "Question count" })).toHaveValue("count");
     expect(screen.queryByText("Q one")).not.toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\b(item|items|sets)\b/i);
-    await waitFor(() => expect(document.title).toBe("Geography | Quizymode"));
+    await waitFor(() => expect(document.title).toBe("Geography quiz and flashcards | Quizymode"));
   });
 
   it("AC 3.4.14 ?view=items opens the List view with question wording (#922)", async () => {
@@ -903,7 +934,7 @@ describe("CategoriesPage promoted scope SEO (#723)", () => {
     },
   );
 
-  it("AC8 SAA-C03 keeps the category description and title built from its heading", async () => {
+  it("AC 5.2.72 SAA-C03 gets the exam title and its reviewed description", async () => {
     vi.mocked(keywordsApi.getKeywordDescriptions).mockResolvedValue({
       keywords: [
         { name: "aws", description: "AWS certs" },
@@ -913,7 +944,9 @@ describe("CategoriesPage promoted scope SEO (#723)", () => {
     renderAt("/categories/exams/aws/saa-c03?view=items");
 
     expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("SAA-C03");
-    await waitFor(() => expect(document.title).toBe("SAA-C03 | Quizymode"));
-    await waitFor(() => expect(metaDescription()).toEqual(["Certification exam practice"]));
+    await waitFor(() => expect(document.title).toBe("AWS Solutions Architect Associate (SAA-C03) practice questions, free, no signup | Quizymode"));
+    await waitFor(() => expect(metaDescription()).toEqual([
+      "Practice questions for the AWS Certified Solutions Architect Associate exam (SAA-C03). Free to play, no signup needed.",
+    ]));
   });
 });

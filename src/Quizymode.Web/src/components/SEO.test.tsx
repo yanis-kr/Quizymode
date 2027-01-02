@@ -44,6 +44,26 @@ describe("SEO", () => {
     expect(document.head.querySelector('meta[property="og:image:type"]')).toBeNull();
   });
 
+  it("AC 5.2.70 sets the canonical address it is given, and none when it is given none", async () => {
+    const link = () => document.head.querySelector('link[rel="canonical"]')?.getAttribute("href") ?? null;
+    const { unmount } = render(
+      <HelmetProvider>
+        <SEO title="About" canonical="https://www.quizymode.com/about" />
+      </HelmetProvider>
+    );
+    await waitFor(() => expect(link()).toBe("https://www.quizymode.com/about"));
+    expect(metaContent('meta[property="og:url"]')).toBe("https://www.quizymode.com/about");
+    unmount();
+
+    render(
+      <HelmetProvider>
+        <SEO title="No address" />
+      </HelmetProvider>
+    );
+    await waitFor(() => expect(document.title).toBe("No address | Quizymode"));
+    expect(link()).toBeNull();
+  });
+
   it("appends the site suffix once, even when the title already carries it", async () => {
     const { unmount } = render(
       <HelmetProvider>

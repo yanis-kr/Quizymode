@@ -244,7 +244,7 @@ test.describe("Browse screens wording (#922)", () => {
 
   test("AC 3.4.13 Categories and its map say questions", async ({ page }) => {
     await open(page, "/categories");
-    await expect(page.getByRole("button", { name: /\b12 questions\b/ })).toBeVisible(FIRST);
+    await expect(page.getByRole("link", { name: /\b12 questions\b/ })).toBeVisible(FIRST);
     await expectNewWording(page, "/categories");
 
     await page.getByRole("button", { name: "Map", exact: true }).click();
@@ -255,12 +255,12 @@ test.describe("Browse screens wording (#922)", () => {
   test("AC 3.4.13 a category page and a topic page say questions and topics in the Topics view", async ({ page }) => {
     await open(page, "/categories/geography");
     await expect(page.getByRole("tab", { name: "Topics" })).toHaveAttribute("aria-selected", "true", FIRST);
-    await expect(page.getByRole("button", { name: /capitals/i }).filter({ hasText: "12 questions" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /capitals/i }).filter({ hasText: "12 questions" })).toBeVisible();
     await expectNewWording(page, "/categories/geography");
 
     await page.goto("/categories/geography/capitals?view=sets");
     await expect(page.getByRole("tab", { name: "Topics" })).toHaveAttribute("aria-selected", "true", FIRST);
-    await expect(page.getByRole("button", { name: /europe/i }).filter({ hasText: "12 questions" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /europe/i }).filter({ hasText: "12 questions" })).toBeVisible();
     await expect(page.getByRole("group", { name: "Play these questions" })).toBeVisible();
     await expectNewWording(page, "the topic page, Topics view");
   });

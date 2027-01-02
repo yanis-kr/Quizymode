@@ -59,6 +59,15 @@ describe("takeStaticHeadDefaults (#723)", () => {
     expect(head.innerHTML).toBe('<meta name="author" content="Quizymode">');
   });
 
+  it("AC 5.2.72 takes the marked index.html tags with their own content, so the head never holds two titles or descriptions", () => {
+    const head = headOf('<title>Quizymode</title><meta name="description" content="App text" data-rh="true">');
+    expect(takeStaticHeadDefaults(head)).toEqual({
+      title: "Quizymode",
+      meta: [{ name: "description", content: "App text" }],
+    });
+    expect(head.innerHTML).toBe("");
+  });
+
   it("leaves every other page alone", () => {
     const head = headOf('<title>Quizymode</title><meta name="description" content="App text">');
     const before = head.innerHTML;

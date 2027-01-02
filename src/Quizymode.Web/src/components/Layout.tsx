@@ -10,6 +10,7 @@ import { PolicyAcceptancePrompt } from "@/features/legal/PolicyAcceptancePrompt"
 import { usersApi } from "@/api/users";
 import LlmFindingsBanner from "@/components/LlmFindingsBanner";
 import { getUserGuideUrl } from "@/utils/userGuideLink";
+import { Helmet } from "react-helmet-async";
 import { SEO } from "@/components/SEO";
 import FeedbackDialog from "@/features/feedback/components/FeedbackDialog";
 import { getDonationUrl, getDonationHost } from "@/utils/donationLink";
@@ -223,6 +224,12 @@ const LayoutContent = ({ children }: LayoutProps) => {
   return (
     <div className="flex min-h-screen flex-col bg-[radial-gradient(circle_at_top,var(--qm-shell-a)_0%,var(--qm-shell-b)_34%,var(--qm-shell-c)_100%)] print:bg-none print:bg-surface">
       {fallbackTitle && <SEO title={fallbackTitle} noindex={location.pathname === "/login" || location.pathname === "/signup"} />}
+      {/* Game pages of a topic or collection repeat that page's questions: links are followed, the page is not listed. */}
+      {location.pathname.startsWith("/games/") && (
+        <Helmet>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
+      )}
       <nav className="relative z-40 border-b border-slate-200/70 bg-surface/95 shadow-sm backdrop-blur print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-14">
