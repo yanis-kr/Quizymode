@@ -40,7 +40,11 @@ test("#723 AC3: every address the generator listed at the source commit is still
   const before = JSON.parse(read("scripts", "tests", "fixtures", "sitemap-source-commit-paths.json"));
   assert.ok(before.length > 100);
   const listed = new Set(paths);
-  assert.deepEqual(before.filter((p) => !listed.has(p)), []);
+  // Topic groups without a public seed item are left out since AC 5.2.73.
+  const groups = new Set([...publicCounts.keys()].map((topic) => topic.split("/").slice(0, 4).join("/")));
+  const emptyGroup = (p) => /^\/categories\/[^/]+\/[^/]+$/.test(p) && !groups.has(p);
+  assert.deepEqual(before.filter((p) => !listed.has(p) && !emptyGroup(p)), []);
+  assert.deepEqual(paths.filter(emptyGroup), []);
   assert.equal(listed.size, paths.length);
 });
 

@@ -262,6 +262,18 @@ describe("Layout", () => {
   });
 
   it.each([
+    ["/games/geography", true],
+    ["/games/match-race/geography", true],
+    ["/games", false],
+    ["/categories", false],
+  ])("AC 5.2.73 %s has noindex: %s", async (path, noindex) => {
+    document.head.innerHTML = "";
+    renderLayout([path]);
+    const robots = () => document.head.querySelector('meta[name="robots"]')?.getAttribute("content") ?? null;
+    await waitFor(() => expect(robots()).toBe(noindex ? "noindex, follow" : null));
+  });
+
+  it.each([
     ["/items", "Questions"],
     ["/items/item-1", "Question Details"],
     ["/items/item-1/edit", "Edit question"],

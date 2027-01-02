@@ -26,18 +26,19 @@ export interface StaticHeadDefaults {
 }
 
 /**
- * Removes the head tags a static promoted page marked with data-rh="true" (Helmet adds its own and never removes
- * these) and returns the app defaults they carried in data-default, so a route without its own tags still has them.
- * Null on every other page.
+ * Removes the title and the head tags marked with data-rh="true" in index.html and on static promoted pages (Helmet adds its own and
+ * never removes these, which left two titles and descriptions in the head) and returns the app defaults: data-default on a
+ * promoted page, else the tag's own content. A route without its own tags still has them. Null when none is marked.
  */
 export function takeStaticHeadDefaults(head: HTMLHeadElement): StaticHeadDefaults | null {
-  const nodes = Array.from(head.querySelectorAll('[data-rh="true"]'));
-  if (nodes.length === 0) return null;
+  if (!head.querySelector('[data-rh="true"]')) return null;
+  const nodes = Array.from(head.querySelectorAll('title, [data-rh="true"]'));
 
   const defaults: StaticHeadDefaults = { title: undefined, meta: [] };
   for (const node of nodes) {
     node.remove();
-    const content = node.getAttribute("data-default");
+    const ownContent = node.tagName === "TITLE" ? node.textContent : node.getAttribute("content");
+    const content = node.getAttribute("data-default") ?? ownContent;
     if (content === null) continue;
     if (node.tagName === "TITLE") {
       defaults.title = content;

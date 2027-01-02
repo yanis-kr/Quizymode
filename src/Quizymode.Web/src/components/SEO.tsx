@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 interface SEOProps {
   title?: string;
   description?: string;
+  /** Absolute address of this page. Left out, no canonical is set: it must never point at another page. */
   canonical?: string;
   ogImage?: string;
   ogImageAlt?: string;
@@ -14,7 +15,6 @@ interface SEOProps {
 const DEFAULT_TITLE = "Quizymode – Smart Flashcards & Learning Quizzes";
 const DEFAULT_DESCRIPTION =
   "Quizymode is a smart learning platform with flashcards and quizzes for exams, AWS, Spanish, and more.";
-const DEFAULT_URL = "https://www.quizymode.com";
 // Link-preview crawlers do not render SVG, so the shared default must be a raster image.
 export const DEFAULT_OG_IMAGE = "https://www.quizymode.com/og-card.png";
 const DEFAULT_OG_IMAGE_WIDTH = 1200;
@@ -38,7 +38,6 @@ export const SEO = ({
       : `${title} | Quizymode`
     : DEFAULT_TITLE;
   const pageDescription = description || DEFAULT_DESCRIPTION;
-  const pageUrl = canonical || DEFAULT_URL;
   const imageUrl = ogImage || DEFAULT_OG_IMAGE;
   const isDefaultImage = imageUrl === DEFAULT_OG_IMAGE;
   const imageAlt = ogImageAlt || DEFAULT_OG_IMAGE_ALT;
@@ -49,12 +48,12 @@ export const SEO = ({
       <title>{pageTitle}</title>
       <meta name="title" content={pageTitle} />
       <meta name="description" content={pageDescription} />
-      <link rel="canonical" href={pageUrl} key="canonical" />
+      {canonical && <link rel="canonical" href={canonical} key="canonical" />}
       {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={pageUrl} />
+      {canonical && <meta property="og:url" content={canonical} />}
       <meta property="og:site_name" content="Quizymode" />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDescription} />
@@ -70,7 +69,7 @@ export const SEO = ({
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:url" content={pageUrl} />
+      {canonical && <meta name="twitter:url" content={canonical} />}
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={pageDescription} />
       <meta name="twitter:image" content={imageUrl} />

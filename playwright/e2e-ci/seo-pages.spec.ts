@@ -183,3 +183,15 @@ test("AC 5.2.36 AC5 #723 a route without its own head tags gets the app defaults
   await expect(page.locator("h1")).toHaveText([h1]);
   await expect.poll(() => readHead(page)).toEqual(promotedHead);
 });
+
+test("AC 5.2.72 a page served from the app shell holds one title and one description after load", async ({ page }) => {
+  const index = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
+  const csp = buildCsp({ html: index, env: parseEnv(fs.readFileSync(path.join(web, ".env.production"), "utf8")) });
+  const { scope } = scopes[0];
+  await serveBuiltApp(page, { distDir, csp, api: stubApi(scope, staticCount(scope)) });
+  await page.goto(`${BUILT_APP_ORIGIN}/about`, { waitUntil: "networkidle", timeout: 30_000 });
+  await expect(page).toHaveTitle(/^About Quizymode/);
+  await expect(page.locator("head title")).toHaveCount(1);
+  await expect(page.locator('head meta[name="description"]')).toHaveCount(1);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", "https://www.quizymode.com/about");
+});

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
 import { BucketGridView } from "./BucketGridView";
 
 const mockBuckets = [
@@ -89,6 +90,24 @@ describe("BucketGridView", () => {
     );
     await user.click(screen.getByRole("button", { name: /Category One/ }));
     expect(onOpenBucket).toHaveBeenCalledWith(mockBuckets[0]);
+  });
+
+  it("AC 5.2.71 a card with an address is a link; a plain click opens the bucket, a Ctrl click is left to the browser", async () => {
+    const user = userEvent.setup({ delay: null });
+    const onOpenBucket = vi.fn();
+    render(
+      <MemoryRouter>
+        <BucketGridView buckets={mockBuckets} onOpenBucket={onOpenBucket} bucketHref={(b) => `/categories/${b.id}`} />
+      </MemoryRouter>
+    );
+    const card = screen.getByRole("link", { name: /Category One/ });
+    expect(card).toHaveAttribute("href", "/categories/cat-1");
+    await user.keyboard("{Control>}");
+    await user.click(card);
+    await user.keyboard("{/Control}");
+    expect(onOpenBucket).not.toHaveBeenCalled();
+    await user.click(card);
+    expect(onOpenBucket).toHaveBeenCalledExactlyOnceWith(mockBuckets[0]);
   });
 
   it("renders empty when buckets array is empty", () => {

@@ -2,6 +2,9 @@
  * Reusable grid of bucket cards (category or keyword sets). Click opens the bucket.
  * Mode switching is handled at page level via ModeSwitcher.
  */
+import type { MouseEvent, ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { isPlainLeftClick } from "@/utils/linkClick";
 import { StarIcon as StarIconSolid } from "@heroicons/react/24/solid";
 import { questionCountLabel } from "@/utils/questionCountLabel";
 
@@ -22,6 +25,8 @@ export interface BucketItem {
 export interface BucketGridViewProps {
   buckets: BucketItem[];
   onOpenBucket: (bucket: BucketItem) => void;
+  /** Address of the bucket's own page. With it a card is a real link, which search engines can follow (AC 5.2.71). */
+  bucketHref?: (bucket: BucketItem) => string | undefined;
   className?: string;
   columnsClassName?: string;
   compact?: boolean;
@@ -30,6 +35,7 @@ export interface BucketGridViewProps {
 export function BucketGridView({
   buckets,
   onOpenBucket,
+  bucketHref,
   className = "",
   columnsClassName = "grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-3",
   compact = false,
@@ -44,20 +50,11 @@ export function BucketGridView({
           bucket.description && bucket.description.trim().toLowerCase() !== bucket.label.trim().toLowerCase()
             ? bucket.description
             : null;
-        return (
-          <div
-            key={bucket.id}
-            role="button"
-            tabIndex={0}
-            title={description ?? undefined}
-            onClick={() => onOpenBucket(bucket)}
-            onKeyDown={(e) => e.key === "Enter" && onOpenBucket(bucket)}
-            className={
-              bucket.backgroundImage
-                ? "group relative isolate overflow-hidden rounded-[24px] border border-white/10 bg-panel text-left shadow-lg shadow-slate-950/20 transition duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
-                : "bg-surface overflow-hidden shadow rounded-lg hover:shadow-lg transition-shadow p-4 text-left cursor-pointer"
-            }
-          >
+        const className = bucket.backgroundImage
+          ? "group relative isolate overflow-hidden rounded-[24px] border border-white/10 bg-panel text-left shadow-lg shadow-slate-950/20 transition duration-200 hover:-translate-y-1 hover:shadow-xl cursor-pointer"
+          : "bg-surface overflow-hidden shadow rounded-lg hover:shadow-lg transition-shadow p-4 text-left cursor-pointer";
+        const content: ReactNode = (
+          <>
             {bucket.backgroundImage ? (
               <>
                 <img
@@ -151,6 +148,35 @@ export function BucketGridView({
                 </div>
               </div>
             )}
+          </>
+        );
+        const href = bucketHref?.(bucket);
+        return href ? (
+          <Link
+            key={bucket.id}
+            to={href}
+            title={description ?? undefined}
+            // A plain click keeps the page's view and filters; a new tab opens the address itself.
+            onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+              if (!isPlainLeftClick(e)) return;
+              e.preventDefault();
+              onOpenBucket(bucket);
+            }}
+            className={`block ${className}`}
+          >
+            {content}
+          </Link>
+        ) : (
+          <div
+            key={bucket.id}
+            role="button"
+            tabIndex={0}
+            title={description ?? undefined}
+            onClick={() => onOpenBucket(bucket)}
+            onKeyDown={(e) => e.key === "Enter" && onOpenBucket(bucket)}
+            className={className}
+          >
+            {content}
           </div>
         );
       })}

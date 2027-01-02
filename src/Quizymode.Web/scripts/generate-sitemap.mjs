@@ -150,6 +150,7 @@ export function buildSitemap({ taxonomyText, seedItems, collections, promoted, l
     topic.files.add(file);
     topics.set(scope, topic);
   }
+  const groupsWithItems = new Set(publicEntries.map(({ item }) => `${item.category}/${item.navigationKeyword1}`));
   const topicLastMod = (scope) => dateOf([...(topics.get(scope)?.files ?? [])]);
 
   for (const category of parseTaxonomy(taxonomyText)) {
@@ -157,6 +158,8 @@ export function buildSitemap({ taxonomyText, seedItems, collections, promoted, l
     add(categoryPath, "weekly", 0.8, taxonomyLastMod);
 
     for (const group of category.groups) {
+      // An empty topic page is a soft 404 (AC 5.2.73).
+      if (!groupsWithItems.has(`${category.slug}/${group.slug}`)) continue;
       const groupPath = `${categoryPath}/${encodeURIComponent(group.slug)}`;
       add(groupPath, "weekly", 0.7, taxonomyLastMod);
 

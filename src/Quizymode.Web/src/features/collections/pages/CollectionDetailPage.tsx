@@ -264,7 +264,16 @@ const CollectionDetailPage = () => {
         </div>
       )}
       {/* #714 AC6: the tab title is the collection name. */}
-      {collectionData && <SEO title={collectionData.name} />}
+      {collectionData && id && (
+        <SEO
+          title={collectionData.name}
+          description={
+            collectionData.description?.trim() ||
+            `${collectionData.name}: a free question collection on Quizymode. Play it as a quiz or study it as flashcards.`
+          }
+          canonical={`https://www.quizymode.com${buildCollectionPath(id, collectionData.name)}`}
+        />
+      )}
       {id && collectionData && (
         <ScopeLandingHeader
           variant="collection"
